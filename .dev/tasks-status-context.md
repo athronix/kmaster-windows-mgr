@@ -1,7 +1,7 @@
 # Tasks Status Context
 
 - 最后更新：2026-12-17
-- 当前执行节点：T7（已完成）；待开始 T8 CL-008 结构化加速结果与验证
+- 当前执行节点：T8（已完成）；待开始 T9 CL-009 进程清理候选预览与逐项确认
 
 ## 任务状态
 
@@ -16,7 +16,7 @@
 | T5 | t-005 | completed | typed task client、任务中心组件与 11 语言文案完成；Vitest/vue-tsc 通过 |
 | T6 | t-006 | completed | `--install-service`、bundle resource、NSIS hooks 已完成；helper 构建与测试通过，真实安装冒烟待发布阶段 |
 | T7 | t-007 | completed | BoostTaskHandler、请求者 SID/会话身份、任务所有权隔离与平台目标身份完成；privileged lib 38 passed/2 ignored、platform release 5 passed |
-| T8 | t-008 | waiting | 结构化加速结果与验证 |
+| T8 | t-008 | completed | 结构化加速结果与验证 |
 | T9 | t-009 | waiting | 进程清理候选预览与逐项确认 |
 | T10 | t-010 | waiting | 可恢复启动项与系统优化规则 |
 
@@ -24,3 +24,4 @@
 
 - checkpoint-001：CL-001 完成，升级前基线已提交 `82f8157`。
 - checkpoint-002：CL-002 ~ CL-006 完成，协议/运行时/服务/客户端/UI/安装器全部落地并通过自动化测试。
+

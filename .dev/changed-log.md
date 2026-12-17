@@ -65,3 +65,12 @@
 - 修改：`mangodisk-privileged/src/{runtime.rs,windows/{server,security,windows}.rs,Cargo.toml}`、`mangodisk-platform/src/system_resources/release{, /windows}.rs`、`mangodisk-core/src/{boost/{mod,execute}.rs,lib.rs}`
 - 验证：protocol 10 passed；privileged lib 38 passed/2 ignored；platform release 5 passed；core boost 重跑通过后提交
 - 说明：特权服务注册 Boost 能力，按管道客户端 SID/会话隔离任务与目标进程；共享同一份 boost policy TOML。
+
+## CL-008：结构化加速结果与验证
+
+- 日期：2026-12-17
+- 类型：feat / privileged / frontend
+- 变更：扩展协议 `TaskResult::Boost` 结果字段，补充内存前后负载、前后可用字节、内存整理成功/失败计数、进程匹配/处理计数、耗时、`verified` 与消息；服务端汇总统计并映射完整结果；任务中心展示结构化摘要。
+- 文件：`src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs`、`src-tauri/crates/mangodisk-privileged/src/windows/boost.rs`、`src-tauri/crates/mangodisk-privileged/src/windows/server.rs`、`src-tauri/crates/mangodisk-privileged/src/runtime.rs`、`src/lib/services/privileged/privileged-task-service.ts`、`src/components/tasks/md-task-center.vue`、`docs/changes/CL-008-boost-result/`。
+- 验证：protocol 11 项通过；privileged 38 项通过、2 项忽略；`vue-tsc --noEmit` 通过。
+- 说明：自动化不触发真实加速或进程结束；真实交互会话结果留待安装冒烟验证。

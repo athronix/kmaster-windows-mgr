@@ -187,9 +187,18 @@ impl CapabilityHandler for BoostTaskHandler {
         }
         Ok(TaskResult::Boost {
             status: summary.status,
+            before_memory_load_percent: summary.before_memory_load_percent,
+            after_memory_load_percent: summary.after_memory_load_percent,
+            before_available_bytes: summary.before_available_bytes,
+            after_available_bytes: summary.after_available_bytes,
             total_observed_reduction_bytes: summary.total_observed_reduction_bytes,
+            memory_trimmed_processes: summary.memory_trimmed_processes,
+            memory_failed_processes: summary.memory_failed_processes,
+            process_matched_count: summary.process_matched_count,
             processed_count: summary.processed_count,
-            message: None,
+            duration_ms: summary.duration_ms,
+            verified: summary.verified,
+            message: summary.message,
         })
     }
 }

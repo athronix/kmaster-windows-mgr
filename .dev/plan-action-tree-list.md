@@ -78,7 +78,7 @@
 - `task_uuid`: t-008
 - `task_node_id`: T8
 - `goal`: 扩展加速结果模型，提供整理前后内存/可用内存、步骤统计与验证状态
-- `status`: waiting
+- `status`: completed
 - `children`:
   - T8.1 协议与核心结果模型
   - T8.2 服务/前端结果展示适配
@@ -102,3 +102,4 @@
 - `children`:
   - T10.1 优化规则模型、解析校验与计划生成
   - T10.2 服务能力与恢复验证
+

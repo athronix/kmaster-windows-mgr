@@ -21,9 +21,11 @@
 | CL-005 | `docs/changes/CL-005-ui-task-framework/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-006 | `docs/changes/CL-006-installer-service/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-007 | `docs/changes/CL-007-service-boost/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
+| CL-008 | `docs/changes/CL-008-boost-result/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 
 ## 更新记录
 
 | 日期 | 文档 | 变更内容 | 作者 |
 |------|------|----------|------|
 | 2026-12-17 | `docs/architecture/service-upgrade.md` 等 | 完成 CL-001 服务升级调研、总体设计与测试方案，初始化 .dev 索引 | agent |
+

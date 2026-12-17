@@ -211,8 +211,17 @@ pub enum TaskResult {
     #[serde(rename_all = "camelCase")]
     Boost {
         status: BoostTaskStatus,
+        before_memory_load_percent: Option<u8>,
+        after_memory_load_percent: Option<u8>,
+        before_available_bytes: Option<u64>,
+        after_available_bytes: Option<u64>,
         total_observed_reduction_bytes: Option<u64>,
+        memory_trimmed_processes: u32,
+        memory_failed_processes: u32,
+        process_matched_count: u32,
         processed_count: u32,
+        duration_ms: u64,
+        verified: bool,
         message: Option<String>,
     },
     #[serde(rename_all = "camelCase")]
@@ -230,6 +239,15 @@ impl TaskResult {
                 if (*status == CapabilityStatus::Ready) != reading.is_some() =>
             {
                 Err(invalid("task result status and reading disagree"))
+            }
+            Self::Boost {
+                before_memory_load_percent,
+                after_memory_load_percent,
+                ..
+            } if before_memory_load_percent.is_some_and(|value| value > 100)
+                || after_memory_load_percent.is_some_and(|value| value > 100) =>
+            {
+                Err(invalid("task result memory load percent exceeds bounds"))
             }
             Self::Boost { message, .. } | Self::Operation { message, .. }
                 if message.as_ref().is_some_and(|value| value.len() > MAX_MESSAGE_LEN) =>
@@ -794,6 +812,51 @@ mod tests {
             },
         );
         assert!(unordered.validate(&status_request).is_err());
+    }
+
+    #[test]
+    fn boost_task_result_validates_memory_details_and_bounds() {
+        let request = Request::task_result("task-boost");
+        let summary = TaskSummary {
+            task_id: "task-boost".into(),
+            capability: Capability::Boost,
+            state: TaskState::Completed,
+            progress: Some(100),
+            created_at_ms: 1,
+            started_at_ms: Some(2),
+            finished_at_ms: Some(3),
+            event_seq: 1,
+        };
+        let boost = |before: Option<u8>, after: Option<u8>| Reply::TaskResult {
+            task: TaskSnapshot {
+                summary: summary.clone(),
+                cancel_requested: false,
+            },
+            result: Some(TaskResult::Boost {
+                status: BoostTaskStatus::Completed,
+                before_memory_load_percent: before,
+                after_memory_load_percent: after,
+                before_available_bytes: Some(1000),
+                after_available_bytes: Some(1400),
+                total_observed_reduction_bytes: Some(400),
+                memory_trimmed_processes: 2,
+                memory_failed_processes: 1,
+                process_matched_count: 3,
+                processed_count: 1,
+                duration_ms: 25,
+                verified: true,
+                message: Some("done".into()),
+            }),
+        };
+        assert!(Response::new(&request, boost(Some(70), Some(62)))
+            .validate(&request)
+            .is_ok());
+        assert!(Response::new(&request, boost(Some(101), None))
+            .validate(&request)
+            .is_err());
+        assert!(Response::new(&request, boost(None, Some(101)))
+            .validate(&request)
+            .is_err());
     }
 
     #[test]

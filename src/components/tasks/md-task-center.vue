@@ -103,7 +103,20 @@ function resultSummary(value: PrivilegedTaskResult): string {
       return value.reading ? `${value.status} · ${value.reading.celsius.toFixed(1)}°C` : value.status;
     case 'boost': {
       const mb = value.totalObservedReductionBytes === null ? '—' : Math.round(value.totalObservedReductionBytes / 1024 / 1024);
-      return `${value.status} · ${mb} MB · ${value.processedCount}`;
+      const load =
+        value.beforeMemoryLoadPercent !== null && value.afterMemoryLoadPercent !== null
+          ? ` · ${value.beforeMemoryLoadPercent}%→${value.afterMemoryLoadPercent}%`
+          : '';
+      const parts = [
+        value.status,
+        `${mb} MB${load}`,
+        `trim ${value.memoryTrimmedProcesses}/${value.memoryTrimmedProcesses + value.memoryFailedProcesses}`,
+        `proc ${value.processedCount}/${value.processMatchedCount}`,
+        `${value.durationMs} ms`,
+        value.verified ? 'verified' : 'unverified',
+      ];
+      if (value.message) parts.push(value.message);
+      return parts.join(' · ');
     }
     case 'operation':
       return `${value.affectedCount}${value.message ? ` · ${value.message}` : ''}`;

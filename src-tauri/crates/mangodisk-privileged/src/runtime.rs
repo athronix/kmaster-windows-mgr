@@ -637,8 +637,17 @@ mod tests {
         ) -> Result<TaskResult, ProtocolError> {
             Ok(TaskResult::Boost {
                 status: BoostTaskStatus::Partial,
-                total_observed_reduction_bytes: Some(10),
+                before_memory_load_percent: Some(70),
+                after_memory_load_percent: Some(62),
+                before_available_bytes: Some(1000),
+                after_available_bytes: Some(1400),
+                total_observed_reduction_bytes: Some(400),
+                memory_trimmed_processes: 2,
+                memory_failed_processes: 1,
+                process_matched_count: 3,
                 processed_count: 1,
+                duration_ms: 25,
+                verified: true,
                 message: None,
             })
         }

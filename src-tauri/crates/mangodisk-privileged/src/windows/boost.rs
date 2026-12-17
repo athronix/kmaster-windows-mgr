@@ -177,26 +177,60 @@ fn timeout_seconds(value: u64) -> u64 {
         value
     }
 }
-fn available_physical_bytes() -> Option<u64> {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct MemoryStatus {
+    load_percent: u8,
+    available_bytes: u64,
+}
+
+fn memory_status() -> Option<MemoryStatus> {
     let mut status = MEMORYSTATUSEX {
         dwLength: size_of::<MEMORYSTATUSEX>() as u32,
         ..Default::default()
     };
     if unsafe { GlobalMemoryStatusEx(&mut status) } == 0 {
-        None
-    } else {
-        Some(status.ullAvailPhys)
+        return None;
     }
+    Some(MemoryStatus {
+        load_percent: status.dwMemoryLoad.min(100) as u8,
+        available_bytes: status.ullAvailPhys,
+    })
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+struct MemoryTrimStats {
+    trimmed: u32,
+    failed: u32,
+    matched: u32,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+struct ProcessCleanupStats {
+    matched: u32,
+    terminated: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct BoostRunSummary {
     pub status: BoostTaskStatus,
+    pub before_memory_load_percent: Option<u8>,
+    pub after_memory_load_percent: Option<u8>,
+    pub before_available_bytes: Option<u64>,
+    pub after_available_bytes: Option<u64>,
     pub total_observed_reduction_bytes: Option<u64>,
+    pub memory_trimmed_processes: u32,
+    pub memory_failed_processes: u32,
+    pub process_matched_count: u32,
     pub processed_count: u32,
+    pub duration_ms: u64,
+    pub verified: bool,
+    pub message: Option<String>,
 }
 
-fn trim_memory(target: &RequesterIdentity, policy: &MemoryPolicy) -> Result<(), String> {
+fn trim_memory(
+    target: &RequesterIdentity,
+    policy: &MemoryPolicy,
+) -> Result<MemoryTrimStats, String> {
     let excluded_names = lowered_names(&policy.whitelist)
         .into_iter()
         .chain(lowered_names(&policy.kernel_excluded))
@@ -216,7 +250,7 @@ fn trim_memory(target: &RequesterIdentity, policy: &MemoryPolicy) -> Result<(), 
     );
     let min_bytes = policy.min_working_set_mb.saturating_mul(1024 * 1024);
     let current_pid = std::process::id();
-    let mut completed = 0u32;
+    let mut stats = MemoryTrimStats::default();
     let mut excluded = 0u32;
     for pid in sorted_pids(&system) {
         if started.elapsed() > timeout {
@@ -231,7 +265,7 @@ fn trim_memory(target: &RequesterIdentity, policy: &MemoryPolicy) -> Result<(), 
         if working_set < min_bytes {
             continue;
         }
-        if completed >= policy.max_processes as u32 {
+        if stats.trimmed >= policy.max_processes as u32 {
             break;
         }
         let handle = unsafe {
@@ -258,20 +292,23 @@ fn trim_memory(target: &RequesterIdentity, policy: &MemoryPolicy) -> Result<(), 
             excluded += 1;
             continue;
         }
+        stats.matched += 1;
         if unsafe { EmptyWorkingSet(process.0) } != 0 {
-            completed += 1;
+            stats.trimmed += 1;
+        } else {
+            stats.failed += 1;
         }
     }
-    if completed == 0 && excluded == 0 {
+    if stats.trimmed == 0 && excluded == 0 {
         return Err("no working sets could be reclaimed".into());
     }
-    Ok(())
+    Ok(stats)
 }
 
 fn terminate_background(
     target: &RequesterIdentity,
     policy: &CleanupPolicy,
-) -> Result<u32, String> {
+) -> Result<ProcessCleanupStats, String> {
     let excluded_names = lowered_names(&policy.never_kill);
     let foreground = if policy.skip_foreground {
         foreground_pid()
@@ -288,8 +325,7 @@ fn terminate_background(
     );
     let min_bytes = policy.min_working_set_mb.saturating_mul(1024 * 1024);
     let current_pid = std::process::id();
-    let mut matched = 0u32;
-    let mut terminated = 0u32;
+    let mut stats = ProcessCleanupStats::default();
     for pid in sorted_pids(&system) {
         if started.elapsed() > timeout {
             break;
@@ -302,7 +338,7 @@ fn terminate_background(
         if working_set < min_bytes {
             continue;
         }
-        if matched >= policy.max_processes as u32 {
+        if stats.matched >= policy.max_processes as u32 {
             break;
         }
         let handle = unsafe {
@@ -329,57 +365,103 @@ fn terminate_background(
         if name.is_empty() || excluded_names.contains(&name) {
             continue;
         }
-        matched += 1;
+        stats.matched += 1;
         if unsafe { TerminateProcess(process.0, 1) } != 0 {
             unsafe { WaitForSingleObject(process.0, 3000) };
-            terminated += 1;
+            stats.terminated += 1;
         }
     }
-    Ok(terminated)
+    Ok(stats)
+}
+
+fn empty_summary(status: BoostTaskStatus, message: &str, duration_ms: u64) -> BoostRunSummary {
+    BoostRunSummary {
+        status,
+        before_memory_load_percent: None,
+        after_memory_load_percent: None,
+        before_available_bytes: None,
+        after_available_bytes: None,
+        total_observed_reduction_bytes: None,
+        memory_trimmed_processes: 0,
+        memory_failed_processes: 0,
+        process_matched_count: 0,
+        processed_count: 0,
+        duration_ms,
+        verified: false,
+        message: Some(message.to_string()),
+    }
 }
 
 pub(crate) fn run(request: &BoostRequest, target: &RequesterIdentity) -> BoostRunSummary {
     static EXECUTION: Mutex<()> = Mutex::new(());
+    let started = Instant::now();
     if !request.memory_release && !request.process_cleanup {
-        return BoostRunSummary {
-            status: BoostTaskStatus::Unsupported,
-            total_observed_reduction_bytes: None,
-            processed_count: 0,
-        };
+        return empty_summary(
+            BoostTaskStatus::Unsupported,
+            "no boost step was requested",
+            started.elapsed().as_millis() as u64,
+        );
     }
     let Ok(_guard) = EXECUTION.try_lock() else {
-        return BoostRunSummary {
-            status: BoostTaskStatus::Busy,
-            total_observed_reduction_bytes: None,
-            processed_count: 0,
-        };
+        return empty_summary(
+            BoostTaskStatus::Busy,
+            "another boost task is already running",
+            started.elapsed().as_millis() as u64,
+        );
     };
     let policy = policy();
-    let before = available_physical_bytes();
+    let before = request.memory_release.then(memory_status).flatten();
     let mut statuses = Vec::new();
+    let mut memory_trimmed_processes = 0u32;
+    let mut memory_failed_processes = 0u32;
+    let mut message = None;
     if request.memory_release {
-        let result = trim_memory(target, &policy.memory);
-        super::diagnostics::info(format!(
-            "boost_memory_release success={}",
-            result.is_ok()
-        ));
-        statuses.push(result.is_ok());
-        if result.is_ok() {
-            std::thread::sleep(Duration::from_millis(300));
+        match trim_memory(target, &policy.memory) {
+            Ok(stats) => {
+                memory_trimmed_processes = stats.trimmed;
+                memory_failed_processes = stats.failed;
+                super::diagnostics::info(format!(
+                    "boost_memory_release matched={} trimmed={} failed={}",
+                    stats.matched, stats.trimmed, stats.failed
+                ));
+                statuses.push(true);
+                std::thread::sleep(Duration::from_millis(300));
+            }
+            Err(error) => {
+                super::diagnostics::info(format!("boost_memory_release success=false error={error}"));
+                message = Some(error);
+                statuses.push(false);
+            }
         }
     }
+    let mut process_matched_count = 0u32;
     let mut processed_count = 0u32;
     if request.process_cleanup {
         match terminate_background(target, &policy.process_cleanup) {
-            Ok(count) => {
-                processed_count = count;
-                super::diagnostics::info(format!("boost_process_cleanup terminated={count}"));
-                statuses.push(true);
+            Ok(stats) => {
+                process_matched_count = stats.matched;
+                processed_count = stats.terminated;
+                super::diagnostics::info(format!(
+                    "boost_process_cleanup matched={} terminated={}",
+                    stats.matched, stats.terminated
+                ));
+                if stats.matched == 0 {
+                    message = Some("process cleanup skipped: no matching background processes".into());
+                    statuses.push(true);
+                } else if stats.terminated == 0 {
+                    message = Some("process cleanup failed: no selected process was terminated".into());
+                    statuses.push(false);
+                } else {
+                    statuses.push(true);
+                }
             }
-            Err(_) => statuses.push(false),
+            Err(error) => {
+                message = Some(error);
+                statuses.push(false);
+            }
         }
     }
-    let after = available_physical_bytes();
+    let after = request.memory_release.then(memory_status).flatten();
     let completed = statuses.iter().filter(|ok| **ok).count();
     let status = if statuses.is_empty() {
         BoostTaskStatus::Unsupported
@@ -393,14 +475,34 @@ pub(crate) fn run(request: &BoostRequest, target: &RequesterIdentity) -> BoostRu
     let observed = if request.memory_release {
         before
             .zip(after)
-            .map(|(before, after)| after.saturating_sub(before))
+            .map(|(before, after)| after.available_bytes.saturating_sub(before.available_bytes))
     } else {
         None
     };
+    let verified = if request.memory_release {
+        before.is_some()
+            && after.is_some()
+            && matches!(
+                status,
+                BoostTaskStatus::Completed | BoostTaskStatus::Partial | BoostTaskStatus::Failed
+            )
+    } else {
+        status == BoostTaskStatus::Completed
+    };
     BoostRunSummary {
         status,
+        before_memory_load_percent: before.map(|value| value.load_percent),
+        after_memory_load_percent: after.map(|value| value.load_percent),
+        before_available_bytes: before.map(|value| value.available_bytes),
+        after_available_bytes: after.map(|value| value.available_bytes),
         total_observed_reduction_bytes: observed,
+        memory_trimmed_processes,
+        memory_failed_processes,
+        process_matched_count,
         processed_count,
+        duration_ms: started.elapsed().as_millis() as u64,
+        verified,
+        message,
     }
 }
 
@@ -431,5 +533,13 @@ mod tests {
         );
         assert_eq!(summary.status, BoostTaskStatus::Unsupported);
         assert_eq!(summary.processed_count, 0);
+        assert_eq!(summary.total_observed_reduction_bytes, None);
+        assert_eq!(summary.before_memory_load_percent, None);
+        assert_eq!(summary.after_memory_load_percent, None);
+        assert_eq!(summary.memory_trimmed_processes, 0);
+        assert_eq!(summary.memory_failed_processes, 0);
+        assert_eq!(summary.process_matched_count, 0);
+        assert!(!summary.verified);
+        assert!(summary.message.is_some());
     }
 }

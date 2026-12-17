@@ -52,8 +52,17 @@ export type PrivilegedTaskResult =
   | {
       kind: 'boost';
       status: 'completed' | 'partial' | 'failed' | 'busy' | 'unsupported';
+      beforeMemoryLoadPercent: number | null;
+      afterMemoryLoadPercent: number | null;
+      beforeAvailableBytes: number | null;
+      afterAvailableBytes: number | null;
       totalObservedReductionBytes: number | null;
+      memoryTrimmedProcesses: number;
+      memoryFailedProcesses: number;
+      processMatchedCount: number;
       processedCount: number;
+      durationMs: number;
+      verified: boolean;
       message: string | null;
     }
   | {
