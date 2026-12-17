@@ -12,3 +12,12 @@
   - `.dev/` 六份索引与 plan-first 任务树/状态文件
 - 验证：文档完整性、索引一致性、任务树与 CL 分解一致；不修改可执行代码。
 - 说明：升级前基线版本已单独提交为 `82f8157`。
+
+## CL-002：协议 v2 模型与编解码
+
+- 日期：2026-12-17
+- 类型：feat / protocol
+- 状态：已完成
+- 修改：`src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs`
+- 交付物：schema v2、任务/能力/事件/结果/错误模型、严格校验、64 KiB 帧编解码、10 项单测
+- 验证：`cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-privileged-protocol`，10 passed

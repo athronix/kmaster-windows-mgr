@@ -1,19 +1,37 @@
-//! Explicit capabilities shared by ordinary clients and the Windows service.
+//! Explicit, versioned capabilities shared by ordinary clients and the Windows service.
 use serde::{Deserialize, Serialize};
 use std::io;
 
-pub const SCHEMA_VERSION: u32 = 1;
+pub const SCHEMA_VERSION: u32 = 2;
 pub const SERVICE_NAME: &str = "KMasterPrivileged";
 pub const PIPE_NAME: &str = r"\\.\pipe\KMaster.Privileged.v1";
-pub const MAX_FRAME_BYTES: usize = 8 * 1024;
+pub const MAX_FRAME_BYTES: usize = 64 * 1024;
 pub const SAMPLE_INTERVAL_MS: u64 = 4_000;
 pub const SAMPLE_FRESHNESS_MS: u64 = 10_000;
 pub const IDLE_RELEASE_MS: u64 = 15_000;
+pub const MAX_TASKS: usize = 64;
+pub const MAX_EVENTS_PER_TASK: usize = 256;
+pub const DEFAULT_TASK_PAGE: u32 = 32;
+pub const MAX_TASK_PAGE: u32 = 64;
+pub const MAX_EVENTS_PER_PAGE: u32 = 128;
+pub const MAX_TASK_ID_LEN: usize = 64;
+pub const MAX_MESSAGE_LEN: usize = 240;
+const MAX_TASK_OFFSET: u32 = 1_000_000;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Capability {
     CpuTemperature,
+    Boost,
+}
+
+impl Capability {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::CpuTemperature => "cpuTemperature",
+            Self::Boost => "boost",
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -21,6 +39,11 @@ pub enum Capability {
 pub enum Operation {
     Health,
     CpuTemperature,
+    TaskList,
+    TaskStatus,
+    TaskResult,
+    TaskCancel,
+    TaskSubmit,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -33,12 +56,199 @@ pub enum CapabilityStatus {
     SensorUnavailable,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ProtocolErrorCode {
+    InvalidRequest,
+    Unsupported,
+    TaskNotFound,
+    Busy,
+    InvalidState,
+    Cancelled,
+    Internal,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct ProtocolError {
+    pub code: ProtocolErrorCode,
+    pub message: String,
+    pub retryable: bool,
+}
+
+impl ProtocolError {
+    pub fn new(code: ProtocolErrorCode, message: impl Into<String>, retryable: bool) -> Self {
+        let mut message = message.into();
+        if message.len() > MAX_MESSAGE_LEN {
+            message.truncate(MAX_MESSAGE_LEN);
+        }
+        Self {
+            code,
+            message,
+            retryable,
+        }
+    }
+    pub fn validate(&self) -> io::Result<()> {
+        if self.message.trim().is_empty() || self.message.len() > MAX_MESSAGE_LEN {
+            return Err(invalid("protocol error message is invalid"));
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum TaskState {
+    Queued,
+    Running,
+    Completed,
+    Partial,
+    Failed,
+    Cancelled,
+}
+
+impl TaskState {
+    pub fn is_terminal(self) -> bool {
+        matches!(
+            self,
+            Self::Completed | Self::Partial | Self::Failed | Self::Cancelled
+        )
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct TaskEvent {
+    pub seq: u32,
+    pub at_ms: u64,
+    pub stage: String,
+    pub progress: Option<u8>,
+    pub message: Option<String>,
+}
+
+impl TaskEvent {
+    pub fn validate(&self) -> io::Result<()> {
+        if self.seq == 0
+            || self.stage.trim().is_empty()
+            || self.stage.len() > 64
+            || self.progress.is_some_and(|value| value > 100)
+            || self
+                .message
+                .as_ref()
+                .is_some_and(|value| value.len() > MAX_MESSAGE_LEN)
+        {
+            return Err(invalid("invalid task event"));
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct TaskSummary {
+    pub task_id: String,
+    pub capability: Capability,
+    pub state: TaskState,
+    pub progress: Option<u8>,
+    pub created_at_ms: u64,
+    pub started_at_ms: Option<u64>,
+    pub finished_at_ms: Option<u64>,
+    pub event_seq: u32,
+}
+
+impl TaskSummary {
+    pub fn validate(&self) -> io::Result<()> {
+        validate_task_id(&self.task_id)?;
+        if self.progress.is_some_and(|value| value > 100) {
+            return Err(invalid("invalid task progress"));
+        }
+        if self.state.is_terminal() != self.finished_at_ms.is_some() {
+            return Err(invalid("task terminal state disagrees with finish timestamp"));
+        }
+        if matches!(self.state, TaskState::Queued) && self.started_at_ms.is_some() {
+            return Err(invalid("queued task has a start timestamp"));
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct TaskSnapshot {
+    #[serde(flatten)]
+    pub summary: TaskSummary,
+    pub cancel_requested: bool,
+}
+
+impl TaskSnapshot {
+    pub fn validate(&self) -> io::Result<()> {
+        self.summary.validate()?;
+        if !self.summary.state.is_terminal() && self.summary.finished_at_ms.is_some() {
+            return Err(invalid("active task has a finish timestamp"));
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum BoostTaskStatus {
+    Completed,
+    Partial,
+    Failed,
+    Busy,
+    Unsupported,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "camelCase", deny_unknown_fields)]
+pub enum TaskResult {
+    #[serde(rename_all = "camelCase")]
+    CpuTemperature {
+        status: CapabilityStatus,
+        reading: Option<TemperatureReading>,
+    },
+    #[serde(rename_all = "camelCase")]
+    Boost {
+        status: BoostTaskStatus,
+        total_observed_reduction_bytes: Option<u64>,
+        processed_count: u32,
+        message: Option<String>,
+    },
+    #[serde(rename_all = "camelCase")]
+    Operation {
+        affected_count: u32,
+        freed_bytes: Option<u64>,
+        message: Option<String>,
+    },
+}
+
+impl TaskResult {
+    pub fn validate(&self) -> io::Result<()> {
+        match self {
+            Self::CpuTemperature { status, reading }
+                if (*status == CapabilityStatus::Ready) != reading.is_some() =>
+            {
+                Err(invalid("task result status and reading disagree"))
+            }
+            Self::Boost { message, .. } | Self::Operation { message, .. }
+                if message.as_ref().is_some_and(|value| value.len() > MAX_MESSAGE_LEN) =>
+            {
+                Err(invalid("task result message exceeds bounds"))
+            }
+            _ => Ok(()),
+        }
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Request {
     pub schema_version: u32,
     pub request_id: u64,
     pub operation: Operation,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub params: Option<RequestParams>,
 }
 
 impl Request {
@@ -47,17 +257,171 @@ impl Request {
             schema_version: SCHEMA_VERSION,
             request_id: 1,
             operation,
+            params: None,
         }
+    }
+    pub fn with_params(operation: Operation, params: RequestParams) -> Self {
+        Self {
+            schema_version: SCHEMA_VERSION,
+            request_id: 1,
+            operation,
+            params: Some(params),
+        }
+    }
+    pub fn task_list(offset: u32, limit: u32) -> Self {
+        Self::with_params(
+            Operation::TaskList,
+            RequestParams::TaskList { offset, limit },
+        )
+    }
+    pub fn task_status(task_id: impl Into<String>, since_seq: u32) -> Self {
+        Self::with_params(
+            Operation::TaskStatus,
+            RequestParams::TaskStatus {
+                task_id: task_id.into(),
+                since_seq,
+            },
+        )
+    }
+    pub fn task_result(task_id: impl Into<String>) -> Self {
+        Self::with_params(
+            Operation::TaskResult,
+            RequestParams::TaskResult {
+                task_id: task_id.into(),
+            },
+        )
+    }
+    pub fn task_cancel(task_id: impl Into<String>) -> Self {
+        Self::with_params(
+            Operation::TaskCancel,
+            RequestParams::TaskCancel {
+                task_id: task_id.into(),
+            },
+        )
+    }
+    pub fn task_submit(request: CapabilityRequest) -> Self {
+        Self::with_params(Operation::TaskSubmit, RequestParams::TaskSubmit { request })
     }
     pub fn validate(&self) -> io::Result<()> {
         if self.schema_version != SCHEMA_VERSION || self.request_id == 0 {
             return Err(invalid("unsupported request schema or identifier"));
         }
-        Ok(())
+        match (&self.operation, &self.params) {
+            (Operation::Health | Operation::CpuTemperature, None) => Ok(()),
+            (
+                Operation::TaskList,
+                Some(RequestParams::TaskList { offset, limit }),
+            ) => {
+                if *offset > MAX_TASK_OFFSET || !(1..=MAX_TASK_PAGE).contains(limit) {
+                    return Err(invalid("task list pagination is out of bounds"));
+                }
+                Ok(())
+            }
+            (
+                Operation::TaskStatus,
+                Some(RequestParams::TaskStatus { task_id, .. }),
+            ) => validate_task_id(task_id),
+            (
+                Operation::TaskResult,
+                Some(RequestParams::TaskResult { task_id }),
+            )
+            | (
+                Operation::TaskCancel,
+                Some(RequestParams::TaskCancel { task_id }),
+            ) => validate_task_id(task_id),
+            (
+                Operation::TaskSubmit,
+                Some(RequestParams::TaskSubmit { request }),
+            ) => request.validate(),
+            _ => Err(invalid("operation does not match request parameters")),
+        }
     }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "camelCase", deny_unknown_fields)]
+pub enum RequestParams {
+    #[serde(rename_all = "camelCase")]
+    TaskList {
+        #[serde(default)]
+        offset: u32,
+        #[serde(default = "default_task_page")]
+        limit: u32,
+    },
+    #[serde(rename_all = "camelCase")]
+    TaskStatus {
+        task_id: String,
+        #[serde(default)]
+        since_seq: u32,
+    },
+    #[serde(rename_all = "camelCase")]
+    TaskResult { task_id: String },
+    #[serde(rename_all = "camelCase")]
+    TaskCancel { task_id: String },
+    #[serde(rename_all = "camelCase")]
+    TaskSubmit { request: CapabilityRequest },
+}
+
+fn default_task_page() -> u32 {
+    DEFAULT_TASK_PAGE
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct BoostRequest {
+    #[serde(default = "default_true")]
+    pub memory_release: bool,
+    #[serde(default)]
+    pub process_cleanup: bool,
+}
+
+fn default_true() -> bool {
+    true
+}
+
+impl Default for BoostRequest {
+    fn default() -> Self {
+        Self {
+            memory_release: true,
+            process_cleanup: false,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct CapabilityRequest {
+    pub capability: Capability,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub boost: Option<BoostRequest>,
+}
+
+impl CapabilityRequest {
+    pub fn boost(memory_release: bool, process_cleanup: bool) -> Self {
+        Self {
+            capability: Capability::Boost,
+            boost: Some(BoostRequest {
+                memory_release,
+                process_cleanup,
+            }),
+        }
+    }
+    pub fn cpu_temperature() -> Self {
+        Self {
+            capability: Capability::CpuTemperature,
+            boost: None,
+        }
+    }
+    pub fn validate(&self) -> io::Result<()> {
+        match self.capability {
+            Capability::CpuTemperature if self.boost.is_none() => Ok(()),
+            Capability::Boost if self.boost.is_some() => Ok(()),
+            _ => Err(invalid("capability request payload does not match capability")),
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct TemperatureReading {
     pub celsius: f64,
@@ -83,6 +447,7 @@ pub enum Reply {
     #[serde(rename_all = "camelCase")]
     Health {
         service_version: String,
+        protocol_version: u32,
         capabilities: Vec<Capability>,
         cpu_temperature: CapabilityStatus,
     },
@@ -91,7 +456,25 @@ pub enum Reply {
         status: CapabilityStatus,
         reading: Option<TemperatureReading>,
     },
-    Rejected,
+    #[serde(rename_all = "camelCase")]
+    TaskAccepted { task: TaskSummary },
+    #[serde(rename_all = "camelCase")]
+    TaskList {
+        tasks: Vec<TaskSummary>,
+        total: u32,
+    },
+    #[serde(rename_all = "camelCase")]
+    TaskStatus {
+        task: TaskSnapshot,
+        events: Vec<TaskEvent>,
+    },
+    #[serde(rename_all = "camelCase")]
+    TaskResult {
+        task: TaskSnapshot,
+        result: Option<TaskResult>,
+    },
+    #[serde(rename_all = "camelCase")]
+    Rejected { error: ProtocolError },
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -109,21 +492,96 @@ impl Response {
             reply,
         }
     }
+    pub fn rejected(request: &Request, error: ProtocolError) -> Self {
+        Self::new(request, Reply::Rejected { error })
+    }
     pub fn validate(&self, request: &Request) -> io::Result<()> {
         request.validate()?;
         if self.schema_version != SCHEMA_VERSION || self.request_id != request.request_id {
             return Err(invalid("unexpected response schema or identifier"));
         }
+        if let Reply::Rejected { error } = &self.reply {
+            return error.validate();
+        }
         match (&request.operation, &self.reply) {
-            (Operation::Health, Reply::Health { .. }) => Ok(()),
+            (
+                Operation::Health,
+                Reply::Health {
+                    protocol_version,
+                    capabilities,
+                    ..
+                },
+            ) => {
+                if *protocol_version != SCHEMA_VERSION {
+                    return Err(invalid("unexpected protocol version"));
+                }
+                if capabilities.len() > 16 {
+                    return Err(invalid("health capability list exceeds bounds"));
+                }
+                Ok(())
+            }
             (Operation::CpuTemperature, Reply::CpuTemperature { status, reading })
                 if (*status == CapabilityStatus::Ready) == reading.is_some() =>
             {
                 Ok(())
             }
+            (Operation::TaskSubmit, Reply::TaskAccepted { task }) => task.validate(),
+            (Operation::TaskList, Reply::TaskList { tasks, total }) => {
+                if tasks.len() > MAX_TASK_PAGE as usize || *total < tasks.len() as u32 {
+                    return Err(invalid("task list exceeds bounds"));
+                }
+                for task in tasks {
+                    task.validate()?;
+                }
+                Ok(())
+            }
+            (
+                Operation::TaskStatus | Operation::TaskCancel,
+                Reply::TaskStatus { task, events },
+            ) => validate_status(task, events),
+            (Operation::TaskResult, Reply::TaskResult { task, result }) => {
+                task.validate()?;
+                if let Some(result) = result {
+                    result.validate()?;
+                }
+                if matches!(task.summary.state, TaskState::Completed | TaskState::Partial)
+                    && result.is_none()
+                {
+                    return Err(invalid("completed task is missing its result"));
+                }
+                Ok(())
+            }
             _ => Err(invalid("unexpected capability response")),
         }
     }
+}
+
+fn validate_status(task: &TaskSnapshot, events: &[TaskEvent]) -> io::Result<()> {
+    task.validate()?;
+    if events.len() > MAX_EVENTS_PER_PAGE as usize {
+        return Err(invalid("task event page exceeds bounds"));
+    }
+    let mut previous = 0;
+    for event in events {
+        event.validate()?;
+        if event.seq <= previous {
+            return Err(invalid("task event sequence is not strictly increasing"));
+        }
+        previous = event.seq;
+    }
+    Ok(())
+}
+
+pub fn validate_task_id(task_id: &str) -> io::Result<()> {
+    if task_id.is_empty()
+        || task_id.len() > MAX_TASK_ID_LEN
+        || !task_id
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_'))
+    {
+        return Err(invalid("invalid task identifier"));
+    }
+    Ok(())
 }
 
 pub fn encode<T: Serialize>(value: &T) -> io::Result<Vec<u8>> {
@@ -159,16 +617,17 @@ pub fn intel_package_celsius(target: u64, thermal_status: u64) -> Option<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
     #[test]
     fn requests_reject_unknown_capabilities_paths_and_protocols() {
         for text in [
-            r#"{"schemaVersion":1,"requestId":1,"operation":"execute"}"#,
-            r#"{"schemaVersion":1,"requestId":1,"operation":"cpuTemperature","msr":412}"#,
-            r#"{"schemaVersion":1,"requestId":1,"operation":"health","path":"file"}"#,
+            r#"{"schemaVersion":2,"requestId":1,"operation":"execute"}"#,
+            r#"{"schemaVersion":2,"requestId":1,"operation":"cpuTemperature","msr":412}"#,
+            r#"{"schemaVersion":2,"requestId":1,"operation":"health","path":"file"}"#,
         ] {
             assert!(serde_json::from_str::<Request>(text).is_err());
         }
-        for version in [0, 2, u32::MAX] {
+        for version in [0, 1, 3, u32::MAX] {
             let mut request = Request::new(Operation::Health);
             request.schema_version = version;
             assert!(request.validate().is_err());
@@ -177,6 +636,48 @@ mod tests {
         request.request_id = 0;
         assert!(request.validate().is_err());
     }
+
+    #[test]
+    fn operations_require_matching_typed_parameters() {
+        assert!(Request::new(Operation::Health).validate().is_ok());
+        assert!(Request::new(Operation::TaskSubmit).validate().is_err());
+        let submit = Request::task_submit(CapabilityRequest::boost(true, false));
+        assert!(submit.validate().is_ok());
+        let mismatch = Request::with_params(
+            Operation::TaskResult,
+            RequestParams::TaskList {
+                offset: 0,
+                limit: DEFAULT_TASK_PAGE,
+            },
+        );
+        assert!(mismatch.validate().is_err());
+        assert!(Request::task_list(0, 0).validate().is_err());
+        assert!(Request::task_list(0, MAX_TASK_PAGE + 1).validate().is_err());
+        assert!(Request::task_status("bad/id", 0).validate().is_err());
+    }
+
+    #[test]
+    fn capability_payloads_are_strict_and_validated() {
+        let request = CapabilityRequest::boost(false, true);
+        assert!(request.validate().is_ok());
+        let missing = CapabilityRequest {
+            capability: Capability::Boost,
+            boost: None,
+        };
+        assert!(missing.validate().is_err());
+        let extra = CapabilityRequest {
+            capability: Capability::CpuTemperature,
+            boost: Some(BoostRequest::default()),
+        };
+        assert!(extra.validate().is_err());
+        assert!(
+            serde_json::from_str::<CapabilityRequest>(
+                r#"{"capability":"boost","boost":{"memoryRelease":true,"processCleanup":false,"extra":1}}"#
+            )
+            .is_err()
+        );
+    }
+
     #[test]
     fn frames_are_bounded_before_allocation() {
         for length in [0, MAX_FRAME_BYTES + 1, usize::MAX] {
@@ -187,7 +688,9 @@ mod tests {
             MAX_FRAME_BYTES as u32
         );
         assert!(encode(&"x".repeat(MAX_FRAME_BYTES)).is_err());
+        assert!(encode(&"x".repeat(MAX_FRAME_BYTES - 2)).is_ok());
     }
+
     #[test]
     fn responses_reject_mismatched_identifiers_operations_and_versions() {
         let request = Request::new(Operation::CpuTemperature);
@@ -202,12 +705,97 @@ mod tests {
         response.request_id = 2;
         assert!(response.validate(&request).is_err());
         response.request_id = 1;
-        response.schema_version = 2;
-        assert!(response.validate(&request).is_err());
         response.schema_version = 1;
-        response.reply = Reply::Rejected;
+        assert!(response.validate(&request).is_err());
+        response.schema_version = SCHEMA_VERSION;
+        response.reply = Reply::Rejected {
+            error: ProtocolError::new(ProtocolErrorCode::InvalidRequest, "bad", false),
+        };
+        assert!(response.validate(&request).is_ok());
+        response.reply = Reply::TaskList {
+            tasks: vec![],
+            total: 0,
+        };
         assert!(response.validate(&request).is_err());
     }
+
+    #[test]
+    fn task_replies_validate_state_results_and_event_order() {
+        let request = Request::task_result("task-1");
+        let task = TaskSummary {
+            task_id: "task-1".into(),
+            capability: Capability::Boost,
+            state: TaskState::Completed,
+            progress: Some(100),
+            created_at_ms: 1,
+            started_at_ms: Some(2),
+            finished_at_ms: Some(3),
+            event_seq: 1,
+        };
+        let reply = Reply::TaskResult {
+            task: TaskSnapshot {
+                summary: task.clone(),
+                cancel_requested: false,
+            },
+            result: Some(TaskResult::Operation {
+                affected_count: 1,
+                freed_bytes: Some(1024),
+                message: Some("done".into()),
+            }),
+        };
+        let response = Response::new(&request, reply);
+        assert!(response.validate(&request).is_ok());
+        let missing = Response::new(
+            &request,
+            Reply::TaskResult {
+                task: TaskSnapshot {
+                    summary: task.clone(),
+                    cancel_requested: false,
+                },
+                result: None,
+            },
+        );
+        assert!(missing.validate(&request).is_err());
+        let status_request = Request::task_status("task-1", 0);
+        let event = |seq| TaskEvent {
+            seq,
+            at_ms: 1,
+            stage: "running".into(),
+            progress: Some(10),
+            message: None,
+        };
+        let valid = Response::new(
+            &status_request,
+            Reply::TaskStatus {
+                task: TaskSnapshot {
+                    summary: TaskSummary {
+                        state: TaskState::Running,
+                        finished_at_ms: None,
+                        ..task.clone()
+                    },
+                    cancel_requested: false,
+                },
+                events: vec![event(1), event(2)],
+            },
+        );
+        assert!(valid.validate(&status_request).is_ok());
+        let unordered = Response::new(
+            &status_request,
+            Reply::TaskStatus {
+                task: TaskSnapshot {
+                    summary: TaskSummary {
+                        state: TaskState::Running,
+                        finished_at_ms: None,
+                        ..task
+                    },
+                    cancel_requested: false,
+                },
+                events: vec![event(2), event(1)],
+            },
+        );
+        assert!(unordered.validate(&status_request).is_err());
+    }
+
     #[test]
     fn transport_rejects_invalid_future_and_stale_readings() {
         let mut reading = TemperatureReading {
@@ -223,6 +811,7 @@ mod tests {
             assert!(reading.validate(20_000).is_err());
         }
     }
+
     #[test]
     fn response_status_and_reading_must_agree() {
         let request = Request::new(Operation::CpuTemperature);
@@ -243,17 +832,24 @@ mod tests {
             );
         }
     }
+
     #[test]
     fn protocol_casing_and_frame_are_stable() {
         let request = Request::new(Operation::CpuTemperature);
         let frame = encode(&request).unwrap();
-        let expected = br#"{"schemaVersion":1,"requestId":1,"operation":"cpuTemperature"}"#;
+        let expected = br#"{"schemaVersion":2,"requestId":1,"operation":"cpuTemperature"}"#;
         assert_eq!(&frame[4..], expected);
         assert_eq!(
             u32::from_le_bytes(frame[..4].try_into().unwrap()) as usize,
             expected.len()
         );
+        let submit = Request::task_submit(CapabilityRequest::boost(true, false));
+        assert_eq!(
+            String::from_utf8(encode(&submit).unwrap()[4..].to_vec()).unwrap(),
+            r#"{"schemaVersion":2,"requestId":1,"operation":"taskSubmit","params":{"kind":"taskSubmit","request":{"capability":"boost","boost":{"memoryRelease":true,"processCleanup":false}}}}"#
+        );
     }
+
     #[test]
     fn package_dts_checks_validity_target_and_delta_without_guessing() {
         assert_eq!(

@@ -17,7 +17,7 @@
 - `task_uuid`: t-002
 - `task_node_id`: T2
 - `goal`: 将 `mangodisk-privileged-protocol` 升级为 schema v2，提供强类型任务/能力/错误模型、64 KiB 帧编解码与单元测试
-- `status`: waiting
+- `status`: completed
 - `children`:
   - T2.1 任务/能力/事件/错误模型与校验
   - T2.2 帧编解码与协议测试
