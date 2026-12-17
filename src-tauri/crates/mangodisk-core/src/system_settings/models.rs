@@ -55,7 +55,7 @@ pub struct SystemSettingItem {
     pub risk_level: SystemSettingRiskLevel,
     pub status: SystemSettingStatus,
     pub selected_by_default: bool,
-    /// True only when MangoDisk has a valid original value for this exact setting state.
+    /// True only when KMaster has a valid original value for this exact setting state.
     pub restore_available: bool,
     pub requires_restart: bool,
     pub requires_elevation: bool,

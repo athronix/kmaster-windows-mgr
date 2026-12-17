@@ -102,7 +102,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .unwrap()
             .as_nanos();
-        let root = std::env::temp_dir().join(format!("MangoDisk-Directory-Entry-{id}"));
+        let root = std::env::temp_dir().join(format!("KMaster-Directory-Entry-{id}"));
         let _sandbox = Sandbox(root.clone());
         let target = root.join("target");
         fs::create_dir_all(target.join("space and unicode-\u{00e9}")).unwrap();

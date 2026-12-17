@@ -1,7 +1,7 @@
 [package]
 name = "mangodisk"
 version.workspace = true
-description = "MangoDisk cross-platform disk space manager"
+description = "KMaster cross-platform disk space manager"
 authors = ["harry0703"]
 edition.workspace = true
 rust-version.workspace = true

@@ -175,7 +175,7 @@ mod windows_tests {
             .unwrap_or_default()
             .as_nanos();
         let root = std::env::temp_dir().join(format!(
-            "MangoDisk-Directory-Identity-{}-{unique}",
+            "KMaster-Directory-Identity-{}-{unique}",
             std::process::id()
         ));
         let _sandbox_cleanup = DirectorySandbox(root.clone());
@@ -243,7 +243,7 @@ mod tests {
     #[test]
     fn regular_directories_remain_available_while_files_and_missing_paths_are_rejected() {
         let root = std::env::temp_dir().join(format!(
-            "MangoDisk-Folder-Filter-{}-{}",
+            "KMaster-Folder-Filter-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

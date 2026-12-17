@@ -1295,7 +1295,7 @@ mod tests {
     }
 
     /// This ignored test reads the current user's Xcode Device Support and
-    /// exercises MangoDisk's dry-run path. It never moves any directory.
+    /// exercises KMaster's dry-run path. It never moves any directory.
     #[test]
     #[ignore = "reads locally installed Xcode Device Support"]
     fn real_device_support_preview_and_dry_run_are_read_only() {
@@ -1335,7 +1335,7 @@ mod tests {
     }
 
     /// This ignored test asks simctl for its managed runtime inventory and
-    /// exercises only MangoDisk's dry-run path. It never removes a runtime.
+    /// exercises only KMaster's dry-run path. It never removes a runtime.
     #[test]
     #[ignore = "reads locally installed Simulator runtimes through simctl"]
     fn real_runtime_preview_and_dry_run_are_read_only() {

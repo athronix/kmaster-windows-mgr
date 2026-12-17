@@ -538,7 +538,7 @@
         let office_cache = office6.join("cache");
         let cef_root = wps.join("addons/data/win-i386/cef/2");
         let validation_document =
-            local.join("Temp/MangoDisk-WPS-Rule-20260811/wps-validation-document.rtf");
+            local.join("Temp/KMaster-WPS-Rule-20260811/wps-validation-document.rtf");
         assert!(
             office_cache.is_dir(),
             "WPS must reproduce its application cache"

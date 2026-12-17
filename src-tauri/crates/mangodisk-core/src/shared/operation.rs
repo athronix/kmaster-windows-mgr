@@ -400,7 +400,7 @@ impl ProcessOperationLock {
                     kind.as_str()
                 );
                 Err(CoreError::operation_busy(format!(
-                    "another MangoDisk operation is already running; requested={} lock={file_name}",
+                    "another KMaster operation is already running; requested={} lock={file_name}",
                     kind.as_str(),
                 )))
             }
@@ -495,7 +495,7 @@ impl OperationGuard {
             .find(|(_, operation_kind)| *operation_kind == kind)
         {
             return Err(CoreError::operation_busy(format!(
-                "another MangoDisk operation is already running: {} ({})",
+                "another KMaster operation is already running: {} ({})",
                 operation_kind.as_str(),
                 operation_id
             )));

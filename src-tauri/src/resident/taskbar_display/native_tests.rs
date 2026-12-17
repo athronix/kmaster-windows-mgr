@@ -19,7 +19,7 @@ fn failed_creation_does_not_stop_the_replacement_message_loop() {
         }
         let class = WNDCLASSW {
             lpfnWndProc: Some(fail_creation),
-            lpszClassName: w!("MangoDiskFailedCreationTest"),
+            lpszClassName: w!("KMasterFailedCreationTest"),
             ..Default::default()
         };
         assert_ne!(RegisterClassW(&class), 0);

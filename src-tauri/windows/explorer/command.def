@@ -1,4 +1,4 @@
-LIBRARY MangoDiskExplorer
+LIBRARY KMasterExplorer
 EXPORTS
     DllGetClassObject PRIVATE
     DllCanUnloadNow PRIVATE

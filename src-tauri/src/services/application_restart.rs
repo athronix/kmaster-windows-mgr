@@ -43,7 +43,7 @@ mod tests {
     #[test]
     fn subsequent_restart_does_not_replay_completed_elevation_handoff() {
         let original = environment(&[
-            "C:\\Mango Disk\\MangoDisk.exe",
+            "C:\\Mango Disk\\KMaster.exe",
             "--mangodisk-admin-restart-v1",
             "7580",
             "1d3814ee1f48c35ca27416c7573a306d",
@@ -51,14 +51,14 @@ mod tests {
         let ready = environment_after_handoff(original, Some(Ok(()))).unwrap();
         assert_eq!(
             ready.args_os,
-            environment(&["C:\\Mango Disk\\MangoDisk.exe"]).args_os
+            environment(&["C:\\Mango Disk\\KMaster.exe"]).args_os
         );
         assert_eq!(ready.args_os.iter().skip(1).count(), 0);
     }
 
     #[test]
     fn ordinary_startup_keeps_arguments_and_failed_handoff_cannot_start_the_app() {
-        let original = environment(&["MangoDisk.exe", "--background"]);
+        let original = environment(&["KMaster.exe", "--background"]);
         let ready = environment_after_handoff(original.clone(), None).unwrap();
         assert_eq!(ready.args_os, original.args_os);
         assert!(environment_after_handoff(
@@ -70,8 +70,8 @@ mod tests {
 
     #[test]
     fn subsequent_restart_does_not_replay_explorer_directory_analysis() {
-        let original = environment(&["MangoDisk.exe", "--analyze-directory", "C:\\folder"]);
+        let original = environment(&["KMaster.exe", "--analyze-directory", "C:\\folder"]);
         let ready = environment_after_handoff(original, None).unwrap();
-        assert_eq!(ready.args_os, environment(&["MangoDisk.exe"]).args_os);
+        assert_eq!(ready.args_os, environment(&["KMaster.exe"]).args_os);
     }
 }

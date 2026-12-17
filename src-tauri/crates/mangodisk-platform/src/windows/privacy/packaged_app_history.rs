@@ -515,7 +515,7 @@ mod tests {
     #[test]
     fn paint_snapshot_orders_records_and_cleanup_preserves_unrelated_settings() {
         let history_path = format!(
-            r"Software\MangoDisk\Tests\Paint-{}-{}\Recent File List",
+            r"Software\KMaster\Tests\Paint-{}-{}\Recent File List",
             std::process::id(),
             NEXT_FIXTURE.fetch_add(1, Ordering::Relaxed)
         );

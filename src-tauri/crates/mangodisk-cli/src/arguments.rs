@@ -5,7 +5,7 @@ use clap::{Args, Parser, Subcommand, ValueEnum};
     name = "mangodisk",
     version,
     about = "Safely inspect and reclaim disk space",
-    long_about = "MangoDisk scans cleanup candidates without changing files by default.\n\
+    long_about = "KMaster scans cleanup candidates without changing files by default.\n\
 Use `mangodisk clean --apply` to review and apply the same recommendations as the desktop app.",
     after_help = "Examples:\n  \
   mangodisk clean\n  \

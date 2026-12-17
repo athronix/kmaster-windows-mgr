@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="public/mangodisk.svg" width="40" alt="MangoDisk 应用图标"> MangoDisk - 芒果磁盘清理
+  <img src="public/mangodisk.svg" width="40" alt="KMaster 应用图标"> KMaster - 芒果磁盘清理
 </h1>
 
 <p align="center">适用于 <b>macOS</b>、<b>Windows</b> 和 <b>Linux</b> 的开源磁盘清理与空间分析工具</p>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/harry0703/MangoDisk/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/harry0703/MangoDisk?display_name=tag&sort=semver"></a>
+  <a href="https://github.com/harry0703/KMaster/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/harry0703/KMaster?display_name=tag&sort=semver"></a>
   <img alt="支持 macOS" src="https://img.shields.io/badge/macOS-supported-111827?logo=apple&logoColor=white">
   <img alt="支持 Windows" src="https://img.shields.io/badge/Windows-supported-2563eb?logo=windows&logoColor=white">
   <img alt="支持 Linux" src="https://img.shields.io/badge/Linux-supported-f59e0b?logo=linux&logoColor=white">
@@ -18,30 +18,30 @@
 </p>
 
 <p align="center">
-  <a href="https://mangodisk.app/zh">
+  <a href="https://sanway.tech/zh">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/zh/dark-00-overview.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/zh/light-00-overview.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/zh/light-00-overview.jpg?ver=3.0.0" width="1200" alt="MangoDisk 概览界面">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-00-overview.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-00-overview.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/zh/light-00-overview.jpg?ver=3.0.0" width="1200" alt="KMaster 概览界面">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://mangodisk.app/zh/download">
-    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20MangoDisk-238636?style=for-the-badge" alt="下载 MangoDisk">
+  <a href="https://sanway.tech/zh/download">
+    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20KMaster-238636?style=for-the-badge" alt="下载 KMaster">
   </a>
   <br>
-  <a href="https://github.com/harry0703/MangoDisk/releases/latest">GitHub 发布版本</a> · <a href="#下载与安装">安装指南</a>
+  <a href="https://github.com/harry0703/KMaster/releases/latest">GitHub 发布版本</a> · <a href="#下载与安装">安装指南</a>
 </p>
 
-## MangoDisk 能做什么
+## KMaster 能做什么
 
 ### 存储空间
 
 #### 1. 深度清理
 
-日常应用、开发工具和 AI 工具留下的缓存、构建产物与本地模型，常常散落在各处，不知不觉就占用大量磁盘空间。MangoDisk 把它们集中找出来，省去逐个翻找隐藏目录的麻烦：
+日常应用、开发工具和 AI 工具留下的缓存、构建产物与本地模型，常常散落在各处，不知不觉就占用大量磁盘空间。KMaster 把它们集中找出来，省去逐个翻找隐藏目录的麻烦：
 
 - **系统与用户缓存**：清理系统临时文件、诊断数据和可重新生成的缓存，释放长期占用的空间。
 - **应用缓存**：清理常用应用的缓存、日志、更新包和临时文件，避免它们越积越多。
@@ -130,9 +130,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/zh/dark-01-deep-cleanup.jpg?ver=3.0.0">
-    <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/zh/light-01-deep-cleanup.jpg?ver=3.0.0">
-    <img src="https://assets.mangodisk.app/images/screenshots/zh/light-01-deep-cleanup.jpg?ver=3.0.0" width="1200" alt="MangoDisk 深度清理界面">
+    <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-01-deep-cleanup.jpg?ver=3.0.0">
+    <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-01-deep-cleanup.jpg?ver=3.0.0">
+    <img src="https://assets.sanway.tech/images/screenshots/zh/light-01-deep-cleanup.jpg?ver=3.0.0" width="1200" alt="KMaster 深度清理界面">
   </picture>
 </p>
 
@@ -142,11 +142,11 @@
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/zh/light-05-disk-space-analysis.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.sanway.tech/images/screenshots/zh/light-05-disk-space-analysis.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/zh/dark-05-disk-space-analysis.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/zh/light-05-disk-space-analysis.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/zh/light-05-disk-space-analysis.jpg?ver=3.0.0" width="1200" alt="MangoDisk 磁盘空间分析界面">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-05-disk-space-analysis.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-05-disk-space-analysis.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/zh/light-05-disk-space-analysis.jpg?ver=3.0.0" width="1200" alt="KMaster 磁盘空间分析界面">
     </picture>
   </a>
 </p>
@@ -157,11 +157,11 @@
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/zh/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.sanway.tech/images/screenshots/zh/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/zh/dark-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/zh/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/zh/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" width="1200" alt="MangoDisk 空间变化界面的扫描对比结果">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/zh/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" width="1200" alt="KMaster 空间变化界面的扫描对比结果">
     </picture>
   </a>
 </p>
@@ -172,11 +172,11 @@
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/zh/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.sanway.tech/images/screenshots/zh/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/zh/dark-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/zh/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/zh/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" width="1200" alt="macOS 菜单栏与 MangoDisk 的 CPU、内存和磁盘监控面板">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/zh/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" width="1200" alt="macOS 菜单栏与 KMaster 的 CPU、内存和磁盘监控面板">
     </picture>
   </a>
 </p>
@@ -186,22 +186,22 @@
     <td width="50%" align="center">
       <strong>大文件清理</strong><br>
       <sub>快速锁定最占空间的文件，避免逐层翻找</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/zh/light-02-large-file-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/zh/light-02-large-file-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/zh/dark-02-large-file-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/zh/light-02-large-file-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/zh/light-02-large-file-cleanup.jpg?ver=3.0.0" width="100%" alt="MangoDisk 大文件清理界面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-02-large-file-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-02-large-file-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/zh/light-02-large-file-cleanup.jpg?ver=3.0.0" width="100%" alt="KMaster 大文件清理界面">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>重复文件清理</strong><br>
       <sub>清理重复副本，智能选择为每组至少保留一份</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/zh/light-03-duplicate-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/zh/light-03-duplicate-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/zh/dark-03-duplicate-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/zh/light-03-duplicate-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/zh/light-03-duplicate-cleanup.jpg?ver=3.0.0" width="100%" alt="MangoDisk 重复文件清理界面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-03-duplicate-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-03-duplicate-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/zh/light-03-duplicate-cleanup.jpg?ver=3.0.0" width="100%" alt="KMaster 重复文件清理界面">
         </picture>
       </a>
     </td>
@@ -210,22 +210,22 @@
     <td width="50%" align="center">
       <strong>启动项管理</strong><br>
       <sub>减少不必要的自启动程序，加快登录并降低后台占用</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/zh/light-06-startup-items.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/zh/light-06-startup-items.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/zh/dark-06-startup-items.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/zh/light-06-startup-items.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/zh/light-06-startup-items.jpg?ver=3.0.0" width="100%" alt="MangoDisk 启动项管理界面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-06-startup-items.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-06-startup-items.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/zh/light-06-startup-items.jpg?ver=3.0.0" width="100%" alt="KMaster 启动项管理界面">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>应用卸载与残留清理</strong><br>
       <sub>卸载应用并清理关联残留，释放更多磁盘空间</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/zh/light-04-app-uninstaller.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/zh/light-04-app-uninstaller.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/zh/dark-04-app-uninstaller.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/zh/light-04-app-uninstaller.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/zh/light-04-app-uninstaller.jpg?ver=3.0.0" width="100%" alt="MangoDisk 应用卸载界面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-04-app-uninstaller.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-04-app-uninstaller.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/zh/light-04-app-uninstaller.jpg?ver=3.0.0" width="100%" alt="KMaster 应用卸载界面">
         </picture>
       </a>
     </td>
@@ -234,22 +234,22 @@
     <td width="50%" align="center">
       <strong>系统优化</strong><br>
       <sub>兼顾性能、隐私和使用习惯，让系统更流畅、更顺手</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/zh/light-07-system-optimization.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/zh/light-07-system-optimization.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/zh/dark-07-system-optimization.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/zh/light-07-system-optimization.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/zh/light-07-system-optimization.jpg?ver=3.0.0" width="100%" alt="MangoDisk 系统优化界面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-07-system-optimization.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-07-system-optimization.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/zh/light-07-system-optimization.jpg?ver=3.0.0" width="100%" alt="KMaster 系统优化界面">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>系统维护</strong><br>
       <sub>修复常见系统问题，省去手动排查的麻烦</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/zh/light-08-system-maintenance.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/zh/light-08-system-maintenance.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/zh/dark-08-system-maintenance.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/zh/light-08-system-maintenance.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/zh/light-08-system-maintenance.jpg?ver=3.0.0" width="100%" alt="MangoDisk 系统维护界面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-08-system-maintenance.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-08-system-maintenance.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/zh/light-08-system-maintenance.jpg?ver=3.0.0" width="100%" alt="KMaster 系统维护界面">
         </picture>
       </a>
     </td>
@@ -258,11 +258,11 @@
     <td width="50%" align="center">
       <strong>隐私清理</strong><br>
       <sub>减少活动痕迹留存，更好地保护日常隐私</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/zh/light-09-privacy-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/zh/light-09-privacy-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/zh/dark-09-privacy-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/zh/light-09-privacy-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/zh/light-09-privacy-cleanup.jpg?ver=3.0.0" width="100%" alt="MangoDisk 隐私清理界面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-09-privacy-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-09-privacy-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/zh/light-09-privacy-cleanup.jpg?ver=3.0.0" width="100%" alt="KMaster 隐私清理界面">
         </picture>
       </a>
     </td>
@@ -272,17 +272,17 @@
 ## 安全与清理规则
 
 > [!IMPORTANT]
-> **MangoDisk 始终将数据安全置于清理效果之上。**
+> **KMaster 始终将数据安全置于清理效果之上。**
 >
 > 所有清理规则和系统优化项，都必须明确安全边界并通过真实系统验证，才会纳入正式版本。
 
-MangoDisk 默认以只读方式扫描。通过界面进行清理、删除文件、卸载应用或修改系统设置前，会先列出相关内容，确认后才执行；操作结果保存在历史记录中。
+KMaster 默认以只读方式扫描。通过界面进行清理、删除文件、卸载应用或修改系统设置前，会先列出相关内容，确认后才执行；操作结果保存在历史记录中。
 
 系统优化只执行内置且经过验证的设置项，不支持任意注册表路径、终端命令或脚本。更改后会重新读取系统状态；高风险、需要管理员权限或重启的项目会提前提示。
 
-MangoDisk 独立维护清理规则。第三方项目仅作为线索；候选规则必须核对可靠来源、明确安全边界，并通过真实系统验证后才会收录。无法确认安全的内容不会加入规则库。
+KMaster 独立维护清理规则。第三方项目仅作为线索；候选规则必须核对可靠来源、明确安全边界，并通过真实系统验证后才会收录。无法确认安全的内容不会加入规则库。
 
-完整规则库及修改记录均公开可查：[查看 MangoDisk 清理规则库](https://github.com/harry0703/MangoDisk/tree/main/src-tauri/crates/mangodisk-core/rules)。
+完整规则库及修改记录均公开可查：[查看 KMaster 清理规则库](https://github.com/harry0703/KMaster/tree/main/src-tauri/crates/mangodisk-core/rules)。
 
 ### 使用注意事项
 
@@ -294,7 +294,7 @@ MangoDisk 独立维护清理规则。第三方项目仅作为线索；候选规�
 
 ## 下载与安装
 
-可从 [官网下载页](https://mangodisk.app/zh/download) 或 [GitHub Releases](https://github.com/harry0703/MangoDisk/releases/latest) 下载安装包，按你的系统选择安装方式。
+可从 [官网下载页](https://sanway.tech/zh/download) 或 [GitHub Releases](https://github.com/harry0703/KMaster/releases/latest) 下载安装包，按你的系统选择安装方式。
 
 ### macOS
 
@@ -306,7 +306,7 @@ MangoDisk 独立维护清理规则。第三方项目仅作为线索；候选规�
 brew install --cask harry0703/tap/mangodisk
 ```
 
-**手动安装：** 从 [官网下载页](https://mangodisk.app/zh/download) 下载 DMG 文件，打开后将 MangoDisk 拖入“应用程序”文件夹。
+**手动安装：** 从 [官网下载页](https://sanway.tech/zh/download) 下载 DMG 文件，打开后将 KMaster 拖入“应用程序”文件夹。
 
 ### Windows
 
@@ -315,16 +315,16 @@ brew install --cask harry0703/tap/mangodisk
 **PowerShell 安装：**
 
 ```powershell
-irm https://get.mangodisk.app | iex
+irm https://get.sanway.tech | iex
 ```
 
 **WinGet 安装（官方源）：**
 
 ```powershell
-winget install --id MangoDisk.MangoDisk --exact --source winget
+winget install --id KMaster.KMaster --exact --source winget
 ```
 
-**手动安装：** 从 [官网下载页](https://mangodisk.app/zh/download) 下载 Windows 安装程序，按提示完成安装。
+**手动安装：** 从 [官网下载页](https://sanway.tech/zh/download) 下载 Windows 安装程序，按提示完成安装。
 
 ### Linux
 
@@ -341,10 +341,10 @@ brew install --cask harry0703/tap/mangodisk
 **终端安装（Debian/Ubuntu）：** 自动识别系统架构，安装对应的最新版 `.deb` 包。
 
 ```sh
-curl -fsSL https://get.mangodisk.app/linux | bash
+curl -fsSL https://get.sanway.tech/linux | bash
 ```
 
-**手动安装：** 从 [官网下载页](https://mangodisk.app/zh/download) 选择对应架构的安装包。
+**手动安装：** 从 [官网下载页](https://sanway.tech/zh/download) 选择对应架构的安装包。
 
 - **Debian/Ubuntu**：安装对应架构的 `.deb` 包。
 - **其他发行版**：可尝试 AppImage，添加执行权限后直接运行。
@@ -366,13 +366,13 @@ brew install harry0703/tap/mangodisk-cli
 **PowerShell 安装：**
 
 ```powershell
-irm https://get.mangodisk.app/cli | iex
+irm https://get.sanway.tech/cli | iex
 ```
 
 **WinGet 安装（官方源）：**
 
 ```powershell
-winget install --id MangoDisk.CLI --exact --source winget
+winget install --id KMaster.CLI --exact --source winget
 ```
 
 ### Linux
@@ -409,11 +409,11 @@ mangodisk clean --format json --no-progress
 mangodisk clean --help
 ```
 
-## 支持 MangoDisk
+## 支持 KMaster
 
-MangoDisk 免费、开源、无广告。所有核心功能均可依据 GPL-3.0 免费用于个人和商业用途。
+KMaster 免费、开源、无广告。所有核心功能均可依据 GPL-3.0 免费用于个人和商业用途。
 
-如果 MangoDisk 对你有帮助，欢迎 [成为支持者](https://mangodisk.app/zh/supporter)，支持项目持续开发，并使用 MangoDisk 的云端 AI 服务。
+如果 KMaster 对你有帮助，欢迎 [成为支持者](https://sanway.tech/zh/supporter)，支持项目持续开发，并使用 KMaster 的云端 AI 服务。
 
 ## 从源码构建
 
@@ -428,8 +428,8 @@ MangoDisk 免费、开源、无广告。所有核心功能均可依据 GPL-3.0 �
 ### 获取源码并启动桌面应用
 
 ```sh
-git clone https://github.com/harry0703/MangoDisk.git
-cd MangoDisk
+git clone https://github.com/harry0703/KMaster.git
+cd KMaster
 pnpm install --frozen-lockfile
 pnpm tauri:dev
 ```
@@ -480,4 +480,4 @@ cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core
 
 ## 许可证
 
-MangoDisk 基于 [GNU General Public License v3.0](https://github.com/harry0703/MangoDisk/blob/main/LICENSE) 开源。第三方组件继续遵循各自的许可证。
+KMaster 基于 [GNU General Public License v3.0](https://github.com/harry0703/KMaster/blob/main/LICENSE) 开源。第三方组件继续遵循各自的许可证。

@@ -1,6 +1,6 @@
 # Windows MSI uninstall fixture
 
-This source fixture creates one MangoDisk-owned, per-user MSI installation. It
+This source fixture creates one KMaster-owned, per-user MSI installation. It
 exists only to verify the Windows native-uninstall boundary. Never run native
 uninstall tests against an unrelated product code.
 

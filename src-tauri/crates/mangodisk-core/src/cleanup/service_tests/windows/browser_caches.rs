@@ -1,5 +1,5 @@
     /// Confirms that the Store-package host process blocks WhatsApp cache
-    /// cleanup before MangoDisk traverses any WebView2 profile directory.
+    /// cleanup before KMaster traverses any WebView2 profile directory.
     #[test]
     #[ignore = "requires the real WhatsApp application to be running"]
     fn real_whatsapp_rendering_cache_blocks_while_running() {
@@ -182,7 +182,7 @@
     }
 
     /// Confirms that the Store-package host process blocks Codex cache cleanup
-    /// before MangoDisk traverses logs or any WebView2 profile directory.
+    /// before KMaster traverses logs or any WebView2 profile directory.
     #[test]
     #[ignore = "requires the real Codex application to be running"]
     fn real_codex_windows_cache_blocks_while_running() {

@@ -4,7 +4,7 @@ use super::report::{EngineBenchmarkReport, ModuleBenchmarkReport};
 
 pub(crate) fn render_markdown(report: &EngineBenchmarkReport) -> String {
     let mut markdown = String::new();
-    line(&mut markdown, "# MangoDisk Unified Scan Engine Benchmark");
+    line(&mut markdown, "# KMaster Unified Scan Engine Benchmark");
     line(&mut markdown, "");
     line(
         &mut markdown,

@@ -1,5 +1,6 @@
 pub(crate) mod ai;
 pub(crate) mod analysis;
+pub(crate) mod boost;
 pub(crate) mod app_distribution;
 pub(crate) mod app_updates;
 pub(crate) mod application_restart;

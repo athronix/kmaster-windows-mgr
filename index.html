@@ -2,9 +2,9 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/mangodisk.png" />
+    <link rel="icon" type="image/png" href="/kmaster.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MangoDisk</title>
+    <title>KMaster Windows Manager</title>
     <style>
       html,
       body,
@@ -16,7 +16,7 @@
 
       body {
         overflow: hidden;
-        background: #fffaf1;
+        background: #f2f2f2;
       }
 
       .startup-screen {
@@ -26,7 +26,7 @@
         place-items: center;
         background:
           radial-gradient(circle at 50% 32%, rgb(255 126 0 / 10%), transparent 28%),
-          radial-gradient(circle at 68% 18%, rgb(93 154 42 / 4%), transparent 24%), #fffaf1;
+          radial-gradient(circle at 68% 18%, rgb(93 154 42 / 4%), transparent 24%), #f2f2f2;
         user-select: none;
         -webkit-user-select: none;
       }
@@ -36,7 +36,7 @@
         gap: 14px;
         justify-items: center;
         pointer-events: none;
-        color: #3a2b23;
+        color: #333333;
         font:
           650 18px/1.2 -apple-system,
           BlinkMacSystemFont,
@@ -50,7 +50,7 @@
         width: 92px;
         height: 92px;
         place-items: center;
-        border: 1px solid rgb(197 87 0 / 12%);
+        border: 1px solid rgb(56 113 255 / 12%);
         border-radius: 28px;
         background: rgb(255 255 255 / 74%);
         box-shadow:
@@ -71,7 +71,7 @@
         height: 3px;
         margin-top: 2px;
         border-radius: 999px;
-        background: rgb(197 87 0 / 12%);
+        background: rgb(56 113 255 / 12%);
       }
 
       .startup-progress::after {
@@ -81,24 +81,24 @@
         width: 45%;
         border-radius: inherit;
         animation: startup-progress 1.15s ease-in-out infinite;
-        background: linear-gradient(90deg, transparent, #d15b00 34%, #ff8a00 72%, transparent);
+        background: linear-gradient(90deg, transparent, #3871ff 34%, #6c97ff 72%, transparent);
         content: '';
       }
 
       @media (prefers-color-scheme: dark) {
         body,
         .startup-screen {
-          background: #211c18;
+          background: #1b1d22;
         }
 
         .startup-screen {
           background:
             radial-gradient(circle at 50% 32%, rgb(255 126 0 / 13%), transparent 29%),
-            radial-gradient(circle at 68% 18%, rgb(100 163 47 / 6%), transparent 24%), #211c18;
+            radial-gradient(circle at 68% 18%, rgb(100 163 47 / 6%), transparent 24%), #1b1d22;
         }
 
         .startup-mark {
-          border-color: rgb(255 151 61 / 15%);
+          border-color: rgb(77 130 255 / 15%);
           background: rgb(48 40 34 / 76%);
           box-shadow:
             0 18px 44px rgb(0 0 0 / 30%),
@@ -106,15 +106,15 @@
         }
 
         .startup-content {
-          color: #f3e9df;
+          color: #e8eaee;
         }
 
         .startup-progress {
-          background: rgb(255 151 61 / 14%);
+          background: rgb(77 130 255 / 14%);
         }
 
         .startup-progress::after {
-          background: linear-gradient(90deg, transparent, #ff8908 34%, #ffad50 72%, transparent);
+          background: linear-gradient(90deg, transparent, #4d82ff 34%, #8fb0ff 72%, transparent);
         }
       }
 
@@ -140,12 +140,12 @@
   </head>
   <body>
     <div id="app">
-      <div class="startup-screen" data-tauri-drag-region role="status" aria-label="MangoDisk is starting">
+      <div class="startup-screen" data-tauri-drag-region role="status" aria-label="KMaster Windows Manager is starting">
         <div class="startup-content">
           <span class="startup-mark"
-            ><img src="/mangodisk.svg" width="74" height="74" fetchpriority="high" alt=""
+            ><img src="/kmaster.png" width="74" height="74" fetchpriority="high" alt=""
           /></span>
-          <strong>MangoDisk</strong>
+          <strong>KMaster Windows Manager</strong>
           <span class="startup-progress" aria-hidden="true"></span>
         </div>
       </div>

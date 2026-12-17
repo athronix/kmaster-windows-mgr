@@ -210,10 +210,10 @@ mod tests {
     fn own_bundle_helpers_and_unknown_images_cannot_offer_quit() {
         let summary = summarize(
             vec![
-                process(1, Some("/MangoDisk.app/Contents/MacOS/MangoDisk"), 10),
+                process(1, Some("/KMaster.app/Contents/MacOS/KMaster"), 10),
                 process(
                     2,
-                    Some("/MangoDisk.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper"),
+                    Some("/KMaster.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper"),
                     5,
                 ),
                 process(3, Some("/Browser.app/Contents/MacOS/Browser"), 20),

@@ -614,18 +614,18 @@ mod tests {
 
     #[test]
     fn bootstrap_rejects_old_versions_extra_arguments_and_missing_process_identity() {
-        assert_eq!(run_elevation_helper_mode(["MangoDisk".into()]), None);
+        assert_eq!(run_elevation_helper_mode(["KMaster".into()]), None);
         for arguments in [
-            vec!["MangoDisk".into(), "--mangodisk-elevation-helper-v0".into()],
+            vec!["KMaster".into(), "--mangodisk-elevation-helper-v0".into()],
             vec![
-                "MangoDisk".into(),
+                "KMaster".into(),
                 FLAG.into(),
                 "1234".into(),
                 "a".repeat(64).into(),
                 "123".into(),
             ],
             vec![
-                "MangoDisk".into(),
+                "KMaster".into(),
                 FLAG.into(),
                 "1234".into(),
                 "a".repeat(64).into(),
@@ -665,7 +665,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires a built MangoDisk executable and interactive Windows consent"]
+    #[ignore = "requires a built KMaster executable and interactive Windows consent"]
     fn actual_disk_cleanup_estimates_reuse_one_authorization() {
         assert!(std::env::var_os("MANGODISK_TEST_ELEVATION_HELPER_EXE").is_some());
         let first = crate::disk_cleanup_helper::estimate_previous_installations_with_privileges()

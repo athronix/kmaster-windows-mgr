@@ -144,7 +144,7 @@ function render(
           locale: 'en',
         }),
       ],
-      stubs: { MdIcon: true, MdIconMangodisk: true, MdNativeFileIcon: !nativeIcons },
+      stubs: { MdIcon: true, MdIconKmaster: true, MdNativeFileIcon: !nativeIcons },
     },
   });
   wrappers.push(wrapper);

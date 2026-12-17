@@ -122,7 +122,7 @@ mod tests {
             .expect("fixture clock")
             .as_nanos();
         let root = std::env::temp_dir().join(format!(
-            "MangoDisk service fixture {} {sequence}",
+            "KMaster service fixture {} {sequence}",
             std::process::id()
         ));
         std::fs::create_dir(&root).expect("create service fixture directory");

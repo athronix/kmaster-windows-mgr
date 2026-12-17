@@ -1,0 +1,21 @@
+{
+  "displayName": "铠大师 Windows 系统管家",
+  "shortName": "铠大师",
+  "displayNameEn": "KMaster Windows System Manager",
+  "shortNameEn": "KMaster",
+  "legalOwner": "晟为数科（深圳）科技有限公司",
+  "legalOwnerEn": "Sanway Tech Ltd.",
+  "bundleIdentifier": "tech.sanway.kmaster",
+  "binaryName": "KMaster",
+  "cliName": "kmaster",
+  "privilegedName": "KMasterPrivileged",
+  "explorerIntegrationName": "KMasterExplorer",
+  "startupBackupValue": "KMasterStartupRestoreV1",
+  "dataDirName": "KMaster",
+  "website": "https://sanway.tech",
+  "supportEmail": "support@sanway.tech",
+  "sourceOfferUrl": "https://sanway.tech/kmaster/source",
+  "updateEndpoint": "https://sanway.tech/kmaster/updates/latest",
+  "copyright": "Copyright © 2026 晟为数科（深圳）科技有限公司 (Sanway Tech Ltd.)",
+  "upstreamNotice": "Based on MangoDisk 3.0.1 (GPL-3.0-only), modified by Sanway Tech Ltd."
+}

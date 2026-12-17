@@ -23,7 +23,7 @@ requires_app_close = false
 
 [verification]
 lifecycle = "verified"
-evidence = "The matcher is limited to diagnostic and crash-report file types under the user's Logs directory and applies MangoDisk's seven-day retention boundary"
+evidence = "The matcher is limited to diagnostic and crash-report file types under the user's Logs directory and applies KMaster's seven-day retention boundary"
 verified_at = "2026-07-18"
 verified_platform = "macos"
 references = ["https://developer.apple.com/documentation/xcode/acquiring-crash-reports-and-diagnostic-logs"]

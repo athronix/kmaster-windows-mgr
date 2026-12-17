@@ -870,7 +870,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .expect("system time must be available")
             .as_nanos();
-        let name = format!("MangoDiskRemovalFixture{suffix}");
+        let name = format!("KMasterRemovalFixture{suffix}");
         let _fixture = RemovableTaskFixture::create(&name);
         let enabled = fixture_artifact(&name);
         assert!(is_removable_task(&enabled));
@@ -940,8 +940,8 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .expect("system time must be available")
             .as_nanos();
-        let writable_name = format!("MangoDiskWritableTaskFixture{suffix}");
-        let restricted_name = format!("MangoDiskRestrictedTaskFixture{suffix}");
+        let writable_name = format!("KMasterWritableTaskFixture{suffix}");
+        let restricted_name = format!("KMasterRestrictedTaskFixture{suffix}");
         let _fixture = ScheduledTaskFixture::create(&writable_name, &restricted_name);
 
         let writable = fixture_artifact(&writable_name);
@@ -1056,9 +1056,9 @@ $service.Connect()
 $root = $service.GetFolder('\')
 $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 $account = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
-function New-MangoDiskFixture([string] $name, [string] $rights) {{
+function New-KMasterFixture([string] $name, [string] $rights) {{
     $definition = $service.NewTask(0)
-    $definition.RegistrationInfo.Description = 'MangoDisk scheduled-task ACL fixture'
+    $definition.RegistrationInfo.Description = 'KMaster scheduled-task ACL fixture'
     $definition.Settings.Enabled = $true
     $trigger = $definition.Triggers.Create(9)
     $trigger.UserId = $account
@@ -1068,8 +1068,8 @@ function New-MangoDiskFixture([string] $name, [string] $rights) {{
     $task = $root.RegisterTaskDefinition($name, $definition, 6, $account, $null, 3, $null)
     $task.SetSecurityDescriptor("D:P(A;;FA;;;SY)(A;;FA;;;BA)(A;;$rights;;;$sid)", 0)
 }}
-New-MangoDiskFixture '{writable_name}' 'FA'
-New-MangoDiskFixture '{restricted_name}' 'FR'
+New-KMasterFixture '{writable_name}' 'FA'
+New-KMasterFixture '{restricted_name}' 'FR'
 "#
             );
             run_powershell(&script, "create scheduled task fixtures");

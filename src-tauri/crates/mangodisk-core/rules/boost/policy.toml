@@ -1,0 +1,67 @@
+# Policy for the one-click boost use case.
+# The memory reclaim allow-list mirrors Tencent PC Manager MemDefragWhiteList.xml.
+# The process cleanup never-kill list mirrors Tencent PC Manager MemDefrag candidates.
+schema_version = 1
+
+[thresholds]
+cpu_yellow = 70
+cpu_red = 85
+memory_yellow = 70
+memory_red = 85
+disk_yellow = 80
+disk_red = 90
+
+[memory]
+# Processes excluded from working-set trimming.
+whitelist = [
+  "lsass.exe",
+  "svchost.exe",
+  "alg.exe",
+  "explorer.exe",
+  "winlogon.exe",
+]
+# Kernel and session processes that must never be trimmed.
+kernel_excluded = [
+  "system",
+  "system idle process",
+  "registry",
+  "memory compression",
+  "secure system",
+]
+min_working_set_mb = 20
+max_processes = 200
+timeout_seconds = 10
+skip_foreground = false
+
+[process_cleanup]
+# Processes that must never be terminated by the optional cleanup step.
+never_kill = [
+  "system",
+  "system idle process",
+  "smss.exe",
+  "csrss.exe",
+  "wininit.exe",
+  "services.exe",
+  "lsm.exe",
+  "dwm.exe",
+  "fontdrvhost.exe",
+  "ctfmon.exe",
+  "audiodg.exe",
+  "conhost.exe",
+  "sihost.exe",
+  "taskhostw.exe",
+  "registry",
+  "memory compression",
+  "secure system",
+  "lsass.exe",
+  "svchost.exe",
+  "alg.exe",
+  "explorer.exe",
+  "winlogon.exe",
+  "kmaster.exe",
+  "kmasterprivileged.exe",
+]
+min_working_set_mb = 100
+max_processes = 40
+timeout_seconds = 10
+skip_foreground = true

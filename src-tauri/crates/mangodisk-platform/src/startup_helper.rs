@@ -836,9 +836,9 @@ mod macos_launcher {
         #[test]
         fn authorization_prompt_is_bounded_and_passed_as_script_data() {
             assert_eq!(
-                validate_authorization_prompt(Some("  MangoDisk needs approval.  "))
+                validate_authorization_prompt(Some("  KMaster needs approval.  "))
                     .expect("a concise prompt should be accepted"),
-                Some("MangoDisk needs approval.")
+                Some("KMaster needs approval.")
             );
             assert!(validate_authorization_prompt(Some("\n")).is_err());
             assert!(validate_authorization_prompt(Some("line one\nline two")).is_err());
@@ -851,7 +851,7 @@ mod macos_launcher {
             assert!(AUTHORIZATION_SCRIPT.contains(
                 "do shell script helperCommand with prompt promptText with administrator privileges"
             ));
-            assert!(!AUTHORIZATION_SCRIPT.contains("MangoDisk needs approval."));
+            assert!(!AUTHORIZATION_SCRIPT.contains("KMaster needs approval."));
         }
 
         #[test]
@@ -892,14 +892,14 @@ mod tests {
 
     #[test]
     fn helper_mode_ignores_normal_application_arguments() {
-        assert_eq!(run_startup_helper_mode([OsString::from("MangoDisk")]), None);
+        assert_eq!(run_startup_helper_mode([OsString::from("KMaster")]), None);
     }
 
     #[test]
     fn legacy_helpers_fail_before_dispatch_or_desktop_launch() {
         assert_eq!(
             run_startup_helper_mode([
-                OsString::from("MangoDisk"),
+                OsString::from("KMaster"),
                 OsString::from("--mangodisk-startup-helper-v2")
             ]),
             Some(HELPER_FAILURE_EXIT_CODE)
@@ -925,7 +925,7 @@ mod tests {
     #[test]
     fn helper_paths_reject_relative_message_paths() {
         let arguments = vec![
-            OsString::from("MangoDisk"),
+            OsString::from("KMaster"),
             OsString::from(HELPER_FLAG),
             OsString::from("request.json"),
             OsString::from("response.json"),
@@ -937,7 +937,7 @@ mod tests {
     fn helper_paths_reject_messages_outside_the_fixed_directory() {
         let outside = helper_temporary_directory().join("mangodisk-helper-outside");
         let arguments = vec![
-            OsString::from("MangoDisk"),
+            OsString::from("KMaster"),
             OsString::from(HELPER_FLAG),
             outside.join("request.json").into_os_string(),
             outside.join("response.json").into_os_string(),

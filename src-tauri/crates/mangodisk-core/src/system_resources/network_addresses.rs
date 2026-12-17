@@ -10,7 +10,7 @@ use std::{
     time::Duration,
 };
 
-const ENDPOINT: &str = "https://mangodisk.app/api/v1/network/addresses/current";
+const ENDPOINT: &str = "https://sanway.tech/api/v1/network/addresses/current";
 const MAX_RESPONSE_BYTES: usize = 4096;
 
 #[derive(Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]

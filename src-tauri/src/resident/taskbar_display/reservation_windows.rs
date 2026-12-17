@@ -23,7 +23,7 @@ pub struct Ownership(HANDLE);
 impl Ownership {
     pub fn acquire() -> Option<Self> {
         unsafe {
-            let handle = CreateMutexW(ptr::null(), 0, w!("Local\\MangoDisk.TaskbarLayout.v1"));
+            let handle = CreateMutexW(ptr::null(), 0, w!("Local\\KMaster.TaskbarLayout.v1"));
             if handle.is_null() {
                 return None;
             }
@@ -293,7 +293,7 @@ mod tests {
             assert!(FindWindowExW(
                 rebar,
                 ptr::null_mut(),
-                w!("MangoDiskTaskbarStatus"),
+                w!("KMasterTaskbarStatus"),
                 ptr::null()
             )
             .is_null());

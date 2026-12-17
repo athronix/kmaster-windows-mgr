@@ -721,7 +721,7 @@ fn revalidate_candidate(
             context.processes,
         )
     {
-        return Err("the cache candidate is active or owned by MangoDisk".to_string());
+        return Err("the cache candidate is active or owned by KMaster".to_string());
     }
     current_platform()
         .validate_path_no_links(&candidate.path)

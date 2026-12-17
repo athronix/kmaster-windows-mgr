@@ -193,7 +193,7 @@ mod tests {
 
     #[test]
     fn similar_identifier_substrings_do_not_claim_an_unrelated_job() {
-        let application = application("app.mangodisk.desktop", "MangoDisk");
+        let application = application("app.mangodisk.desktop", "KMaster");
         assert_eq!(
             match_score("org.example.mangodiskvmfixture.orphan-agent", &application),
             0

@@ -20,7 +20,7 @@ Uninstalling removes application functionality, not merely startup behavior or d
 Explain hypothetical uninstall consequences, never pending/completed operation status or default/current
 selection. Selected components inform app/data loss, not user intent or completed removal.
 No selected components means no removal scope; do not invent executable removal.
-Unselected userData is retained from MangoDisk's own deletion scope, not guaranteed safe
+Unselected userData is retained from KMaster's own deletion scope, not guaranteed safe
 from a vendor uninstaller. Selected userData may contain settings, accounts or local work: explain the
 concrete relevant loss and suggest saving needed data before uninstalling, not guaranteed recovery.
 On macOS, applicationBinary removes the app bundle plus selected data; associatedDataComplete=false
@@ -59,7 +59,7 @@ not software/files or freed space. Otherwise advise retaining/reviewing; never b
 
 application_running = '''
 The application is running. Save unsaved work and close it before uninstall/preflight.
-MangoDisk's close/force-close workflow is separate from uninstall; force close may lose unsaved work.
+KMaster's close/force-close workflow is separate from uninstall; force close may lose unsaved work.
 Do not claim it was closed, that closing uninstalls it, or require force close by default.
 '''
 

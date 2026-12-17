@@ -574,7 +574,7 @@ mod tests {
     #[test]
     fn scheduled_task_removal_follows_provider_capability() {
         let missing_target = if cfg!(windows) {
-            r"C:\MangoDiskFixtures\missing-task.exe"
+            r"C:\KMasterFixtures\missing-task.exe"
         } else {
             "/missing-task.exe"
         };

@@ -61,7 +61,7 @@ fn wide(value: impl AsRef<std::ffi::OsStr>) -> Vec<u16> {
 }
 fn event_name(pid: u32, nonce: &str, phase: &str) -> Vec<u16> {
     wide(format!(
-        "Local\\MangoDisk.AdminRestart.v1.{pid}.{nonce}.{phase}"
+        "Local\\KMaster.AdminRestart.v1.{pid}.{nonce}.{phase}"
     ))
 }
 fn current_executable() -> PlatformResult<PathBuf> {
@@ -360,7 +360,7 @@ mod tests {
     #[test]
     fn restart_handoff_accepts_only_versioned_bounded_arguments() {
         let args = |tail: &[&str]| {
-            std::iter::once(OsString::from("MangoDisk.exe"))
+            std::iter::once(OsString::from("KMaster.exe"))
                 .chain(tail.iter().map(OsString::from))
                 .collect::<Vec<_>>()
         };

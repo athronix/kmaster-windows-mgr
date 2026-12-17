@@ -1,4 +1,4 @@
-//! Compiled only by the explicit native integration test, never linked into MangoDisk.
+//! Compiled only by the explicit native integration test, never linked into KMaster.
 use std::{
     ffi::{c_char, c_void, CStr},
     process::Command,
@@ -17,7 +17,7 @@ pub unsafe extern "system" fn UninstallPackage(
     let mut tokens = arguments.split_whitespace();
     let key = tokens.next().unwrap();
     let outcome = tokens.next().unwrap();
-    if !key.starts_with("MangoDiskRundll32Fixture-")
+    if !key.starts_with("KMasterRundll32Fixture-")
         || !key
             .bytes()
             .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')

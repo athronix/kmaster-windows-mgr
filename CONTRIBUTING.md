@@ -1,6 +1,6 @@
-# Contributing to MangoDisk
+# Contributing to KMaster
 
-Thank you for contributing to MangoDisk. This guide defines the contribution
+Thank you for contributing to KMaster. This guide defines the contribution
 workflow; repository instructions remain authoritative for implementation
 details.
 
@@ -60,7 +60,7 @@ chosen directory and must not be committed.
 Windows service switches change automatic startup, not the current running state.
 Only eligible third-party services are writable; protected or uncertain entries
 remain read-only. Disabling preserves the delayed-start setting in the
-administrator-owned `MangoDiskStartupRestoreV1` service registry value. Unknown
+administrator-owned `KMasterStartupRestoreV1` service registry value. Unknown
 or malformed backup versions fail before mutation; successful re-enabling removes
 the backup. Startup helper protocol v4 rejects older requests before execution.
 For service-control changes, run the ignored `windows::startup::service_control`

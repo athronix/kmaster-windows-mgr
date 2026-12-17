@@ -11,13 +11,13 @@ members = [
 resolver = "2"
 
 [workspace.package]
-version = "3.0.1"
+version = "1.0.0"
 edition = "2021"
 rust-version = "1.99.0"
 authors = ["harry0703 <harry0703@hotmail.com>"]
 license = "GPL-3.0-only"
-repository = "https://github.com/harry0703/MangoDisk"
-homepage = "https://mangodisk.app"
+repository = "https://sanway.tech"
+homepage = "https://sanway.tech"
 
 # Filesystem traversal and content hashing are exercised directly from the desktop development
 # build. Optimizing only these performance-critical packages keeps UI iteration responsive while
@@ -30,3 +30,12 @@ opt-level = 2
 
 [profile.dev.package.blake3]
 opt-level = 3
+
+[profile.release]
+opt-level = 1
+lto = false
+debug = 0
+
+[profile.release.package.windows]
+opt-level = 0
+

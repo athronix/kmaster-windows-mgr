@@ -1,20 +1,20 @@
 {
-  "name": "mangodisk",
+  "name": "kmaster",
   "private": true,
-  "version": "3.0.1",
+  "version": "1.0.0",
   "author": {
-    "name": "harry0703",
-    "email": "harry0703@hotmail.com",
-    "url": "https://github.com/harry0703"
+    "name": "晟为数科（深圳）科技有限公司",
+    "email": "support@sanway.tech",
+    "url": "https://sanway.tech"
   },
   "license": "GPL-3.0-only",
-  "homepage": "https://mangodisk.app",
+  "homepage": "https://sanway.tech",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/harry0703/MangoDisk.git"
+    "url": "git+https://github.com/sanway-tech/kmaster-windows-mgr.git"
   },
   "bugs": {
-    "url": "https://github.com/harry0703/MangoDisk/issues"
+    "url": "https://sanway.tech"
   },
   "type": "module",
   "scripts": {

@@ -42,9 +42,9 @@ pub(super) fn available() -> bool {
 fn origin() -> Result<Url, AiError> {
     // A release build cannot redirect signed headers or private context to a debug URL.
     #[cfg(debug_assertions)]
-    let value = option_env!("MANGODISK_AI_LOCAL_ORIGIN").unwrap_or("https://mangodisk.app");
+    let value = option_env!("MANGODISK_AI_LOCAL_ORIGIN").unwrap_or("https://sanway.tech");
     #[cfg(not(debug_assertions))]
-    let value = "https://mangodisk.app";
+    let value = "https://sanway.tech";
     let url = Url::parse(value).map_err(|_| AiError::FreeUnavailable)?;
     if url.username() != ""
         || url.password().is_some()

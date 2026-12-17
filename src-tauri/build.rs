@@ -3,7 +3,7 @@ mod explorer_build;
 
 fn main() {
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
-        println!("cargo:rerun-if-changed=resources/privileged/MangoDiskPrivileged.exe");
+        println!("cargo:rerun-if-changed=resources/privileged/KMasterPrivileged.exe");
         build_taskbar_bridge();
         explorer_build::build();
     }

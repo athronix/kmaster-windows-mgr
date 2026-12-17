@@ -534,7 +534,7 @@ fn windows_product_registration_is_excluded_from_uninstall_candidates() {
     application.primary_identifier = "future-installer-identity".to_string();
     application.identifiers = vec!["future-installer-identity".to_string()];
     application.name = CURRENT_APPLICATION_NAME.to_string();
-    application.publisher = Some("Future MangoDisk Publisher".to_string());
+    application.publisher = Some("Future KMaster Publisher".to_string());
     application.source_identities.clear();
 
     let discovered = discovered_candidates(&[application], Some(&ProcessSnapshot::default()));

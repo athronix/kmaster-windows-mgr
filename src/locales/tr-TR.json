@@ -59,7 +59,7 @@
       "freeRateLimited": "Çok sık istek gönderiliyor. Biraz sonra tekrar deneyin",
       "freeConcurrent": "Diğer açıklamalar hazırlanıyor. Lütfen bekleyin",
       "freeClockSkew": "Sistem saatini kontrol edip tekrar deneyin",
-      "freeSignatureInvalid": "MangoDisk'i güncelleyin veya özel bir hizmet kullanın. Bu derleme ücretsiz yapay zekâyı desteklemiyor",
+      "freeSignatureInvalid": "KMaster Windows Manager'i güncelleyin veya özel bir hizmet kullanın. Bu derleme ücretsiz yapay zekâyı desteklemiyor",
       "freeRequestExists": "Bu istek yineleniyor veya artık geçerli değil. Yeni bir açıklama başlatın",
       "freeArchiveUnavailable": "Ücretsiz açıklama işlenemedi. Daha sonra tekrar deneyin",
       "disabled": "Yapay zekâ özellikleri kapalı"
@@ -69,7 +69,7 @@
     "completed": "Açıklama hazır",
     "explainItem": "Yapay zekâ açıklaması: {name}",
     "serviceMode": "Yapay zekâ hizmeti",
-    "freeService": "MangoDisk Ücretsiz",
+    "freeService": "KMaster Windows Manager Ücretsiz",
     "customService": "Özel hizmet",
     "customDescription": "API anahtarınızla OpenAI uyumlu bir hizmete bağlanın",
     "advancedSettings": "Gelişmiş ayarlar",
@@ -121,7 +121,7 @@
   "fullDiskAccessGuidance": {
     "summary": "Disk erişimini kontrol edin",
     "title": "Tam Disk Erişimini kontrol edin",
-    "instructions": "Sistem Ayarları’nda MangoDisk için Tam Disk Erişimini kontrol edin ve yeniden tarayın. Zaten etkinse diğer erişim kısıtlamaları için tarama günlüklerini inceleyin",
+    "instructions": "Sistem Ayarları’nda KMaster Windows Manager için Tam Disk Erişimini kontrol edin ve yeniden tarayın. Zaten etkinse diğer erişim kısıtlamaları için tarama günlüklerini inceleyin",
     "skip": "Şimdi değil",
     "openSettings": "Tam Disk Erişimi ayarlarını aç"
   },
@@ -304,7 +304,7 @@
     "scanningDescription": "Kontrol, sistemi değiştirmeden bileşenlerin durumunu okur",
     "scanFailedTitle": "Bakım kontrolü tamamlanamadı",
     "scanFailedDescription": "Sistem içeriği değiştirilmedi. Yeniden kontrol edin; sorun sürerse Ayarlar'daki günlükleri inceleyin",
-    "authorizationPrompt": "MangoDisk bu bakım görevini çalıştırmak için yönetici iznine ihtiyaç duyuyor",
+    "authorizationPrompt": "KMaster Windows Manager bu bakım görevini çalıştırmak için yönetici iznine ihtiyaç duyuyor",
     "rescan": "Yeniden kontrol et",
     "filterCategory": "Bakım kategorilerini filtrele",
     "executeOne": "Çalıştır",
@@ -1581,7 +1581,7 @@
       "disableNamedGroup": "{name} öğesini devre dışı bırak",
       "futureOnly": "Otomatik başlatmayı kapatmak, çalışmakta olan programları veya hizmetleri durdurmaz",
       "requiresElevation": "Yönetici izni gerekli",
-      "authorizationPromptMacos": "MangoDisk başlangıç ayarlarını değiştirmek için yönetici iznine ihtiyaç duyuyor",
+      "authorizationPromptMacos": "KMaster Windows Manager başlangıç ayarlarını değiştirmek için yönetici iznine ihtiyaç duyuyor",
       "confirm": "Onayla",
       "applying": "Uygulanıyor…",
       "refreshFailedResult": "İşlem tamamlandı ancak liste güncellenemedi. Yeniden tarayın",
@@ -1632,7 +1632,7 @@
         "find": "Oturum Açma Öğeleri ayarlarında uygulama veya geliştirici adını bulun",
         "loginItem": "Oturum Açıldığında Aç: uygulamayı seçin ve kaldırmak için “−” düğmesine tıklayın",
         "backgroundItem": "Arka plan etkinliği: anahtarı kapatın; eski kayıt listede kalabilir",
-        "rescan": "Ardından MangoDisk'e dönüp yeniden tarayın",
+        "rescan": "Ardından KMaster Windows Manager'e dönüp yeniden tarayın",
         "settingsPath": "macOS 12: Kullanıcılar ve Gruplar'da Oturum Açma Öğeleri'ne tıklayın. Yeni sistemlerde Oturum Açma Öğeleri'ni arayın"
       }
     },
@@ -1641,7 +1641,7 @@
       "description": "Açıklama",
       "version": "Sürüm",
       "systemManaged": "Bu öğeyi macOS yönetir; Oturum Açma Öğeleri'nden değiştirebilirsiniz",
-      "viewOnly": "Bu öğe görüntülenebilir ancak MangoDisk'te doğrudan değiştirilemez",
+      "viewOnly": "Bu öğe görüntülenebilir ancak KMaster Windows Manager'te doğrudan değiştirilemez",
       "protectedService": "Bu hizmet Windows tarafından korunur ve buradan değiştirilemez",
       "openLoginItemsSettings": "Oturum Açma Öğeleri ayarlarını aç",
       "source": "Başlangıç türü",
@@ -1694,8 +1694,8 @@
     "invalidInput": "Geçersiz istek. Seçili öğeleri gözden geçirip tekrar deneyin",
     "operationCancelled": "İşlem iptal edildi",
     "operationFailed": "İşlem tamamlanamadı. Tekrar deneyin",
-    "permissionDenied": "MangoDisk bu işlemi tamamlamak için gerekli izne sahip değil",
-    "persistenceFailed": "MangoDisk işlem verilerini kaydedemedi. Tekrar deneyin",
+    "permissionDenied": "KMaster Windows Manager bu işlemi tamamlamak için gerekli izne sahip değil",
+    "persistenceFailed": "KMaster Windows Manager işlem verilerini kaydedemedi. Tekrar deneyin",
     "taskJoinFailed": "Bir arka plan görevi beklenmedik şekilde durdu. Tekrar deneyin"
   },
   "errorTitles": {
@@ -1734,7 +1734,7 @@
     },
     "itemChanged": {
       "title": "Öğe kısa süre önce değişti",
-      "message": "Silme işlemi hazırlanırken bu öğe değişti. MangoDisk yanlış içeriği silmemek için işlemi durdurdu; öğeyi yeniden analiz edin"
+      "message": "Silme işlemi hazırlanırken bu öğe değişti. KMaster Windows Manager yanlış içeriği silmemek için işlemi durdurdu; öğeyi yeniden analiz edin"
     },
     "scanResourcesReleasing": {
       "title": "Önceki tarama tamamlanıyor",
@@ -1833,7 +1833,7 @@
       "sizePending": "Yönetici erişimi gerekli",
       "action": "Yönetici kontrolü",
       "checking": "Kontrol ediliyor…",
-      "restartHint": "MangoDisk’i yönetici olarak yeniden başlatıp tekrar tarayın",
+      "restartHint": "KMaster Windows Manager’i yönetici olarak yeniden başlatıp tekrar tarayın",
       "restartAction": "Yönetici olarak yeniden başlat",
       "restarting": "Onay bekleniyor…",
       "restartFailed": "Yönetici olarak yeniden başlatılamadı. Lütfen tekrar deneyin"
@@ -2231,7 +2231,7 @@
     "categoryTitle": "Uygulama kalıntıları",
     "scanning": "Kaldırılmış uygulamalardan kalan veriler kontrol ediliyor…",
     "scanHint": "Yalnızca artık yüklü olmayan bir uygulamayla açıkça ilişkilendirilebilen veriler gösterilir. Tarama hiçbir şeyi değiştirmez",
-    "accessLimitedDescription": "MangoDisk'in diğer uygulama verilerine erişmesine Sistem Ayarları → Gizlilik ve Güvenlik bölümünden izin verin, ardından tekrar tarayın",
+    "accessLimitedDescription": "KMaster Windows Manager'in diğer uygulama verilerine erişmesine Sistem Ayarları → Gizlilik ve Güvenlik bölümünden izin verin, ardından tekrar tarayın",
     "incompleteDescription": "Hatalı işlem riskini önlemek için hiçbir kalıntı gösterilmiyor. Daha sonra tekrar deneyin",
     "emptyTitle": "Doğrulanmış uygulama kalıntısı bulunamadı",
     "emptyDescription": "Güvenli şekilde uygulama kalıntısı olduğu doğrulanabilen veri bulunamadı",
@@ -2300,13 +2300,13 @@
     "incompleteTitle": "Yüklü uygulamalar tamamen okunamadı",
     "incompleteDescription": "Hatalı işlem riskini önlemek için kaldırma işlemi kullanılamıyor. Daha sonra tekrar deneyin",
     "viewOnlyTitle": "Bu sistemde uygulama kaldırma kullanılamıyor",
-    "viewOnlyDescription": "Yüklü uygulamaları inceleyebilirsiniz ancak MangoDisk burada uygulamaları kaldıramaz",
+    "viewOnlyDescription": "Yüklü uygulamaları inceleyebilirsiniz ancak KMaster Windows Manager burada uygulamaları kaldıramaz",
     "applicationRunning": "Uygulamayı kapat",
     "closeBeforeUninstallTitle": "Kaldırmadan önce uygulamaları kapat",
     "closeBeforeUninstallDescription": "Kaldırmadan önce kapatılacak çalışan uygulamaları seçin",
     "requiresElevation": "Yönetici gerekli",
     "requiresElevationDescriptionMacos": "Bu uygulama kaldırılırken macOS yönetici onayı ister. Onay iptal edilirse uygulama yüklü kalır",
-    "authorizationPromptMacos": "MangoDisk bu uygulamayı kaldırmak için yönetici iznine ihtiyaç duyuyor",
+    "authorizationPromptMacos": "KMaster Windows Manager bu uygulamayı kaldırmak için yönetici iznine ihtiyaç duyuyor",
     "readyForReview": "Hazır",
     "viewOnly": "Kaldırma kullanılamıyor",
     "orphanedRegistration": "Eski kayıt",
@@ -2422,7 +2422,7 @@
     "dateSources": {
       "spotlightLastUsed": "macOS son açılış kaydı",
       "spotlightUsedDates": "macOS kullanım tarihi kaydı",
-      "foregroundObservation": "MangoDisk tarafından gözlemlenen ön plan etkinliği",
+      "foregroundObservation": "KMaster Windows Manager tarafından gözlemlenen ön plan etkinliği",
       "knowledgeUsage": "Bu Mac’in sistem kullanım geçmişi",
       "biomeFocus": "Bu Mac’in ön plan etkinliği geçmişi",
       "preferencesModified": "Uygulama tercihlerinin değiştirilme tarihi",
@@ -2552,7 +2552,7 @@
       "recoveryRequired": "Kaldırma düzgün tamamlanamadı; tekrar denemeden önce uygulamayı kontrol edin veya geri yükleyin",
       "nativeInstallerFailed": "Kaldırma programı kaldırmayı tamamlayamadı",
       "nativeInstallerFailedAfterRemoval": "Kurulum kaydı kaldırıldı ancak kaldırma programı hata bildirdi",
-      "verificationFailed": "MangoDisk sonucu doğrulayamadı",
+      "verificationFailed": "KMaster Windows Manager sonucu doğrulayamadı",
       "removalUnconfirmed": "Kaldırma programı tamamlandı ancak uygulamanın kaldırıldığı doğrulanamadı. Kontrol etmek için uygulama listesini yenileyin"
     },
     "noFilesDeleted": "Hiçbir dosya silinmedi"
@@ -2567,7 +2567,7 @@
     "supportSection": "Destek",
     "aboutSection": "Hakkında",
     "languageTitle": "Dil",
-    "languageDescription": "MangoDisk'in kullanacağı dili seçin",
+    "languageDescription": "KMaster Windows Manager'in kullanacağı dili seçin",
     "languageNames": {
       "zhCN": "简体中文",
       "zhTW": "繁體中文",
@@ -2591,7 +2591,7 @@
     "themeDark": "Koyu",
     "themeSystem": "Sistemi takip et",
     "fullDiskAccessTitle": "Tam Disk Erişimi",
-    "fullDiskAccessDescription": "Daha kapsamlı temizlik sonuçları için MangoDisk'in korumalı sistem ve uygulama verilerini taramasına izin verir",
+    "fullDiskAccessDescription": "Daha kapsamlı temizlik sonuçları için KMaster Windows Manager'in korumalı sistem ve uygulama verilerini taramasına izin verir",
     "openPrivacySettings": "Sistem Ayarları",
     "permissionStatus": {
       "notChecked": "Kontrol edilmedi",
@@ -2599,7 +2599,7 @@
       "limited": "Erişim sınırlı"
     },
     "feedbackTitle": "Geri Bildirim",
-    "feedbackDescription": "MangoDisk'i nasıl daha iyi hale getirebileceğimizi sizden duymak isteriz",
+    "feedbackDescription": "KMaster Windows Manager'i nasıl daha iyi hale getirebileceğimizi sizden duymak isteriz",
     "feedbackAction": "Geri Bildirim Gönder",
     "feedbackDialog": {
       "title": "Geri bildirim gönder",
@@ -2626,7 +2626,7 @@
       "submit": "Geri bildirim gönder",
       "submitting": "Gönderiliyor…",
       "successTitle": "Geri bildirim gönderildi",
-      "successDescription": "Geri bildiriminiz için teşekkürler. MangoDisk'i geliştirmek için kullanacağız",
+      "successDescription": "Geri bildiriminiz için teşekkürler. KMaster Windows Manager'i geliştirmek için kullanacağız",
       "referenceId": "Başvuru numarası: {id}",
       "copyReference": "Geri bildirim numarasını kopyala",
       "referenceCopied": "Geri bildirim numarası kopyalandı",
@@ -2642,7 +2642,7 @@
       }
     },
     "diagnosticLogsTitle": "Tanılama Günlükleri",
-    "diagnosticLogsDescription": "Sorun giderme için MangoDisk çalışma zamanı günlüklerini görüntüleyin",
+    "diagnosticLogsDescription": "Sorun giderme için KMaster Windows Manager çalışma zamanı günlüklerini görüntüleyin",
     "openLogFolderAction": "Klasörü Aç",
     "softwareUpdateTitle": "Yazılım Güncellemeleri",
     "updateCheckAction": "Güncellemeleri Denetle",
@@ -2660,7 +2660,7 @@
     "updateCheckFailedTitle": "Güncellemeler denetlenemedi",
     "updateCheckUnknownError": "Güncelleme hizmeti bilinmeyen bir hata döndürdü",
     "versionUnknown": "Yükleniyor…",
-    "aboutTitle": "MangoDisk Hakkında",
+    "aboutTitle": "KMaster Windows Manager Hakkında",
     "aboutDescription": "Disk temizleme ve depolama analizi için açık kaynaklı, hafif ve güvenli bir platformlar arası araç",
     "projectLinksLabel": "Proje bağlantıları",
     "websiteAction": "Resmî Web Sitesi",
@@ -2669,8 +2669,8 @@
     "versionValue": "Sürüm {version}",
     "explorerIntegration": {
       "title": "Klasör sağ tık menüsü",
-      "description": "Klasör menüsünde “MangoDisk ile alanı analiz et” seçeneğini göster",
-      "command": "MangoDisk ile alanı analiz et",
+      "description": "Klasör menüsünde “KMaster Windows Manager ile alanı analiz et” seçeneğini göster",
+      "command": "KMaster Windows Manager ile alanı analiz et",
       "failed": "Sağ tık menüsü güncellenemedi. Uygulama günlüğünü kontrol edip tekrar deneyin",
       "retry": "Tekrar dene",
       "queued": "Geçerli işlem tamamlandıktan sonra klasör analiz edilecek"
@@ -2679,24 +2679,24 @@
   "updates": {
     "noticeAvailable": "Güncelleme mevcut",
     "noticeRetry": "Güncelleme penceresini açmayı tekrar dene",
-    "availableTitle": "MangoDisk {version} kullanılabilir",
+    "availableTitle": "KMaster Windows Manager {version} kullanılabilir",
     "currentVersionDescription": "Mevcut sürüm {version}",
     "checkDescription": "Daha yeni bir sürüm olup olmadığını kontrol et",
     "checkingDescription": "Güncelleme hizmetine bağlanılıyor…",
-    "upToDateDescription": "MangoDisk {version} güncel",
+    "upToDateDescription": "KMaster Windows Manager {version} güncel",
     "releaseNotes": "Yenilikler",
     "noReleaseNotes": "Bu güncelleme iyileştirmeler ve hata düzeltmeleri içeriyor",
     "downloadUpdate": "Güncellemeyi İndir",
     "downloadPortable": "Taşınabilir sürümü indir",
-    "portableDescription": "Bu taşınabilir sürüm elle güncellenir. Yeni dosyayı indirin, MangoDisk'i kapatın, ardından geçerli çalıştırılabilir dosyayı yenisiyle değiştirin",
+    "portableDescription": "Bu taşınabilir sürüm elle güncellenir. Yeni dosyayı indirin, KMaster Windows Manager'i kapatın, ardından geçerli çalıştırılabilir dosyayı yenisiyle değiştirin",
     "continueInBackground": "Arka Planda Devam Et",
-    "downloadedTitle": "MangoDisk {version} hazır",
-    "installedTitle": "MangoDisk {version} yüklendi",
-    "downloadComplete": "İndirme tamamlandı · MangoDisk yüklemeden sonra yeniden başlatılacak",
+    "downloadedTitle": "KMaster Windows Manager {version} hazır",
+    "installedTitle": "KMaster Windows Manager {version} yüklendi",
+    "downloadComplete": "İndirme tamamlandı · KMaster Windows Manager yüklemeden sonra yeniden başlatılacak",
     "installAndRestart": "Yükle ve Yeniden Başlat",
-    "restartRequired": "Yükleme tamamlandı · Güncellemeyi tamamlamak için MangoDisk'i yeniden başlatın",
+    "restartRequired": "Yükleme tamamlandı · Güncellemeyi tamamlamak için KMaster Windows Manager'i yeniden başlatın",
     "restartNow": "Şimdi Yeniden Başlat",
-    "restarting": "MangoDisk yeniden başlatılıyor…",
+    "restarting": "KMaster Windows Manager yeniden başlatılıyor…",
     "notNow": "Şimdi Değil",
     "later": "Daha Sonra",
     "retry": "Tekrar Dene",
@@ -2706,7 +2706,7 @@
     "downloadFailed": "İndirme başarısız oldu",
     "manualDownloadFailed": "İndirme açılamadı",
     "installFailed": "Yükleme başarısız oldu",
-    "restartFailed": "MangoDisk yeniden başlatılamadı",
+    "restartFailed": "KMaster Windows Manager yeniden başlatılamadı",
     "navigationNotice": "Yeni bir sürüm kullanılabilir"
   },
   "loading": {
@@ -2740,7 +2740,7 @@
     "validating": "Seçili öğeler doğrulanıyor…",
     "finalizing": "Temizlik sonuçları tamamlanıyor…",
     "cleaningSafetyHint": "Seçiminiz temizleniyor; yanlışlıkla silmeyi önlemek için değişmiş veya kullanımda olan içerikler atlanır",
-    "windowsPreviousInstallationsCleanupHint": "Windows sistem istemini onaylayın; Windows temizliği bitirene kadar MangoDisk'i açık tutun",
+    "windowsPreviousInstallationsCleanupHint": "Windows sistem istemini onaylayın; Windows temizliği bitirene kadar KMaster Windows Manager'i açık tutun",
     "previewingSafetyHint": "Seçili öğeler hiçbir şey silinmeden veya değiştirilmeden inceleniyor",
     "elapsedSeconds": "{count} sn | {count} sn",
     "cleanupItemList": "Temizlik öğesi ilerlemesi",
@@ -4097,7 +4097,7 @@
       "requiredToolUnavailable": "Bu temizlik için gerekli uygulama veya araç kullanılamıyor. Hiçbir şey değiştirilmedi",
       "preflightFailed": "Seçili dosyalar güvenli şekilde kontrol edilemedi. Hiçbir şey değiştirilmedi",
       "executionFailed": "Temizlik tamamlanamadı. Başka hiçbir dosya kaldırılmadı",
-      "verificationFailed": "Temizlik tamamlandı ancak MangoDisk sonucu doğrulayamadı. Tekrar tarayın",
+      "verificationFailed": "Temizlik tamamlandı ancak KMaster Windows Manager sonucu doğrulayamadı. Tekrar tarayın",
       "cleanerUnavailable": "Bu temizlik seçeneği şu anda kullanılamıyor. Hiçbir şey değiştirilmedi",
       "nameExclusionsUnsupported": "Bu temizlik öğesinde ad kuralları güvenle uygulanamadığı için atlandı"
     }
@@ -4118,9 +4118,9 @@
     "processExited": "Bu işlem sonlandı",
     "locationUnavailable": "Konum kullanılamıyor",
     "revealFailed": "Bu öğe gösterilemedi. Taşınmış veya silinmiş olabilir",
-    "autostartHint": "Oturum açtığınızda MangoDisk'i otomatik başlatın",
+    "autostartHint": "Oturum açtığınızda KMaster Windows Manager'i otomatik başlatın",
     "autostart": "Oturum açıldığında başlat",
-    "openMain": "MangoDisk'i aç",
+    "openMain": "KMaster Windows Manager'i aç",
     "title": "Sistem izleyicisi",
     "memory": "Bellek",
     "memoryUsage": "Bellek kullanımı",
@@ -4276,7 +4276,7 @@
     "unsupported": "Desteklenmiyor",
     "failed": "Veriler okunamadı",
     "details": "Sistem durumu",
-    "openMain": "MangoDisk'i aç",
+    "openMain": "KMaster Windows Manager'i aç",
     "settings": "Ayarlar",
     "quit": "Çık",
     "upload": "Gönderme",
@@ -4385,11 +4385,11 @@
     "componentPowerHint": "Bileşenin tahmini gücü; sistemin geri kalanını içermez"
   },
   "webviewRuntime": {
-    "updateRequired": "MangoDisk'i görüntüleyen bileşen güncel değil. Microsoft Edge WebView2 Runtime'ı güncelleyin, ardından MangoDisk'i yeniden açın",
+    "updateRequired": "KMaster Windows Manager'i görüntüleyen bileşen güncel değil. Microsoft Edge WebView2 Runtime'ı güncelleyin, ardından KMaster Windows Manager'i yeniden açın",
     "update": "Güncellemeyi indir",
     "exit": "Çık",
     "openFailed": "Tarayıcı açılamadı. Microsoft Edge WebView2 Runtime'ı güncellemek için şu adresi ziyaret edin:\n{url}",
-    "recoveryFailed": "Uygulama arayüzü geri yüklenemedi. Arka plan görevleri hâlâ çalışıyor olabilir. Bir işlemi tekrarlamadan önce durumunu kontrol edin, ardından MangoDisk’i kapatıp yeniden açın"
+    "recoveryFailed": "Uygulama arayüzü geri yüklenemedi. Arka plan görevleri hâlâ çalışıyor olabilir. Bir işlemi tekrarlamadan önce durumunu kontrol edin, ardından KMaster Windows Manager’i kapatıp yeniden açın"
   },
   "memoryRelease": {
     "title": "Bellek boşaltma ayarları",
@@ -4485,7 +4485,7 @@
     "coreMaximumHint": "{count} CPU çekirdek sensörünün en yüksek sıcaklığı",
     "diodeHint": "CPU diyot sıcaklığı",
     "proximityHint": "CPU yakınındaki sensörün ölçtüğü sıcaklık; çekirdek ve paket sıcaklıklarından farklıdır",
-    "unsupportedHint": "MangoDisk bu cihazda doğrulanmış bir CPU sıcaklık sensörünü okuyamıyor",
+    "unsupportedHint": "KMaster Windows Manager bu cihazda doğrulanmış bir CPU sıcaklık sensörünü okuyamıyor",
     "trend": "Son bir dakikadaki CPU sıcaklığı, Santigrat derece"
   },
   "windowsMonitoring": {
@@ -4519,10 +4519,10 @@
     "collectionOff": "Sıcaklık ölçümü kapalı",
     "goToSettings": "Ayarlara git",
     "supportHint": "Uyumlu x64 bilgisayarlarda Intel paket ve AMD yonga sıcaklıklarını destekler",
-    "collectionHint": "MangoDisk çalışırken sıcaklık kaydedilir",
+    "collectionHint": "KMaster Windows Manager çalışırken sıcaklık kaydedilir",
     "displayHint": "Sıcaklık göstergesini gizlemek kaydı durdurmaz",
     "more": "Diğer",
-    "installBody": "CPU sıcaklığını ve grafiğini görmek için MangoDisk toplama hizmetini yükleyin",
+    "installBody": "CPU sıcaklığını ve grafiğini görmek için KMaster Windows Manager toplama hizmetini yükleyin",
     "enableHint": "CPU sıcaklığını ve grafiğini görmek için etkinleştirin",
     "supportSummary": "Bazı Intel ve AMD bilgisayarları destekler",
     "repairHint": "Sıcaklık toplama kullanılamıyor. Toplama hizmetini onarmayı deneyin",
@@ -4619,14 +4619,14 @@
     "cumulativeUnavailable": "Kaydedilen toplamlar geçici olarak kullanılamıyor\nOturum trafiği kaydedilmeye devam eder",
     "settings": "Ağ ayarları",
     "publicEnabled": "Genel IP",
-    "queryHint": "IP ve ülkeyi MangoDisk üzerinden sorgular. 1 saat önbellekte tutulur",
+    "queryHint": "IP ve ülkeyi KMaster Windows Manager üzerinden sorgular. 1 saat önbellekte tutulur",
     "settingsFailed": "Ayarlar güncellenemedi. Tekrar deneyin"
   },
   "diskDetails": {
     "activity": "Disk etkinliği",
     "systemRead": "Sistem okuması",
     "systemWritten": "Sistem yazması",
-    "systemHint": "Sistemin bildirdiği tüm disklerin birikimli G/Ç miktarı\nMangoDisk’i yeniden başlatmak sayaçları sıfırlamaz\nBaşlangıç OS ve sürücüye bağlıdır; SMART ömür boyu toplamından farklıdır"
+    "systemHint": "Sistemin bildirdiği tüm disklerin birikimli G/Ç miktarı\nKMaster Windows Manager’i yeniden başlatmak sayaçları sıfırlamaz\nBaşlangıç OS ve sürücüye bağlıdır; SMART ömür boyu toplamından farklıdır"
   },
   "floatingMonitor": {
     "title": "Sistem durumu",
@@ -4719,5 +4719,31 @@
     "viewFiles": "Silinmeyen dosyaları göster",
     "retryHint": "Dosya erişimini veya dosyaları kullanan uygulamaları kontrol edin; gerekirse yeniden tarayın",
     "removedSummary": "{removed} öğe silindi · {size} alan boşaltıldı"
+  },
+  "boost": {
+    "title": "One-click boost",
+    "cpu": "CPU",
+    "memory": "Memory",
+    "disk": "C:",
+    "action": "Boost now",
+    "level": {
+      "green": "Normal",
+      "yellow": "Elevated",
+      "red": "High",
+      "unknown": "Unknown"
+    },
+    "result": {
+      "completed": "Boost complete",
+      "partial": "Partially completed",
+      "failed": "Boost failed",
+      "busy": "Boost already running",
+      "unsupported": "Not supported on this platform",
+      "cleaned": "Closed {count} processes"
+    },
+    "web": "Web panel",
+    "advanced": "Also close high-memory background processes",
+    "cleanupWarning": "Process cleanup may discard unsaved data. Only processes in your session using more than 100 MB and outside the protected list are closed. Continue?",
+    "confirm": "Confirm cleanup",
+    "cancel": "Cancel"
   }
 }

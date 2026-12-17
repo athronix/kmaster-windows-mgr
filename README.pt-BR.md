@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="public/mangodisk.svg" width="40" alt="Ícone do MangoDisk"> MangoDisk
+  <img src="public/mangodisk.svg" width="40" alt="Ícone do KMaster"> KMaster
 </h1>
 
 <p align="center">Aplicativo de código aberto para limpeza de disco e análise de armazenamento no <b>macOS</b>, <b>Windows</b> e <b>Linux</b></p>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/harry0703/MangoDisk/releases/latest"><img alt="Versão mais recente" src="https://img.shields.io/github/v/release/harry0703/MangoDisk?display_name=tag&sort=semver"></a>
+  <a href="https://github.com/harry0703/KMaster/releases/latest"><img alt="Versão mais recente" src="https://img.shields.io/github/v/release/harry0703/KMaster?display_name=tag&sort=semver"></a>
   <img alt="Compatível com macOS" src="https://img.shields.io/badge/macOS-supported-111827?logo=apple&logoColor=white">
   <img alt="Compatível com Windows" src="https://img.shields.io/badge/Windows-supported-2563eb?logo=windows&logoColor=white">
   <img alt="Compatível com Linux" src="https://img.shields.io/badge/Linux-supported-f59e0b?logo=linux&logoColor=white">
@@ -18,24 +18,24 @@
 </p>
 
 <p align="center">
-  <a href="https://mangodisk.app/">
+  <a href="https://sanway.tech/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/pt-br/dark-00-overview.jpg">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/pt-br/light-00-overview.jpg">
-      <img src="https://assets.mangodisk.app/images/screenshots/pt-br/light-00-overview.jpg" width="1200" alt="Visão geral do MangoDisk em português do Brasil no macOS">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/pt-br/dark-00-overview.jpg">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/pt-br/light-00-overview.jpg">
+      <img src="https://assets.sanway.tech/images/screenshots/pt-br/light-00-overview.jpg" width="1200" alt="Visão geral do KMaster em português do Brasil no macOS">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://mangodisk.app/download">
-    <img src="https://img.shields.io/badge/Baixar%20MangoDisk-238636?style=for-the-badge" alt="Baixar MangoDisk">
+  <a href="https://sanway.tech/download">
+    <img src="https://img.shields.io/badge/Baixar%20KMaster-238636?style=for-the-badge" alt="Baixar KMaster">
   </a>
   <br>
-  <a href="https://github.com/harry0703/MangoDisk/releases/latest">Versões no GitHub</a> · <a href="#download-e-instalação">Guia de instalação</a>
+  <a href="https://github.com/harry0703/KMaster/releases/latest">Versões no GitHub</a> · <a href="#download-e-instalação">Guia de instalação</a>
 </p>
 
-## O que você pode fazer com o MangoDisk
+## O que você pode fazer com o KMaster
 
 ### Armazenamento
 
@@ -61,7 +61,7 @@ Encontre os arquivos que mais ocupam espaço, como vídeos, instaladores antigos
 
 #### 3. Arquivos duplicados
 
-O MangoDisk compara o conteúdo dos arquivos para encontrar cópias idênticas, mesmo quando os nomes são diferentes. A seleção inteligente preserva pelo menos uma cópia de cada grupo.
+O KMaster compara o conteúdo dos arquivos para encontrar cópias idênticas, mesmo quando os nomes são diferentes. A seleção inteligente preserva pelo menos uma cópia de cada grupo.
 
 #### 4. Análise de disco
 
@@ -83,7 +83,7 @@ Apague históricos de navegação e pesquisa, cookies, itens recentes e o conte�
 
 #### 6. Desinstalação de aplicativos e limpeza de arquivos residuais
 
-Remova aplicativos junto com seus caches, configurações e arquivos residuais. O MangoDisk toma cuidados adicionais em locais que podem conter arquivos pessoais.
+Remova aplicativos junto com seus caches, configurações e arquivos residuais. O KMaster toma cuidados adicionais em locais que podem conter arquivos pessoais.
 
 #### 7. Itens de inicialização
 
@@ -130,9 +130,9 @@ O recurso está disponível nas regras integradas da Limpeza profunda e nos mód
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/pt-br/dark-01-deep-cleanup.jpg">
-    <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/pt-br/light-01-deep-cleanup.jpg">
-    <img src="https://assets.mangodisk.app/images/screenshots/pt-br/light-01-deep-cleanup.jpg" width="1200" alt="Limpeza profunda do MangoDisk com os caches do usuário selecionados">
+    <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/pt-br/dark-01-deep-cleanup.jpg">
+    <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/pt-br/light-01-deep-cleanup.jpg">
+    <img src="https://assets.sanway.tech/images/screenshots/pt-br/light-01-deep-cleanup.jpg" width="1200" alt="Limpeza profunda do KMaster com os caches do usuário selecionados">
   </picture>
 </p>
 
@@ -142,11 +142,11 @@ O recurso está disponível nas regras integradas da Limpeza profunda e nos mód
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/pt-br/light-05-disk-space-analysis.jpg" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.sanway.tech/images/screenshots/pt-br/light-05-disk-space-analysis.jpg" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/pt-br/dark-05-disk-space-analysis.jpg">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/pt-br/light-05-disk-space-analysis.jpg">
-      <img src="https://assets.mangodisk.app/images/screenshots/pt-br/light-05-disk-space-analysis.jpg" width="1200" alt="Mapa de espaço do MangoDisk com a lista de arquivos aberta">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/pt-br/dark-05-disk-space-analysis.jpg">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/pt-br/light-05-disk-space-analysis.jpg">
+      <img src="https://assets.sanway.tech/images/screenshots/pt-br/light-05-disk-space-analysis.jpg" width="1200" alt="Mapa de espaço do KMaster com a lista de arquivos aberta">
     </picture>
   </a>
 </p>
@@ -157,11 +157,11 @@ O recurso está disponível nas regras integradas da Limpeza profunda e nos mód
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/pt-br/light-05-disk-space-analysis-space-changes.jpg" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.sanway.tech/images/screenshots/pt-br/light-05-disk-space-analysis-space-changes.jpg" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/pt-br/dark-05-disk-space-analysis-space-changes.jpg">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/pt-br/light-05-disk-space-analysis-space-changes.jpg">
-      <img src="https://assets.mangodisk.app/images/screenshots/pt-br/light-05-disk-space-analysis-space-changes.jpg" width="1200" alt="Comparação do espaço ocupado por pastas em duas análises do MangoDisk">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/pt-br/dark-05-disk-space-analysis-space-changes.jpg">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/pt-br/light-05-disk-space-analysis-space-changes.jpg">
+      <img src="https://assets.sanway.tech/images/screenshots/pt-br/light-05-disk-space-analysis-space-changes.jpg" width="1200" alt="Comparação do espaço ocupado por pastas em duas análises do KMaster">
     </picture>
   </a>
 </p>
@@ -172,11 +172,11 @@ O recurso está disponível nas regras integradas da Limpeza profunda e nos mód
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/pt-br/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.sanway.tech/images/screenshots/pt-br/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/pt-br/dark-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/pt-br/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/pt-br/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" width="1200" alt="Barra de menus do macOS e painéis do MangoDisk para monitorar CPU, memória e disco">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/pt-br/dark-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/pt-br/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/pt-br/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" width="1200" alt="Barra de menus do macOS e painéis do KMaster para monitorar CPU, memória e disco">
     </picture>
   </a>
 </p>
@@ -186,22 +186,22 @@ O recurso está disponível nas regras integradas da Limpeza profunda e nos mód
     <td width="50%" align="center">
       <strong>Arquivos grandes</strong><br>
       <sub>Encontre os arquivos que mais ocupam espaço</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-02-large-file-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0" width="100%" alt="Lista de arquivos grandes no MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-02-large-file-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0" width="100%" alt="Lista de arquivos grandes no KMaster">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>Arquivos duplicados</strong><br>
       <sub>Remova arquivos duplicados e preserve pelo menos uma cópia de cada grupo</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-03-duplicate-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0" width="100%" alt="Lista de arquivos duplicados no MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-03-duplicate-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0" width="100%" alt="Lista de arquivos duplicados no KMaster">
         </picture>
       </a>
     </td>
@@ -210,22 +210,22 @@ O recurso está disponível nas regras integradas da Limpeza profunda e nos mód
     <td width="50%" align="center">
       <strong>Itens de inicialização</strong><br>
       <sub>Desative itens desnecessários na inicialização</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-06-startup-items.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0" width="100%" alt="Tela de gerenciamento dos itens de inicialização do MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-06-startup-items.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0" width="100%" alt="Tela de gerenciamento dos itens de inicialização do KMaster">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>Desinstalação de aplicativos</strong><br>
       <sub>Remova aplicativos e os arquivos que eles deixam no disco</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-04-app-uninstaller.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0" width="100%" alt="Tela de desinstalação de aplicativos do MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-04-app-uninstaller.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0" width="100%" alt="Tela de desinstalação de aplicativos do KMaster">
         </picture>
       </a>
     </td>
@@ -234,22 +234,22 @@ O recurso está disponível nas regras integradas da Limpeza profunda e nos mód
     <td width="50%" align="center">
       <strong>Otimização do sistema</strong><br>
       <sub>Ajuste o sistema para melhorar o desempenho e a privacidade no dia a dia</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-07-system-optimization.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0" width="100%" alt="Opções de otimização do sistema no MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-07-system-optimization.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0" width="100%" alt="Opções de otimização do sistema no KMaster">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>Manutenção do sistema</strong><br>
       <sub>Resolva problemas comuns do sistema</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-08-system-maintenance.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0" width="100%" alt="Tarefas de manutenção do sistema no MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-08-system-maintenance.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0" width="100%" alt="Tarefas de manutenção do sistema no KMaster">
         </picture>
       </a>
     </td>
@@ -258,11 +258,11 @@ O recurso está disponível nas regras integradas da Limpeza profunda e nos mód
     <td width="50%" align="center">
       <strong>Limpeza de rastros</strong><br>
       <sub>Apague rastros deixados por navegadores, aplicativos e pelo sistema</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-09-privacy-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0" width="100%" alt="Tela de limpeza de rastros no MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-09-privacy-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0" width="100%" alt="Tela de limpeza de rastros no KMaster">
         </picture>
       </a>
     </td>
@@ -272,17 +272,17 @@ O recurso está disponível nas regras integradas da Limpeza profunda e nos mód
 ## Segurança e regras de limpeza
 
 > [!IMPORTANT]
-> **O MangoDisk prioriza a segurança dos seus dados.**
+> **O KMaster prioriza a segurança dos seus dados.**
 >
 > As regras de limpeza e as otimizações do sistema passam por testes em sistemas reais, com limites de atuação definidos antes de serem disponibilizadas.
 
-Por padrão, as análises são feitas em modo somente leitura. Antes de limpar, excluir arquivos, desinstalar aplicativos ou alterar configurações do sistema pela interface, o MangoDisk mostra o que será afetado e pede sua confirmação. Os resultados ficam no Histórico de operações.
+Por padrão, as análises são feitas em modo somente leitura. Antes de limpar, excluir arquivos, desinstalar aplicativos ou alterar configurações do sistema pela interface, o KMaster mostra o que será afetado e pede sua confirmação. Os resultados ficam no Histórico de operações.
 
-O módulo de otimização usa opções integradas e testadas. O MangoDisk confere o resultado após aplicar cada ajuste e avisa com antecedência sobre riscos, necessidade de acesso de administrador ou reinicialização.
+O módulo de otimização usa opções integradas e testadas. O KMaster confere o resultado após aplicar cada ajuste e avisa com antecedência sobre riscos, necessidade de acesso de administrador ou reinicialização.
 
-O MangoDisk mantém suas próprias regras de limpeza. Projetos de terceiros ajudam a identificar o que vale investigar. Cada regra nova é conferida com base em fontes confiáveis e testada em sistemas reais antes de ser incluída.
+O KMaster mantém suas próprias regras de limpeza. Projetos de terceiros ajudam a identificar o que vale investigar. Cada regra nova é conferida com base em fontes confiáveis e testada em sistemas reais antes de ser incluída.
 
-As regras e o histórico de alterações são públicos. [Consulte as regras de limpeza do MangoDisk](https://github.com/harry0703/MangoDisk/tree/main/src-tauri/crates/mangodisk-core/rules).
+As regras e o histórico de alterações são públicos. [Consulte as regras de limpeza do KMaster](https://github.com/harry0703/KMaster/tree/main/src-tauri/crates/mangodisk-core/rules).
 
 ### Antes de começar
 
@@ -294,7 +294,7 @@ As regras e o histórico de alterações são públicos. [Consulte as regras de 
 
 ## Download e instalação
 
-Baixe o MangoDisk na [página oficial de downloads](https://mangodisk.app/download) ou no [GitHub Releases](https://github.com/harry0703/MangoDisk/releases/latest). Siga as instruções para seu sistema.
+Baixe o KMaster na [página oficial de downloads](https://sanway.tech/download) ou no [GitHub Releases](https://github.com/harry0703/KMaster/releases/latest). Siga as instruções para seu sistema.
 
 ### macOS
 
@@ -306,7 +306,7 @@ Baixe o MangoDisk na [página oficial de downloads](https://mangodisk.app/downlo
 brew install --cask harry0703/tap/mangodisk
 ```
 
-**Instalação manual** — baixe o DMG na [página oficial de downloads](https://mangodisk.app/download), abra o arquivo e arraste o MangoDisk para a pasta Aplicativos.
+**Instalação manual** — baixe o DMG na [página oficial de downloads](https://sanway.tech/download), abra o arquivo e arraste o KMaster para a pasta Aplicativos.
 
 ### Windows
 
@@ -315,22 +315,22 @@ brew install --cask harry0703/tap/mangodisk
 **Pelo PowerShell**
 
 ```powershell
-irm https://get.mangodisk.app | iex
+irm https://get.sanway.tech | iex
 ```
 
 **Pelo WinGet**
 
 ```powershell
-winget install --id MangoDisk.MangoDisk --exact --source winget
+winget install --id KMaster.KMaster --exact --source winget
 ```
 
-**Instalação manual** — baixe o instalador do Windows na [página oficial de downloads](https://mangodisk.app/download) e siga as instruções na tela.
+**Instalação manual** — baixe o instalador do Windows na [página oficial de downloads](https://sanway.tech/download) e siga as instruções na tela.
 
 ### Linux
 
 **Recomendado** — Ubuntu 22.04 LTS ou posterior, em x64 ou ARM64.
 
-O MangoDisk está disponível como pacote `.deb` e AppImage. A compatibilidade com outras distribuições depende das bibliotecas do sistema e do ambiente gráfico.
+O KMaster está disponível como pacote `.deb` e AppImage. A compatibilidade com outras distribuições depende das bibliotecas do sistema e do ambiente gráfico.
 
 **Pelo Homebrew** — use uma versão recente do Homebrew em um sistema com ambiente gráfico.
 
@@ -341,17 +341,17 @@ brew install --cask harry0703/tap/mangodisk
 **Pelo terminal no Debian ou Ubuntu** — o comando detecta sua arquitetura e instala o pacote `.deb` mais recente para ela.
 
 ```sh
-curl -fsSL https://get.mangodisk.app/linux | bash
+curl -fsSL https://get.sanway.tech/linux | bash
 ```
 
-**Instalação manual** — escolha o pacote da sua arquitetura na [página oficial de downloads](https://mangodisk.app/download).
+**Instalação manual** — escolha o pacote da sua arquitetura na [página oficial de downloads](https://sanway.tech/download).
 
 - **Debian e Ubuntu** — instale o pacote `.deb` correspondente à sua arquitetura.
 - **Outras distribuições** — experimente o AppImage. Dê permissão de execução ao arquivo e abra-o.
 
 ## Linha de comando (CLI)
 
-Use o MangoDisk no terminal ou em scripts com o mesmo mecanismo de limpeza do aplicativo para desktop.
+Use o KMaster no terminal ou em scripts com o mesmo mecanismo de limpeza do aplicativo para desktop.
 
 ### macOS
 
@@ -366,13 +366,13 @@ brew install harry0703/tap/mangodisk-cli
 **Pelo PowerShell**
 
 ```powershell
-irm https://get.mangodisk.app/cli | iex
+irm https://get.sanway.tech/cli | iex
 ```
 
 **Pelo WinGet**
 
 ```powershell
-winget install --id MangoDisk.CLI --exact --source winget
+winget install --id KMaster.CLI --exact --source winget
 ```
 
 ### Linux
@@ -407,11 +407,11 @@ Por padrão, `mangodisk clean` apenas analisa os arquivos em modo somente leitur
 mangodisk clean --help
 ```
 
-## Apoie o MangoDisk
+## Apoie o KMaster
 
-O MangoDisk é gratuito, tem código aberto e não exibe anúncios. Todos os recursos principais são gratuitos para uso pessoal e comercial, sob a licença GPL-3.0.
+O KMaster é gratuito, tem código aberto e não exibe anúncios. Todos os recursos principais são gratuitos para uso pessoal e comercial, sob a licença GPL-3.0.
 
-Se o MangoDisk é útil para você, considere [tornar-se apoiador](https://mangodisk.app/supporter) para contribuir com o desenvolvimento contínuo do projeto e ter acesso ao serviço de IA na nuvem do MangoDisk.
+Se o KMaster é útil para você, considere [tornar-se apoiador](https://sanway.tech/supporter) para contribuir com o desenvolvimento contínuo do projeto e ter acesso ao serviço de IA na nuvem do KMaster.
 
 ## Compilação a partir do código-fonte
 
@@ -426,8 +426,8 @@ Consulte os [pré-requisitos do Tauri 2](https://v2.tauri.app/start/prerequisite
 ### Baixar o código e executar o aplicativo
 
 ```sh
-git clone https://github.com/harry0703/MangoDisk.git
-cd MangoDisk
+git clone https://github.com/harry0703/KMaster.git
+cd KMaster
 pnpm install --frozen-lockfile
 pnpm tauri:dev
 ```
@@ -476,4 +476,4 @@ Comunique vulnerabilidades de forma privada pelo GitHub Security Advisories, con
 
 ## Licença
 
-O código do MangoDisk é distribuído sob a [GNU General Public License v3.0](https://github.com/harry0703/MangoDisk/blob/main/LICENSE). Os componentes de terceiros seguem suas próprias licenças.
+O código do KMaster é distribuído sob a [GNU General Public License v3.0](https://github.com/harry0703/KMaster/blob/main/LICENSE). Os componentes de terceiros seguem suas próprias licenças.

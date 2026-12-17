@@ -74,7 +74,7 @@ pub(super) fn start(service: Arc<Service>) {
         SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         let class = WNDCLASSW {
             lpfnWndProc: Some(procedure),
-            lpszClassName: w!("MangoDiskTaskbarStatus"),
+            lpszClassName: w!("KMasterTaskbarStatus"),
             hCursor: LoadCursorW(ptr::null_mut(), IDC_HAND),
             ..Default::default()
         };
@@ -162,8 +162,8 @@ pub(super) fn start(service: Arc<Service>) {
             // reparenting a live popup across processes with mismatched DPI.
             let hwnd = CreateWindowExW(
                 WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_LAYERED,
-                w!("MangoDiskTaskbarStatus"),
-                w!("MangoDisk Status"),
+                w!("KMasterTaskbarStatus"),
+                w!("KMaster Status"),
                 WS_CHILD | WS_CLIPSIBLINGS,
                 0,
                 0,

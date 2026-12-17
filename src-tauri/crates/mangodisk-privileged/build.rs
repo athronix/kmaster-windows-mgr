@@ -7,9 +7,9 @@ fn main() {
         tauri_winres::WindowsResource::new()
             .set_icon("../../icons/windows/icon.ico")
             .set_manifest_file("windows-service.manifest")
-            .set("FileDescription", "MangoDisk Privileged Service")
-            .set("ProductName", "MangoDisk")
-            .set("OriginalFilename", "MangoDiskPrivileged.exe")
+            .set("FileDescription", "KMaster Privileged Service")
+            .set("ProductName", "KMaster")
+            .set("OriginalFilename", "KMasterPrivileged.exe")
             .write_resource_file(&resource)
             .expect("failed to embed privileged service Windows resources");
         // Explicit privileges prevent installer heuristics from elevating setup tests.

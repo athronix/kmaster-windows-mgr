@@ -991,7 +991,7 @@ fn render_markdown(manifest: &BenchmarkDatasetManifest) -> String {
         manifest.features.unsupported_features.join("；")
     };
     format!(
-        "# MangoDisk Fixed Benchmark Dataset\n\n\
+        "# KMaster Fixed Benchmark Dataset\n\n\
          - Dataset ID: `{}`\n\
          - schema：`{}`\n\
          - Dataset version: `{}`\n\

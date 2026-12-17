@@ -592,7 +592,7 @@ mod platform {
 
     fn native_cpu_type() -> u32 {
         *NATIVE_CPU_TYPE.get_or_init(|| {
-            // Compile-time architecture is x86_64 when MangoDisk itself is
+            // Compile-time architecture is x86_64 when KMaster itself is
             // launched through Rosetta. The hardware capability is the safer
             // source because an Apple silicon Mac should retain arm64 code.
             let apple_silicon = Command::new("/usr/sbin/sysctl")

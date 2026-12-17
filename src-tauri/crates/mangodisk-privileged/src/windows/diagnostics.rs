@@ -33,7 +33,7 @@ fn emit(message: &str, level: u16) {
     let source = unsafe {
         RegisterEventSourceW(
             std::ptr::null(),
-            security::wide("MangoDiskPrivileged").as_ptr(),
+            security::wide("KMasterPrivileged").as_ptr(),
         )
     };
     if source.is_null() {

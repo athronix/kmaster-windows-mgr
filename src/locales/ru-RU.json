@@ -59,7 +59,7 @@
       "freeRateLimited": "Слишком много запросов. Повторите попытку немного позже",
       "freeConcurrent": "Уже формируются другие объяснения. Пожалуйста, подождите",
       "freeClockSkew": "Проверьте системное время и повторите попытку",
-      "freeSignatureInvalid": "Обновите MangoDisk или используйте собственный сервис. Эта версия приложения не имеет доступа к бесплатному ИИ",
+      "freeSignatureInvalid": "Обновите KMaster Windows Manager или используйте собственный сервис. Эта версия приложения не имеет доступа к бесплатному ИИ",
       "freeRequestExists": "Этот запрос дублируется или уже недействителен. Начните новое объяснение",
       "freeArchiveUnavailable": "Не удалось обработать бесплатное объяснение. Попробуйте позже",
       "disabled": "Функции ИИ отключены"
@@ -69,7 +69,7 @@
     "completed": "Объяснение готово",
     "explainItem": "Объяснение ИИ: {name}",
     "serviceMode": "Сервис ИИ",
-    "freeService": "MangoDisk Free",
+    "freeService": "KMaster Windows Manager Free",
     "customService": "Собственный сервис",
     "customDescription": "Подключите совместимый с OpenAI сервис, указав свой ключ API",
     "advancedSettings": "Дополнительные настройки",
@@ -121,7 +121,7 @@
   "fullDiskAccessGuidance": {
     "summary": "Проверьте доступ к диску",
     "title": "Проверьте полный доступ к диску",
-    "instructions": "Проверьте полный доступ к диску для MangoDisk в настройках системы и просканируйте снова. Если он уже включён, поищите другие ограничения доступа в журналах сканирования",
+    "instructions": "Проверьте полный доступ к диску для KMaster Windows Manager в настройках системы и просканируйте снова. Если он уже включён, поищите другие ограничения доступа в журналах сканирования",
     "skip": "Не сейчас",
     "openSettings": "Открыть доступ к диску"
   },
@@ -304,7 +304,7 @@
     "scanningDescription": "Проверка показывает состояние компонента без изменения системы",
     "scanFailedTitle": "Не удалось завершить проверку обслуживания",
     "scanFailedDescription": "Содержимое системы не изменялось. Повторите проверку; если проблема не исчезнет, посмотрите журналы в настройках",
-    "authorizationPrompt": "MangoDisk требуются права администратора для выполнения этой задачи обслуживания",
+    "authorizationPrompt": "KMaster Windows Manager требуются права администратора для выполнения этой задачи обслуживания",
     "rescan": "Повторить проверку",
     "filterCategory": "Фильтр категорий обслуживания",
     "executeOne": "Выполнить",
@@ -1581,7 +1581,7 @@
       "disableNamedGroup": "Отключить {name}",
       "futureOnly": "Отключение автоматического запуска не останавливает программы или услуги, которые уже запущены",
       "requiresElevation": "Требуемое разрешение администратора",
-      "authorizationPromptMacos": "MangoDisk требуется разрешение администратора для изменения настройок запуска",
+      "authorizationPromptMacos": "KMaster Windows Manager требуется разрешение администратора для изменения настройок запуска",
       "confirm": "Подтвердить",
       "applying": "Применение…",
       "refreshFailedResult": "Операция завершена, но список не удалось обновить. Просканируйте снова",
@@ -1632,7 +1632,7 @@
         "find": "В настройках «Элементы входа» найдите приложение или имя разработчика",
         "loginItem": "Открывать при входе: выберите приложение и нажмите «−», чтобы удалить его",
         "backgroundItem": "Фоновая активность: выключите переключатель; старая запись может остаться",
-        "rescan": "Вернитесь в MangoDisk и просканируйте снова",
+        "rescan": "Вернитесь в KMaster Windows Manager и просканируйте снова",
         "settingsPath": "macOS 12: нажмите «Элементы входа» в разделе «Пользователи и группы». На новых системах найдите «Элементы входа» через поиск"
       }
     },
@@ -1641,7 +1641,7 @@
       "description": "Описание",
       "version": "Версия",
       "systemManaged": "macOS управляет этим элементом; вы можете изменить его в разделе «Элементы входа»",
-      "viewOnly": "Этот элемент можно рассматривать, но не может быть изменен непосредственно в MangoDisk",
+      "viewOnly": "Этот элемент можно рассматривать, но не может быть изменен непосредственно в KMaster Windows Manager",
       "protectedService": "Эта служба защищена Windows и не может быть изменена здесь",
       "openLoginItemsSettings": "Открыть настройки элементов входа",
       "source": "Тип запуска",
@@ -1694,8 +1694,8 @@
     "invalidInput": "Неверный запрос. Проверьте выбранные элементы и попробуйте еще раз",
     "operationCancelled": "Операция отменена",
     "operationFailed": "Операция не была завершена. Попробуйте еще раз",
-    "permissionDenied": "MangoDisk не имеет разрешения на завершение этой операции",
-    "persistenceFailed": "MangoDisk не смог сохранить данные операции. Попробуйте снова",
+    "permissionDenied": "KMaster Windows Manager не имеет разрешения на завершение этой операции",
+    "persistenceFailed": "KMaster Windows Manager не смог сохранить данные операции. Попробуйте снова",
     "taskJoinFailed": "Фоновая задача неожиданно остановилась. Попробуйте снова"
   },
   "errorTitles": {
@@ -1734,7 +1734,7 @@
     },
     "itemChanged": {
       "title": "Элемент был изменён",
-      "message": "Этот элемент изменился во время подготовки к удалению. MangoDisk остановился, чтобы не удалить неверные данные; проанализируйте его снова"
+      "message": "Этот элемент изменился во время подготовки к удалению. KMaster Windows Manager остановился, чтобы не удалить неверные данные; проанализируйте его снова"
     },
     "scanResourcesReleasing": {
       "title": "Предыдущее сканирование заканчивается",
@@ -1833,7 +1833,7 @@
       "sizePending": "Требуется доступ администратора",
       "action": "Проверка прав администратора",
       "checking": "Проверка…",
-      "restartHint": "Перезапустите MangoDisk от имени администратора и повторите сканирование",
+      "restartHint": "Перезапустите KMaster Windows Manager от имени администратора и повторите сканирование",
       "restartAction": "Перезапустить от имени администратора",
       "restarting": "Ожидание разрешения…",
       "restartFailed": "Не удалось перезапустить от имени администратора. Повторите попытку"
@@ -2231,7 +2231,7 @@
     "categoryTitle": "Остатки приложений",
     "scanning": "Проверка данных, оставленных удалёнными приложениями…",
     "scanHint": "Показывается только информация, четко связанная с приложением, которое больше не установлено. Сканирование ничего не меняет",
-    "accessLimitedDescription": "Разрешите MangoDisk доступ к данным других приложений в настройках системы → «Конфиденциальность и безопасность», затем просканируйте снова",
+    "accessLimitedDescription": "Разрешите KMaster Windows Manager доступ к данным других приложений в настройках системы → «Конфиденциальность и безопасность», затем просканируйте снова",
     "incompleteDescription": "Чтобы избежать ошибок, остатки не показаны. Попробуйте позже",
     "emptyTitle": "Проверенные остатки приложений не найдены",
     "emptyDescription": "Данные приложений, которые можно безопасно считать остатками, не найдены",
@@ -2300,13 +2300,13 @@
     "incompleteTitle": "Не удалось полностью прочитать установленные приложения",
     "incompleteDescription": "Чтобы избежать ошибок, удаление недоступно. Попробуйте позже",
     "viewOnlyTitle": "Удаление недоступно в этой системе",
-    "viewOnlyDescription": "Вы можете просматривать установленные приложения, но MangoDisk не может удалять их здесь",
+    "viewOnlyDescription": "Вы можете просматривать установленные приложения, но KMaster Windows Manager не может удалять их здесь",
     "applicationRunning": "Закрыть приложение",
     "closeBeforeUninstallTitle": "Закройте приложения перед удалением",
     "closeBeforeUninstallDescription": "Выберите работающие приложения, которые нужно закрыть перед удалением",
     "requiresElevation": "Требуются права администратора",
     "requiresElevationDescriptionMacos": "macOS запросит подтверждение администратора при удалении этого приложения. Отказ от подтверждения оставит приложение установленным",
-    "authorizationPromptMacos": "MangoDisk требуются права администратора для удаления этого приложения",
+    "authorizationPromptMacos": "KMaster Windows Manager требуются права администратора для удаления этого приложения",
     "readyForReview": "Готов",
     "viewOnly": "Удаление недоступно",
     "orphanedRegistration": "Устаревшая запись",
@@ -2422,7 +2422,7 @@
     "dateSources": {
       "spotlightLastUsed": "Последнее открытие по данным macOS",
       "spotlightUsedDates": "Дата использования по данным macOS",
-      "foregroundObservation": "Активность на переднем плане, отмеченная MangoDisk",
+      "foregroundObservation": "Активность на переднем плане, отмеченная KMaster Windows Manager",
       "knowledgeUsage": "История использования на этом Mac",
       "biomeFocus": "История активности на переднем плане на этом Mac",
       "preferencesModified": "Дата изменения настроек приложения",
@@ -2552,7 +2552,7 @@
       "recoveryRequired": "Удаление завершилось некорректно; проверьте или восстановите приложение перед повторной попыткой",
       "nativeInstallerFailed": "Программа удаления не смогла завершить удаление",
       "nativeInstallerFailedAfterRemoval": "Запись установки была удалена, но программа удаления сообщила об ошибке",
-      "verificationFailed": "MangoDisk не смог подтвердить результат",
+      "verificationFailed": "KMaster Windows Manager не смог подтвердить результат",
       "removalUnconfirmed": "Программа удаления закончила работу, но удаление не подтверждено. Обновите список приложений для проверки"
     },
     "noFilesDeleted": "Файлы не удалены"
@@ -2567,7 +2567,7 @@
     "supportSection": "Поддержка",
     "aboutSection": "О программе",
     "languageTitle": "Язык",
-    "languageDescription": "Выберите язык MangoDisk",
+    "languageDescription": "Выберите язык KMaster Windows Manager",
     "languageNames": {
       "zhCN": "简体中文",
       "zhTW": "繁體中文",
@@ -2591,7 +2591,7 @@
     "themeDark": "Тёмная",
     "themeSystem": "Как в системе",
     "fullDiskAccessTitle": "Полный дисковый доступ",
-    "fullDiskAccessDescription": "Позволяет MangoDisk сканировать защищённые данные системы и приложений для более полных результатов очистки",
+    "fullDiskAccessDescription": "Позволяет KMaster Windows Manager сканировать защищённые данные системы и приложений для более полных результатов очистки",
     "openPrivacySettings": "Параметры системы",
     "permissionStatus": {
       "notChecked": "Не проверяется",
@@ -2599,7 +2599,7 @@
       "limited": "Ограниченный доступ"
     },
     "feedbackTitle": "Обратная связь",
-    "feedbackDescription": "Мы бы хотели услышать, как мы можем сделать MangoDisk лучше",
+    "feedbackDescription": "Мы бы хотели услышать, как мы можем сделать KMaster Windows Manager лучше",
     "feedbackAction": "Отправить отзыв",
     "feedbackDialog": {
       "title": "Отправить отзывы",
@@ -2626,7 +2626,7 @@
       "submit": "Отправить отзыв",
       "submitting": "Отправка…",
       "successTitle": "Отзыв отправлен",
-      "successDescription": "Спасибо за отзыв. Мы используем его, чтобы улучшить MangoDisk",
+      "successDescription": "Спасибо за отзыв. Мы используем его, чтобы улучшить KMaster Windows Manager",
       "referenceId": "Ссылка: {id}",
       "copyReference": "Скопировать ссылку на обратную связь",
       "referenceCopied": "Ссылка на обращение скопирована",
@@ -2642,7 +2642,7 @@
       }
     },
     "diagnosticLogsTitle": "Диагностические журналы",
-    "diagnosticLogsDescription": "Просмотр журналов запуска MangoDisk для выявления неисправностей",
+    "diagnosticLogsDescription": "Просмотр журналов запуска KMaster Windows Manager для выявления неисправностей",
     "openLogFolderAction": "Открыть папку",
     "softwareUpdateTitle": "Обновление программного обеспечения",
     "updateCheckAction": "Проверить обновления",
@@ -2660,7 +2660,7 @@
     "updateCheckFailedTitle": "Не удалось проверить обновления",
     "updateCheckUnknownError": "Служба обновления вернула неизвестную ошибку",
     "versionUnknown": "Загрузка…",
-    "aboutTitle": "О MangoDisk",
+    "aboutTitle": "О KMaster Windows Manager",
     "aboutDescription": "Лёгкий и безопасный кроссплатформенный инструмент с открытым исходным кодом для очистки и анализа дискового пространства",
     "projectLinksLabel": "Ссылки проекта",
     "websiteAction": "Официальный сайт",
@@ -2669,8 +2669,8 @@
     "versionValue": "Версия {version}",
     "explorerIntegration": {
       "title": "Контекстное меню папок",
-      "description": "Показывать «Анализировать место с MangoDisk» в контекстном меню папок",
-      "command": "Анализировать место с MangoDisk",
+      "description": "Показывать «Анализировать место с KMaster Windows Manager» в контекстном меню папок",
+      "command": "Анализировать место с KMaster Windows Manager",
       "failed": "Не удалось обновить контекстное меню. Проверьте журнал приложения и повторите попытку",
       "retry": "Повторить",
       "queued": "Папка будет проанализирована после завершения текущей операции"
@@ -2679,24 +2679,24 @@
   "updates": {
     "noticeAvailable": "Обновление доступно",
     "noticeRetry": "Повторить открытие обновления",
-    "availableTitle": "Доступна версия MangoDisk {version}",
+    "availableTitle": "Доступна версия KMaster Windows Manager {version}",
     "currentVersionDescription": "Текущая версия {version}",
     "checkDescription": "Проверить новую версию",
     "checkingDescription": "Подключение к сервису обновлений…",
-    "upToDateDescription": "MangoDisk {version} — последняя версия",
+    "upToDateDescription": "KMaster Windows Manager {version} — последняя версия",
     "releaseNotes": "Что нового?",
     "noReleaseNotes": "Это обновление содержит улучшения и исправления",
     "downloadUpdate": "Загрузить обновление",
     "downloadPortable": "Загрузить переносную версию",
-    "portableDescription": "Портативную версию нужно обновлять вручную. Загрузите новый файл, закройте MangoDisk и замените текущий исполняемый файл",
+    "portableDescription": "Портативную версию нужно обновлять вручную. Загрузите новый файл, закройте KMaster Windows Manager и замените текущий исполняемый файл",
     "continueInBackground": "Продолжить в фоновом режиме",
-    "downloadedTitle": "MangoDisk {version} готов",
-    "installedTitle": "Установлен MangoDisk {version}",
-    "downloadComplete": "Загрузка завершена · MangoDisk перезапустится после установки",
+    "downloadedTitle": "KMaster Windows Manager {version} готов",
+    "installedTitle": "Установлен KMaster Windows Manager {version}",
+    "downloadComplete": "Загрузка завершена · KMaster Windows Manager перезапустится после установки",
     "installAndRestart": "Установить и перезапустить",
-    "restartRequired": "Обновление установлено · Перезапустите MangoDisk, чтобы завершить процесс",
+    "restartRequired": "Обновление установлено · Перезапустите KMaster Windows Manager, чтобы завершить процесс",
     "restartNow": "Перезапустить сейчас",
-    "restarting": "Перезапуск MangoDisk…",
+    "restarting": "Перезапуск KMaster Windows Manager…",
     "notNow": "Не сейчас",
     "later": "Позже",
     "retry": "Попробовать снова",
@@ -2706,7 +2706,7 @@
     "downloadFailed": "Ошибка загрузки",
     "manualDownloadFailed": "Не удалось открыть страницу загрузки",
     "installFailed": "Ошибка установки",
-    "restartFailed": "Не удалось перезапустить MangoDisk",
+    "restartFailed": "Не удалось перезапустить KMaster Windows Manager",
     "navigationNotice": "Доступна новая версия"
   },
   "loading": {
@@ -2740,7 +2740,7 @@
     "validating": "Проверка выбранных элементов",
     "finalizing": "Завершение обработки результатов очистки…",
     "cleaningSafetyHint": "Очистка выбранного; изменённое или используемое содержимое пропускается, чтобы избежать случайного удаления",
-    "windowsPreviousInstallationsCleanupHint": "Подтвердите системный запрос Windows, затем не закрывайте MangoDisk, пока Windows завершает очистку",
+    "windowsPreviousInstallationsCleanupHint": "Подтвердите системный запрос Windows, затем не закрывайте KMaster Windows Manager, пока Windows завершает очистку",
     "previewingSafetyHint": "Просмотр выбранных элементов без удаления и изменений",
     "elapsedSeconds": "{count} секунда | {count} секунды | {count} секунд",
     "cleanupItemList": "Ход очистки",
@@ -4097,7 +4097,7 @@
       "requiredToolUnavailable": "Приложение или инструмент, необходимые для этой очистки, недоступны. Ничего не изменилось",
       "preflightFailed": "Выбранные файлы не могут быть тщательно проверены. Ничего не изменилось",
       "executionFailed": "Очистка не завершена. Остальные файлы не были удалены",
-      "verificationFailed": "Очистка завершена, но MangoDisk не смог подтвердить результат. Просканируйте снова",
+      "verificationFailed": "Очистка завершена, но KMaster Windows Manager не смог подтвердить результат. Просканируйте снова",
       "cleanerUnavailable": "Этот вариант очистки сейчас недоступен. Ничего не изменилось",
       "nameExclusionsUnsupported": "Пропущено, так как этот элемент очистки не может безопасно применять исключения по имени"
     }
@@ -4118,9 +4118,9 @@
     "processExited": "Этот процесс завершён",
     "locationUnavailable": "Расположение недоступно",
     "revealFailed": "Не удалось показать этот элемент. Возможно, он был перемещен или удален",
-    "autostartHint": "Запускать MangoDisk автоматически при входе в систему",
+    "autostartHint": "Запускать KMaster Windows Manager автоматически при входе в систему",
     "autostart": "Запуск при входе в систему",
-    "openMain": "Открыть MangoDisk",
+    "openMain": "Открыть KMaster Windows Manager",
     "title": "Системный монитор",
     "memory": "Память",
     "memoryUsage": "Использование памяти",
@@ -4276,7 +4276,7 @@
     "unsupported": "Не поддерживается",
     "failed": "Не удалось прочитать данные",
     "details": "Состояние системы",
-    "openMain": "Открыть MangoDisk",
+    "openMain": "Открыть KMaster Windows Manager",
     "settings": "Параметры",
     "quit": "Выйти",
     "upload": "Отправка",
@@ -4385,11 +4385,11 @@
     "componentPowerHint": "Оценка мощности компонента без учёта остальной системы"
   },
   "webviewRuntime": {
-    "updateRequired": "Обновите WebView2 Runtime и перезапустите MangoDisk",
+    "updateRequired": "Обновите WebView2 Runtime и перезапустите KMaster Windows Manager",
     "update": "Обновить",
     "exit": "Выйти",
     "openFailed": "Браузер недоступен. Адрес обновления WebView2 Runtime:\n{url}",
-    "recoveryFailed": "Сбой интерфейса. Фоновые задачи могут работать. Проверьте их перед повтором и перезапустите MangoDisk"
+    "recoveryFailed": "Сбой интерфейса. Фоновые задачи могут работать. Проверьте их перед повтором и перезапустите KMaster Windows Manager"
   },
   "memoryRelease": {
     "title": "Настройки освобождения памяти",
@@ -4485,7 +4485,7 @@
     "coreMaximumHint": "Максимальная температура по {count} датчикам ядер CPU",
     "diodeHint": "Температура диода ЦП",
     "proximityHint": "Температура датчика рядом с ЦП; отличается от температуры ядер и корпуса процессора",
-    "unsupportedHint": "MangoDisk не может считывать подтверждённый датчик температуры CPU на этом устройстве",
+    "unsupportedHint": "KMaster Windows Manager не может считывать подтверждённый датчик температуры CPU на этом устройстве",
     "trend": "Температура CPU за последнюю минуту в градусах Цельсия"
   },
   "windowsMonitoring": {
@@ -4519,10 +4519,10 @@
     "collectionOff": "Сбор температуры отключён",
     "goToSettings": "Открыть настройки",
     "supportHint": "Поддерживаются температуры пакета Intel и кристалла AMD на совместимых ПК x64",
-    "collectionHint": "Температура записывается, пока MangoDisk работает",
+    "collectionHint": "Температура записывается, пока KMaster Windows Manager работает",
     "displayHint": "Скрытие температуры не останавливает запись",
     "more": "Ещё",
-    "installBody": "Установите службу сбора MangoDisk для просмотра температуры CPU и её графика",
+    "installBody": "Установите службу сбора KMaster Windows Manager для просмотра температуры CPU и её графика",
     "enableHint": "Включите сбор для просмотра температуры CPU и её графика",
     "supportSummary": "Поддерживаются некоторые ПК Intel и AMD",
     "repairHint": "Сбор температуры недоступен. Попробуйте восстановить службу сбора",
@@ -4619,14 +4619,14 @@
     "cumulativeUnavailable": "Сохранённые итоги временно недоступны\nТрафик сеанса продолжает учитываться",
     "settings": "Настройки сети",
     "publicEnabled": "Публичный IP",
-    "queryHint": "IP и страна через MangoDisk. Кэш на 1 час",
+    "queryHint": "IP и страна через KMaster Windows Manager. Кэш на 1 час",
     "settingsFailed": "Не удалось изменить настройки. Повторите попытку"
   },
   "diskDetails": {
     "activity": "Активность диска",
     "systemRead": "Чтение системы",
     "systemWritten": "Запись системы",
-    "systemHint": "Накопленные системные счётчики всех дисков\nПерезапуск MangoDisk их не обнуляет\nНачало отсчёта зависит от ОС и драйвера; это не итог SMART за срок службы"
+    "systemHint": "Накопленные системные счётчики всех дисков\nПерезапуск KMaster Windows Manager их не обнуляет\nНачало отсчёта зависит от ОС и драйвера; это не итог SMART за срок службы"
   },
   "floatingMonitor": {
     "title": "Состояние системы",
@@ -4719,5 +4719,31 @@
     "viewFiles": "Показать неудалённые файлы",
     "retryHint": "Проверьте доступ и использующие файлы приложения; при необходимости повторите сканирование",
     "removedSummary": "Удалено: {removed} · Освобождено: {size}"
+  },
+  "boost": {
+    "title": "One-click boost",
+    "cpu": "CPU",
+    "memory": "Memory",
+    "disk": "C:",
+    "action": "Boost now",
+    "level": {
+      "green": "Normal",
+      "yellow": "Elevated",
+      "red": "High",
+      "unknown": "Unknown"
+    },
+    "result": {
+      "completed": "Boost complete",
+      "partial": "Partially completed",
+      "failed": "Boost failed",
+      "busy": "Boost already running",
+      "unsupported": "Not supported on this platform",
+      "cleaned": "Closed {count} processes"
+    },
+    "web": "Web panel",
+    "advanced": "Also close high-memory background processes",
+    "cleanupWarning": "Process cleanup may discard unsaved data. Only processes in your session using more than 100 MB and outside the protected list are closed. Continue?",
+    "confirm": "Confirm cleanup",
+    "cancel": "Cancel"
   }
 }

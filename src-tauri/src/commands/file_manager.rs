@@ -93,7 +93,7 @@ fn open_path_with_default_handler(path: &Path) -> Result<(), tauri_plugin_opener
     tauri_plugin_opener::open_path(path, None::<&str>)
 }
 
-/// Opens MangoDisk's application-owned log directory without exposing its
+/// Opens KMaster's application-owned log directory without exposing its
 /// platform-specific path to the webview. Directory resolution stays in the
 /// Tauri adapter because it depends on the installed application identity.
 #[tauri::command]
@@ -182,7 +182,7 @@ mod tests {
 
     #[test]
     fn log_directory_diagnostic_preserves_the_target_and_native_cause() {
-        let private_path = r"C:\Users\Developer\AppData\Local\MangoDisk\logs";
+        let private_path = r"C:\Users\Developer\AppData\Local\KMaster\logs";
 
         let diagnostic = log_directory_error_diagnostic(&format!("cannot open {private_path}"));
 

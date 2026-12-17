@@ -616,7 +616,7 @@ const SETTINGS: &[SettingDefinition] = &[
     ),
     // Policy hives can grant the interactive user read-only access even below HKCU. Using the
     // machine policy location makes the privilege requirement deterministic and routes these
-    // writes through MangoDisk's allowlisted elevated helper instead of failing mid-batch.
+    // writes through KMaster's allowlisted elevated helper instead of failing mid-batch.
     machine_setting(
         "windows.edge.disable-sidebar",
         r"SOFTWARE\Policies\Microsoft\Edge",
@@ -1887,7 +1887,7 @@ fn windows_11_tray_effective_value(
 
 /// Applies the Windows 11 tray choice to the chevron and every icon Windows currently knows.
 ///
-/// The per-icon registry layout is dynamic: applications create their own opaque subkeys. MangoDisk
+/// The per-icon registry layout is dynamic: applications create their own opaque subkeys. KMaster
 /// therefore enumerates existing entries instead of persisting application identifiers or guessing
 /// paths. Newly installed applications continue to follow Windows defaults until the user applies
 /// this switch again.

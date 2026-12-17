@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="public/mangodisk.svg" width="40" alt="MangoDisk アプリアイコン"> MangoDisk
+  <img src="public/mangodisk.svg" width="40" alt="KMaster アプリアイコン"> KMaster
 </h1>
 
 <p align="center"><b>macOS</b>・<b>Windows</b>・<b>Linux</b> 向けのオープンソースのディスククリーンアップ・ストレージ分析ツール</p>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/harry0703/MangoDisk/releases/latest"><img alt="最新リリース" src="https://img.shields.io/github/v/release/harry0703/MangoDisk?display_name=tag&sort=semver"></a>
+  <a href="https://github.com/harry0703/KMaster/releases/latest"><img alt="最新リリース" src="https://img.shields.io/github/v/release/harry0703/KMaster?display_name=tag&sort=semver"></a>
   <img alt="macOS 対応" src="https://img.shields.io/badge/macOS-supported-111827?logo=apple&logoColor=white">
   <img alt="Windows 対応" src="https://img.shields.io/badge/Windows-supported-2563eb?logo=windows&logoColor=white">
   <img alt="Linux 対応" src="https://img.shields.io/badge/Linux-supported-f59e0b?logo=linux&logoColor=white">
@@ -18,24 +18,24 @@
 </p>
 
 <p align="center">
-  <a href="https://mangodisk.app/ja">
+  <a href="https://sanway.tech/ja">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ja/dark-00-overview.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ja/light-00-overview.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/ja/light-00-overview.jpg?ver=3.0.0" width="1200" alt="MangoDisk の概要画面">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/ja/dark-00-overview.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/ja/light-00-overview.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/ja/light-00-overview.jpg?ver=3.0.0" width="1200" alt="KMaster の概要画面">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://mangodisk.app/ja/download">
-    <img src="https://img.shields.io/badge/MangoDisk%20%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-238636?style=for-the-badge" alt="MangoDisk をダウンロード">
+  <a href="https://sanway.tech/ja/download">
+    <img src="https://img.shields.io/badge/KMaster%20%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-238636?style=for-the-badge" alt="KMaster をダウンロード">
   </a>
   <br>
-  <a href="https://github.com/harry0703/MangoDisk/releases/latest">GitHub リリース</a> · <a href="#ダウンロードとインストール">インストール手順</a>
+  <a href="https://github.com/harry0703/KMaster/releases/latest">GitHub リリース</a> · <a href="#ダウンロードとインストール">インストール手順</a>
 </p>
 
-## MangoDisk でできること
+## KMaster でできること
 
 ### ストレージ
 
@@ -130,9 +130,9 @@ CPU、GPU、メモリ、ネットワーク、ディスクの使用状況をリ�
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ja/dark-01-deep-cleanup.jpg?ver=3.0.0">
-    <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ja/light-01-deep-cleanup.jpg?ver=3.0.0">
-    <img src="https://assets.mangodisk.app/images/screenshots/ja/light-01-deep-cleanup.jpg?ver=3.0.0" width="1200" alt="MangoDisk ディープクリーン画面">
+    <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/ja/dark-01-deep-cleanup.jpg?ver=3.0.0">
+    <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/ja/light-01-deep-cleanup.jpg?ver=3.0.0">
+    <img src="https://assets.sanway.tech/images/screenshots/ja/light-01-deep-cleanup.jpg?ver=3.0.0" width="1200" alt="KMaster ディープクリーン画面">
   </picture>
 </p>
 
@@ -142,11 +142,11 @@ CPU、GPU、メモリ、ネットワーク、ディスクの使用状況をリ�
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/ja/light-05-disk-space-analysis.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.sanway.tech/images/screenshots/ja/light-05-disk-space-analysis.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ja/dark-05-disk-space-analysis.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ja/light-05-disk-space-analysis.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/ja/light-05-disk-space-analysis.jpg?ver=3.0.0" width="1200" alt="MangoDisk ディスク容量分析画面">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/ja/dark-05-disk-space-analysis.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/ja/light-05-disk-space-analysis.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/ja/light-05-disk-space-analysis.jpg?ver=3.0.0" width="1200" alt="KMaster ディスク容量分析画面">
     </picture>
   </a>
 </p>
@@ -157,11 +157,11 @@ CPU、GPU、メモリ、ネットワーク、ディスクの使用状況をリ�
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/ja/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.sanway.tech/images/screenshots/ja/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ja/dark-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ja/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/ja/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" width="1200" alt="MangoDisk の容量の変化画面に表示されたスキャン結果の比較">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/ja/dark-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/ja/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/ja/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" width="1200" alt="KMaster の容量の変化画面に表示されたスキャン結果の比較">
     </picture>
   </a>
 </p>
@@ -172,11 +172,11 @@ CPU、GPU、メモリ、ネットワーク、ディスクの使用状況をリ�
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/ja/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.sanway.tech/images/screenshots/ja/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ja/dark-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ja/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/ja/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" width="1200" alt="macOSのメニューバーとMangoDiskのCPU・メモリ・ディスク監視パネル">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/ja/dark-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/ja/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/ja/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" width="1200" alt="macOSのメニューバーとKMasterのCPU・メモリ・ディスク監視パネル">
     </picture>
   </a>
 </p>
@@ -186,22 +186,22 @@ CPU、GPU、メモリ、ネットワーク、ディスクの使用状況をリ�
     <td width="50%" align="center">
       <strong>大容量ファイル</strong><br>
       <sub>容量を多く使うファイルをすばやく発見</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/ja/light-02-large-file-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/ja/light-02-large-file-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ja/dark-02-large-file-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ja/light-02-large-file-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/ja/light-02-large-file-cleanup.jpg?ver=3.0.0" width="100%" alt="MangoDisk 大容量ファイル画面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/ja/dark-02-large-file-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/ja/light-02-large-file-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/ja/light-02-large-file-cleanup.jpg?ver=3.0.0" width="100%" alt="KMaster 大容量ファイル画面">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>重複ファイル</strong><br>
       <sub>内容が同じファイルを整理し、各グループに少なくとも 1 つを残す</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/ja/light-03-duplicate-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/ja/light-03-duplicate-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ja/dark-03-duplicate-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ja/light-03-duplicate-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/ja/light-03-duplicate-cleanup.jpg?ver=3.0.0" width="100%" alt="MangoDisk 重複ファイル画面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/ja/dark-03-duplicate-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/ja/light-03-duplicate-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/ja/light-03-duplicate-cleanup.jpg?ver=3.0.0" width="100%" alt="KMaster 重複ファイル画面">
         </picture>
       </a>
     </td>
@@ -210,22 +210,22 @@ CPU、GPU、メモリ、ネットワーク、ディスクの使用状況をリ�
     <td width="50%" align="center">
       <strong>スタートアップ項目の管理</strong><br>
       <sub>不要な自動起動を無効化</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/ja/light-06-startup-items.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/ja/light-06-startup-items.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ja/dark-06-startup-items.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ja/light-06-startup-items.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/ja/light-06-startup-items.jpg?ver=3.0.0" width="100%" alt="MangoDisk スタートアップ項目管理画面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/ja/dark-06-startup-items.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/ja/light-06-startup-items.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/ja/light-06-startup-items.jpg?ver=3.0.0" width="100%" alt="KMaster スタートアップ項目管理画面">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>アプリのアンインストールとクリーンアップ</strong><br>
       <sub>アプリと一緒に、関連する残存ファイルも整理</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/ja/light-04-app-uninstaller.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/ja/light-04-app-uninstaller.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ja/dark-04-app-uninstaller.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ja/light-04-app-uninstaller.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/ja/light-04-app-uninstaller.jpg?ver=3.0.0" width="100%" alt="MangoDisk アプリアンインストーラー画面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/ja/dark-04-app-uninstaller.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/ja/light-04-app-uninstaller.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/ja/light-04-app-uninstaller.jpg?ver=3.0.0" width="100%" alt="KMaster アプリアンインストーラー画面">
         </picture>
       </a>
     </td>
@@ -234,22 +234,22 @@ CPU、GPU、メモリ、ネットワーク、ディスクの使用状況をリ�
     <td width="50%" align="center">
       <strong>システム最適化</strong><br>
       <sub>パフォーマンスやプライバシー、普段の使い方に合わせて設定を調整</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/ja/light-07-system-optimization.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/ja/light-07-system-optimization.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ja/dark-07-system-optimization.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ja/light-07-system-optimization.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/ja/light-07-system-optimization.jpg?ver=3.0.0" width="100%" alt="MangoDisk システム最適化画面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/ja/dark-07-system-optimization.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/ja/light-07-system-optimization.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/ja/light-07-system-optimization.jpg?ver=3.0.0" width="100%" alt="KMaster システム最適化画面">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>システムメンテナンス</strong><br>
       <sub>よくあるシステムの不具合を解消</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/ja/light-08-system-maintenance.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/ja/light-08-system-maintenance.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ja/dark-08-system-maintenance.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ja/light-08-system-maintenance.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/ja/light-08-system-maintenance.jpg?ver=3.0.0" width="100%" alt="MangoDisk システムメンテナンス画面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/ja/dark-08-system-maintenance.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/ja/light-08-system-maintenance.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/ja/light-08-system-maintenance.jpg?ver=3.0.0" width="100%" alt="KMaster システムメンテナンス画面">
         </picture>
       </a>
     </td>
@@ -258,11 +258,11 @@ CPU、GPU、メモリ、ネットワーク、ディスクの使用状況をリ�
     <td width="50%" align="center">
       <strong>プライバシークリーンアップ</strong><br>
       <sub>ブラウザーやアプリ、システムに残った利用の痕跡を削除</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/ja/light-09-privacy-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/ja/light-09-privacy-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ja/dark-09-privacy-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ja/light-09-privacy-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/ja/light-09-privacy-cleanup.jpg?ver=3.0.0" width="100%" alt="MangoDisk プライバシークリーンアップ画面">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/ja/dark-09-privacy-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/ja/light-09-privacy-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/ja/light-09-privacy-cleanup.jpg?ver=3.0.0" width="100%" alt="KMaster プライバシークリーンアップ画面">
         </picture>
       </a>
     </td>
@@ -272,17 +272,17 @@ CPU、GPU、メモリ、ネットワーク、ディスクの使用状況をリ�
 ## 安全性とクリーンアップルール
 
 > [!IMPORTANT]
-> **MangoDisk はデータの安全性を優先します。**
+> **KMaster はデータの安全性を優先します。**
 >
 > 安全に実行できる条件を明確にし、実際のシステムで検証したクリーンアップルールとシステム最適化項目を正式版に採用します。
 
-スキャンはデフォルトで読み取り専用です。画面上でクリーンアップ、ファイルの削除、アプリのアンインストール、システム設定の変更を行う際は、MangoDisk が事前に操作内容を表示し、確認を求めます。結果は操作履歴に保存されます。
+スキャンはデフォルトで読み取り専用です。画面上でクリーンアップ、ファイルの削除、アプリのアンインストール、システム設定の変更を行う際は、KMaster が事前に操作内容を表示し、確認を求めます。結果は操作履歴に保存されます。
 
 システム最適化で変更できるのは、検証済みの組み込み設定に限られます。変更後は設定を読み直して結果を確認し、リスクの高い項目や管理者権限・再起動が必要な項目は実行前にお知らせします。
 
-クリーンアップルールは MangoDisk が独自に管理しています。他のプロジェクトは調査の手がかりとし、新しいルールは信頼できる情報源と安全に実行できる条件を確認したうえで、実際のシステムで検証します。
+クリーンアップルールは KMaster が独自に管理しています。他のプロジェクトは調査の手がかりとし、新しいルールは信頼できる情報源と安全に実行できる条件を確認したうえで、実際のシステムで検証します。
 
-ルールと変更履歴はすべて公開しています。[MangoDisk のクリーンアップルールを見る](https://github.com/harry0703/MangoDisk/tree/main/src-tauri/crates/mangodisk-core/rules)
+ルールと変更履歴はすべて公開しています。[KMaster のクリーンアップルールを見る](https://github.com/harry0703/KMaster/tree/main/src-tauri/crates/mangodisk-core/rules)
 
 ### ご利用前の注意事項
 
@@ -294,7 +294,7 @@ CPU、GPU、メモリ、ネットワーク、ディスクの使用状況をリ�
 
 ## ダウンロードとインストール
 
-[公式ダウンロードページ](https://mangodisk.app/ja/download) または [GitHub Releases](https://github.com/harry0703/MangoDisk/releases/latest) から、お使いの OS に合ったファイルをダウンロードし、以下の手順でインストールしてください。
+[公式ダウンロードページ](https://sanway.tech/ja/download) または [GitHub Releases](https://github.com/harry0703/KMaster/releases/latest) から、お使いの OS に合ったファイルをダウンロードし、以下の手順でインストールしてください。
 
 ### macOS
 
@@ -306,7 +306,7 @@ CPU、GPU、メモリ、ネットワーク、ディスクの使用状況をリ�
 brew install --cask harry0703/tap/mangodisk
 ```
 
-**手動でインストール：** [公式ダウンロードページ](https://mangodisk.app/ja/download) から DMG をダウンロードして開き、MangoDisk を「アプリケーション」フォルダーにドラッグします。
+**手動でインストール：** [公式ダウンロードページ](https://sanway.tech/ja/download) から DMG をダウンロードして開き、KMaster を「アプリケーション」フォルダーにドラッグします。
 
 ### Windows
 
@@ -315,16 +315,16 @@ brew install --cask harry0703/tap/mangodisk
 **PowerShell でインストール：**
 
 ```powershell
-irm https://get.mangodisk.app | iex
+irm https://get.sanway.tech | iex
 ```
 
 **WinGet でインストール（公式ソース）：**
 
 ```powershell
-winget install --id MangoDisk.MangoDisk --exact --source winget
+winget install --id KMaster.KMaster --exact --source winget
 ```
 
-**手動でインストール：** [公式ダウンロードページ](https://mangodisk.app/ja/download) から Windows 用インストーラーをダウンロードし、画面の案内に従ってインストールします。
+**手動でインストール：** [公式ダウンロードページ](https://sanway.tech/ja/download) から Windows 用インストーラーをダウンロードし、画面の案内に従ってインストールします。
 
 ### Linux
 
@@ -341,10 +341,10 @@ brew install --cask harry0703/tap/mangodisk
 **ターミナルからインストール（Debian/Ubuntu）：** アーキテクチャを自動判別し、対応する最新版の `.deb` パッケージをインストールします。
 
 ```sh
-curl -fsSL https://get.mangodisk.app/linux | bash
+curl -fsSL https://get.sanway.tech/linux | bash
 ```
 
-**手動でインストール：** [公式ダウンロードページ](https://mangodisk.app/ja/download) で、お使いのアーキテクチャに合ったファイルを選んでください。
+**手動でインストール：** [公式ダウンロードページ](https://sanway.tech/ja/download) で、お使いのアーキテクチャに合ったファイルを選んでください。
 
 - **Debian/Ubuntu**：アーキテクチャに合った `.deb` パッケージをインストールします。
 - **ほかのディストリビューション**：AppImage をお試しください。実行権限を付けてから起動してください。
@@ -366,13 +366,13 @@ brew install harry0703/tap/mangodisk-cli
 **PowerShell でインストール：**
 
 ```powershell
-irm https://get.mangodisk.app/cli | iex
+irm https://get.sanway.tech/cli | iex
 ```
 
 **WinGet でインストール（公式ソース）：**
 
 ```powershell
-winget install --id MangoDisk.CLI --exact --source winget
+winget install --id KMaster.CLI --exact --source winget
 ```
 
 ### Linux
@@ -409,11 +409,11 @@ mangodisk clean --format json --no-progress
 mangodisk clean --help
 ```
 
-## MangoDisk を支援する
+## KMaster を支援する
 
-MangoDisk は無料で使える、広告のないオープンソースソフトウェアです。すべての基本機能は GPL-3.0 に基づき、個人利用・商用利用ともに無料です。
+KMaster は無料で使える、広告のないオープンソースソフトウェアです。すべての基本機能は GPL-3.0 に基づき、個人利用・商用利用ともに無料です。
 
-MangoDisk が役に立ったと感じたら、[サポーターとしてプロジェクトを支援](https://mangodisk.app/ja/supporter)することをご検討ください。継続的な開発を応援でき、MangoDisk のクラウド AI サービスも利用できます。
+KMaster が役に立ったと感じたら、[サポーターとしてプロジェクトを支援](https://sanway.tech/ja/supporter)することをご検討ください。継続的な開発を応援でき、KMaster のクラウド AI サービスも利用できます。
 
 ## ソースからビルド
 
@@ -428,8 +428,8 @@ MangoDisk が役に立ったと感じたら、[サポーターとしてプロジ
 ### ソースを取得してデスクトップアプリを実行
 
 ```sh
-git clone https://github.com/harry0703/MangoDisk.git
-cd MangoDisk
+git clone https://github.com/harry0703/KMaster.git
+cd KMaster
 pnpm install --frozen-lockfile
 pnpm tauri:dev
 ```
@@ -478,4 +478,4 @@ cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core
 
 ## ライセンス
 
-MangoDisk は [GNU General Public License v3.0](https://github.com/harry0703/MangoDisk/blob/main/LICENSE) に基づくオープンソースソフトウェアです。サードパーティ製コンポーネントには、それぞれのライセンスが適用されます。
+KMaster は [GNU General Public License v3.0](https://github.com/harry0703/KMaster/blob/main/LICENSE) に基づくオープンソースソフトウェアです。サードパーティ製コンポーネントには、それぞれのライセンスが適用されます。

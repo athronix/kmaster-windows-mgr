@@ -40,7 +40,7 @@ requires_app_close = true
 
 [verification]
 lifecycle = "verified"
-evidence = "The rule is limited to Xcode DocumentationCache, DocumentationIndex, and device diagnostic-log roots and applies MangoDisk's fourteen-day retention boundary; project sources, archives, signing material, and simulator devices are excluded"
+evidence = "The rule is limited to Xcode DocumentationCache, DocumentationIndex, and device diagnostic-log roots and applies KMaster's fourteen-day retention boundary; project sources, archives, signing material, and simulator devices are excluded"
 verified_at = "2026-07-17"
 verified_platform = "macos"
 references = ["https://developer.apple.com/documentation/xcode/acquiring-crash-reports-and-diagnostic-logs"]

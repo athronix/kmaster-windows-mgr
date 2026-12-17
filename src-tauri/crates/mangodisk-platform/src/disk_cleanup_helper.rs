@@ -461,7 +461,7 @@ fn launch_elevated(
 }
 
 fn cancellation_event_name(token: &str) -> String {
-    format!("Local\\MangoDisk-DiskCleanup-{token}")
+    format!("Local\\KMaster-DiskCleanup-{token}")
 }
 
 fn create_cancellation_event(token: &str) -> PlatformResult<OwnedHandle> {
@@ -693,7 +693,7 @@ mod tests {
     #[test]
     fn helper_mode_ignores_ordinary_desktop_arguments() {
         assert_eq!(
-            run_disk_cleanup_helper_mode([OsString::from("MangoDisk")]),
+            run_disk_cleanup_helper_mode([OsString::from("KMaster")]),
             None
         );
     }
@@ -702,7 +702,7 @@ mod tests {
     fn helper_arguments_accept_only_the_fixed_protocol_shape() {
         let token = "a".repeat(64);
         let arguments = [
-            OsString::from("MangoDisk"),
+            OsString::from("KMaster"),
             OsString::from(HELPER_FLAG),
             OsString::from("estimate"),
             OsString::from("48152"),

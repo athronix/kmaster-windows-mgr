@@ -28,7 +28,7 @@ fn permanent_delete_rejects_file_reached_through_junction() {
         .unwrap_or_default()
         .as_nanos();
     let sandbox = std::env::temp_dir().join(format!(
-        "MangoDisk-Junction-Permanent-Delete-{}-{unique}",
+        "KMaster-Junction-Permanent-Delete-{}-{unique}",
         std::process::id()
     ));
     let real_directory = sandbox.join("real");
@@ -39,7 +39,7 @@ fn permanent_delete_rejects_file_reached_through_junction() {
     };
     let protected_file = real_directory.join("must-remain.bin");
     fs::create_dir_all(&real_directory).expect("the junction fixture directory should exist");
-    fs::write(&protected_file, b"MangoDisk junction safety fixture")
+    fs::write(&protected_file, b"KMaster junction safety fixture")
         .expect("the junction fixture should be written");
     let output = Command::new("cmd.exe")
         .args(["/d", "/c", "mklink", "/J"])
@@ -77,7 +77,7 @@ fn permanent_delete_does_not_hide_a_directory_with_a_locked_child() {
         .unwrap_or_default()
         .as_nanos();
     let sandbox = std::env::temp_dir().join(format!(
-        "MangoDisk-Locked-Permanent-Delete-{}-{unique}",
+        "KMaster-Locked-Permanent-Delete-{}-{unique}",
         std::process::id()
     ));
     let directory = sandbox.join("directory");
@@ -115,7 +115,7 @@ fn cancellable_directory_delete_retains_a_locked_child() {
         .unwrap_or_default()
         .as_nanos();
     let sandbox = std::env::temp_dir().join(format!(
-        "MangoDisk-Locked-Cancellable-Delete-{}-{unique}",
+        "KMaster-Locked-Cancellable-Delete-{}-{unique}",
         std::process::id()
     ));
     let directory = sandbox.join("directory");
@@ -153,7 +153,7 @@ fn cancellable_directory_delete_rejects_a_new_junction() {
         .unwrap_or_default()
         .as_nanos();
     let sandbox = std::env::temp_dir().join(format!(
-        "MangoDisk-Cancellable-Junction-{}-{unique}",
+        "KMaster-Cancellable-Junction-{}-{unique}",
         std::process::id()
     ));
     let directory = sandbox.join("directory");

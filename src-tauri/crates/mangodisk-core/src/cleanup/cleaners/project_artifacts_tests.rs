@@ -1626,8 +1626,8 @@ fn artifact_pruning_preserves_case_sensitive_directory_names() {
 #[cfg(windows)]
 #[test]
 fn windows_project_and_artifact_aliases_share_one_path_identity() {
-    let display_project = PathBuf::from(r"C:\Users\Developer\Projects\MangoDisk");
-    let canonical_project = PathBuf::from(r"\\?\C:\Users\Developer\Projects\MangoDisk");
+    let display_project = PathBuf::from(r"C:\Users\Developer\Projects\KMaster");
+    let canonical_project = PathBuf::from(r"\\?\C:\Users\Developer\Projects\KMaster");
     let display_artifact = display_project.join("target");
     let canonical_artifact = canonical_project.join("target");
     let mut projects = vec![
@@ -1679,13 +1679,13 @@ fn artifact_deduplication_retains_many_sibling_artifacts() {
 }
 
 #[test]
-#[ignore = "scans the current MangoDisk repository and its real build artifacts"]
+#[ignore = "scans the current KMaster repository and its real build artifacts"]
 fn real_repository_preview_and_dry_run_are_read_only() {
     let _operation_lock = test_operation_lock();
     let repository = Path::new(env!("CARGO_MANIFEST_DIR"))
         .ancestors()
         .nth(3)
-        .expect("the crate must be inside the MangoDisk repository")
+        .expect("the crate must be inside the KMaster repository")
         .to_path_buf();
     let roots = vec![repository.to_string_lossy().into_owned()];
     let rules = preview_all(

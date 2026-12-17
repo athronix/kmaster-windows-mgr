@@ -516,7 +516,7 @@ mod tests {
     fn services_with_shared_executables_retain_independent_owner_identities() {
         let config = ServiceConfig {
             start_type: SERVICE_AUTO_START,
-            binary_path: r"C:\MangoDisk Test Fixture\missing.exe".to_string(),
+            binary_path: r"C:\KMaster Test Fixture\missing.exe".to_string(),
             delayed: Some(0),
             protection: Some(0),
         };
@@ -540,7 +540,7 @@ mod tests {
         assert_eq!(artifacts[1].owner.name.as_deref(), Some("fixture-two"));
         assert_eq!(
             artifacts[0].target.path.as_deref(),
-            Some(Path::new(r"C:\MangoDisk Test Fixture\missing.exe"))
+            Some(Path::new(r"C:\KMaster Test Fixture\missing.exe"))
         );
     }
 

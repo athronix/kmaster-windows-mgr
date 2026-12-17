@@ -170,7 +170,7 @@ pub(super) fn show(app: &tauri::AppHandle, placement: Option<Placement>) {
             panel.setFrame_display(placement.frame(screen.origin.y + screen.size.height), true);
         }
     }
-    // NSPanel can receive keyboard input without activating MangoDisk or moving
+    // NSPanel can receive keyboard input without activating KMaster or moving
     // the user's fullscreen application to a different Space.
     panel.makeKeyAndOrderFront(None);
     panel.orderFrontRegardless();

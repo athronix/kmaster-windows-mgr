@@ -1,4 +1,5 @@
 pub mod ai;
+pub mod boost;
 mod applications;
 mod cleanup;
 mod filesystem;
@@ -15,8 +16,15 @@ mod system_maintenance;
 pub mod system_resources;
 mod system_settings;
 
-pub const APPLICATION_IDENTIFIER: &str = "app.mangodisk.desktop";
+pub const APPLICATION_IDENTIFIER: &str = "tech.sanway.kmaster";
 
+pub use boost::{
+    build_plan as build_boost_plan, last_result as last_boost_result, level_for as boost_level_for,
+    policy as boost_policy, run as run_boost, BoostMonitorSnapshot, BoostOptions, BoostOutcome,
+    BoostOutcomeStatus, BoostPlan, BoostPolicy, BoostStep, BoostStepKind, BoostStepResult,
+    BoostStepStatus, BoostThresholdLevel, BoostThresholds, MemoryReclaimPolicy,
+    ProcessCleanupPolicy,
+};
 pub use applications::force_quit::{
     execute as force_quit_running_application, ApplicationForceQuitResult,
     ApplicationForceQuitStatus,

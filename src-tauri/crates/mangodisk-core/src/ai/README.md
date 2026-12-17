@@ -140,7 +140,7 @@ enters the request, not TOML syntax, field names or maintenance comments.
 New installations default to the official free service. Existing custom settings
 retain their provider and credentials. Clicking an item starts the official
 request directly; selected context and replies are retained for 30 days.
-Switching modes preserves custom credentials but never sends them to MangoDisk.
+Switching modes preserves custom credentials but never sends them to KMaster.
 The official adapter signs requests in Rust and uses the same stream decoder as
 custom providers.
 The signed official request includes `context` and the Core-generated
@@ -168,7 +168,7 @@ remain functional. A compiled shared key is an abuse hurdle, not proof of an
 untampered client. Server quotas, replay protection and a global kill switch remain
 necessary. Debug builds alone may set `MANGODISK_AI_LOCAL_ORIGIN` to a loopback
 HTTP origin for local website integration; release builds always use HTTPS on
-`mangodisk.app`. Tests use synthetic keys and deterministic cross-language vectors.
+`sanway.tech`. Tests use synthetic keys and deterministic cross-language vectors.
 
 Configure a base URL ending at the API prefix (commonly `/v1`), a model, and a key.
 Requests use `POST /chat/completions` with `stream: true`. Both HTTP and HTTPS
@@ -179,7 +179,7 @@ entered key and headers. Saving free mode retains the last persisted custom
 configuration and ignores unfinished custom drafts.
 
 All AI requests use the shared
-`MangoDisk/<version> (<OS> <OS version>; <architecture>)` user agent. Custom services
+`KMaster/<version> (<OS> <OS version>; <architecture>)` user agent. Custom services
 can override it with a `User-Agent` header without affecting other requests.
 For the exact `https://opencode.ai/zen/go/v1` endpoint, custom requests include
 `x-opencode-session` with a fresh opaque UUID. Each

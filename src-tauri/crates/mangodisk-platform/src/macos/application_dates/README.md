@@ -29,7 +29,7 @@ payload path before overriding an added/creation estimate. Receipt discovery and
 commands are bounded. Added dates may reflect moving or replacing an app; creation dates
 may survive an archive or restore. None of these estimates promises first installation.
 
-The desktop adapter observes foreground activation/deactivation only while MangoDisk runs.
+The desktop adapter observes foreground activation/deactivation only while KMaster runs.
 Core persists at most 1,024 latest path-scoped observations for 365 days in schema 1
 `application-usage.json`, coalesces writes to 30 seconds, and flushes on normal shutdown.
 Unsupported or corrupt documents are preserved read-only; no downgrade overwrites them.

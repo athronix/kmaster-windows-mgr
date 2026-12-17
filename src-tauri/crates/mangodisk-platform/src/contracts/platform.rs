@@ -193,7 +193,7 @@ pub trait Platform: Send + Sync {
     }
     /// Requests a bounded close operation for process identities that Core
     /// resolved from trusted product metadata. Implementations must never
-    /// terminate MangoDisk itself and must recheck the target after waiting.
+    /// terminate KMaster itself and must recheck the target after waiting.
     fn close_application_processes(
         &self,
         _target: &ApplicationProcessTarget,

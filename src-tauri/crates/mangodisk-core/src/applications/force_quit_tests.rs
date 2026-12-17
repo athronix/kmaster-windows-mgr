@@ -35,7 +35,7 @@ fn run(
 #[test]
 fn only_the_resolved_application_image_is_authorized_even_without_a_memory_reading() {
     let processes = vec![
-        process(1, "MangoDisk"),
+        process(1, "KMaster"),
         process(2, "Target"),
         process(3, "Other"),
     ];
@@ -55,9 +55,9 @@ fn only_the_resolved_application_image_is_authorized_even_without_a_memory_readi
 }
 #[test]
 fn stale_self_unknown_and_protected_targets_never_reach_the_native_action() {
-    let mut processes = vec![process(1, "MangoDisk"), process(2, "Target")];
+    let mut processes = vec![process(1, "KMaster"), process(2, "Target")];
     for (target, expected) in [
-        (id(&image("MangoDisk")), ApplicationForceQuitStatus::Blocked),
+        (id(&image("KMaster")), ApplicationForceQuitStatus::Blocked),
         ("0".repeat(64), ApplicationForceQuitStatus::Unavailable),
     ] {
         let result = execute_resolved(&target, "operation", &processes, 1, Instant::now(), |_| {
@@ -86,7 +86,7 @@ fn stale_self_unknown_and_protected_targets_never_reach_the_native_action() {
         PathBuf::from("/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder")
     };
     processes = vec![
-        process(1, "MangoDisk"),
+        process(1, "KMaster"),
         ProcessMemory {
             executable: Some(system.clone()),
             ..process(2, "System")
@@ -108,7 +108,7 @@ fn stale_self_unknown_and_protected_targets_never_reach_the_native_action() {
 }
 #[test]
 fn native_remainders_and_exited_targets_are_not_reported_as_completed() {
-    let processes = vec![process(1, "MangoDisk"), process(2, "Target")];
+    let processes = vec![process(1, "KMaster"), process(2, "Target")];
     let result = run(
         &processes,
         &id(&image("Target")),
@@ -138,7 +138,7 @@ fn invalid_transport_identities_are_rejected_before_sampling() {
 }
 #[test]
 fn native_errors_remain_errors_instead_of_fabricated_success() {
-    let processes = vec![process(1, "MangoDisk"), process(2, "Target")];
+    let processes = vec![process(1, "KMaster"), process(2, "Target")];
     assert!(execute_resolved(
         &id(&image("Target")),
         "operation",

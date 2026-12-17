@@ -918,7 +918,7 @@ mod tests {
         assert!(rule.selectable);
     }
 
-    /// This ignored test uses Docker's read-only preview and a MangoDisk dry run.
+    /// This ignored test uses Docker's read-only preview and a KMaster dry run.
     /// It never invokes prune.
     #[test]
     #[ignore = "requires Docker with a running local daemon"]
@@ -973,7 +973,7 @@ mod tests {
         );
     }
 
-    /// This ignored test uses Conda's official JSON dry run and a MangoDisk dry
+    /// This ignored test uses Conda's official JSON dry run and a KMaster dry
     /// run. It never invokes the mutating Conda command.
     #[test]
     #[ignore = "requires Conda installed on the test host"]

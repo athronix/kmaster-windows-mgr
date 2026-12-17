@@ -118,7 +118,7 @@ mod native {
 
     static BOOTSTRAP: &[u8] = include_bytes!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/resources/privileged/MangoDiskPrivileged.exe"
+        "/resources/privileged/KMasterPrivileged.exe"
     ));
 
     static BUSY: AtomicBool = AtomicBool::new(false);

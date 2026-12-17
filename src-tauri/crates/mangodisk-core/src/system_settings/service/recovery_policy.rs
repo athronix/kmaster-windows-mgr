@@ -47,7 +47,7 @@ pub(super) fn desired_value_for_target(
     }
 }
 
-/// Marks only available settings whose current native value still matches MangoDisk's durable
+/// Marks only available settings whose current native value still matches KMaster's durable
 /// baseline. The catalog recommendation may change between releases, so recovery is intentionally
 /// independent of the current optimized status. A value changed by another tool still fails the
 /// baseline match and cannot appear in the bulk restore action.

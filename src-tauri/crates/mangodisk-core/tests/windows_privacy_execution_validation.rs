@@ -59,7 +59,7 @@ impl ProfileFixture {
             "edge" => ("Microsoft/Edge/User Data", "edge"),
             _ => panic!("unsupported fixture browser"),
         };
-        let name = format!("Profile MangoDisk-验证-{}", uuid::Uuid::new_v4());
+        let name = format!("Profile KMaster-验证-{}", uuid::Uuid::new_v4());
         let root = PathBuf::from(std::env::var_os("LOCALAPPDATA").unwrap())
             .join(relative)
             .join(&name);
@@ -71,7 +71,7 @@ impl ProfileFixture {
         }
         fs::write(
             root.join("Preferences"),
-            br#"{"profile":{"name":"MangoDisk disposable validation"}}"#,
+            br#"{"profile":{"name":"KMaster disposable validation"}}"#,
         )
         .unwrap();
         for name in ["Bookmarks", "Login Data", "Cookies", "downloaded-file.bin"] {

@@ -35,7 +35,7 @@ use windows_sys::Win32::{
     },
 };
 
-pub const EXECUTABLE_NAME: &str = "MangoDiskPrivileged.exe";
+pub const EXECUTABLE_NAME: &str = "KMasterPrivileged.exe";
 pub const REBOOT_EXIT_CODE: u32 = 3010;
 pub const BUSY_EXIT_CODE: u32 = 1618;
 pub const VERIFICATION_EXIT_CODE: u32 = 13;
@@ -49,7 +49,7 @@ pub fn temperature_sensor() -> Option<crate::cpu_temperature::CpuTemperatureSens
     cpu::sensor()
 }
 pub fn install_directory() -> io::Result<PathBuf> {
-    Ok(security::program_files()?.join("MangoDiskPrivileged"))
+    Ok(security::program_files()?.join("KMasterPrivileged"))
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DriverDependency {
@@ -383,7 +383,7 @@ pub(crate) fn install(installer: &[u8], module: &[u8], artifact: &Artifact) -> R
         let executable_path = directory.join(EXECUTABLE_NAME);
         let info = ServiceInfo {
             name: OsString::from(SERVICE_NAME),
-            display_name: OsString::from("MangoDisk Privileged Service"),
+            display_name: OsString::from("KMaster Privileged Service"),
             service_type: ServiceType::OWN_PROCESS,
             start_type: ServiceStartType::AutoStart,
             error_control: ServiceErrorControl::Normal,
@@ -400,7 +400,7 @@ pub(crate) fn install(installer: &[u8], module: &[u8], artifact: &Artifact) -> R
         }
         let service = existing.as_ref().expect("service registered");
         service.set_description(
-            "Provides optional privileged MangoDisk capabilities through restricted local interfaces.",
+            "Provides optional privileged KMaster capabilities through restricted local interfaces.",
         )?;
         service.start::<&str>(&[])?;
         let deadline = Instant::now() + Duration::from_secs(15);

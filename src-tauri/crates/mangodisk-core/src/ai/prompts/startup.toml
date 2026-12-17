@@ -9,7 +9,7 @@ executable/registration names and paths together; explain this component's concr
 One registration is not the app's whole startup/update mechanism. Disabling an updater may affect
 THIS component's updates, not all products/updates or guarantee the software stays at its version.
 Configured state differs from runtime: service/launchAgent/launchDaemon controls startup configuration,
-not the current process; MangoDisk does not start or stop it.
+not the current process; KMaster does not start or stop it.
 Toggleable/elevationRequired disabling can be reversed by enabling, subject to permissions/preflight;
 do not call it irreversible or demand backups. Removing registration is separate, does not uninstall
 software and has no guaranteed restoration.

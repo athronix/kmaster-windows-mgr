@@ -46,7 +46,7 @@ pub(crate) fn delete_candidate(
     reject_system_managed_file(Path::new(&candidate.path))?;
     if deletion_protection(Path::new(&candidate.path)).is_some() {
         return Err(
-            "MangoDisk cannot process a protected system or application item"
+            "KMaster cannot process a protected system or application item"
                 .to_string()
                 .into(),
         );
@@ -62,7 +62,7 @@ pub(crate) fn delete_candidate(
     // points before resolving the path so the target cannot be moved instead
     // of the link itself.
     if current_platform().is_link_like(requested_metadata) {
-        return Err("MangoDisk cannot process a link or reparse point"
+        return Err("KMaster cannot process a link or reparse point"
             .to_string()
             .into());
     }
@@ -105,7 +105,7 @@ pub(crate) fn delete_candidate(
         || deletion_protection(&target).is_some()
     {
         return Err(
-            "MangoDisk cannot process a protected system or application item"
+            "KMaster cannot process a protected system or application item"
                 .to_string()
                 .into(),
         );

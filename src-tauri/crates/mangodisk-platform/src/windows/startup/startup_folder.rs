@@ -581,7 +581,7 @@ mod tests {
         let source = folder_sources()[0];
         let folder = known_folder_path(source.folder_id)
             .expect("the current user's Startup folder must be available");
-        let file_name = format!("MangoDiskToggleFixture{}.lnk", std::process::id());
+        let file_name = format!("KMasterToggleFixture{}.lnk", std::process::id());
         let link_path = folder.join(&file_name);
         let root = RegKey::predef(source.approval_root);
         let (approval, _) = root
@@ -682,8 +682,8 @@ mod tests {
         let folder = known_folder_path(source.folder_id)
             .expect("the current user's Startup folder must be available");
         let suffix = format!("{}", std::process::id());
-        let link_path = folder.join(format!("MangoDiskOrphanFixture{suffix}.lnk"));
-        let target_path = folder.join(format!("MangoDiskMissingTarget{suffix}.exe"));
+        let link_path = folder.join(format!("KMasterOrphanFixture{suffix}.lnk"));
+        let target_path = folder.join(format!("KMasterMissingTarget{suffix}.exe"));
         assert!(!target_path.exists());
         let _cleanup = ShortcutFixtureGuard(link_path.clone());
 

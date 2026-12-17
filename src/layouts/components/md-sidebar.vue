@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import MdIcon from '@/components/icons/md-icon.vue';
+import MdBoostStrip from '@/components/boost/md-boost-strip.vue';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { APP_NAME, primaryNavGroupsForPlatform, SECONDARY_NAV_ITEMS } from '@/lib/models/shell/application-shell';
 import type { PageId } from '@/lib/models/shell/application-shell';
@@ -110,6 +111,7 @@ watch(
     </nav>
 
     <div class="sidebar-footer">
+      <MdBoostStrip v-if="expanded" />
       <Tooltip
         v-for="item in SECONDARY_NAV_ITEMS"
         :key="item.id"

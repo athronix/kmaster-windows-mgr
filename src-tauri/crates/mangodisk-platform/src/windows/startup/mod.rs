@@ -468,7 +468,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .unwrap()
             .as_nanos();
-        let value_name = format!("MangoDiskRegistryLogFixture{suffix}");
+        let value_name = format!("KMasterRegistryLogFixture{suffix}");
         let root = RegKey::predef(HKEY_LOCAL_MACHINE);
         let (run, _) = root
             .create_subkey_with_flags(RUN_PATH, KEY_READ | KEY_SET_VALUE | KEY_WOW64_64KEY)
@@ -537,7 +537,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .expect("system time must be available")
             .as_nanos();
-        let value_name = format!("MangoDiskMachineStartupFixture{suffix}");
+        let value_name = format!("KMasterMachineStartupFixture{suffix}");
         let root = RegKey::predef(HKEY_LOCAL_MACHINE);
         let (run, _) = root
             .create_subkey_with_flags(RUN_PATH, KEY_READ | KEY_SET_VALUE | KEY_WOW64_64KEY)

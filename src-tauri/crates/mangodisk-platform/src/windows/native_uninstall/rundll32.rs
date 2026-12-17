@@ -189,7 +189,7 @@ mod tests {
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
             .as_nanos();
-        let key_name = format!("MangoDiskRundll32Fixture-{}-{nonce}", std::process::id());
+        let key_name = format!("KMasterRundll32Fixture-{}-{nonce}", std::process::id());
         let directory = std::env::temp_dir().join(format!("{key_name} spaces & punctuation"));
         fs::create_dir(&directory).unwrap();
         let key_path = format!(r"{UNINSTALL_PATH}\{key_name}");

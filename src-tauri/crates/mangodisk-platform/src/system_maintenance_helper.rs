@@ -243,7 +243,7 @@ impl Drop for ElevatedMaintenanceSession {
 
 /// Runs the narrow Windows maintenance helper before Tauri initializes.
 ///
-/// The helper accepts only stable task identifiers compiled into MangoDisk. The desktop process
+/// The helper accepts only stable task identifiers compiled into KMaster. The desktop process
 /// cannot provide executable paths, arguments, scripts, or registry data across this boundary.
 pub fn run_system_maintenance_helper_mode<I>(arguments: I) -> Option<i32>
 where
@@ -1041,7 +1041,7 @@ mod tests {
     #[test]
     fn normal_launch_does_not_enter_helper_mode() {
         assert_eq!(
-            run_system_maintenance_helper_mode([OsString::from("MangoDisk")]),
+            run_system_maintenance_helper_mode([OsString::from("KMaster")]),
             None
         );
     }
@@ -1049,7 +1049,7 @@ mod tests {
     #[test]
     fn helper_arguments_require_a_bounded_hex_token() {
         let valid = vec![
-            OsString::from("MangoDisk"),
+            OsString::from("KMaster"),
             OsString::from(HELPER_FLAG),
             OsString::from("49152"),
             OsString::from("a".repeat(64)),

@@ -13,9 +13,9 @@ describe('localized project website links', () => {
     ['pt-BR', ''],
     ['unknown', ''],
   ])('maps %s to a stable documentation route without query parameters', (locale, prefix) => {
-    expect(projectWebsiteUrl(locale)).toBe(`https://mangodisk.app${prefix}`);
+    expect(projectWebsiteUrl(locale)).toBe(`https://sanway.tech${prefix}`);
     expect(projectWebsiteUrl(locale, '/docs/ai#custom-service')).toBe(
-      `https://mangodisk.app${prefix}/docs/ai#custom-service`
+      `https://sanway.tech${prefix}/docs/ai#custom-service`
     );
   });
 });

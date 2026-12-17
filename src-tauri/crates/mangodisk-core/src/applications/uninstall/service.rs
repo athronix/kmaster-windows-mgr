@@ -67,7 +67,7 @@ use super::windows;
 use super::{batch, plan, preflight};
 
 #[cfg(windows)]
-const CURRENT_APPLICATION_NAME: &str = "MangoDisk";
+const CURRENT_APPLICATION_NAME: &str = "KMaster";
 
 struct PreflightCandidate {
     result: ApplicationUninstallResult,
@@ -400,7 +400,7 @@ impl ApplicationUninstallService {
     /// Executes a prepared batch and forwards an ephemeral native authorization prompt.
     ///
     /// The prompt is UI context only: it is never persisted or logged, and platforms
-    /// that do not display MangoDisk-managed authorization UI ignore it.
+    /// that do not display KMaster-managed authorization UI ignore it.
     pub fn execute_batch_with_progress<F>(
         batch_plan: ApplicationUninstallBatchPlan,
         dry_run: bool,
@@ -1340,7 +1340,7 @@ fn scan_without_guard(
             });
             if candidate.total_bytes == 0 {
                 // Windows uninstall registrations often expose a useful
-                // logical size even when MangoDisk cannot safely enumerate or
+                // logical size even when KMaster cannot safely enumerate or
                 // uninstall the installer payload. Preserve that platform
                 // estimate for catalog presentation instead of showing 0 B.
                 candidate.total_bytes = candidate.estimated_bytes;

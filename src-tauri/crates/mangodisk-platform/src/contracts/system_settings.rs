@@ -89,7 +89,7 @@ pub(crate) fn preflight_system_setting_change(
     Ok(None)
 }
 
-/// Exposes only the finite setting catalog compiled into MangoDisk. Adapters
+/// Exposes only the finite setting catalog compiled into KMaster. Adapters
 /// must reject unknown identifiers so input can never select an arbitrary
 /// preferences domain, registry path, or command.
 pub trait SystemSettingsPlatform: Send + Sync {

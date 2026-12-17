@@ -21,7 +21,7 @@ pub(super) const VNODE_TYPE_SYMBOLIC_LINK: FileSystemObjectType = 5;
 
 /// One physical directory entry returned by Darwin's bulk attribute API.
 ///
-/// The shared representation intentionally contains only attributes required by MangoDisk's
+/// The shared representation intentionally contains only attributes required by KMaster's
 /// analysis and cleanup scanners. Keeping parsing here prevents the two scan paths from drifting
 /// on link handling, logical-size semantics, mount boundaries, or timestamp conversion.
 #[derive(Debug)]

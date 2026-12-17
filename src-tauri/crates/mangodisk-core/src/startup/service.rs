@@ -230,7 +230,7 @@ impl StartupService {
     /// Executes a prepared change and forwards an ephemeral native authorization prompt.
     ///
     /// The localized prompt is UI context only. It is never persisted or logged, and
-    /// platforms that do not display a MangoDisk-managed authorization dialog ignore it.
+    /// platforms that do not display a KMaster-managed authorization dialog ignore it.
     pub fn execute_change(
         plan_id: String,
         authorization_prompt: Option<&str>,

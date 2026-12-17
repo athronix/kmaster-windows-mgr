@@ -1009,7 +1009,7 @@ fn execute_recycle_bin(cancellation: &PlatformCancellation) -> WindowsDiskCleanu
     // The Shell owns every per-volume Recycle Bin layout and current-user
     // identity check. Suppressing its second confirmation is intentional: the
     // deep-cleanup plan is the explicit user confirmation, while hiding the
-    // native progress window keeps execution inside MangoDisk's progress UI.
+    // native progress window keeps execution inside KMaster's progress UI.
     let purge_result = unsafe {
         SHEmptyRecycleBinW(
             None,

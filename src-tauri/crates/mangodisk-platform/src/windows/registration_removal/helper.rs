@@ -95,7 +95,7 @@ mod tests {
             "application-00000000000000000000000z",
         ] {
             let args = [
-                "MangoDisk".into(),
+                "KMaster".into(),
                 FLAG.into(),
                 id.into(),
                 "a".repeat(64).into(),
@@ -103,14 +103,14 @@ mod tests {
             assert!(parse_arguments(&args).is_err());
         }
         let args = [
-            "MangoDisk".into(),
+            "KMaster".into(),
             FLAG.into(),
             format!("application-{}", "a".repeat(24)).into(),
             "a".repeat(63).into(),
         ];
         assert!(parse_arguments(&args).is_err());
         assert_eq!(
-            run_application_record_helper_mode([OsString::from("MangoDisk")]),
+            run_application_record_helper_mode([OsString::from("KMaster")]),
             None
         );
     }

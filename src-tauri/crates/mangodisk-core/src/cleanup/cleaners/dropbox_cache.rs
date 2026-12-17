@@ -345,7 +345,7 @@ where
             }
         };
         // Measure the same direct child immediately before deletion. This stops
-        // MangoDisk from deleting a tree that differs from the preview after a
+        // KMaster from deleting a tree that differs from the preview after a
         // late write, and also fails closed on links or unreadable entries.
         let live = measure_path_filtered(&candidate.path, None, &|_, _| true);
         if live.skipped_count > 0

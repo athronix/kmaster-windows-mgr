@@ -8,6 +8,7 @@ mod runtime_diagnostics;
 pub use resident::taskbar_display::run_layout_helper_mode;
 mod services;
 #[cfg(any(windows, test))]
+mod web_panel;
 mod webview_recovery;
 mod webview_runtime;
 
@@ -212,6 +213,13 @@ pub fn run() {
             commands::explorer_integration::explorer_integration_set_enabled,
             commands::explorer_integration::take_analysis_launch,
             commands::resident::monitoring_get_reading,
+            commands::boost::boost_plan,
+            commands::boost::boost_run,
+            commands::boost::boost_monitor_snapshot,
+            commands::boost::boost_last_result,
+            web_panel::web_panel_status,
+            web_panel::web_panel_rotate_token,
+            web_panel::web_panel_set_enabled,
             commands::network_addresses::monitoring_network_addresses,
             commands::resident::monitoring_reset_network_traffic,
             commands::resident::monitoring_refresh,
@@ -423,7 +431,7 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("MangoDisk failed to start");
+        .expect("KMaster failed to start");
     app.run(move |_app, _event| {
         if let tauri::RunEvent::ExitRequested { code, .. } = &_event {
             log::info!(

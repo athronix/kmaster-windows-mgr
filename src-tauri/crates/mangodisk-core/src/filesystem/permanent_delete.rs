@@ -141,7 +141,7 @@ fn validate_permanent_delete_target_metadata(
 ) -> Result<(), PermanentDeleteError> {
     if current_platform().is_link_like(metadata) {
         return Err(
-            "MangoDisk cannot permanently delete a link or reparse point"
+            "KMaster cannot permanently delete a link or reparse point"
                 .to_string()
                 .into(),
         );
@@ -780,7 +780,7 @@ fn delete_prepared_file(
         .is_some()
     {
         return Err(PermanentDeleteError::before_mutation(
-            "MangoDisk cannot process a protected system or application file",
+            "KMaster cannot process a protected system or application file",
         )
         .with_failure_reason(super::models::PermanentDeleteFailureReason::Protected));
     }

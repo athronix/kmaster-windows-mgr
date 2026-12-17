@@ -1,7 +1,7 @@
 # Bundled PawnIO components
 
 These are unmodified official vendor binaries embedded in the Windows
-`MangoDiskPrivileged` helper. The Windows desktop executable embeds that signed
+`KMasterPrivileged` helper. The Windows desktop executable embeds that signed
 helper, so installed and single-file portable builds also carry these binaries.
 macOS/Linux builds do not include them. Bundling does not install or enable them:
 installation is an explicit user action requiring administrator approval.
@@ -22,11 +22,11 @@ Upstream author: namazso.
 
 The official installer is a proprietary distribution whose redistribution is
 allowed by upstream. Its original bytes, signatures and embedded notices are
-preserved. This does not relicense it under MangoDisk's license.
+preserved. This does not relicense it under KMaster's license.
 
 The modules are distributed under GNU LGPL 2.1. Their unmodified upstream license
 is in `modules/0.2.11/COPYING`; the exact corresponding source is available at
-the versioned module source link above. MangoDisk embeds the license text in both
+the versioned module source link above. KMaster embeds the license text in both
 installed and single-file portable builds. About > Third-party licenses displays
 component attribution and the unchanged license offline, without external license
 files. This engineering provenance record remains in the source repository.

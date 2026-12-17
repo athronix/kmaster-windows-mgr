@@ -19,7 +19,7 @@
         for fixture in [&old_log, &recent_log, &recording] {
             fs::create_dir_all(fixture.parent().expect("fixture must have a parent"))
                 .expect("should create the isolated Zoom directory");
-            fs::write(fixture, b"MangoDisk Zoom cleanup fixture")
+            fs::write(fixture, b"KMaster Zoom cleanup fixture")
                 .expect("should write the isolated Zoom fixture");
         }
         let old_time = SystemTime::now()
@@ -78,7 +78,7 @@
     #[test]
     #[ignore = "modifies process environment; run this test alone"]
     fn crash_dumps_and_windows_error_reports_are_actually_cleaned_in_isolated_roots() {
-        const FIXTURE_CONTENT: &[u8] = b"MangoDisk safe cleanup fixture";
+        const FIXTURE_CONTENT: &[u8] = b"KMaster safe cleanup fixture";
 
         let _operation_lock = crate::shared::operation::test_operation_lock();
         let sandbox = std::env::current_dir()
@@ -94,11 +94,11 @@
         let program_data = sandbox.join("ProgramData");
         let crash_dump = local.join("CrashDumps/fixture crash.dmp");
         let user_report =
-            local.join("Microsoft/Windows/WER/ReportArchive/MangoDisk_User_Fixture/Report.wer");
+            local.join("Microsoft/Windows/WER/ReportArchive/KMaster_User_Fixture/Report.wer");
         let recent_user_report = local
-            .join("Microsoft/Windows/WER/ReportArchive/MangoDisk_Recent_User_Fixture/Report.wer");
+            .join("Microsoft/Windows/WER/ReportArchive/KMaster_Recent_User_Fixture/Report.wer");
         let system_report = program_data
-            .join("Microsoft/Windows/WER/ReportQueue/MangoDisk_System_Fixture/Report.wer");
+            .join("Microsoft/Windows/WER/ReportQueue/KMaster_System_Fixture/Report.wer");
         let temporary_report = program_data.join("Microsoft/Windows/WER/Temp/fixture.tmp");
         for fixture in [
             &crash_dump,
@@ -188,7 +188,7 @@
         for fixture in cache_files.iter().chain(&protected_files) {
             fs::create_dir_all(fixture.parent().expect("fixture must have a parent"))
                 .expect("should create the isolated developer tool directory");
-            fs::write(fixture, b"MangoDisk developer cache fixture")
+            fs::write(fixture, b"KMaster developer cache fixture")
                 .expect("should write the isolated developer tool fixture");
         }
 
@@ -365,7 +365,7 @@
             &local_media_cache,
             &roaming_media_cache,
         ] {
-            fs::write(fixture, b"MangoDisk round 04 fixture")
+            fs::write(fixture, b"KMaster round 04 fixture")
                 .expect("should write isolated cleanup fixture");
         }
         let stale_time = SystemTime::now()

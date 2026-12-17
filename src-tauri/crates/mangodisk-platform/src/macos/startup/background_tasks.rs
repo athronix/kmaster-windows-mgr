@@ -595,7 +595,7 @@ pub(super) fn change(
     })
 }
 
-/// Changes a login item retained by MangoDisk while BTM publishes its native record. The
+/// Changes a login item retained by KMaster while BTM publishes its native record. The
 /// validated bundle path remains the mutation target during both halves of this transition.
 pub(super) fn change_managed_login_item(
     request: &PlatformStartupChangeRequest,
@@ -996,7 +996,7 @@ mod tests {
         ));
         fs::create_dir(&root).unwrap();
         let link = root.join("offline");
-        std::os::unix::fs::symlink("/Volumes/MangoDiskMissingTestVolume", &link).unwrap();
+        std::os::unix::fs::symlink("/Volumes/KMasterMissingTestVolume", &link).unwrap();
         assert!(!is_local_missing_target(&link.join("App.app")));
         fs::remove_file(link).unwrap();
         let local_directory = root.join("local");

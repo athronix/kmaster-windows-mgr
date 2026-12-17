@@ -15,7 +15,7 @@ const SNAPSHOT_ATTEMPTS: usize = 3;
 /// Owns a sensitive, short-lived copy of a browser database and its WAL.
 ///
 /// The snapshot content never crosses the Core protocol or enters logs. Its directory is private
-/// to MangoDisk and removed on every return path. Source metadata is compared before and after
+/// to KMaster and removed on every return path. Source metadata is compared before and after
 /// copying so a concurrent checkpoint or write causes a bounded retry instead of producing an
 /// internally inconsistent snapshot.
 pub(super) struct DatabaseSnapshot {

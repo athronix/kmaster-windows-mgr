@@ -1,5 +1,5 @@
     /// Confirms that each newly covered client reaches the production process
-    /// gate before MangoDisk traverses a mixed-purpose application data root.
+    /// gate before KMaster traverses a mixed-purpose application data root.
     /// WorkBuddy's main executable is generically named Electron, so its unique
     /// helper process is used to avoid blocking unrelated Electron clients.
     #[test]

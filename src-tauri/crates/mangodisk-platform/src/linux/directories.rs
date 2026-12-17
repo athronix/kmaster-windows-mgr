@@ -65,7 +65,7 @@ pub(crate) fn is_package_manager_owned(path: &Path) -> bool {
 /// actually remove instead of offering deletions that fail with an
 /// unexplained permission error. This is intentionally conservative: a
 /// writable subdirectory nested below an unwritable one is skipped too,
-/// since MangoDisk cannot request elevation for this flow yet.
+/// since KMaster cannot request elevation for this flow yet.
 pub(crate) fn is_unwritable_by_current_user(path: &Path) -> bool {
     // A path that does not exist on disk cannot justify pruning: storage tests
     // and in-memory snapshots query fake roots, and a vanished directory is

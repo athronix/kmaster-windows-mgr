@@ -1,9 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MangoDisk",
-  "version": "3.0.1",
-  "identifier": "app.mangodisk.desktop",
-  "mainBinaryName": "MangoDisk",
+  "productName": "KMaster Windows Manager",
+  "version": "1.0.0",
+  "identifier": "tech.sanway.kmaster",
+  "mainBinaryName": "KMaster",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://127.0.0.1:1420",
@@ -20,7 +20,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "MangoDisk",
+        "title": "KMaster Windows Manager",
         "width": 1280,
         "height": 800,
         "minWidth": 1000,
@@ -38,12 +38,14 @@
   },
   "bundle": {
     "active": true,
-    "publisher": "MangoDisk",
-    "homepage": "https://mangodisk.app",
-    "copyright": "Copyright © 2026 mangodisk.app",
+    "publisher": "晟为数科（深圳）科技有限公司",
+    "homepage": "https://sanway.tech",
+    "copyright": "Copyright © 2026 晟为数科（深圳）科技有限公司 (Sanway Tech Ltd.)",
     "license": "GPL-3.0-only",
     "createUpdaterArtifacts": true,
-    "targets": ["nsis", "appimage"],
+    "targets": [
+      "nsis"
+    ],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -79,7 +81,8 @@
         ],
         "sidebarImage": "icons/nsis/installer-sidebar.bmp",
         "uninstallerHeaderImage": "icons/nsis/installer-header.bmp",
-        "uninstallerIcon": "icons/icon.ico"
+        "uninstallerIcon": "icons/icon.ico",
+        "template": "nsis/installer.nsi"
       }
     }
   },
@@ -87,7 +90,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDc5OUUxQkI2MTVFQTQ4MUEKUldRYVNPb1Z0aHVlZWZDM0VyMTU2NEN0SUpSOEhiQjJSaURDYjYvd2xqcGVLLytFZGdLTnVzdXQK",
       "endpoints": [
-        "https://mangodisk.app/api/updates/latest?target={{target}}&arch={{arch}}&current_version={{current_version}}&bundle_type={{bundle_type}}"
+        "https://sanway.tech/api/updates/latest?target={{target}}&arch={{arch}}&current_version={{current_version}}&bundle_type={{bundle_type}}"
       ],
       "windows": {
         "installMode": "passive"

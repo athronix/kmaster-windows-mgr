@@ -37,7 +37,7 @@ impl WorktreeFixture {
                 &repository,
                 &[
                     "-c",
-                    "user.name=MangoDisk Test",
+                    "user.name=KMaster Test",
                     "-c",
                     "user.email=test@example.invalid",
                     "-c",

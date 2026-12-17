@@ -14,7 +14,7 @@ struct Fixture {
 impl Fixture {
     fn new(live_inventory: bool) -> Self {
         let name = format!(
-            "MangoDiskRecordRemovalFixture-{}-{}",
+            "KMasterRecordRemovalFixture-{}-{}",
             std::process::id(),
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)
@@ -24,7 +24,7 @@ impl Fixture {
         let base = if live_inventory {
             UNINSTALL_PATH
         } else {
-            r"Software\MangoDisk\Tests\RecordRemoval"
+            r"Software\KMaster\Tests\RecordRemoval"
         };
         let registry_path = format!(r"{base}\{name}");
         let (key, disposition) = RegKey::predef(HKEY_CURRENT_USER)

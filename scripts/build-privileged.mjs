@@ -12,13 +12,13 @@ if (process.platform === 'win32') {
   if (result.status !== 0) process.exit(result.status ?? 1);
   const directory = resolve('src-tauri/resources/privileged');
   mkdirSync(directory, { recursive: true });
-  const helper = resolve(directory, 'MangoDiskPrivileged.exe');
+  const helper = resolve(directory, 'KMasterPrivileged.exe');
   copyFileSync(
     resolve(
       process.env.CARGO_TARGET_DIR ?? 'target',
       ...(target ? [target] : []),
       release ? 'release' : 'debug',
-      'MangoDiskPrivileged.exe'
+      'KMasterPrivileged.exe'
     ),
     helper
   );

@@ -3,8 +3,8 @@ use serde::{Deserialize, Serialize};
 use std::io;
 
 pub const SCHEMA_VERSION: u32 = 1;
-pub const SERVICE_NAME: &str = "MangoDiskPrivileged";
-pub const PIPE_NAME: &str = r"\\.\pipe\MangoDisk.Privileged.v1";
+pub const SERVICE_NAME: &str = "KMasterPrivileged";
+pub const PIPE_NAME: &str = r"\\.\pipe\KMaster.Privileged.v1";
 pub const MAX_FRAME_BYTES: usize = 8 * 1024;
 pub const SAMPLE_INTERVAL_MS: u64 = 4_000;
 pub const SAMPLE_FRESHNESS_MS: u64 = 10_000;

@@ -25,6 +25,7 @@ pub fn execute_configured(
                 .map(|item| item.path.clone())
                 .collect(),
             skip_foreground: automatic && preferences.skip_foreground,
+            ..Default::default()
         };
         log::info!(
             "memory_release_policy source={} revision={} exclusions={} skip_foreground={}",

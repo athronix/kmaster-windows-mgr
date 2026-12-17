@@ -24,7 +24,7 @@ fn format_user_agent(identity: &SystemIdentity) -> String {
         other => other,
     };
     format!(
-        "MangoDisk/{} ({} {}; {})",
+        "KMaster/{} ({} {}; {})",
         env!("CARGO_PKG_VERSION"),
         comment_field(identity.operating_system),
         comment_field(identity.version.as_deref().unwrap_or("unknown")),
@@ -66,7 +66,7 @@ pub fn builder() -> reqwest::ClientBuilder {
     reqwest::Client::builder().default_headers(default_headers())
 }
 
-/// Optional first-party metadata, added only by callers of MangoDisk's own APIs.
+/// Optional first-party metadata, added only by callers of KMaster's own APIs.
 /// This never changes the defaults used for third-party HTTP requests.
 #[derive(Clone, Default)]
 pub struct OfficialRequestMetadata {
@@ -213,7 +213,7 @@ mod tests {
             };
             assert_eq!(
                 format_user_agent(&identity),
-                format!("MangoDisk/{} ({expected})", env!("CARGO_PKG_VERSION")),
+                format!("KMaster/{} ({expected})", env!("CARGO_PKG_VERSION")),
             );
         }
     }

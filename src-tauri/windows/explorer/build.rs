@@ -16,7 +16,7 @@ pub fn build() {
         compiler.is_like_msvc(),
         "Explorer integration requires MSVC"
     );
-    let dll = output.join("MangoDiskExplorer.dll");
+    let dll = output.join("KMasterExplorer.dll");
     let result = compiler
         .to_command()
         .args([
@@ -54,7 +54,7 @@ pub fn build() {
         .expect("run Explorer extension compiler");
     assert!(result.success(), "Explorer extension compilation failed");
     let publisher = env::var("MANGODISK_EXPLORER_PUBLISHER")
-        .unwrap_or_else(|_| "CN=MangoDisk Development".into());
+        .unwrap_or_else(|_| "CN=KMaster Development".into());
     // The signed manifest has a fixed relative DLL name. A content-keyed external
     // directory supplies version isolation without rewriting signed metadata.
     let architecture = match env::var("CARGO_CFG_TARGET_ARCH").as_deref() {
@@ -73,15 +73,15 @@ pub fn build() {
  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
  xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
  IgnorableNamespaces="uap uap10 rescap com desktop4 desktop5">
- <Identity Name="MangoDisk.ExplorerIntegration" Publisher="{}" Version="{version}" ProcessorArchitecture="{architecture}"/>
- <Properties><DisplayName>MangoDisk</DisplayName><PublisherDisplayName>MangoDisk</PublisherDisplayName><Logo>logo.png</Logo><uap10:AllowExternalContent>true</uap10:AllowExternalContent></Properties>
+ <Identity Name="KMaster.ExplorerIntegration" Publisher="{}" Version="{version}" ProcessorArchitecture="{architecture}"/>
+ <Properties><DisplayName>KMaster</DisplayName><PublisherDisplayName>KMaster</PublisherDisplayName><Logo>logo.png</Logo><uap10:AllowExternalContent>true</uap10:AllowExternalContent></Properties>
  <Resources><Resource Language="en-us"/></Resources>
  <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0"/></Dependencies>
  <Capabilities><rescap:Capability Name="runFullTrust"/><rescap:Capability Name="unvirtualizedResources"/></Capabilities>
- <Applications><Application Id="ExplorerIntegration" Executable="MangoDisk.exe" uap10:RuntimeBehavior="win32App" uap10:TrustLevel="mediumIL">
- <uap:VisualElements AppListEntry="none" DisplayName="MangoDisk" Description="MangoDisk" BackgroundColor="transparent" Square150x150Logo="logo.png" Square44x44Logo="logo.png"/>
+ <Applications><Application Id="ExplorerIntegration" Executable="KMaster.exe" uap10:RuntimeBehavior="win32App" uap10:TrustLevel="mediumIL">
+ <uap:VisualElements AppListEntry="none" DisplayName="KMaster" Description="KMaster" BackgroundColor="transparent" Square150x150Logo="logo.png" Square44x44Logo="logo.png"/>
  <Extensions>
- <com:Extension Category="windows.comServer"><com:ComServer><com:SurrogateServer DisplayName="MangoDisk"><com:Class Id="93E49F90-CEBD-4BA0-93BA-733A3C732214" Path="MangoDiskExplorer.dll" ThreadingModel="STA"/></com:SurrogateServer></com:ComServer></com:Extension>
+ <com:Extension Category="windows.comServer"><com:ComServer><com:SurrogateServer DisplayName="KMaster"><com:Class Id="93E49F90-CEBD-4BA0-93BA-733A3C732214" Path="KMasterExplorer.dll" ThreadingModel="STA"/></com:SurrogateServer></com:ComServer></com:Extension>
  <desktop4:Extension Category="windows.fileExplorerContextMenus"><desktop4:FileExplorerContextMenus>
  <desktop5:ItemType Type="Directory"><desktop5:Verb Id="AnalyzeDirectory" Clsid="93E49F90-CEBD-4BA0-93BA-733A3C732214"/></desktop5:ItemType>
  </desktop4:FileExplorerContextMenus></desktop4:Extension>

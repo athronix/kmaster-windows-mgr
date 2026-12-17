@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>铠大师 Windows 系统管家 · 远程面板</title>
+    <style>
+      :root {
+        --primary: #3871ff;
+        --primary-dark: #2459d9;
+        --bg: #f2f2f2;
+        --surface: #ffffff;
+        --text: #333333;
+        --muted: #999999;
+        --green: #2ea44f;
+        --yellow: #d99b00;
+        --red: #d93025;
+        --unknown: #9aa0a6;
+        --radius: 8px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.5 "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .panel {
+        width: 100%;
+        max-width: 480px;
+        background: var(--surface);
+        border-radius: var(--radius);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+      }
+      header {
+        padding: 18px 20px;
+        background: var(--primary);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header h1 { font-size: 16px; margin: 0; font-weight: 600; flex: 1; }
+      header .sub { font-size: 12px; opacity: 0.85; }
+      .body { padding: 20px; }
+      .token-row { display: flex; gap: 8px; margin-bottom: 16px; }
+      input {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 10px;
+        border: 1px solid #dcdfe6;
+        border-radius: var(--radius);
+        font: inherit;
+        color: var(--text);
+      }
+      input:focus { outline: 2px solid #cfe0ff; border-color: var(--primary); }
+      button {
+        border: 0;
+        border-radius: var(--radius);
+        font: inherit;
+        cursor: pointer;
+        color: #fff;
+        background: var(--primary);
+        padding: 8px 14px;
+        transition: background 0.15s ease;
+      }
+      button:hover { background: var(--primary-dark); }
+      button:disabled { opacity: 0.6; cursor: not-allowed; }
+      .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .metric {
+        background: #f7f8fa;
+        border-radius: var(--radius);
+        padding: 14px 10px;
+        text-align: center;
+        border-top: 3px solid var(--unknown);
+      }
+      .metric.green { border-top-color: var(--green); }
+      .metric.yellow { border-top-color: var(--yellow); }
+      .metric.red { border-top-color: var(--red); }
+      .metric .label { color: var(--muted); font-size: 12px; }
+      .metric .value { font-size: 24px; font-weight: 700; margin-top: 4px; }
+      .metric.green .value { color: var(--green); }
+      .metric.yellow .value { color: var(--yellow); }
+      .metric.red .value { color: var(--red); }
+      .boost-row { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
+      .plane {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        background: var(--primary);
+        box-shadow: 0 4px 14px rgba(56, 113, 255, 0.35);
+      }
+      .boost-row .hint { color: var(--muted); font-size: 12px; flex: 1; }
+      .option {
+        margin-top: 14px;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        color: var(--text);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .option input { flex: none; width: auto; margin-top: 2px; }
+      .result {
+        margin-top: 16px;
+        padding: 12px;
+        border-radius: var(--radius);
+        background: #f7f8fa;
+        font-size: 13px;
+        white-space: pre-wrap;
+        display: none;
+      }
+      .error { color: var(--red); margin-top: 12px; font-size: 13px; min-height: 18px; }
+    </style>
+  </head>
+  <body>
+    <main class="panel">
+      <header>
+        <h1>铠大师 Windows 系统管家</h1>
+        <span class="sub">远程面板</span>
+      </header>
+      <section class="body">
+        <div class="token-row">
+          <input id="token" type="text" placeholder="请输入配对令牌" autocomplete="off" />
+          <button id="connect">连接</button>
+        </div>
+        <div class="metrics">
+          <div class="metric" id="cpu-metric">
+            <div class="label">CPU</div>
+            <div class="value" id="cpu">--</div>
+          </div>
+          <div class="metric" id="memory-metric">
+            <div class="label">内存</div>
+            <div class="value" id="memory">--</div>
+          </div>
+          <div class="metric" id="disk-metric">
+            <div class="label">C 盘</div>
+            <div class="value" id="disk">--</div>
+          </div>
+        </div>
+        <div class="boost-row">
+          <button id="boost" class="plane" title="一键加速" aria-label="一键加速">✈</button>
+          <span class="hint">一键加速：整理内存；默认不结束进程、不删除文件</span>
+        </div>
+        <label class="option">
+          <input id="process-cleanup" type="checkbox" />
+          <span>同时结束后台高占用进程（需确认，可能丢失未保存的数据）</span>
+        </label>
+        <div id="result" class="result"></div>
+        <div id="error" class="error"></div>
+      </section>
+    </main>
+    <script>
+      const $ = id => document.getElementById(id);
+      let token = sessionStorage.getItem('kmaster-token') || '';
+      let timer = null;
+      $('token').value = token;
+
+      function setError(message) { $('error').textContent = message || ''; }
+
+      async function api(path, options = {}) {
+        const response = await fetch(path, {
+          ...options,
+          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', ...(options.headers || {}) },
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const code = payload && payload.error && payload.error.code;
+          throw new Error(code ? code + ': ' + (payload.error.message || '') : 'HTTP ' + response.status);
+        }
+        return payload;
+      }
+
+      function applyMetric(prefix, percent, level) {
+        $(prefix).textContent = typeof percent === 'number' && isFinite(percent) ? Math.round(percent) + '%' : '--';
+        const metric = $(prefix + '-metric');
+        metric.className = 'metric ' + (level || 'unknown');
+      }
+
+      function renderSnapshot(snapshot) {
+        applyMetric('cpu', snapshot.cpuPercent, snapshot.cpuLevel);
+        applyMetric('memory', snapshot.memoryPercent, snapshot.memoryLevel);
+        applyMetric('disk', snapshot.systemDiskPercent, snapshot.systemDiskLevel);
+      }
+
+      async function refresh() {
+        if (!token) return;
+        try {
+          const snapshot = await api('/api/v1/monitor/snapshot');
+          renderSnapshot(snapshot);
+          setError('');
+        } catch (error) {
+          setError(String(error.message || error));
+        }
+      }
+
+      async function runBoost() {
+        if (!token) { setError('请先输入配对令牌'); return; }
+        const cleanup = $('process-cleanup').checked;
+        if (cleanup && !confirm('进程清理可能丢失未保存的数据，仅会结束当前用户会话中占用超过 100 MB 且不在系统保护名单内的进程。确认继续？')) {
+          return;
+        }
+        const button = $('boost');
+        button.disabled = true;
+        try {
+          const outcome = await api('/api/v1/boost/run', { method: 'POST', body: JSON.stringify({ memoryRelease: true, processCleanup: cleanup }) });
+          const mb = outcome.totalObservedReductionBytes;
+          const cleaned = (outcome.steps || []).reduce((sum, step) => sum + (step.processedCount || 0), 0);
+          const status = { completed: '已完成', partial: '部分完成', failed: '失败', busy: '正在执行中', unsupported: '当前环境不支持' }[outcome.status] || outcome.status;
+          $('result').style.display = 'block';
+          $('result').textContent = '加速结果：' + status + (typeof mb === 'number' ? '\n观测释放：' + (mb / 1048576).toFixed(1) + ' MB' : '') + (cleaned > 0 ? '\n已结束进程：' + cleaned + ' 个' : '') + '\n耗时：' + outcome.durationMs + ' ms';
+          setError('');
+        } catch (error) {
+          setError(String(error.message || error));
+        } finally {
+          button.disabled = false;
+          refresh();
+        }
+      }
+
+      $('connect').addEventListener('click', async () => {
+        token = $('token').value.trim();
+        sessionStorage.setItem('kmaster-token', token);
+        await refresh();
+        if (!$('error').textContent) {
+          clearInterval(timer);
+          timer = setInterval(refresh, 2000);
+        }
+      });
+      $('boost').addEventListener('click', runBoost);
+
+      if (token) {
+        refresh();
+        timer = setInterval(refresh, 2000);
+      }
+    </script>
+  </body>
+</html>

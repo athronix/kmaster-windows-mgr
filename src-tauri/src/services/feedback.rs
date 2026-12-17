@@ -21,7 +21,7 @@ const MAX_ATTACHMENT_BYTES: usize = 10 * 1024 * 1024;
 const MAX_LOG_FILE_COUNT: usize = 3;
 const FEEDBACK_CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 const FEEDBACK_REQUEST_TIMEOUT: Duration = Duration::from_secs(60);
-const PRODUCTION_FEEDBACK_URL: &str = "https://mangodisk.app/api/v1/feedbacks";
+const PRODUCTION_FEEDBACK_URL: &str = "https://sanway.tech/api/v1/feedbacks";
 
 #[derive(Debug)]
 pub enum FeedbackError {
@@ -128,7 +128,7 @@ impl FeedbackDraftStore {
 
         // Feedback is optional application functionality. Defer filesystem
         // creation until the first attachment so an unavailable cache never
-        // prevents the rest of MangoDisk from starting.
+        // prevents the rest of KMaster from starting.
         fs::create_dir_all(&self.root).map_err(|_| FeedbackError::DraftStorage)?;
         let token = Uuid::new_v4().to_string();
         let path = self.root.join(format!("{token}.bin"));
@@ -329,7 +329,7 @@ impl FeedbackSubmissionService {
             form = form.part(
                 "diagnosticLog",
                 Part::bytes(archive)
-                    .file_name("MangoDisk-diagnostics.zip")
+                    .file_name("KMaster-diagnostics.zip")
                     .mime_str("application/zip")
                     .map_err(|_| FeedbackError::LogArchive)?,
             );

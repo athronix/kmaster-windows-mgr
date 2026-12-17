@@ -120,7 +120,7 @@ pub(super) fn execute_registration(
     // Windows uninstallers may display UI and wait indefinitely for user
     // input. Run the platform wait on a detached worker so a cooperative Core
     // cancellation can release the batch without terminating the OS-owned
-    // process or keeping MangoDisk's progress dialog blocked.
+    // process or keeping KMaster's progress dialog blocked.
     thread::Builder::new()
         .name("application-uninstall-wait".to_string())
         .spawn(move || {

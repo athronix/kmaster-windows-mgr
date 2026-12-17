@@ -791,7 +791,7 @@ fn real_redirected_share_supports_storage_scans() {
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_nanos();
-    let entry = PathBuf::from(parent).join(format!("MangoDisk-Shared-Scan-{unique}"));
+    let entry = PathBuf::from(parent).join(format!("KMaster-Shared-Scan-{unique}"));
     fs::create_dir(&entry).expect("create the isolated shared fixture");
     let _cleanup = DirectoryCleanup(entry.clone());
     let data = vec![0x5a_u8; LARGE_FILE_CANDIDATE_FLOOR_BYTES as usize + 4096];
@@ -996,7 +996,7 @@ fn native_large_file_candidate_below_physical_threshold_is_not_skipped() {
         .unwrap_or_default()
         .as_nanos();
     let root = std::env::temp_dir().join(format!(
-        "MangoDisk-Large-Candidate-{}-{unique}",
+        "KMaster-Large-Candidate-{}-{unique}",
         std::process::id()
     ));
     let _sandbox_cleanup = DirectoryCleanup(root.clone());
@@ -1037,7 +1037,7 @@ fn duplicate_native_large_file_candidate_is_idempotent() {
         .unwrap_or_default()
         .as_nanos();
     let root = std::env::temp_dir().join(format!(
-        "MangoDisk-Duplicate-Large-Candidate-{}-{unique}",
+        "KMaster-Duplicate-Large-Candidate-{}-{unique}",
         std::process::id()
     ));
     let _sandbox_cleanup = DirectoryCleanup(root.clone());
@@ -1105,7 +1105,7 @@ fn isolated_analysis_scans_only_requested_root() {
         .unwrap_or_default()
         .as_nanos();
     let root = std::env::temp_dir().join(format!(
-        "MangoDisk-Analysis-{}-{unique}",
+        "KMaster-Analysis-{}-{unique}",
         std::process::id()
     ));
     let _sandbox_cleanup = DirectoryCleanup(root.clone());
@@ -1152,7 +1152,7 @@ fn analysis_exclusions_prune_results_and_invalidate_the_previous_snapshot() {
         .unwrap_or_default()
         .as_nanos();
     let root = std::env::temp_dir().join(format!(
-        "MangoDisk-Analysis-Exclusions-{}-{unique}",
+        "KMaster-Analysis-Exclusions-{}-{unique}",
         std::process::id()
     ));
     let _sandbox_cleanup = DirectoryCleanup(root.clone());

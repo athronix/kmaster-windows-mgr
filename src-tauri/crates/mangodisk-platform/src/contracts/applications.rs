@@ -265,7 +265,7 @@ pub enum ApplicationUninstallRegistration {
     /// validated command. Execution reopens the same key and verifies that the
     /// command is unchanged. Executables launch through the default Windows
     /// Shell policy so their own manifest decides whether UAC is required;
-    /// MangoDisk never infers elevation from registry scope, publisher, or
+    /// KMaster never infers elevation from registry scope, publisher, or
     /// installation path. No command interpreter is used, and raw command text
     /// never crosses the platform boundary.
     WindowsRegistered {

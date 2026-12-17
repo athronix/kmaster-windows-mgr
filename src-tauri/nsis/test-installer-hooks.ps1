@@ -4,14 +4,14 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$productName = 'MangoDiskInstallerTest-' + [guid]::NewGuid().ToString('N')
+$productName = 'KMasterInstallerTest-' + [guid]::NewGuid().ToString('N')
 $testRoot = Join-Path ([System.IO.Path]::GetTempPath()) $productName
 $urlKey = "Software\https://github.com/harry0703\$productName"
 $originalKey = "Software\harry0703\$productName"
 $utf8 = New-Object System.Text.UTF8Encoding($true)
 
 # Compile and execute the production hook with isolated registry keys. These
-# fixtures never read or modify real MangoDisk installation records.
+# fixtures never read or modify real KMaster installation records.
 function ConvertTo-NsisString([string]$Value) {
     return $Value.Replace('$', '$$').Replace('"', '$\"')
 }
@@ -27,7 +27,7 @@ try {
         New-Item -ItemType Directory -Path $directory | Out-Null
     }
     foreach ($directory in @($current, $legacyUrl, $legacyOriginal)) {
-        [System.IO.File]::WriteAllText((Join-Path $directory 'MangoDisk.exe'), 'fixture')
+        [System.IO.File]::WriteAllText((Join-Path $directory 'KMaster.exe'), 'fixture')
     }
 
     $cases = @(
@@ -47,7 +47,7 @@ try {
 Unicode true
 !include "LogicLib.nsh"
 !define PRODUCTNAME "$productName"
-!define MAINBINARYNAME "MangoDisk"
+!define MAINBINARYNAME "KMaster"
 !include "$(ConvertTo-NsisString (Resolve-Path $InstallerHooks).Path)"
 Name "$productName"
 OutFile "$(ConvertTo-NsisString (Join-Path $testRoot 'test.exe'))"

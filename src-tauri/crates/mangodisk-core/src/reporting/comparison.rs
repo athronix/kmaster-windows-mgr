@@ -457,7 +457,7 @@ fn render_comparison(
     compatibility: &Compatibility,
 ) -> String {
     let mut markdown = String::new();
-    line(&mut markdown, "# MangoDisk Deep-clean Baseline Comparison");
+    line(&mut markdown, "# KMaster Deep-clean Baseline Comparison");
     line(&mut markdown, "");
     line(
         &mut markdown,

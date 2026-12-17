@@ -256,7 +256,7 @@ fn execute_scoop(
     }
 
     // Machine-scoped Scoop packages require an elevated package-manager
-    // boundary. MangoDisk intentionally does not execute a user-owned Scoop
+    // boundary. KMaster intentionally does not execute a user-owned Scoop
     // script with administrator rights, so global packages remain view-only.
     if scope != ApplicationInstallScope::CurrentUser {
         return Err(ApplicationUninstallPlatformError::Unsupported);
@@ -1127,7 +1127,7 @@ fn execute_user_winget_product(
 
 /// Keeps a current-user uninstaller in the package owner's security context.
 ///
-/// A normal MangoDisk process already owns the correct token and can launch
+/// A normal KMaster process already owns the correct token and can launch
 /// the verified executable directly. Calling `CreateProcessWithTokenW` from a
 /// non-elevated process would fail with `ERROR_PRIVILEGE_NOT_HELD`. Only an
 /// elevated process needs to drop back to the interactive Explorer token.
@@ -1401,7 +1401,7 @@ fn current_process_is_elevated() -> Result<bool, ApplicationUninstallPlatformErr
 
 /// Runs a verified current-user uninstaller with the interactive shell token.
 ///
-/// MangoDisk may be elevated to remove machine-scoped applications. Reusing
+/// KMaster may be elevated to remove machine-scoped applications. Reusing
 /// that elevated token for a per-user WinGet package fails because WinGet
 /// deliberately separates user and administrator package registrations. The
 /// Explorer token preserves the package owner's identity without invoking a
@@ -1717,7 +1717,7 @@ pub(super) fn trusted_winget_path() -> Option<PathBuf> {
     // and Microsoft's App Installer package, so it remains the trust anchor.
     // Execute the validated package target instead of the alias itself:
     // CreateProcessWithTokenW cannot reliably activate App Execution Alias
-    // reparse points after an elevated MangoDisk process switches back to the
+    // reparse points after an elevated KMaster process switches back to the
     // interactive user's token (Windows may return ERROR_GEN_FAILURE).
     (alias.package_family == WINGET_PACKAGE_FAMILY
         && alias.application_user_model_id == WINGET_AUMID
@@ -2389,7 +2389,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires the MangoDisk per-user MSI fixture to be installed explicitly"]
+    #[ignore = "requires the KMaster per-user MSI fixture to be installed explicitly"]
     fn real_fixture_reports_current_user_scope() {
         assert_eq!(
             msi_install_scope("{9627E855-337D-45EC-A2D9-CBB92B447399}")
@@ -2399,7 +2399,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires the MangoDisk per-user MSI fixture to be installed explicitly"]
+    #[ignore = "requires the KMaster per-user MSI fixture to be installed explicitly"]
     fn real_fixture_reports_installed_state() {
         let registration = ApplicationUninstallRegistration::WindowsMsi {
             product_code: "{9627E855-337D-45EC-A2D9-CBB92B447399}".to_string(),
@@ -2413,7 +2413,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "uninstalls only the explicitly installed MangoDisk-owned MSI fixture"]
+    #[ignore = "uninstalls only the explicitly installed KMaster-owned MSI fixture"]
     fn real_fixture_uninstalls_and_verifies_absence() {
         let registration = ApplicationUninstallRegistration::WindowsMsi {
             product_code: "{9627E855-337D-45EC-A2D9-CBB92B447399}".to_string(),

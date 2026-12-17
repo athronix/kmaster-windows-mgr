@@ -1149,7 +1149,7 @@ mod tests {
     ///
     /// The environment variable keeps the destructive scope finite and makes each invocation
     /// independently attributable in logs. `MANGODISK_TEST_ELEVATION_HELPER_EXE` must point to
-    /// the built MangoDisk executable because the Rust test harness cannot enter application
+    /// the built KMaster executable because the Rust test harness cannot enter application
     /// helper mode. Keeping this test ignored prevents ordinary CI and contributor test runs from
     /// restarting Explorer, services, or long-running repair tools.
     #[test]

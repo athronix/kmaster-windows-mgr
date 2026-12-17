@@ -87,7 +87,7 @@ fn real_windows_notion_service_worker_cache_preserves_persistent_state() {
 
 /// Claude Code's unauthenticated Windows startup does not create a changelog.
 /// This test places a disposable cache fixture at its documented location and
-/// verifies that MangoDisk removes only that file, leaving CLI state intact.
+/// verifies that KMaster removes only that file, leaving CLI state intact.
 #[test]
 #[ignore = "creates and clears a Windows Claude Code changelog fixture"]
 fn real_windows_claude_code_changelog_cache_preserves_user_state() {

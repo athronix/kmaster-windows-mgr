@@ -1,0 +1,326 @@
+//! Embedded LAN web panel exposing monitoring and one-click boost over HTTP.
+use serde::Serialize;
+use std::io::{Read, Write};
+use std::net::{IpAddr, Ipv4Addr, SocketAddr, TcpListener, TcpStream, UdpSocket};
+use std::sync::atomic::{AtomicBool, AtomicU16, Ordering};
+use std::sync::{Arc, Mutex, OnceLock};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use tauri::State;
+
+use crate::resident::runtime::ResidentState;
+use mangodisk_core::{
+    boost_policy, build_boost_plan, last_boost_result, run_boost, BoostMonitorSnapshot,
+    BoostOptions,
+};
+
+static ENABLED: AtomicBool = AtomicBool::new(false);
+static LAN_ENABLED: AtomicBool = AtomicBool::new(false);
+static PORT: AtomicU16 = AtomicU16::new(0);
+static TOKEN: OnceLock<Mutex<String>> = OnceLock::new();
+
+fn token_slot() -> &'static Mutex<String> {
+    TOKEN.get_or_init(|| Mutex::new(generate_token()))
+}
+
+fn generate_token() -> String {
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|value| value.as_nanos())
+        .unwrap_or_default();
+    let mut state = (nanos as u64) ^ (u64::from(std::process::id()) << 32);
+    let mut out = String::with_capacity(32);
+    for _ in 0..32 {
+        state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        let nibble = ((state >> 60) & 0xf) as u8;
+        out.push(char::from_digit(u32::from(nibble), 16).unwrap_or('0'));
+    }
+    out
+}
+
+fn current_token() -> String {
+    token_slot().lock().map(|value| value.clone()).unwrap_or_default()
+}
+
+fn primary_private_ip() -> Option<IpAddr> {
+    let socket = UdpSocket::bind("0.0.0.0:0").ok()?;
+    socket.connect("10.255.255.255:1").ok()?;
+    socket.local_addr().ok().map(|addr| addr.ip())
+}
+
+fn is_private(ip: IpAddr) -> bool {
+    match ip {
+        IpAddr::V4(v4) => v4.is_private() || v4.is_link_local(),
+        IpAddr::V6(v6) => v6.is_unique_local() || v6.is_unicast_link_local(),
+    }
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct WebPanelStatus {
+    pub enabled: bool,
+    pub lan_enabled: bool,
+    pub port: u16,
+    pub bind_address: Option<String>,
+    pub access_url: Option<String>,
+    pub token: String,
+}
+
+fn status_value() -> WebPanelStatus {
+    let enabled = ENABLED.load(Ordering::Relaxed);
+    let lan = LAN_ENABLED.load(Ordering::Relaxed);
+    let port = PORT.load(Ordering::Relaxed);
+    let bind = if enabled {
+        if lan { primary_private_ip().map(|ip| ip.to_string()) } else { Some("127.0.0.1".to_string()) }
+    } else {
+        None
+    };
+    WebPanelStatus {
+        enabled,
+        lan_enabled: lan,
+        port,
+        access_url: bind.as_ref().map(|address| format!("http://{address}:{port}/")),
+        bind_address: bind,
+        token: current_token(),
+    }
+}
+
+#[tauri::command]
+pub fn web_panel_status() -> WebPanelStatus {
+    status_value()
+}
+
+#[tauri::command]
+pub fn web_panel_rotate_token() -> WebPanelStatus {
+    if let Ok(mut slot) = token_slot().lock() {
+        *slot = generate_token();
+    }
+    status_value()
+}
+
+#[tauri::command]
+pub fn web_panel_set_enabled(
+    enabled: bool,
+    lan: Option<bool>,
+    port: Option<u16>,
+    state: State<'_, Arc<ResidentState>>,
+) -> Result<WebPanelStatus, String> {
+    let lan = lan.unwrap_or(false);
+    let requested_port = port.unwrap_or(47810);
+    if enabled {
+        if lan {
+            match primary_private_ip() {
+                Some(ip) if is_private(ip) => {}
+                _ => return Err("no private LAN address is available".to_string()),
+            }
+        }
+        let bind_ip = if lan {
+            primary_private_ip().ok_or_else(|| "no private LAN address is available".to_string())?
+        } else {
+            IpAddr::V4(Ipv4Addr::LOCALHOST)
+        };
+        let listener = TcpListener::bind(SocketAddr::new(bind_ip, requested_port))
+            .map_err(|error| format!("failed to bind web panel: {error}"))?;
+        listener.set_nonblocking(true).map_err(|error| error.to_string())?;
+        PORT.store(requested_port, Ordering::Relaxed);
+        LAN_ENABLED.store(lan, Ordering::Relaxed);
+        ENABLED.store(true, Ordering::Relaxed);
+        let resident = state.inner().clone();
+        std::thread::spawn(move || serve(listener, resident));
+    } else {
+        ENABLED.store(false, Ordering::Relaxed);
+        LAN_ENABLED.store(false, Ordering::Relaxed);
+    }
+    Ok(status_value())
+}
+
+fn serve(listener: TcpListener, resident: Arc<ResidentState>) {
+    while ENABLED.load(Ordering::Relaxed) {
+        match listener.accept() {
+            Ok((stream, _)) => {
+                let resident = resident.clone();
+                std::thread::spawn(move || {
+                    let _ = handle_connection(stream, resident);
+                });
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                std::thread::sleep(Duration::from_millis(120));
+            }
+            Err(_) => break,
+        }
+    }
+}
+
+fn reason_phrase(status: u16) -> &'static str {
+    match status {
+        200 => "OK",
+        202 => "Accepted",
+        400 => "Bad Request",
+        401 => "Unauthorized",
+        404 => "Not Found",
+        405 => "Method Not Allowed",
+        _ => "Internal Server Error",
+    }
+}
+
+fn write_json(stream: &mut TcpStream, status: u16, body: &str) -> std::io::Result<()> {
+    let response = format!(
+        "HTTP/1.1 {status} {}\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\nCache-Control: no-store\r\n\r\n{body}",
+        reason_phrase(status),
+        body.len()
+    );
+    stream.write_all(response.as_bytes())
+}
+
+fn error_body(code: &str, message: &str) -> String {
+    serde_json::json!({ "error": { "code": code, "message": message } }).to_string()
+}
+
+fn snapshot(resident: &ResidentState) -> Result<BoostMonitorSnapshot, String> {
+    let reading = resident
+        .published_reading
+        .lock()
+        .map(|value| value.clone())
+        .map_err(|_| "monitoring state unavailable".to_string())?;
+    let resources = &reading.resources;
+    let cpu_percent = resources.cpu.value.map(|value| value.used_percent);
+    let memory_percent = resources
+        .memory
+        .value
+        .as_ref()
+        .map(|value| f64::from(value.memory.used_percent));
+    let system_disk_percent = resources.disk.value.as_ref().map(|value| value.used_percent);
+    let policy = boost_policy();
+    Ok(BoostMonitorSnapshot {
+        schema_version: 1,
+        observed_at_ms: resources.observed_at_ms,
+        cpu_percent,
+        memory_percent,
+        system_disk_percent,
+        cpu_level: policy.cpu_level(cpu_percent),
+        memory_level: policy.memory_level(memory_percent),
+        system_disk_level: policy.disk_level(system_disk_percent),
+    })
+}
+
+fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std::io::Result<()> {
+    stream.set_read_timeout(Some(Duration::from_secs(3)))?;
+    let mut buffer = Vec::new();
+    let mut chunk = [0u8; 4096];
+    let mut header_end = None;
+    let mut content_length = 0usize;
+    loop {
+        let read = stream.read(&mut chunk)?;
+        if read == 0 {
+            break;
+        }
+        buffer.extend_from_slice(&chunk[..read]);
+        if buffer.len() > 65536 {
+            return write_json(&mut stream, 400, &error_body("request_too_large", "request too large"));
+        }
+        if header_end.is_none() {
+            header_end = buffer.windows(4).position(|window| window == b"\r\n\r\n");
+            if let Some(end) = header_end {
+                let headers = String::from_utf8_lossy(&buffer[..end]);
+                for line in headers.lines() {
+                    if let Some((name, value)) = line.split_once(':') {
+                        if name.eq_ignore_ascii_case("content-length") {
+                            content_length = value.trim().parse().unwrap_or(0);
+                        }
+                    }
+                }
+            }
+        }
+        if let Some(end) = header_end {
+            if buffer.len() >= end + 4 + content_length {
+                break;
+            }
+        }
+    }
+    let Some(end) = header_end else {
+        if buffer.is_empty() {
+            return Ok(());
+        }
+        return write_json(&mut stream, 400, &error_body("bad_request", "malformed HTTP request"));
+    };
+    let header_text = String::from_utf8_lossy(&buffer[..end]);
+    let body = String::from_utf8_lossy(&buffer[end + 4..(end + 4 + content_length).min(buffer.len())]);
+    let mut lines = header_text.lines();
+    let first = lines.next().unwrap_or_default();
+    let mut parts = first.split_whitespace();
+    let method = parts.next().unwrap_or_default();
+    let path = parts.next().unwrap_or("/").split('?').next().unwrap_or("/");
+    let mut authorization = String::new();
+    for line in lines {
+        if let Some((name, value)) = line.split_once(':') {
+            if name.eq_ignore_ascii_case("authorization") {
+                authorization = value.trim().to_string();
+            }
+        }
+    }
+
+    if path == "/" || path == "/index.html" {
+        return write_html(&mut stream, include_str!("panel.html"));
+    }
+    if !path.starts_with("/api/v1/") {
+        return write_json(&mut stream, 404, &error_body("not_found", "unknown route"));
+    }
+    let expected = format!("Bearer {}", current_token());
+    if authorization != expected {
+        return write_json(&mut stream, 401, &error_body("unauthorized", "missing or invalid token"));
+    }
+
+    match (method, path) {
+        ("GET", "/api/v1/health") => write_json(
+            &mut stream,
+            200,
+            &serde_json::json!({
+                "ok": true,
+                "version": "1.0.0",
+                "capabilities": { "canBoost": true, "canSample": true }
+            })
+            .to_string(),
+        ),
+        ("GET", "/api/v1/monitor/snapshot") => match snapshot(&resident) {
+            Ok(value) => write_json(&mut stream, 200, &serde_json::to_string(&value).unwrap_or_default()),
+            Err(message) => write_json(&mut stream, 500, &error_body("monitor.unavailable", &message)),
+        },
+        ("GET", "/api/v1/boost/plan") => {
+            let plan = build_boost_plan(&BoostOptions::default());
+            write_json(&mut stream, 200, &serde_json::to_string(&plan).unwrap_or_default())
+        }
+        ("POST", "/api/v1/boost/run") => {
+            let options = if body.trim().is_empty() {
+                BoostOptions::default()
+            } else {
+                match serde_json::from_str::<BoostOptions>(&body) {
+                    Ok(options) => options,
+                    Err(_) => {
+                        return write_json(
+                            &mut stream,
+                            400,
+                            &error_body("invalid_request", "invalid boost options"),
+                        )
+                    }
+                }
+            };
+            let outcome = run_boost(&options);
+            write_json(&mut stream, 200, &serde_json::to_string(&outcome).unwrap_or_default())
+        }
+        ("GET", "/api/v1/boost/last") => match last_boost_result() {
+            Some(outcome) => write_json(&mut stream, 200, &serde_json::to_string(&outcome).unwrap_or_default()),
+            None => write_json(&mut stream, 200, "null"),
+        },
+        (_, "/api/v1/health" | "/api/v1/monitor/snapshot" | "/api/v1/boost/plan" | "/api/v1/boost/run" | "/api/v1/boost/last") => {
+            write_json(&mut stream, 405, &error_body("method_not_allowed", "method not allowed"))
+        }
+        _ => write_json(&mut stream, 404, &error_body("not_found", "unknown route")),
+    }
+}
+
+fn write_html(stream: &mut TcpStream, body: &str) -> std::io::Result<()> {
+    let response = format!(
+        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\nCache-Control: no-store\r\n\r\n{body}",
+        body.len()
+    );
+    stream.write_all(response.as_bytes())
+}

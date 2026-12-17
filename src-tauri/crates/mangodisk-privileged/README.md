@@ -1,6 +1,6 @@
 # Optional Windows capabilities
 
-MangoDisk runs as the signed-in user. This separately installed Rust service
+KMaster runs as the signed-in user. This separately installed Rust service
 owns the narrowly scoped operations that require Windows system privileges.
 Installing, repairing, or removing it requires an explicit user action and UAC.
 It is not installed by application startup or by ordinary resource monitoring.
@@ -51,7 +51,7 @@ the service performs no periodic sampling without requests. Failed reads
 discard the previous sample and use a bounded retry backoff.
 
 The service starts automatically after installation so ordinary application
-startup does not show UAC. Disabling the feature stops MangoDisk requests.
+startup does not show UAC. Disabling the feature stops KMaster requests.
 Removing the service retains PawnIO by default because other applications may
 depend on it. Explicitly selecting driver removal also uninstalls PawnIO and
 its verified driver-store packages; failures and pending reboots are reported. Installation files live in the protected Program Files directory.
@@ -84,7 +84,7 @@ notice remains in the source repository.
 No runtime vendor download or user-writable vendor staging directory is needed.
 
 Installed and single-file portable builds share the same bootstrap path:
-`%LOCALAPPDATA%\MangoDisk\privileged\MangoDiskPrivileged.exe`, resolved for the
+`%LOCALAPPDATA%\KMaster\privileged\KMasterPrivileged.exe`, resolved for the
 interactive user through Windows Known Folders. The desktop stages the embedded
 image only when installation, repair, or removal is requested. Installer scripts,
 the working directory, and the desktop executable's directory do not supply it.
@@ -114,7 +114,7 @@ four-second cadence independently of display selection or panel visibility.
 Hiding resident display does not revoke the Windows capability. Detailed CPU
 frequency and process queries remain panel-driven; temperature failures retain
 bounded retry backoff. Exiting the application stops its requests, allowing the
-service to release its collector after the idle timeout. Removing the MangoDisk
+service to release its collector after the idle timeout. Removing the KMaster
 service disables this capability. The shared PawnIO driver is retained unless
 the user explicitly chooses to remove it.
 
@@ -124,10 +124,10 @@ elevation explicitly; service execution inherits the SCM account.
 
 ## Diagnostics
 
-The helper embeds MangoDisk's Windows icon and product metadata. Installation,
+The helper embeds KMaster's Windows icon and product metadata. Installation,
 repair, removal, driver installer exits, rollback failures, service lifecycle,
 and collector status changes are recorded in the Windows Application event log
-under `MangoDiskPrivileged`. Events include stages, native errors and elapsed
+under `KMasterPrivileged`. Events include stages, native errors and elapsed
 time where applicable. Control characters are escaped and messages are bounded.
 Successful cached requests are not logged individually.
 

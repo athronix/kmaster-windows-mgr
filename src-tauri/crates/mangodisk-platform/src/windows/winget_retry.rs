@@ -13,7 +13,7 @@ use winreg::{
 
 use crate::{ControlledCommandError, ControlledExecutable, PlatformCancellation};
 
-const RETRY_KEY: &str = r"Software\MangoDisk\Inventory";
+const RETRY_KEY: &str = r"Software\KMaster\Inventory";
 const RETRY_VALUE: &str = "WingetTimeoutV1";
 const RETRY_DELAY: Duration = Duration::from_secs(15 * 60);
 
@@ -162,7 +162,7 @@ mod tests {
     fn timeout_backoff_survives_reopening_registry_and_retries_after_expiry() {
         let root = RegKey::predef(HKEY_CURRENT_USER);
         let path = format!(
-            r"Software\MangoDiskTests\WingetRetry\{}-{}",
+            r"Software\KMasterTests\WingetRetry\{}-{}",
             std::process::id(),
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)
@@ -263,7 +263,7 @@ mod tests {
         use crate::{run_controlled_command, ControlledCommandLimits, ControlledEnvironmentPolicy};
         let root = RegKey::predef(HKEY_CURRENT_USER);
         let path = format!(
-            r"Software\MangoDiskTests\WingetRetryBenchmark\{}",
+            r"Software\KMasterTests\WingetRetryBenchmark\{}",
             std::process::id()
         );
         let (key, _) = root.create_subkey(&path).unwrap();

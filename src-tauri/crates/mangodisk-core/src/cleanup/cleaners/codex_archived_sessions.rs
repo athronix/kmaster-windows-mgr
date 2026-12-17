@@ -198,7 +198,7 @@ fn discover_candidates(
     report_path: &(dyn Fn(&Path) + Sync),
 ) -> Result<Vec<ArchivedSessionCandidate>, DiscoverError> {
     // The archive root is derived from the user's home directory, but it can
-    // still be replaced by a link outside MangoDisk. Refuse that redirection
+    // still be replaced by a link outside KMaster. Refuse that redirection
     // so a cleanup preview and its later execution keep the same boundary.
     let root_metadata = fs::symlink_metadata(root).map_err(|_| DiscoverError::Incomplete)?;
     if is_link_like(&root_metadata) || !root_metadata.is_dir() {

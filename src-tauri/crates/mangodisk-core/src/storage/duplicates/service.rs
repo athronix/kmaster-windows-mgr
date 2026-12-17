@@ -1609,7 +1609,7 @@ fn delete_duplicate_directory_candidate(
         .is_some()
     {
         return Err(PermanentDeleteError::before_mutation(
-            "MangoDisk cannot process a protected duplicate directory",
+            "KMaster cannot process a protected duplicate directory",
         )
         .with_failure_reason(PermanentDeleteFailureReason::Protected));
     }

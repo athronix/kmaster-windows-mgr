@@ -23,9 +23,9 @@ use winreg::{
     RegKey,
 };
 
-const KEY: &str = r"Software\MangoDisk\ExplorerIntegration";
+const KEY: &str = r"Software\KMaster\ExplorerIntegration";
 const CLSID: &str = "{93E49F90-CEBD-4BA0-93BA-733A3C732214}";
-const PACKAGE: &str = "MangoDisk.ExplorerIntegration";
+const PACKAGE: &str = "KMaster.ExplorerIntegration";
 static MUTATION: Mutex<()> = Mutex::new(());
 
 #[derive(Clone, Debug, Serialize)]
@@ -113,7 +113,7 @@ fn unregister_menu() -> io::Result<()> {
 fn unregister_classic() -> io::Result<()> {
     let current_user = RegKey::predef(HKEY_CURRENT_USER);
     for context in [r"Directory", r"Directory\Background"] {
-        let path = format!(r"Software\Classes\{context}\shell\MangoDisk.Analyze");
+        let path = format!(r"Software\Classes\{context}\shell\KMaster.Analyze");
         remove_owned_verb(&current_user, &path)?;
     }
     let class = format!(r"Software\Classes\CLSID\{CLSID}");
@@ -170,7 +170,7 @@ fn set_enabled_locked(enabled: bool, title: &str, payload: Payload<'_>) -> io::R
     let executable = std::env::current_exe()?;
     let modern = windows_build()? >= 22000;
     let directory = stage(&executable, &payload, modern)?;
-    let dll = directory.join("MangoDiskExplorer.dll");
+    let dll = directory.join("KMasterExplorer.dll");
     let old_directory = key
         .get_value::<String, _>("Directory")
         .ok()
@@ -233,7 +233,7 @@ fn stage(executable: &Path, payload: &Payload<'_>, modern: bool) -> io::Result<P
         fs::create_dir_all(ancestor)?;
         reject_reparse(ancestor)?;
     }
-    write_payload(&directory.join("MangoDiskExplorer.dll"), payload.dll)?;
+    write_payload(&directory.join("KMasterExplorer.dll"), payload.dll)?;
     if modern {
         write_payload(&directory.join("identity.msix"), payload.identity)?;
         write_payload(&directory.join("logo.png"), payload.logo)?;
@@ -241,7 +241,7 @@ fn stage(executable: &Path, payload: &Payload<'_>, modern: bool) -> io::Result<P
         // external root. Reuse this exact main executable without another helper
         // implementation. A hard link adds no image copy on the usual same-volume
         // layout; portable executables on another volume use an ordinary copy.
-        let anchor = directory.join("MangoDisk.exe");
+        let anchor = directory.join("KMaster.exe");
         match fs::symlink_metadata(&anchor) {
             Ok(_) => reject_reparse(&anchor)?,
             Err(error) if error.kind() == io::ErrorKind::NotFound => {
@@ -328,8 +328,8 @@ fn cleanup_old_versions(current: &Path) {
         // Only these exact application-owned files are disposable. Mapped DLLs
         // and running executable links can survive until a later launch.
         for name in [
-            "MangoDiskExplorer.dll",
-            "MangoDisk.exe",
+            "KMasterExplorer.dll",
+            "KMaster.exe",
             "identity.msix",
             "logo.png",
         ] {
@@ -346,7 +346,7 @@ fn register_classic(dll: &Path, title: &str) -> io::Result<()> {
     server.set_value("", &dll.as_os_str())?;
     server.set_value("ThreadingModel", &"Apartment")?;
     let (verb, _) =
-        current_user.create_subkey(r"Software\Classes\Directory\shell\MangoDisk.Analyze")?;
+        current_user.create_subkey(r"Software\Classes\Directory\shell\KMaster.Analyze")?;
     verb.set_value("ExplorerCommandHandler", &CLSID)?;
     verb.set_value("MUIVerb", &title)?;
     Ok(())
@@ -472,7 +472,7 @@ mod tests {
     fn removing_owned_verb_is_idempotent_and_preserves_other_handlers() {
         let current_user = RegKey::predef(HKEY_CURRENT_USER);
         let path = format!(
-            r"Software\MangoDisk\ExplorerIntegrationTests\{}-{}",
+            r"Software\KMaster\ExplorerIntegrationTests\{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(UNIX_EPOCH)

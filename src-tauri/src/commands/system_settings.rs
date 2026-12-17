@@ -171,7 +171,7 @@ impl WindowsStartupTool {
     }
 }
 
-/// Opens one fixed Windows management console snap-in for startup entries that MangoDisk cannot
+/// Opens one fixed Windows management console snap-in for startup entries that KMaster cannot
 /// safely remove. The enum prevents the webview from passing arbitrary programs or arguments.
 #[tauri::command]
 pub async fn open_windows_startup_tool(tool: WindowsStartupTool) -> CommandResult<()> {

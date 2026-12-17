@@ -6,7 +6,7 @@ use super::{AnalysisEntrySizeStatus, AnalysisReport, AnalysisReportEntry, Report
 
 /// Stream the same selected tree as JSON, without a second report or a full text buffer.
 pub(super) fn write(report: &AnalysisReport, writer: &mut impl Write) -> io::Result<()> {
-    writeln!(writer, "# MangoDisk disk analysis\n")?;
+    writeln!(writer, "# KMaster disk analysis\n")?;
     write!(writer, "- Scanned at: ")?;
     if let Some(time) = i64::try_from(report.scanned_at_ms)
         .ok()

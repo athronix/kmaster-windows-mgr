@@ -6,10 +6,54 @@ mod windows;
 
 use crate::PlatformResult;
 
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct ReleaseOptions {
     pub excluded_paths: Vec<String>,
+    pub excluded_names: Vec<String>,
     pub skip_foreground: bool,
+    pub min_working_set_bytes: u64,
+    pub max_processes: usize,
+    pub timeout_seconds: u64,
+}
+
+impl Default for ReleaseOptions {
+    fn default() -> Self {
+        Self {
+            excluded_paths: Vec::new(),
+            excluded_names: Vec::new(),
+            skip_foreground: false,
+            min_working_set_bytes: 0,
+            max_processes: 0,
+            timeout_seconds: 10,
+        }
+    }
+}
+
+#[derive(Debug, Default)]
+pub struct ProcessCleanupOptions {
+    pub excluded_names: Vec<String>,
+    pub skip_foreground: bool,
+    pub min_working_set_bytes: u64,
+    pub max_processes: usize,
+    pub timeout_seconds: u64,
+}
+
+impl ProcessCleanupOptions {
+    pub fn timeout(&self) -> u64 {
+        if self.timeout_seconds == 0 {
+            10
+        } else {
+            self.timeout_seconds
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct ProcessCleanupSummary {
+    pub matched: u32,
+    pub terminated: u32,
+    pub failed: u32,
+    pub skipped: u32,
 }
 
 pub fn release_memory() -> PlatformResult<()> {
@@ -19,7 +63,13 @@ pub fn release_memory() -> PlatformResult<()> {
 pub fn release_memory_with(options: &ReleaseOptions) -> PlatformResult<()> {
     #[cfg(target_os = "macos")]
     {
-        if !options.excluded_paths.is_empty() || options.skip_foreground {
+        if !options.excluded_paths.is_empty()
+            || !options.excluded_names.is_empty()
+            || options.skip_foreground
+            || options.min_working_set_bytes != 0
+            || options.max_processes != 0
+            || options.timeout_seconds != 10
+        {
             return Err(crate::PlatformError::new(
                 crate::PlatformErrorCode::Unsupported,
                 "process exclusions are unavailable",
@@ -37,6 +87,23 @@ pub fn release_memory_with(options: &ReleaseOptions) -> PlatformResult<()> {
         Err(crate::PlatformError::new(
             crate::PlatformErrorCode::Unsupported,
             "memory reclamation is unavailable",
+        ))
+    }
+}
+
+pub fn terminate_processes_with(
+    options: &ProcessCleanupOptions,
+) -> PlatformResult<ProcessCleanupSummary> {
+    #[cfg(windows)]
+    {
+        windows::terminate_processes(options)
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = options;
+        Err(crate::PlatformError::new(
+            crate::PlatformErrorCode::Unsupported,
+            "process cleanup is unavailable",
         ))
     }
 }

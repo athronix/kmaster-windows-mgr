@@ -25,7 +25,7 @@ Add-Type @'
 using System;
 using System.Runtime.InteropServices;
 
-public static class MangoDiskShellIcon {
+public static class KMasterShellIcon {
   [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
   public static extern int SHDefExtractIcon(
     string iconFile,
@@ -62,7 +62,7 @@ foreach ($item in $items) {
       $largeIcon = [IntPtr]::Zero
       $smallIcon = [IntPtr]::Zero
       $iconSize = [uint32]((32 -shl 16) -bor 256)
-      $result = [MangoDiskShellIcon]::SHDefExtractIcon(
+      $result = [KMasterShellIcon]::SHDefExtractIcon(
         $source,
         0,
         0,
@@ -75,10 +75,10 @@ foreach ($item in $items) {
         $image = $icon.ToBitmap()
       }
       if ($largeIcon -ne [IntPtr]::Zero) {
-        [void][MangoDiskShellIcon]::DestroyIcon($largeIcon)
+        [void][KMasterShellIcon]::DestroyIcon($largeIcon)
       }
       if ($smallIcon -ne [IntPtr]::Zero) {
-        [void][MangoDiskShellIcon]::DestroyIcon($smallIcon)
+        [void][KMasterShellIcon]::DestroyIcon($smallIcon)
       }
     }
     if ($null -eq $image) { continue }

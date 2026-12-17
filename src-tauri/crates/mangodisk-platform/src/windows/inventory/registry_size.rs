@@ -364,7 +364,7 @@ mod tests {
         fn new() -> Self {
             let identity = tempfile::tempdir().expect("fixture identity should be unique");
             let path = format!(
-                r"Software\MangoDiskTests\RegistrySize\{}",
+                r"Software\KMasterTests\RegistrySize\{}",
                 identity
                     .path()
                     .file_name()

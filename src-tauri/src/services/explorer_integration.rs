@@ -8,7 +8,7 @@ pub struct Status {
 #[cfg(windows)]
 fn embedded_payload() -> mangodisk_platform::explorer_integration::Payload<'static> {
     mangodisk_platform::explorer_integration::Payload {
-        dll: include_bytes!(concat!(env!("OUT_DIR"), "/MangoDiskExplorer.dll")),
+        dll: include_bytes!(concat!(env!("OUT_DIR"), "/KMasterExplorer.dll")),
         identity: include_bytes!(concat!(env!("OUT_DIR"), "/explorer_identity.msix")),
         logo: include_bytes!(concat!(env!("OUT_DIR"), "/logo.png")),
     }

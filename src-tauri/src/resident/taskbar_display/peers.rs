@@ -79,7 +79,7 @@ unsafe extern "system" fn visit(window: HWND, data: LPARAM) -> i32 {
     if class[..length]
         .iter()
         .copied()
-        .eq("MangoDiskTaskbarStatus".encode_utf16())
+        .eq("KMasterTaskbarStatus".encode_utf16())
     {
         return 1;
     }
@@ -358,17 +358,17 @@ mod tests {
                 8,
                 super::super::position::Edge::Right,
             );
-            // Run with MangoDisk closed: a foreign owner must be rejected before
+            // Run with KMaster closed: a foreign owner must be rejected before
             // either button container can be changed.
             assert!(
                 FindWindowExW(
                     parent,
                     std::ptr::null_mut(),
-                    w!("MangoDiskTaskbarStatus"),
+                    w!("KMasterTaskbarStatus"),
                     std::ptr::null()
                 )
                 .is_null(),
-                "close MangoDisk before this test"
+                "close KMaster before this test"
             );
             let (container, buttons) = super::super::hosting::task_list(parent).unwrap();
             let outer = super::super::hosting::client_bounds(container).unwrap();

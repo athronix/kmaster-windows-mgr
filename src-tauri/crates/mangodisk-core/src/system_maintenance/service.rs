@@ -1772,7 +1772,7 @@ mod tests {
             SystemMaintenanceExecutionRequest {
                 scan_id: catalog.scan_id,
                 task_id: task_id.to_string(),
-                authorization_prompt: "MangoDisk needs permission to run system maintenance"
+                authorization_prompt: "KMaster needs permission to run system maintenance"
                     .to_string(),
             },
             Arc::new(move |job| {

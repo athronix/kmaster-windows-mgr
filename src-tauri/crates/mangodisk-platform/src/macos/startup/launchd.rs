@@ -53,7 +53,7 @@ enum TargetPresence {
 
 pub(super) fn scan(cancellation: &PlatformCancellation) -> Vec<PlatformStartupSourceResult> {
     // Rebuild the application index for every scan so uninstalling or installing an application
-    // is reflected without restarting MangoDisk.
+    // is reflected without restarting KMaster.
     let bundle_index = BundleIndex::discover();
     scan_with_bundle_index(cancellation, &bundle_index)
 }
@@ -1264,7 +1264,7 @@ disabled services = {
     #[test]
     fn unavailable_external_volume_is_not_claimed_as_a_missing_target() {
         let path = PathBuf::from(format!(
-            "/Volumes/MangoDiskUnavailableVolume{}/agent",
+            "/Volumes/KMasterUnavailableVolume{}/agent",
             std::process::id()
         ));
 

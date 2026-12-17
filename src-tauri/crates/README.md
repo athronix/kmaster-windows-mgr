@@ -15,7 +15,7 @@ behavior.
 ## HTTP clients
 
 Application HTTP clients use `mangodisk_core::http_client::builder()` to send
-the shared `MangoDisk/<version> (<OS> <OS version>; <architecture>)` user agent.
+the shared `KMaster/<version> (<OS> <OS version>; <architecture>)` user agent.
 The application version comes from the workspace; basic system identity comes
 from Platform and is cached for the process lifetime. Missing OS versions use
 `unknown`; native version labels are bounded and made safe for HTTP comments.

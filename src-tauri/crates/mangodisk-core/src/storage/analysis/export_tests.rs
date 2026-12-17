@@ -393,7 +393,7 @@ fn markdown_and_json_share_one_frozen_selection_after_the_source_disappears() {
     std::fs::write(&destination, b"previous report").unwrap();
     let receipt = markdown.save(&destination).unwrap();
     let text = std::fs::read_to_string(&destination).unwrap();
-    assert!(text.starts_with("# MangoDisk disk analysis\n"));
+    assert!(text.starts_with("# KMaster disk analysis\n"));
     assert!(text.contains("**Summary — Not expanded (depth limit)**"));
     assert!(text.contains("**File** ` \"file.bin\" `"));
     assert!(!text.contains("private file content marker"));

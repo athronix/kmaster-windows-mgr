@@ -260,7 +260,7 @@ mod tests {
                 product_code: "{9627E855-337D-45EC-A2D9-CBB92B447399} /i arbitrary.msi".into(),
             },
             UninstallRequest::Registered {
-                key_name: "MangoDisk-Missing-Uac-Boundary-Fixture".into(),
+                key_name: "KMaster-Missing-Uac-Boundary-Fixture".into(),
                 registry32: false,
                 digest: "a".repeat(64),
             },

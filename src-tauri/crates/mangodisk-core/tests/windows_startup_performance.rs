@@ -11,7 +11,7 @@ use mangodisk_core::{
     StartupDesiredState, StartupService,
 };
 
-const FIXTURE_PREFIX: &str = "MangoDiskStartupPerformanceFixture";
+const FIXTURE_PREFIX: &str = "KMasterStartupPerformanceFixture";
 const FIXTURE_COUNT: usize = 6;
 const RUN_KEY: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run";
 const APPROVAL_KEY: &str =

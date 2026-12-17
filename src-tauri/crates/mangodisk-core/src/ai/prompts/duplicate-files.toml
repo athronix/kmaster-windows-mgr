@@ -23,7 +23,7 @@ guaranteed reclaimed logical size or no-impact promise.
 protected_target = '''
 This is a RETAIN decision. Opening: this target is protected and must be retained.
 Bullet 1: likely purpose with qualified attribution. Bullet 2: retaining preserves its location;
-MangoDisk cannot delete it. Bullet 3: retain this and every protected copy, keeping at least one copy.
+KMaster cannot delete it. Bullet 3: retain this and every protected copy, keeping at least one copy.
 Only consider cleanable peers whose locations are unneeded. Never advise removing/moving a protected
 copy, changing protection or using another tool.
 '''

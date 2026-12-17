@@ -72,7 +72,7 @@ mod tests {
 
     #[test]
     fn pci_transactions_wait_for_other_threads_and_release_on_scope_exit() {
-        let name = format!("Global\\MangoDisk.PciBus.Test.{}", std::process::id());
+        let name = format!("Global\\KMaster.PciBus.Test.{}", std::process::id());
         let bus = PciBus::named(&name).unwrap();
         let guard = bus.acquire().unwrap();
         let other_name = name.clone();

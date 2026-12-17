@@ -173,7 +173,7 @@ impl Drop for TestStorage {
 }
 
 #[test]
-#[ignore = "removes only the explicitly authorized MangoDisk Startup Demo orphan login record"]
+#[ignore = "removes only the explicitly authorized KMaster Startup Demo orphan login record"]
 fn actual_orphan_login_record_is_removed_through_core() {
     struct StartupValidationLogger;
     impl log::Log for StartupValidationLogger {
@@ -195,7 +195,7 @@ fn actual_orphan_login_record_is_removed_through_core() {
     assert!(path.is_absolute());
     assert_eq!(
         path.file_name().and_then(|value| value.to_str()),
-        Some("MangoDisk Startup Demo.app")
+        Some("KMaster Startup Demo.app")
     );
     assert!(!path.try_exists().expect("the target must be accessible"));
     let _storage = TestStorage::create();

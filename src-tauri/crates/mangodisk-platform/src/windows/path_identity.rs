@@ -134,7 +134,7 @@ mod tests {
             Path::new(r"c:/users/developer/sample.bin")
         ));
         assert!(is_same_or_child(
-            Path::new(r"\\?\C:\Users\Developer\Projects\MangoDisk"),
+            Path::new(r"\\?\C:\Users\Developer\Projects\KMaster"),
             Path::new(r"c:/USERS/developer")
         ));
         assert!(!is_same_or_child(

@@ -963,8 +963,8 @@ mod tests {
 
     #[test]
     fn executable_extension_is_an_optional_process_alias() {
-        let target = normalized_name_aliases("MangoDiskCloseUninstallFixture");
-        let process = normalized_name_aliases("MangoDiskCloseUninstallFixture.exe");
+        let target = normalized_name_aliases("KMasterCloseUninstallFixture");
+        let process = normalized_name_aliases("KMasterCloseUninstallFixture.exe");
         assert!(process.iter().any(|name| target.contains(name)));
     }
 
@@ -1119,7 +1119,7 @@ mod tests {
                 "-NoProfile",
                 "-STA",
                 "-Command",
-                "Add-Type -AssemblyName PresentationFramework; $window = New-Object System.Windows.Window; $window.Title = 'MangoDisk Process Close Test'; $window.Width = 420; $window.Height = 140; [void]$window.ShowDialog()",
+                "Add-Type -AssemblyName PresentationFramework; $window = New-Object System.Windows.Window; $window.Title = 'KMaster Process Close Test'; $window.Width = 420; $window.Height = 140; [void]$window.ShowDialog()",
             ])
             .spawn()
             .expect("the test window should start");

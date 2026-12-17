@@ -459,7 +459,7 @@ fn render_comparison(
     let mut markdown = String::new();
     push(
         &mut markdown,
-        "# MangoDisk Unified Scan Engine Benchmark Comparison",
+        "# KMaster Unified Scan Engine Benchmark Comparison",
     );
     push(&mut markdown, "");
     push(

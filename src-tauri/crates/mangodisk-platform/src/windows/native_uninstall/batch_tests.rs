@@ -22,7 +22,7 @@ impl BatchFixture {
             .duration_since(UNIX_EPOCH)
             .unwrap()
             .as_nanos();
-        let key_name = format!("MangoDiskBatchFixture-{}-{nonce}", std::process::id());
+        let key_name = format!("KMasterBatchFixture-{}-{nonce}", std::process::id());
         let directory = env::temp_dir().join(format!("{key_name} spaces & punctuation"));
         fs::create_dir(&directory).expect("fixture directory should be created");
         Self {

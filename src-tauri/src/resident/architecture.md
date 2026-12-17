@@ -412,7 +412,7 @@ never silently replaced. Only local writable/system or user-mounted disks are
 listed; a selected volume is identified independently of its current mount name.
 
 Public egress discovery is separate from the selected local adapter and traffic
-sampling. Core probes the anonymous versioned MangoDisk endpoint over IPv4 and
+sampling. Core probes the anonymous versioned KMaster endpoint over IPv4 and
 IPv6 independently, constraining DNS and local source families while retaining
 normal HTTP proxy policy. The actual response family determines its displayed
 row; missing country metadata does not hide the IP. Country names are localized
@@ -519,7 +519,7 @@ primary open/close, secondary menu dismissal
 and actions, locale refresh, and entry recreation in a packaged app when changing
 this path; macOS 15 regression results do not establish macOS 27 compatibility.
 Windows uses at most six retained tray handles and
-bounded native-size bitmaps. Logical entry IDs are stable within MangoDisk; they
+bounded native-size bitmaps. Logical entry IDs are stable within KMaster; they
 are not Windows notification GUIDs and do not guarantee retained shell placement
 across restarts or changed selections. Windows controls icon order and overflow.
 Hidden Windows entries are absent from the notification area even while their
@@ -598,7 +598,7 @@ allows reservation again; an undersized manual-edge gap falls back to the tray.
 Coexistence acceptance on both Windows versions must require two visible native
 panels and assert their rectangles do not intersect for left, right and automatic
 placement, including application-button changes and shell recreation. Checking
-only MangoDisk's visibility and screen half does not establish coexistence.
+only KMaster's visibility and screen half does not establish coexistence.
 After releasing a companion, placement waits asynchronously for its exit and a
 UIA snapshot whose collection started after that exit, including disable/re-enable.
 A release stalled beyond three seconds exposes tray fallback while continuing to
@@ -972,7 +972,7 @@ file-type icon. The GUI enables the platform's `linux-desktop-icons` feature;
 standalone Core/CLI builds do not acquire GTK dependencies. The adapter indexes registered desktop entries through
 GIO, matches canonical executable paths, and resolves their artwork through the
 current GTK icon theme. Conflicting entries, script/sandbox launchers, and processes
-without registered artwork retain a neutral process glyph. The running MangoDisk
+without registered artwork retain a neutral process glyph. The running KMaster
 executable uses its bundled artwork after registration of its exact path.
 Shared-launcher checks apply to both the desktop command and its canonical
 executable, so a differently named symlink cannot assign a script's artwork to

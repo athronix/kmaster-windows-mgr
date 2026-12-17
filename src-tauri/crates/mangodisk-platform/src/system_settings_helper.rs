@@ -70,7 +70,7 @@ struct MessagePaths {
 
 /// Runs the narrow privileged-settings helper before Tauri initializes.
 ///
-/// The helper accepts only typed setting identifiers compiled into MangoDisk. It never accepts a
+/// The helper accepts only typed setting identifiers compiled into KMaster. It never accepts a
 /// registry path or command from the desktop process, which keeps the elevation boundary finite
 /// even if the WebView payload is compromised.
 pub fn run_system_settings_helper_mode<I>(arguments: I) -> Option<i32>
@@ -428,7 +428,7 @@ mod tests {
     #[test]
     fn normal_launch_does_not_enter_helper_mode() {
         assert_eq!(
-            run_system_settings_helper_mode([OsString::from("MangoDisk")]),
+            run_system_settings_helper_mode([OsString::from("KMaster")]),
             None
         );
     }

@@ -285,7 +285,7 @@ pub(super) fn change(
         match request.desired_state {
             PlatformStartupDesiredState::Enabled => {
                 // Absence is Windows' native enabled state for Run entries. Removing the disabled
-                // override restores that state without leaving MangoDisk-owned registry residue.
+                // override restores that state without leaving KMaster-owned registry residue.
                 if let Err(error) = approval_key.delete_value(&value_name) {
                     if error.kind() != std::io::ErrorKind::NotFound {
                         return Err(PlatformError::io("remove startup approval state", &error));
@@ -753,7 +753,7 @@ mod tests {
         let artifact = artifact_from_value(
             source,
             "Fixture",
-            r#""C:\MangoDiskMissingFixture\agent.exe" --silent"#,
+            r#""C:\KMasterMissingFixture\agent.exe" --silent"#,
             None,
         );
 
@@ -801,7 +801,7 @@ mod tests {
             PlatformStartupDesiredState,
         };
         use winreg::enums::{HKEY_CURRENT_USER, KEY_READ, KEY_SET_VALUE, KEY_WOW64_64KEY};
-        let value_name = format!("MangoDiskStartupFixture{}", process::id());
+        let value_name = format!("KMasterStartupFixture{}", process::id());
         let root = RegKey::predef(HKEY_CURRENT_USER);
         let (run_key, _) = root
             .create_subkey_with_flags(RUN_PATH, KEY_READ | KEY_SET_VALUE | KEY_WOW64_64KEY)
@@ -902,7 +902,7 @@ mod tests {
         use crate::{PlatformStartupChangeRequest, PlatformStartupControlCapability};
         use winreg::enums::{HKEY_CURRENT_USER, KEY_READ, KEY_SET_VALUE, KEY_WOW64_64KEY};
 
-        let value_name = format!("MangoDiskOrphanFixture{}", process::id());
+        let value_name = format!("KMasterOrphanFixture{}", process::id());
         let root = RegKey::predef(HKEY_CURRENT_USER);
         let (run_key, _) = root
             .create_subkey_with_flags(RUN_PATH, KEY_READ | KEY_SET_VALUE | KEY_WOW64_64KEY)
@@ -921,7 +921,7 @@ mod tests {
         run_key
             .set_value(
                 &value_name,
-                &r#""C:\MangoDiskMissingFixture\agent.exe" --silent"#,
+                &r#""C:\KMasterMissingFixture\agent.exe" --silent"#,
             )
             .expect("the orphaned Run fixture must be created");
         approval_key
@@ -980,10 +980,10 @@ mod tests {
         };
         use winreg::enums::{HKEY_CURRENT_USER, KEY_READ, KEY_SET_VALUE, KEY_WOW64_64KEY};
 
-        const VALUE_NAME: &str = "MangoDiskStartupRebootFixture";
+        const VALUE_NAME: &str = "KMasterStartupRebootFixture";
         let phase = env::var("MANGODISK_STARTUP_REBOOT_PHASE")
             .expect("MANGODISK_STARTUP_REBOOT_PHASE must select prepare, verify-disabled, verify-enabled, or cleanup");
-        let marker_path = env::temp_dir().join("MangoDiskStartupRebootFixture.marker");
+        let marker_path = env::temp_dir().join("KMasterStartupRebootFixture.marker");
         let root = RegKey::predef(HKEY_CURRENT_USER);
         let (run_key, _) = root
             .create_subkey_with_flags(RUN_PATH, KEY_READ | KEY_SET_VALUE | KEY_WOW64_64KEY)
@@ -1100,7 +1100,7 @@ mod tests {
         approval_key: &RegKey,
         marker_path: &std::path::Path,
     ) {
-        const VALUE_NAME: &str = "MangoDiskStartupRebootFixture";
+        const VALUE_NAME: &str = "KMasterStartupRebootFixture";
         let _ = run_key.delete_value(VALUE_NAME);
         let _ = approval_key.delete_value(VALUE_NAME);
         let _ = std::fs::remove_file(marker_path);

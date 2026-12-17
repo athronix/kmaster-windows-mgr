@@ -970,9 +970,9 @@ mod tests {
             r"C:\Windows.old\Windows\System32\example.dll",
             r"C:\$Windows.~BT\Sources\install.esd",
             r"C:\Config.Msi\rollback.rbf",
-            r"C:\Users\MangoDiskUser\AppData\Local\Temp\archive.bin",
-            r"C:\Users\MangoDiskUser\AppData\Local\Microsoft\Windows\INetCache\cache.dat",
-            r"C:\Users\MangoDiskUser\AppData\Roaming\Example\managed-copy.bin",
+            r"C:\Users\KMasterUser\AppData\Local\Temp\archive.bin",
+            r"C:\Users\KMasterUser\AppData\Local\Microsoft\Windows\INetCache\cache.dat",
+            r"C:\Users\KMasterUser\AppData\Roaming\Example\managed-copy.bin",
         ] {
             assert_eq!(
                 platform.should_skip(
@@ -991,24 +991,24 @@ mod tests {
         let platform = WindowsPlatform;
         assert_eq!(
             platform.should_skip(
-                Path::new(r"C:\Users\MangoDiskUser\AppData\Local\Temp\archive.bin"),
-                Path::new(r"C:\Users\MangoDiskUser\AppData\Local\Temp"),
+                Path::new(r"C:\Users\KMasterUser\AppData\Local\Temp\archive.bin"),
+                Path::new(r"C:\Users\KMasterUser\AppData\Local\Temp"),
                 ScanPurpose::DuplicateFiles
             ),
             None
         );
         assert_eq!(
             platform.should_skip(
-                Path::new(r"C:\Users\MangoDiskUser\AppData\Roaming\Example\managed-copy.bin"),
-                Path::new(r"C:\Users\MangoDiskUser\AppData"),
+                Path::new(r"C:\Users\KMasterUser\AppData\Roaming\Example\managed-copy.bin"),
+                Path::new(r"C:\Users\KMasterUser\AppData"),
                 ScanPurpose::DuplicateFiles
             ),
             None
         );
         assert_eq!(
             platform.should_skip(
-                Path::new(r"C:\Users\MangoDiskUser\Documents\Temp\report.pdf"),
-                Path::new(r"C:\Users\MangoDiskUser"),
+                Path::new(r"C:\Users\KMasterUser\Documents\Temp\report.pdf"),
+                Path::new(r"C:\Users\KMasterUser"),
                 ScanPurpose::DuplicateFiles
             ),
             None

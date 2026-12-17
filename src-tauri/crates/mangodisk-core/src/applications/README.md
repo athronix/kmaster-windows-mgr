@@ -135,7 +135,7 @@ The public version-11 scan remains transient and must be rebuilt after upgrade.
 
 Registered Windows `.bat` and `.cmd` uninstallers use the same explicit confirmation,
 Shell launch, process tracking, and registration postflight as executable uninstallers.
-Their original arguments remain unchanged; MangoDisk does not construct a `cmd /c`
+Their original arguments remain unchanged; KMaster does not construct a `cmd /c`
 command or change file associations. Machine-wide batch registrations request Windows
 UAC elevation for the whole script so HKLM cleanup runs with the same rights as
 vendor tools. Current-user batch registrations retain the ordinary user token.
@@ -199,7 +199,7 @@ and invalid or unreadable export data. The registry/AppX catalog remains usable,
 while `complete=false` preserves the missing metadata evidence. Chocolatey's
 existing budget is unchanged; no failed query proves that an application is absent.
 Timeouts defer this optional query for 15 minutes, including across app restarts,
-using versioned per-user timeout evidence in `HKCU\Software\MangoDisk\Inventory`.
+using versioned per-user timeout evidence in `HKCU\Software\KMaster\Inventory`.
 The evidence is ignored after an executable change, expiry, clock rollback, or an
 incompatible schema. It never supplies package facts or marks coverage complete.
 Incomplete capability snapshots expire after 15 minutes even when the application

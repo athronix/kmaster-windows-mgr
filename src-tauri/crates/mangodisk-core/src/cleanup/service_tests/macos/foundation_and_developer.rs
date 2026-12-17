@@ -76,7 +76,7 @@
         for fixture in [&cache_file, &message_database] {
             fs::create_dir_all(fixture.parent().expect("the fixture must have a parent"))
                 .expect("the isolated application directory must be created");
-            fs::write(fixture, b"MangoDisk communication cache fixture")
+            fs::write(fixture, b"KMaster communication cache fixture")
                 .expect("the isolated fixture must be written");
         }
 
@@ -170,7 +170,7 @@
         for fixture in cache_files.iter().chain(&protected_files) {
             fs::create_dir_all(fixture.parent().expect("the fixture must have a parent"))
                 .expect("the isolated developer tool directory must be created");
-            fs::write(fixture, b"MangoDisk developer cache fixture")
+            fs::write(fixture, b"KMaster developer cache fixture")
                 .expect("the isolated developer tool fixture must be written");
         }
 
@@ -258,7 +258,7 @@
         for fixture in cache_files.iter().chain(&protected_files) {
             fs::create_dir_all(fixture.parent().expect("the fixture must have a parent"))
                 .expect("the isolated Chrome directory must be created");
-            fs::write(fixture, b"MangoDisk Chrome cache fixture")
+            fs::write(fixture, b"KMaster Chrome cache fixture")
                 .expect("the isolated Chrome fixture must be written");
         }
 
@@ -645,7 +645,7 @@
         {
             fs::create_dir_all(fixture.parent().expect("the fixture must have a parent"))
                 .expect("the isolated reference cache directory must be created");
-            fs::write(fixture, b"MangoDisk reference cache fixture")
+            fs::write(fixture, b"KMaster reference cache fixture")
                 .expect("the isolated reference cache fixture must be written");
         }
         let stale_time = SystemTime::now()
@@ -906,7 +906,7 @@
             &resumable_upload,
             &project_model,
         ] {
-            fs::write(fixture, b"MangoDisk AI cache fixture")
+            fs::write(fixture, b"KMaster AI cache fixture")
                 .expect("the isolated cleanup fixture must be written");
         }
         let stale_time = SystemTime::now()
@@ -1114,7 +1114,7 @@
             &unrelated_file,
             &nested_report,
         ] {
-            fs::write(fixture, b"MangoDisk crash report fixture")
+            fs::write(fixture, b"KMaster crash report fixture")
                 .expect("the isolated report fixture must be written");
         }
 

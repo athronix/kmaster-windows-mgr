@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="public/mangodisk.svg" width="40" alt="MangoDisk 앱 아이콘"> MangoDisk
+  <img src="public/mangodisk.svg" width="40" alt="KMaster 앱 아이콘"> KMaster
 </h1>
 
 <p align="center"><b>macOS</b>, <b>Windows</b>, <b>Linux</b>용 오픈소스 디스크 정리 및 저장 공간 분석 도구</p>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/harry0703/MangoDisk/releases/latest"><img alt="최신 릴리스" src="https://img.shields.io/github/v/release/harry0703/MangoDisk?display_name=tag&sort=semver"></a>
+  <a href="https://github.com/harry0703/KMaster/releases/latest"><img alt="최신 릴리스" src="https://img.shields.io/github/v/release/harry0703/KMaster?display_name=tag&sort=semver"></a>
   <img alt="macOS 지원" src="https://img.shields.io/badge/macOS-supported-111827?logo=apple&logoColor=white">
   <img alt="Windows 지원" src="https://img.shields.io/badge/Windows-supported-2563eb?logo=windows&logoColor=white">
   <img alt="Linux 지원" src="https://img.shields.io/badge/Linux-supported-f59e0b?logo=linux&logoColor=white">
@@ -18,24 +18,24 @@
 </p>
 
 <p align="center">
-  <a href="https://mangodisk.app/">
+  <a href="https://sanway.tech/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-00-overview.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-00-overview.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/en/light-00-overview.jpg?ver=3.0.0" width="1200" alt="MangoDisk 개요 화면">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-00-overview.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-00-overview.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/en/light-00-overview.jpg?ver=3.0.0" width="1200" alt="KMaster 개요 화면">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://mangodisk.app/download">
-    <img src="https://img.shields.io/badge/MangoDisk%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-238636?style=for-the-badge" alt="MangoDisk 다운로드">
+  <a href="https://sanway.tech/download">
+    <img src="https://img.shields.io/badge/KMaster%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C-238636?style=for-the-badge" alt="KMaster 다운로드">
   </a>
   <br>
-  <a href="https://github.com/harry0703/MangoDisk/releases/latest">GitHub 릴리스</a> · <a href="#다운로드-및-설치">설치 안내</a>
+  <a href="https://github.com/harry0703/KMaster/releases/latest">GitHub 릴리스</a> · <a href="#다운로드-및-설치">설치 안내</a>
 </p>
 
-## MangoDisk로 할 수 있는 일
+## KMaster로 할 수 있는 일
 
 ### 저장 공간
 
@@ -130,9 +130,9 @@ CPU, GPU, 메모리, 네트워크, 디스크 사용 현황을 실시간으로 �
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-01-deep-cleanup.jpg?ver=3.0.0">
-    <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-01-deep-cleanup.jpg?ver=3.0.0">
-    <img src="https://assets.mangodisk.app/images/screenshots/en/light-01-deep-cleanup.jpg?ver=3.0.0" width="1200" alt="MangoDisk 심층 정리 화면">
+    <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-01-deep-cleanup.jpg?ver=3.0.0">
+    <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-01-deep-cleanup.jpg?ver=3.0.0">
+    <img src="https://assets.sanway.tech/images/screenshots/en/light-01-deep-cleanup.jpg?ver=3.0.0" width="1200" alt="KMaster 심층 정리 화면">
   </picture>
 </p>
 
@@ -142,11 +142,11 @@ CPU, GPU, 메모리, 네트워크, 디스크 사용 현황을 실시간으로 �
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.sanway.tech/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-05-disk-space-analysis.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=3.0.0" width="1200" alt="MangoDisk 디스크 공간 분석 화면">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-05-disk-space-analysis.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=3.0.0" width="1200" alt="KMaster 디스크 공간 분석 화면">
     </picture>
   </a>
 </p>
@@ -157,11 +157,11 @@ CPU, GPU, 메모리, 네트워크, 디스크 사용 현황을 실시간으로 �
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.sanway.tech/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" width="1200" alt="MangoDisk 공간 변화 화면의 스캔 비교 결과">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" width="1200" alt="KMaster 공간 변화 화면의 스캔 비교 결과">
     </picture>
   </a>
 </p>
@@ -172,11 +172,11 @@ CPU, GPU, 메모리, 네트워크, 디스크 사용 현황을 실시간으로 �
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/en/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.sanway.tech/images/screenshots/en/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
-      <img src="https://assets.mangodisk.app/images/screenshots/en/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" width="1200" alt="macOS 메뉴 막대와 MangoDisk의 CPU, 메모리, 디스크 모니터링 패널">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
+      <img src="https://assets.sanway.tech/images/screenshots/en/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" width="1200" alt="macOS 메뉴 막대와 KMaster의 CPU, 메모리, 디스크 모니터링 패널">
     </picture>
   </a>
 </p>
@@ -186,22 +186,22 @@ CPU, GPU, 메모리, 네트워크, 디스크 사용 현황을 실시간으로 �
     <td width="50%" align="center">
       <strong>대용량 파일 정리</strong><br>
       <sub>공간을 많이 차지하는 파일을 빠르게 찾기</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-02-large-file-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0" width="100%" alt="MangoDisk 대용량 파일 정리 화면">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-02-large-file-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0" width="100%" alt="KMaster 대용량 파일 정리 화면">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>중복 파일 정리</strong><br>
       <sub>내용이 같은 파일을 정리하고 그룹마다 복사본을 하나 이상 남기기</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-03-duplicate-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0" width="100%" alt="MangoDisk 중복 파일 정리 화면">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-03-duplicate-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0" width="100%" alt="KMaster 중복 파일 정리 화면">
         </picture>
       </a>
     </td>
@@ -210,22 +210,22 @@ CPU, GPU, 메모리, 네트워크, 디스크 사용 현황을 실시간으로 �
     <td width="50%" align="center">
       <strong>시작 항목 관리</strong><br>
       <sub>불필요한 자동 시작 항목 끄기</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-06-startup-items.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0" width="100%" alt="MangoDisk 시작 항목 관리 화면">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-06-startup-items.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0" width="100%" alt="KMaster 시작 항목 관리 화면">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>앱 제거 및 정리</strong><br>
       <sub>앱과 함께 남은 파일 정리</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-04-app-uninstaller.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0" width="100%" alt="MangoDisk 앱 제거 화면">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-04-app-uninstaller.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0" width="100%" alt="KMaster 앱 제거 화면">
         </picture>
       </a>
     </td>
@@ -234,22 +234,22 @@ CPU, GPU, 메모리, 네트워크, 디스크 사용 현황을 실시간으로 �
     <td width="50%" align="center">
       <strong>시스템 최적화</strong><br>
       <sub>성능과 개인정보 보호, 평소 사용 방식에 맞게 시스템 설정 조정</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-07-system-optimization.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0" width="100%" alt="MangoDisk 시스템 최적화 화면">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-07-system-optimization.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0" width="100%" alt="KMaster 시스템 최적화 화면">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>시스템 유지 관리</strong><br>
       <sub>자주 발생하는 시스템 문제 해결</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-08-system-maintenance.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0" width="100%" alt="MangoDisk 시스템 유지 관리 화면">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-08-system-maintenance.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0" width="100%" alt="KMaster 시스템 유지 관리 화면">
         </picture>
       </a>
     </td>
@@ -258,11 +258,11 @@ CPU, GPU, 메모리, 네트워크, 디스크 사용 현황을 실시간으로 �
     <td width="50%" align="center">
       <strong>개인정보 정리</strong><br>
       <sub>브라우저, 앱, 시스템에 남은 사용 흔적 지우기</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.sanway.tech/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-09-privacy-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0" width="100%" alt="MangoDisk 개인정보 정리 화면">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/en/dark-09-privacy-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.sanway.tech/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0" width="100%" alt="KMaster 개인정보 정리 화면">
         </picture>
       </a>
     </td>
@@ -272,17 +272,17 @@ CPU, GPU, 메모리, 네트워크, 디스크 사용 현황을 실시간으로 �
 ## 안전 및 정리 규칙
 
 > [!IMPORTANT]
-> **MangoDisk는 데이터 안전을 우선합니다.**
+> **KMaster는 데이터 안전을 우선합니다.**
 >
 > 안전하게 실행할 수 있는 조건을 확인하고 실제 시스템에서 검증한 정리 규칙과 시스템 최적화 항목을 정식 버전에 포함합니다.
 
-스캔은 기본적으로 읽기 전용입니다. 화면에서 정리, 파일 삭제, 앱 제거 또는 시스템 설정 변경을 실행하기 전에 MangoDisk는 변경할 내용을 보여 주고 확인을 요청합니다. 결과는 작업 기록에 저장됩니다.
+스캔은 기본적으로 읽기 전용입니다. 화면에서 정리, 파일 삭제, 앱 제거 또는 시스템 설정 변경을 실행하기 전에 KMaster는 변경할 내용을 보여 주고 확인을 요청합니다. 결과는 작업 기록에 저장됩니다.
 
 시스템 최적화는 검증을 거쳐 기본 제공되는 설정만 변경합니다. 변경 후에는 설정을 다시 읽어 결과를 확인합니다. 위험도가 높거나 관리자 권한 또는 재시작이 필요한 항목은 실행 전에 알려 줍니다.
 
-정리 규칙은 MangoDisk에서 직접 관리합니다. 다른 프로젝트는 조사에 참고하며, 새 규칙은 신뢰할 수 있는 출처와 안전하게 실행할 수 있는 조건을 확인한 뒤 실제 시스템에서 검증합니다.
+정리 규칙은 KMaster에서 직접 관리합니다. 다른 프로젝트는 조사에 참고하며, 새 규칙은 신뢰할 수 있는 출처와 안전하게 실행할 수 있는 조건을 확인한 뒤 실제 시스템에서 검증합니다.
 
-정리 규칙과 변경 이력은 모두 공개되어 있습니다. [MangoDisk 정리 규칙 보기](https://github.com/harry0703/MangoDisk/tree/main/src-tauri/crates/mangodisk-core/rules)
+정리 규칙과 변경 이력은 모두 공개되어 있습니다. [KMaster 정리 규칙 보기](https://github.com/harry0703/KMaster/tree/main/src-tauri/crates/mangodisk-core/rules)
 
 ### 사용 전 주의 사항
 
@@ -294,7 +294,7 @@ CPU, GPU, 메모리, 네트워크, 디스크 사용 현황을 실시간으로 �
 
 ## 다운로드 및 설치
 
-[공식 다운로드 페이지](https://mangodisk.app/download)나 [GitHub Releases](https://github.com/harry0703/MangoDisk/releases/latest)에서 설치 파일을 다운로드한 뒤, 사용 중인 운영체제에 맞는 방법으로 설치하세요.
+[공식 다운로드 페이지](https://sanway.tech/download)나 [GitHub Releases](https://github.com/harry0703/KMaster/releases/latest)에서 설치 파일을 다운로드한 뒤, 사용 중인 운영체제에 맞는 방법으로 설치하세요.
 
 ### macOS
 
@@ -306,7 +306,7 @@ CPU, GPU, 메모리, 네트워크, 디스크 사용 현황을 실시간으로 �
 brew install --cask harry0703/tap/mangodisk
 ```
 
-**직접 설치:** [공식 다운로드 페이지](https://mangodisk.app/download)에서 DMG를 다운로드해 열고, MangoDisk를 ‘응용 프로그램’ 폴더로 드래그하세요.
+**직접 설치:** [공식 다운로드 페이지](https://sanway.tech/download)에서 DMG를 다운로드해 열고, KMaster를 ‘응용 프로그램’ 폴더로 드래그하세요.
 
 ### Windows
 
@@ -315,16 +315,16 @@ brew install --cask harry0703/tap/mangodisk
 **PowerShell로 설치:**
 
 ```powershell
-irm https://get.mangodisk.app | iex
+irm https://get.sanway.tech | iex
 ```
 
 **WinGet으로 설치(공식 소스):**
 
 ```powershell
-winget install --id MangoDisk.MangoDisk --exact --source winget
+winget install --id KMaster.KMaster --exact --source winget
 ```
 
-**직접 설치:** [공식 다운로드 페이지](https://mangodisk.app/download)에서 Windows 설치 프로그램을 다운로드하고 화면의 안내에 따라 설치하세요.
+**직접 설치:** [공식 다운로드 페이지](https://sanway.tech/download)에서 Windows 설치 프로그램을 다운로드하고 화면의 안내에 따라 설치하세요.
 
 ### Linux
 
@@ -341,10 +341,10 @@ brew install --cask harry0703/tap/mangodisk
 **터미널에서 설치(Debian/Ubuntu):** 아키텍처를 자동으로 감지해 해당 아키텍처의 최신 `.deb` 패키지를 설치합니다.
 
 ```sh
-curl -fsSL https://get.mangodisk.app/linux | bash
+curl -fsSL https://get.sanway.tech/linux | bash
 ```
 
-**직접 설치:** [공식 다운로드 페이지](https://mangodisk.app/download)에서 아키텍처에 맞는 파일을 선택하세요.
+**직접 설치:** [공식 다운로드 페이지](https://sanway.tech/download)에서 아키텍처에 맞는 파일을 선택하세요.
 
 - **Debian/Ubuntu:** 아키텍처에 맞는 `.deb` 패키지를 설치하세요.
 - **다른 배포판:** AppImage를 사용해 볼 수 있습니다. 실행 권한을 부여한 뒤 실행하세요.
@@ -366,13 +366,13 @@ brew install harry0703/tap/mangodisk-cli
 **PowerShell로 설치:**
 
 ```powershell
-irm https://get.mangodisk.app/cli | iex
+irm https://get.sanway.tech/cli | iex
 ```
 
 **WinGet으로 설치(공식 소스):**
 
 ```powershell
-winget install --id MangoDisk.CLI --exact --source winget
+winget install --id KMaster.CLI --exact --source winget
 ```
 
 ### Linux
@@ -409,11 +409,11 @@ mangodisk clean --format json --no-progress
 mangodisk clean --help
 ```
 
-## MangoDisk 후원하기
+## KMaster 후원하기
 
-MangoDisk는 광고 없는 무료 오픈소스 앱입니다. GPL-3.0에 따라 모든 핵심 기능을 개인 및 상업 용도로 무료로 이용할 수 있습니다.
+KMaster는 광고 없는 무료 오픈소스 앱입니다. GPL-3.0에 따라 모든 핵심 기능을 개인 및 상업 용도로 무료로 이용할 수 있습니다.
 
-MangoDisk가 유용하다면 [후원자 되기](https://mangodisk.app/supporter)를 통해 지속적인 개발을 지원하고 MangoDisk의 클라우드 AI 서비스를 이용해 보세요.
+KMaster가 유용하다면 [후원자 되기](https://sanway.tech/supporter)를 통해 지속적인 개발을 지원하고 KMaster의 클라우드 AI 서비스를 이용해 보세요.
 
 ## 소스에서 빌드
 
@@ -428,8 +428,8 @@ MangoDisk가 유용하다면 [후원자 되기](https://mangodisk.app/supporter)
 ### 소스 받기 및 데스크톱 앱 실행
 
 ```sh
-git clone https://github.com/harry0703/MangoDisk.git
-cd MangoDisk
+git clone https://github.com/harry0703/KMaster.git
+cd KMaster
 pnpm install --frozen-lockfile
 pnpm tauri:dev
 ```
@@ -478,4 +478,4 @@ cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core
 
 ## 라이선스
 
-MangoDisk는 [GNU General Public License v3.0](https://github.com/harry0703/MangoDisk/blob/main/LICENSE)에 따라 공개된 오픈소스입니다. 서드파티 구성 요소에는 각각의 라이선스가 적용됩니다.
+KMaster는 [GNU General Public License v3.0](https://github.com/harry0703/KMaster/blob/main/LICENSE)에 따라 공개된 오픈소스입니다. 서드파티 구성 요소에는 각각의 라이선스가 적용됩니다.

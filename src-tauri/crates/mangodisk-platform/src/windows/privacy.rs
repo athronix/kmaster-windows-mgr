@@ -3053,7 +3053,7 @@ mod tests {
     #[test]
     fn folder_view_history_counts_bag_nodes_instead_of_view_setting_fields() {
         let base = format!(
-            r"Software\MangoDisk\Tests\FolderView-{}-{}",
+            r"Software\KMaster\Tests\FolderView-{}-{}",
             std::process::id(),
             NEXT_FIXTURE.fetch_add(1, Ordering::Relaxed)
         );
@@ -3296,7 +3296,7 @@ mod tests {
     #[test]
     fn registry_history_snapshot_is_aggregate_and_cleanup_is_verified() {
         let path = format!(
-            r"Software\MangoDisk\Tests\Privacy-{}-{}",
+            r"Software\KMaster\Tests\Privacy-{}-{}",
             std::process::id(),
             NEXT_FIXTURE.fetch_add(1, Ordering::Relaxed)
         );
@@ -3327,8 +3327,8 @@ mod tests {
 
     #[test]
     fn application_registry_targets_remove_only_allowlisted_keys_and_values() {
-        const ROOT: &str = r"Software\MangoDisk\Tests\ApplicationPrivacyTargets";
-        const HISTORY: &str = r"Software\MangoDisk\Tests\ApplicationPrivacyTargets\History";
+        const ROOT: &str = r"Software\KMaster\Tests\ApplicationPrivacyTargets";
+        const HISTORY: &str = r"Software\KMaster\Tests\ApplicationPrivacyTargets\History";
         const TARGETS: &[RegistryTarget] = &[
             RegistryTarget::Key(HISTORY),
             RegistryTarget::Value {
@@ -3358,9 +3358,9 @@ mod tests {
 
     #[test]
     fn metadata_keys_are_cleaned_without_inflating_logical_history_count() {
-        const ROOT: &str = r"Software\MangoDisk\Tests\RemoteDesktopPrivacyTargets";
-        const DEFAULT: &str = r"Software\MangoDisk\Tests\RemoteDesktopPrivacyTargets\Default";
-        const SERVERS: &str = r"Software\MangoDisk\Tests\RemoteDesktopPrivacyTargets\Servers";
+        const ROOT: &str = r"Software\KMaster\Tests\RemoteDesktopPrivacyTargets";
+        const DEFAULT: &str = r"Software\KMaster\Tests\RemoteDesktopPrivacyTargets\Default";
+        const SERVERS: &str = r"Software\KMaster\Tests\RemoteDesktopPrivacyTargets\Servers";
         const TARGETS: &[RegistryTarget] = &[
             RegistryTarget::MetadataKey(SERVERS),
             RegistryTarget::Value {
@@ -3395,7 +3395,7 @@ mod tests {
     #[test]
     fn office_mru_counts_only_numbered_items_and_preserves_default_locations() {
         let base = format!(
-            r"Software\MangoDisk\Tests\OfficeMru-{}-{}",
+            r"Software\KMaster\Tests\OfficeMru-{}-{}",
             std::process::id(),
             NEXT_FIXTURE.fetch_add(1, Ordering::Relaxed)
         );
@@ -3498,7 +3498,7 @@ mod tests {
     #[test]
     fn direct_child_records_count_one_document_instead_of_its_metadata_fields() {
         let path = format!(
-            r"Software\MangoDisk\Tests\DirectChildRecords-{}-{}",
+            r"Software\KMaster\Tests\DirectChildRecords-{}-{}",
             std::process::id(),
             NEXT_FIXTURE.fetch_add(1, Ordering::Relaxed)
         );
@@ -3535,7 +3535,7 @@ mod tests {
     #[test]
     fn wps_suite_history_counts_only_the_visible_aggregate_list() {
         let base = format!(
-            r"Software\MangoDisk\Tests\WpsRecent-{}-{}",
+            r"Software\KMaster\Tests\WpsRecent-{}-{}",
             std::process::id(),
             NEXT_FIXTURE.fetch_add(1, Ordering::Relaxed)
         );

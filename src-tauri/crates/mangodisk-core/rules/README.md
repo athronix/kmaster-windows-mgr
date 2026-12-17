@@ -1,6 +1,6 @@
 # Contributing declarative cleanup rules
 
-MangoDisk keeps ordinary cleanup behavior in validated TOML resources. Use this guide to add filesystem cleanup rules for application and system caches, or project artifact rules for rebuildable output inside source projects. If cleanup requires a system command, an application API, shared-resource coordination, or special high-impact confirmation, implement a dedicated cleaner instead of weakening the declarative safety model.
+KMaster keeps ordinary cleanup behavior in validated TOML resources. Use this guide to add filesystem cleanup rules for application and system caches, or project artifact rules for rebuildable output inside source projects. If cleanup requires a system command, an application API, shared-resource coordination, or special high-impact confirmation, implement a dedicated cleaner instead of weakening the declarative safety model.
 
 ## Choose the correct rule type
 
@@ -16,7 +16,7 @@ The fixed Windows `System32\LogFiles\WMI\RtBackup` trace-backup directory is exc
 account, including elevated processes; do not change its SYSTEM-only ACL to enable cleanup.
 Unreadable eligible log directories cannot be reported as clean. Incomplete inventories block execution;
 incomplete post-cleanup inventories report verification failure rather than confirmed release.
-Items marked `requiresElevation` require restarting MangoDisk as administrator and rescanning.
+Items marked `requiresElevation` require restarting KMaster as administrator and rescanning.
 The in-app privileged check remains limited to previous Windows installations. Elevated access
 does not bypass locked files, ACLs, reparse-point checks, or verification. Item failures retain bounded path, stage,
 and native-error diagnostics.
@@ -307,7 +307,7 @@ It never targets existing user worktrees or terminates running applications.
 
 ## User-facing text
 
-Rule execution data and UI presentation remain separate. Locale entries are optional at the schema level because MangoDisk can derive a readable fallback name from the rule ID. For a complete user-facing contribution, add `name`, `description`, and `impact` under `cleanupRules.entries.<rule-id>` in every supported file under [`src/locales`](../../../../src/locales). If you cannot provide a reliable translation, mention it in the pull request instead of adding unreviewed machine-translated text.
+Rule execution data and UI presentation remain separate. Locale entries are optional at the schema level because KMaster can derive a readable fallback name from the rule ID. For a complete user-facing contribution, add `name`, `description`, and `impact` under `cleanupRules.entries.<rule-id>` in every supported file under [`src/locales`](../../../../src/locales). If you cannot provide a reliable translation, mention it in the pull request instead of adding unreviewed machine-translated text.
 
 ## Validation
 

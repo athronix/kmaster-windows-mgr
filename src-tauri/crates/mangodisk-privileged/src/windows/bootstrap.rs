@@ -35,7 +35,7 @@ pub(super) fn prepare(bytes: &[u8]) -> io::Result<Bootstrap> {
     prepare_in(&root, bytes).inspect_err(|error| {
         super::diagnostics::error(format!(
             "bootstrap preparation failed path={} native_code={:?} error={error}",
-            root.join("MangoDisk/privileged").display(),
+            root.join("KMaster/privileged").display(),
             error.raw_os_error()
         ));
     })
@@ -49,7 +49,7 @@ fn prepare_in(root: &Path, bytes: &[u8]) -> io::Result<Bootstrap> {
         ));
     }
     let mut directories = vec![pin_directory(root, FILE_SHARE_READ)?];
-    let application = root.join("MangoDisk");
+    let application = root.join("KMaster");
     let directory = application.join("privileged");
     for path in [&application, &directory] {
         match fs::create_dir(path) {
@@ -98,7 +98,7 @@ fn prepare_in(root: &Path, bytes: &[u8]) -> io::Result<Bootstrap> {
     let mut image = if let Some(file) = existing {
         file
     } else {
-        let pending = directory.join("MangoDiskPrivileged.exe.next");
+        let pending = directory.join("KMasterPrivileged.exe.next");
         // Only this fixed staging file is disposable. Never truncate an existing
         // file: it might be a hard link to another user-owned object.
         match fs::symlink_metadata(&pending) {
@@ -201,7 +201,7 @@ mod tests {
         let bootstrap = prepare_in(root.path(), b"embedded helper").unwrap();
         let path = root
             .path()
-            .join("MangoDisk/privileged/MangoDiskPrivileged.exe");
+            .join("KMaster/privileged/KMasterPrivileged.exe");
         assert_eq!(bootstrap.path(), path);
         let modified = fs::metadata(&path).unwrap().modified().unwrap();
         drop(bootstrap);
@@ -277,21 +277,21 @@ mod tests {
     #[test]
     fn recovers_interrupted_staging_without_touching_other_files() {
         let root = tempfile::tempdir().unwrap();
-        let directory = root.path().join("MangoDisk/privileged");
+        let directory = root.path().join("KMaster/privileged");
         fs::create_dir_all(&directory).unwrap();
-        fs::write(directory.join("MangoDiskPrivileged.exe.next"), b"partial").unwrap();
+        fs::write(directory.join("KMasterPrivileged.exe.next"), b"partial").unwrap();
         fs::write(directory.join("unrelated"), b"untouched").unwrap();
         let bootstrap = prepare_in(root.path(), b"embedded helper").unwrap();
         assert_eq!(fs::read(bootstrap.path()).unwrap(), b"embedded helper");
         assert_eq!(fs::read(directory.join("unrelated")).unwrap(), b"untouched");
-        assert!(!directory.join("MangoDiskPrivileged.exe.next").exists());
+        assert!(!directory.join("KMasterPrivileged.exe.next").exists());
     }
 
     #[test]
     fn rejects_junction_before_writing_to_redirected_directory() {
         let root = tempfile::tempdir().unwrap();
         let redirected = tempfile::tempdir().unwrap();
-        let application = root.path().join("MangoDisk");
+        let application = root.path().join("KMaster");
         fs::create_dir(&application).unwrap();
         let junction = application.join("privileged");
         assert!(std::process::Command::new("cmd.exe")
@@ -322,7 +322,7 @@ mod tests {
                 io::ErrorKind::InvalidData
             );
         }
-        assert!(!root.path().join("MangoDisk").exists());
+        assert!(!root.path().join("KMaster").exists());
     }
 
     #[test]

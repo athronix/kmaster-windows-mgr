@@ -334,9 +334,9 @@ mod tests {
     #[test]
     fn authorization_prompt_is_bounded_and_passed_as_script_data() {
         assert_eq!(
-            validate_authorization_prompt(Some("  MangoDisk needs approval.  "))
+            validate_authorization_prompt(Some("  KMaster needs approval.  "))
                 .expect("a concise prompt should be accepted"),
-            Some("MangoDisk needs approval.")
+            Some("KMaster needs approval.")
         );
         assert!(validate_authorization_prompt(Some("\n")).is_err());
         assert!(validate_authorization_prompt(Some("line one\nline two")).is_err());
@@ -350,7 +350,7 @@ mod tests {
         assert!(script.contains(
             "do shell script removeCommand with prompt promptText with administrator privileges"
         ));
-        assert!(!script.contains("MangoDisk needs approval."));
+        assert!(!script.contains("KMaster needs approval."));
     }
 
     #[test]

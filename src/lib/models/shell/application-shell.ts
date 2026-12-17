@@ -1,7 +1,7 @@
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
 
-export const APP_NAME = 'MangoDisk' as const;
-export const APP_ICON_PATH = '/mangodisk.svg' as const;
+export const APP_NAME = 'KMaster Windows Manager' as const;
+export const APP_ICON_PATH = '/kmaster.png' as const;
 export const APP_SHELL_EXPANDED_MIN_WIDTH_PX = 1100;
 
 export function isAppShellExpanded(viewportWidth: number): boolean {
@@ -51,9 +51,9 @@ export function toggleSidebarLayout(state: SidebarLayoutState): SidebarLayoutSta
 }
 
 export const PROJECT_LINKS = {
-  website: 'https://mangodisk.app',
-  repository: 'https://github.com/harry0703/mangodisk',
-  issues: 'https://github.com/harry0703/mangodisk/issues',
+  website: 'https://sanway.tech',
+  repository: 'https://sanway.tech/kmaster/source',
+  issues: 'https://sanway.tech',
   license: 'https://github.com/harry0703/mangodisk/blob/main/LICENSE',
 } as const;
 
