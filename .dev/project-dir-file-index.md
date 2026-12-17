@@ -13,6 +13,8 @@
 | `src-tauri/crates/mangodisk-core/` | 领域核心 | `src-tauri/crates/mangodisk-core/src/boost/`、`rules/boost/policy.toml` |
 | `src-tauri/crates/mangodisk-platform/` | OS 契约与实现 | `src-tauri/crates/mangodisk-platform/src/system_resources/release.rs` |
 | `src-tauri/crates/mangodisk-privileged-protocol/` | 特权服务 IPC 协议（schema v2） | `src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs` |
+| `src-tauri/crates/mangodisk-privileged/src/runtime.rs` | 服务任务运行时（任务队列、并发组、取消、有界缓存） | `src-tauri/crates/mangodisk-privileged/src/runtime.rs` |
+| `src/components/tasks/md-task-center.vue` | 任务中心与结果展示 | `src/components/tasks/md-task-center.vue` |
 | `src-tauri/crates/mangodisk-privileged/` | Windows 特权服务与任务运行时 | `src-tauri/crates/mangodisk-privileged/src/runtime.rs`、`src-tauri/crates/mangodisk-privileged/src/windows/{server,client,deployment}.rs` |
 | `src-tauri/nsis/` | Windows 安装器脚本 | `src-tauri/nsis/installer.nsi` |
 | `docs/` | 架构与变更文档 | `docs/architecture/service-upgrade.md`、`docs/changes/CL-001-service-upgrade-design/` |

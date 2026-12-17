@@ -53,6 +53,9 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
+    "resources": [
+      "resources/privileged/KMasterPrivileged.exe"
+    ],
     "windows": {
       "minimumWebview2Version": "111.0.1661.62",
       "nsis": {

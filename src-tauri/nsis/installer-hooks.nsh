@@ -15,6 +15,28 @@
       DetailPrint "KMaster context menu removal returned $R8"
     ${EndIf}
   ${EndIf}
+  ${If} ${FileExists} "$INSTDIR\resources\privileged\KMasterPrivileged.exe"
+    DetailPrint "Removing KMaster privileged service..."
+    ExecWait '"$INSTDIR\resources\privileged\KMasterPrivileged.exe" --uninstall' $R8
+    ${If} $R8 != 0
+      DetailPrint "KMaster privileged service removal returned $R8"
+    ${EndIf}
+  ${EndIf}
+!macroend
+
+; Install or upgrade the base LocalSystem execution service during installation.
+; The helper lives in the protected Program Files directory; uninstall retains the
+; shared PawnIO driver unless the user explicitly removes it elsewhere.
+!macro NSIS_HOOK_POSTINSTALL
+  ${If} ${FileExists} "$INSTDIR\resources\privileged\KMasterPrivileged.exe"
+    DetailPrint "Registering KMaster privileged service..."
+    ExecWait '"$INSTDIR\resources\privileged\KMasterPrivileged.exe" --install-service' $R8
+    ${If} $R8 != 0
+      DetailPrint "KMaster privileged service registration returned $R8"
+    ${EndIf}
+  ${Else}
+    DetailPrint "KMaster privileged helper missing; service registration skipped"
+  ${EndIf}
 !macroend
 
 ; Tauri stores the selected NSIS installation directory below a registry key

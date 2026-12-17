@@ -47,3 +47,11 @@
 - 新增：`src/lib/services/privileged/privileged-task-service.ts`、`privileged-task-service.test.ts`、`src/components/tasks/md-task-center.vue`
 - 修改：`src/layouts/components/md-sidebar.vue`、11 个 `src/locales/*.json`
 - 验证：Vitest 4 passed；`vue-tsc --noEmit` 通过
+
+## CL-006：安装器注册服务与迁移
+
+- 日期：2026-12-17
+- 类型：feat / installer
+- 状态：已完成
+- 修改：`src-tauri/crates/mangodisk-privileged/src/windows/{deployment,windows}.rs`、`src-tauri/tauri.conf.json`、`src-tauri/nsis/installer-hooks.nsh`
+- 验证：helper 构建成功；privileged lib 34 passed/2 ignored；宿主 cargo check 通过；配置/身份/规则/Vitest 检查通过；未做管理员安装冒烟

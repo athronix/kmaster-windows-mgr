@@ -58,7 +58,7 @@
 - `task_uuid`: t-006
 - `task_node_id`: T6
 - `goal`: 安装阶段以受保护目录部署并注册服务，验证升级/回滚/卸载链路并更新文档
-- `status`: waiting
+- `status`: completed
 - `children`:
   - T6.1 NSIS 安装器服务注册与迁移脚本
   - T6.2 构建与验证、发布说明

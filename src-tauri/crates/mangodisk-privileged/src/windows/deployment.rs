@@ -458,6 +458,148 @@ pub(crate) fn install(installer: &[u8], module: &[u8], artifact: &Artifact) -> R
     Ok(())
 }
 
+/// Install or upgrade only the base service image without requiring optional
+/// CPU-temperature hardware or touching the shared PawnIO driver.
+pub(crate) fn install_service_only() -> Result<()> {
+    let started = Instant::now();
+    super::diagnostics::info(format!(
+        "service_install_started mode=service_only version={}",
+        env!("CARGO_PKG_VERSION")
+    ));
+    let directory = install_directory()?;
+    protect_directory(&directory)?;
+    let _lock = installation_lock(&directory)?;
+    let own_path = std::env::current_exe()?;
+    let mut own_file = OpenOptions::new()
+        .read(true)
+        .share_mode(1)
+        .open(&own_path)?;
+    if !cfg!(debug_assertions) {
+        verify_signature_open(&own_path, &own_file)
+            .map_err(|error| io::Error::new(io::ErrorKind::InvalidData, error))?;
+    }
+    let mut executable = Vec::new();
+    (&mut own_file)
+        .take(16 * 1024 * 1024 + 1)
+        .read_to_end(&mut executable)?;
+    if executable.is_empty() || executable.len() > 16 * 1024 * 1024 {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "privileged executable exceeds installation bounds",
+        )
+        .into());
+    }
+    let manager = ServiceManager::local_computer(
+        None::<&str>,
+        ServiceManagerAccess::CONNECT | ServiceManagerAccess::CREATE_SERVICE,
+    )?;
+    let access = ServiceAccess::QUERY_STATUS
+        | ServiceAccess::QUERY_CONFIG
+        | ServiceAccess::CHANGE_CONFIG
+        | ServiceAccess::START
+        | ServiceAccess::STOP
+        | ServiceAccess::DELETE;
+    let mut existing = match manager.open_service(SERVICE_NAME, access) {
+        Ok(service) => Some(service),
+        Err(windows_service::Error::Winapi(error)) if error.raw_os_error() == Some(1060) => None,
+        Err(error) => return Err(error.into()),
+    };
+    let was_existing = existing.is_some();
+    let was_running = existing
+        .as_ref()
+        .map(|service| service.query_status())
+        .transpose()?
+        .is_some_and(|status| status.current_state == ServiceState::Running);
+    for suffix in ["", ".next", ".previous"] {
+        let path = directory.join(format!("{EXECUTABLE_NAME}{suffix}"));
+        if path.exists() {
+            security::reject_reparse(&path)?;
+        }
+    }
+    let mut replacement =
+        crate::replacement::Replacement::prepare(&directory, EXECUTABLE_NAME, &executable)?;
+    let result = (|| -> Result<()> {
+        if let Some(service) = existing.as_ref() {
+            stop_service(service)?;
+        }
+        replacement.apply()?;
+        let executable_path = directory.join(EXECUTABLE_NAME);
+        let info = ServiceInfo {
+            name: OsString::from(SERVICE_NAME),
+            display_name: OsString::from("KMaster Privileged Service"),
+            service_type: ServiceType::OWN_PROCESS,
+            start_type: ServiceStartType::AutoStart,
+            error_control: ServiceErrorControl::Normal,
+            executable_path,
+            launch_arguments: vec![],
+            dependencies: vec![],
+            account_name: None,
+            account_password: None,
+        };
+        if let Some(service) = existing.as_ref() {
+            service.change_config(&info)?;
+        } else {
+            existing = Some(manager.create_service(&info, access)?);
+        }
+        let service = existing.as_ref().expect("service registered");
+        service.set_description(
+            "Provides privileged KMaster capabilities through restricted local interfaces.",
+        )?;
+        service.start::<&str>(&[])?;
+        let deadline = Instant::now() + Duration::from_secs(15);
+        loop {
+            let state = service.query_status()?.current_state;
+            if state == ServiceState::Running {
+                break;
+            }
+            if state == ServiceState::Stopped || Instant::now() >= deadline {
+                return Err(io::Error::other("privileged service failed to start").into());
+            }
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        Ok(())
+    })();
+    if let Err(error) = result {
+        super::diagnostics::error(format!(
+            "service_install_failed mode=service_only elapsed_ms={} error={error}; rollback_started previous_running={was_running}",
+            started.elapsed().as_millis()
+        ));
+        if let Some(service) = existing.as_ref() {
+            if let Err(stop) = stop_service(service) {
+                super::diagnostics::error(format!("service_rollback_stop_failed error={stop}"));
+            }
+        }
+        if let Err(rollback) = replacement.rollback() {
+            super::diagnostics::error(format!("service_file_rollback_failed error={rollback}"));
+        }
+        if let Some(service) = existing.as_ref() {
+            if was_existing && was_running {
+                if let Err(restart) = service.start::<&str>(&[]) {
+                    super::diagnostics::error(format!(
+                        "service_rollback_restart_failed error={restart}"
+                    ));
+                }
+            } else if !was_existing {
+                if let Err(delete) = service.delete() {
+                    super::diagnostics::error(format!(
+                        "service_rollback_delete_failed error={delete}"
+                    ));
+                }
+            }
+        }
+        return Err(error);
+    }
+    if let Err(error) = replacement.commit() {
+        super::diagnostics::error(format!("service_backup_cleanup_failed error={error}"));
+    }
+    super::diagnostics::info(format!(
+        "service_install_completed mode=service_only outcome=running path={} elapsed_ms={}",
+        directory.display(),
+        started.elapsed().as_millis()
+    ));
+    Ok(())
+}
+
 pub fn uninstall(remove_driver: bool) -> Result<()> {
     let started = Instant::now();
     super::diagnostics::info(format!(

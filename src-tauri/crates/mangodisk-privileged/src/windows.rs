@@ -44,6 +44,7 @@ fn execute(
             };
             deployment::install(installer, module, artifact)
         }
+        [action] if action == "--install-service" => deployment::install_service_only(),
         [action] if action == "--uninstall" => deployment::uninstall(false),
         [action] if action == "--uninstall-with-pawnio" => deployment::uninstall(true),
         [action] if action == "--health" => {
