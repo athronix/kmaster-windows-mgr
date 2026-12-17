@@ -84,3 +84,13 @@
 - 文件：`src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs`、`src-tauri/crates/mangodisk-privileged/src/{windows/{boost,server}.rs,runtime.rs}`、`src-tauri/src/commands/privileged_tasks.rs`、`src/lib/services/privileged/privileged-task-service.ts`、`src/components/tasks/md-task-center.vue`、`docs/changes/CL-009-process-candidates/`。
 - 验证：protocol 13 passed；privileged lib 40 passed/2 ignored；前端任务服务 4 passed；`vue-tsc --noEmit` 与宿主 `cargo check -p mangodisk --lib` 通过。
 - 说明：自动化不调用真实 TerminateProcess；管理员安装后的真实预览/确认冒烟留待发布阶段。
+
+## CL-010：可恢复系统优化规则闭环
+
+- 日期：2026-12-17
+- 类型：feat / privileged / optimization
+- 状态：已完成
+- 变更：新增共享声明式 TOML 优化规则（3 条低风险 HKLM 规则）；协议新增 Optimization 能力、动作、请求与结果；服务端实现 HKLM 白名单校验、预览、备份、应用、校验、回滚与恢复；宿主命令与前端任务服务和任务中心接入。
+- 文件：`src-tauri/crates/mangodisk-core/rules/optimization/rules.toml`、`src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs`、`src-tauri/crates/mangodisk-privileged/src/{windows/{optimization,server}.rs,windows.rs,runtime.rs,Cargo.toml}`、`src-tauri/src/commands/privileged_tasks.rs`、`src/lib/services/privileged/privileged-task-service.ts`、`src/components/tasks/md-task-center.vue`、`docs/changes/CL-010-optimization-rules/`。
+- 验证：protocol 13 passed；privileged lib 44 passed/2 ignored；前端任务服务 4 passed 与 `vue-tsc --noEmit`；宿主 `cargo check -p mangodisk --lib` 通过。
+- 说明：自动化测试不修改真实 HKLM 注册表；仅管理员安装后手工冒烟验证实际应用/恢复。

@@ -1,8 +1,9 @@
 use super::{cpu, security};
 use crate::runtime::{now_ms, CapabilityHandler, RequesterIdentity, TaskContext, TaskManager};
 use mangodisk_privileged_protocol::{
-    self as protocol, Capability, CapabilityRequest, CapabilityStatus, Operation, ProtocolError,
-    ProtocolErrorCode, Reply, Request, RequestParams, Response, TaskResult, SERVICE_NAME,
+    self as protocol, Capability, CapabilityRequest, CapabilityStatus, Operation,
+    OptimizationAction, ProtocolError, ProtocolErrorCode, Reply, Request, RequestParams, Response,
+    TaskResult, SERVICE_NAME,
 };
 use std::{
     cell::RefCell,
@@ -82,6 +83,13 @@ fn service_main(_arguments: Vec<OsString>) {
                 .map_err(|error| io::Error::other(error.message))?;
             tasks
                 .register_capability(Capability::Boost, "boost", Arc::new(BoostTaskHandler))
+                .map_err(|error| io::Error::other(error.message))?;
+            tasks
+                .register_capability(
+                    Capability::Optimization,
+                    "optimization",
+                    Arc::new(OptimizationTaskHandler),
+                )
                 .map_err(|error| io::Error::other(error.message))?;
             super::diagnostics::info(format!(
                 "privileged_service_started version={} protocol={}",
@@ -203,6 +211,46 @@ impl CapabilityHandler for BoostTaskHandler {
             process_matched_count: summary.process_matched_count,
             processed_count: summary.processed_count,
             duration_ms: summary.duration_ms,
+            verified: summary.verified,
+            message: summary.message,
+        })
+    }
+}
+
+struct OptimizationTaskHandler;
+impl CapabilityHandler for OptimizationTaskHandler {
+    fn execute(
+        &self,
+        request: &CapabilityRequest,
+        context: &TaskContext,
+    ) -> Result<TaskResult, ProtocolError> {
+        let optimization = request.optimization.as_ref().ok_or_else(|| {
+            ProtocolError::new(
+                ProtocolErrorCode::InvalidRequest,
+                "optimization request payload is missing",
+                false,
+            )
+        })?;
+        if request.capability != Capability::Optimization {
+            return Err(ProtocolError::new(
+                ProtocolErrorCode::InvalidRequest,
+                "capability request does not match handler",
+                false,
+            ));
+        }
+        let stage = match optimization.action {
+            OptimizationAction::Preview => "previewingOptimization",
+            OptimizationAction::Apply => "applyingOptimization",
+            OptimizationAction::Verify => "verifyingOptimization",
+            OptimizationAction::Restore => "restoringOptimization",
+        };
+        context.stage(stage, Some(15));
+        let summary = super::optimization::run(optimization);
+        context.stage("finishing", Some(95));
+        Ok(TaskResult::Optimization {
+            status: summary.status,
+            backup_id: summary.backup_id,
+            rules: summary.rules,
             verified: summary.verified,
             message: summary.message,
         })

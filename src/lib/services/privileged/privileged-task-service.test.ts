@@ -39,6 +39,23 @@ describe('privileged task service', () => {
       processCleanup: null,
       preview: null,
       selectedPids: null,
+      optimizationAction: null,
+      selectedRuleIds: null,
+    });
+
+    invoke.mockResolvedValueOnce({ kind: 'taskAccepted', task });
+    await submitPrivilegedTask('optimization', {
+      optimizationAction: 'apply',
+      selectedRuleIds: ['boot-optimize-enable'],
+    });
+    expect(invoke).toHaveBeenLastCalledWith('privileged_task_submit', {
+      capability: 'optimization',
+      memoryRelease: null,
+      processCleanup: null,
+      preview: null,
+      selectedPids: null,
+      optimizationAction: 'apply',
+      selectedRuleIds: ['boot-optimize-enable'],
     });
 
     invoke.mockResolvedValueOnce({ kind: 'taskAccepted', task });
@@ -49,6 +66,8 @@ describe('privileged task service', () => {
       processCleanup: true,
       preview: true,
       selectedPids: null,
+      optimizationAction: null,
+      selectedRuleIds: null,
     });
 
     invoke.mockResolvedValueOnce({ kind: 'taskAccepted', task });
@@ -59,6 +78,8 @@ describe('privileged task service', () => {
       processCleanup: true,
       preview: null,
       selectedPids: [101, 202],
+      optimizationAction: null,
+      selectedRuleIds: null,
     });
 
     invoke.mockResolvedValueOnce({ kind: 'taskStatus', task, events: [] });

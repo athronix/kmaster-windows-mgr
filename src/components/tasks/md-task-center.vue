@@ -127,6 +127,22 @@ function resultSummary(value: PrivilegedTaskResult): string {
         ? 'no candidates'
         : `${value.candidates.length} candidates${preview ? ` · ${preview}` : ''}`;
     }
+    case 'optimization': {
+      const applied = value.rules.filter(rule => rule.state === 'applied').length;
+      const restored = value.rules.filter(rule => rule.state === 'restored').length;
+      const failed = value.rules.filter(rule => rule.state === 'failed').length;
+      const parts = [
+        value.status,
+        `${value.rules.length} rules`,
+        `applied ${applied}`,
+        `restored ${restored}`,
+        `failed ${failed}`,
+        value.verified ? 'verified' : 'unverified',
+      ];
+      if (value.backupId) parts.push(`backup ${value.backupId}`);
+      if (value.message) parts.push(value.message);
+      return parts.join(' · ');
+    }
     case 'operation':
       return `${value.affectedCount}${value.message ? ` · ${value.message}` : ''}`;
   }

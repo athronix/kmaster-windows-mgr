@@ -28,6 +28,8 @@ pub fn privileged_task_submit(
     process_cleanup: Option<bool>,
     preview: Option<bool>,
     selected_pids: Option<Vec<u32>>,
+    optimization_action: Option<String>,
+    selected_rule_ids: Option<Vec<String>>,
 ) -> Result<Value, String> {
     imp::task_submit(
         capability,
@@ -35,6 +37,8 @@ pub fn privileged_task_submit(
         process_cleanup,
         preview,
         selected_pids,
+        optimization_action,
+        selected_rule_ids,
     )
 }
 
@@ -42,7 +46,9 @@ pub fn privileged_task_submit(
 mod imp {
     use super::Value;
     use mangodisk_privileged::windows::client;
-    use mangodisk_privileged_protocol::{CapabilityRequest, Response, DEFAULT_TASK_PAGE};
+    use mangodisk_privileged_protocol::{
+        CapabilityRequest, OptimizationAction, Response, DEFAULT_TASK_PAGE,
+    };
 
     fn encode_reply(result: std::io::Result<Response>, operation: &str) -> Result<Value, String> {
         let response = result.map_err(|error| format!("{operation}_failed error={error}"))?;
@@ -74,6 +80,8 @@ mod imp {
         process_cleanup: Option<bool>,
         preview: Option<bool>,
         selected_pids: Option<Vec<u32>>,
+        optimization_action: Option<String>,
+        selected_rule_ids: Option<Vec<String>>,
     ) -> Result<Value, String> {
         let request = match capability.as_str() {
             "cpuTemperature" => CapabilityRequest::cpu_temperature(),
@@ -87,6 +95,16 @@ mod imp {
                     boost.selected_pids = selected_pids.unwrap_or_default();
                 }
                 request
+            }
+            "optimization" => {
+                let action = match optimization_action.as_deref().unwrap_or("preview") {
+                    "preview" => OptimizationAction::Preview,
+                    "apply" => OptimizationAction::Apply,
+                    "verify" => OptimizationAction::Verify,
+                    "restore" => OptimizationAction::Restore,
+                    _ => return Err("unsupported_optimization_action".into()),
+                };
+                CapabilityRequest::optimization(action, selected_rule_ids.unwrap_or_default())
             }
             _ => return Err("unsupported_privileged_capability".into()),
         };
@@ -118,6 +136,8 @@ mod imp {
         _process_cleanup: Option<bool>,
         _preview: Option<bool>,
         _selected_pids: Option<Vec<u32>>,
+        _optimization_action: Option<String>,
+        _selected_rule_ids: Option<Vec<String>>,
     ) -> Result<Value, String> {
         Err(UNAVAILABLE.into())
     }

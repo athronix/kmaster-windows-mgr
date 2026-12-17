@@ -4,6 +4,7 @@ pub mod client;
 mod cpu;
 pub mod deployment;
 mod diagnostics;
+mod optimization;
 mod pawnio_removal;
 mod pci_bus;
 mod security;

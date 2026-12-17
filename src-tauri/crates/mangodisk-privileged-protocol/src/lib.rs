@@ -18,6 +18,8 @@ pub const MAX_TASK_ID_LEN: usize = 64;
 pub const MAX_MESSAGE_LEN: usize = 240;
 pub const MAX_SELECTED_PIDS: usize = 40;
 pub const MAX_PROCESS_NAME_LEN: usize = 120;
+pub const MAX_OPTIMIZATION_RULES: usize = 32;
+pub const MAX_RULE_ID_LEN: usize = 64;
 const MAX_TASK_OFFSET: u32 = 1_000_000;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
@@ -25,6 +27,7 @@ const MAX_TASK_OFFSET: u32 = 1_000_000;
 pub enum Capability {
     CpuTemperature,
     Boost,
+    Optimization,
 }
 
 impl Capability {
@@ -32,6 +35,7 @@ impl Capability {
         match self {
             Self::CpuTemperature => "cpuTemperature",
             Self::Boost => "boost",
+            Self::Optimization => "optimization",
         }
     }
 }
@@ -236,6 +240,14 @@ pub enum TaskResult {
         freed_bytes: Option<u64>,
         message: Option<String>,
     },
+    #[serde(rename_all = "camelCase")]
+    Optimization {
+        status: OptimizationTaskStatus,
+        backup_id: Option<String>,
+        rules: Vec<OptimizationRuleResult>,
+        verified: bool,
+        message: Option<String>,
+    },
 }
 
 impl TaskResult {
@@ -269,6 +281,45 @@ impl TaskResult {
                         || candidate.name.len() > MAX_PROCESS_NAME_LEN
                     {
                         return Err(invalid("boost preview contains invalid candidate"));
+                    }
+                }
+                Ok(())
+            }
+            Self::Optimization {
+                backup_id,
+                rules,
+                message,
+                ..
+            } => {
+                if rules.len() > MAX_OPTIMIZATION_RULES
+                    || backup_id
+                        .as_ref()
+                        .is_some_and(|value| value.len() > MAX_TASK_ID_LEN)
+                    || message
+                        .as_ref()
+                        .is_some_and(|value| value.len() > MAX_MESSAGE_LEN)
+                {
+                    return Err(invalid("optimization task result exceeds bounds"));
+                }
+                let mut seen = std::collections::HashSet::new();
+                for rule in rules {
+                    if rule.rule_id.trim().is_empty()
+                        || rule.rule_id.len() > MAX_RULE_ID_LEN
+                        || !seen.insert(rule.rule_id.as_str())
+                        || rule
+                            .before_value
+                            .as_ref()
+                            .is_some_and(|value| value.len() > MAX_MESSAGE_LEN)
+                        || rule
+                            .after_value
+                            .as_ref()
+                            .is_some_and(|value| value.len() > MAX_MESSAGE_LEN)
+                        || rule
+                            .message
+                            .as_ref()
+                            .is_some_and(|value| value.len() > MAX_MESSAGE_LEN)
+                    {
+                        return Err(invalid("optimization task result contains invalid rule"));
                     }
                 }
                 Ok(())
@@ -429,6 +480,78 @@ pub struct BoostProcessCandidate {
     pub working_set_bytes: u64,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum OptimizationAction {
+    Preview,
+    Apply,
+    Verify,
+    Restore,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum OptimizationTaskStatus {
+    Completed,
+    Partial,
+    Failed,
+    Busy,
+    Unsupported,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum OptimizationRuleState {
+    AlreadyOptimized,
+    Pending,
+    Applied,
+    Verified,
+    Drifted,
+    Restored,
+    Skipped,
+    Failed,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct OptimizationRequest {
+    pub action: OptimizationAction,
+    #[serde(default)]
+    pub selected_rule_ids: Vec<String>,
+}
+
+impl OptimizationRequest {
+    pub fn validate(&self) -> io::Result<()> {
+        if self.selected_rule_ids.len() > MAX_OPTIMIZATION_RULES {
+            return Err(invalid("optimization rule selection exceeds bounds"));
+        }
+        let mut seen = std::collections::HashSet::new();
+        for rule_id in &self.selected_rule_ids {
+            if rule_id.trim().is_empty()
+                || rule_id.len() > MAX_RULE_ID_LEN
+                || !seen.insert(rule_id.as_str())
+            {
+                return Err(invalid("optimization rule selection is invalid"));
+            }
+        }
+        if !matches!(self.action, OptimizationAction::Preview) && self.selected_rule_ids.is_empty()
+        {
+            return Err(invalid("optimization action requires selected rules"));
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct OptimizationRuleResult {
+    pub rule_id: String,
+    pub state: OptimizationRuleState,
+    pub before_value: Option<String>,
+    pub after_value: Option<String>,
+    pub message: Option<String>,
+}
+
 impl BoostRequest {
     pub fn validate(&self) -> io::Result<()> {
         if self.selected_pids.len() > MAX_SELECTED_PIDS {
@@ -476,6 +599,8 @@ pub struct CapabilityRequest {
     pub capability: Capability,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub boost: Option<BoostRequest>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub optimization: Option<OptimizationRequest>,
 }
 
 impl CapabilityRequest {
@@ -488,19 +613,36 @@ impl CapabilityRequest {
                 preview: false,
                 selected_pids: Vec::new(),
             }),
+            optimization: None,
         }
     }
     pub fn cpu_temperature() -> Self {
         Self {
             capability: Capability::CpuTemperature,
             boost: None,
+            optimization: None,
+        }
+    }
+    pub fn optimization(action: OptimizationAction, selected_rule_ids: Vec<String>) -> Self {
+        Self {
+            capability: Capability::Optimization,
+            boost: None,
+            optimization: Some(OptimizationRequest {
+                action,
+                selected_rule_ids,
+            }),
         }
     }
     pub fn validate(&self) -> io::Result<()> {
         match self.capability {
-            Capability::CpuTemperature if self.boost.is_none() => Ok(()),
-            Capability::Boost if self.boost.is_some() => {
+            Capability::CpuTemperature if self.boost.is_none() && self.optimization.is_none() => {
+                Ok(())
+            }
+            Capability::Boost if self.boost.is_some() && self.optimization.is_none() => {
                 self.boost.as_ref().expect("checked").validate()
+            }
+            Capability::Optimization if self.boost.is_none() && self.optimization.is_some() => {
+                self.optimization.as_ref().expect("checked").validate()
             }
             _ => Err(invalid("capability request payload does not match capability")),
         }
@@ -751,11 +893,13 @@ mod tests {
         let missing = CapabilityRequest {
             capability: Capability::Boost,
             boost: None,
+            optimization: None,
         };
         assert!(missing.validate().is_err());
         let extra = CapabilityRequest {
             capability: Capability::CpuTemperature,
             boost: Some(BoostRequest::default()),
+            optimization: None,
         };
         assert!(extra.validate().is_err());
         assert!(

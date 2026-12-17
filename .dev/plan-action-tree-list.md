@@ -98,7 +98,7 @@
 - `task_uuid`: t-010
 - `task_node_id`: T10
 - `goal`: 增加声明式 TOML 优化规则、预览/备份/应用/验证/恢复闭环，并接入服务任务框架
-- `status`: waiting
+- `status`: completed
 - `children`:
   - T10.1 优化规则模型、解析校验与计划生成
   - T10.2 服务能力与恢复验证

@@ -1,7 +1,8 @@
 //! Bounded privileged task framework. Capabilities are registered explicitly and
 //! execute through typed requests; tests use in-memory fake handlers only.
 use mangodisk_privileged_protocol::{
-    BoostTaskStatus, Capability, CapabilityRequest, ProtocolError, ProtocolErrorCode, TaskEvent,
+    BoostTaskStatus, Capability, CapabilityRequest, OptimizationTaskStatus, ProtocolError,
+    ProtocolErrorCode, TaskEvent,
     TaskResult, TaskSnapshot, TaskState, TaskSummary, MAX_EVENTS_PER_PAGE, MAX_EVENTS_PER_TASK,
     MAX_MESSAGE_LEN, MAX_TASKS, MAX_TASK_PAGE,
 };
@@ -520,6 +521,13 @@ fn result_state(result: &TaskResult) -> TaskState {
             }
         },
         TaskResult::BoostPreview { .. } => TaskState::Completed,
+        TaskResult::Optimization { status, .. } => match status {
+            OptimizationTaskStatus::Completed => TaskState::Completed,
+            OptimizationTaskStatus::Partial => TaskState::Partial,
+            OptimizationTaskStatus::Failed
+            | OptimizationTaskStatus::Busy
+            | OptimizationTaskStatus::Unsupported => TaskState::Failed,
+        },
         TaskResult::Operation { .. } => TaskState::Completed,
     }
 }

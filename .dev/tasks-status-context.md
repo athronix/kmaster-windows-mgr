@@ -1,7 +1,7 @@
 # Tasks Status Context
 
 - 最后更新：2026-12-17
-- 当前执行节点：T9（已完成）；待开始 T10 CL-010 可恢复启动项与系统优化规则
+- 当前执行节点：T10（已完成）；CL-001 ~ CL-010 全部完成
 
 ## 任务状态
 
@@ -18,7 +18,7 @@
 | T7 | t-007 | completed | BoostTaskHandler、请求者 SID/会话身份、任务所有权隔离与平台目标身份完成；privileged lib 38 passed/2 ignored、platform release 5 passed |
 | T8 | t-008 | completed | 结构化加速结果与验证 |
 | T9 | t-009 | completed | 进程清理候选预览与逐项确认；protocol 13 passed、privileged lib 40 passed/2 ignored、宿主 cargo check 通过 |
-| T10 | t-010 | waiting | 可恢复启动项与系统优化规则 |
+| T10 | t-010 | completed | CL-010 优化规则协议/服务/宿主/前端闭环完成，protocol 13、privileged 44/2 ignored、前端 4 与 vue-tsc、宿主 cargo check 通过 |
 
 ## 检查点
 

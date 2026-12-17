@@ -23,10 +23,12 @@
 | CL-007 | `docs/changes/CL-007-service-boost/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-008 | `docs/changes/CL-008-boost-result/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-009 | `docs/changes/CL-009-process-candidates/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
+| CL-010 | `docs/changes/CL-010-optimization-rules/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 
 ## 更新记录
 
 | 日期 | 文档 | 变更内容 | 作者 |
 |------|------|----------|------|
 | 2026-12-17 | `docs/architecture/service-upgrade.md` 等 | 完成 CL-001 服务升级调研、总体设计与测试方案，初始化 .dev 索引 | agent |
+| 2026-12-17 | `docs/changes/CL-010-optimization-rules/` | 完成 CL-010 可恢复系统优化规则调研、技术方案、测试方案与实现验证索引 | agent |
 

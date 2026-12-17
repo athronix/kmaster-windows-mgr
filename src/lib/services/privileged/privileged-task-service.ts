@@ -1,7 +1,7 @@
 import { invoke } from '@tauri-apps/api/core';
 
 export type PrivilegedTaskState = 'queued' | 'running' | 'completed' | 'partial' | 'failed' | 'cancelled';
-export type PrivilegedCapability = 'cpuTemperature' | 'boost';
+export type PrivilegedCapability = 'cpuTemperature' | 'boost' | 'optimization';
 
 export interface PrivilegedProtocolError {
   code: 'invalidRequest' | 'unsupported' | 'taskNotFound' | 'busy' | 'invalidState' | 'cancelled' | 'internal';
@@ -70,6 +70,20 @@ export type PrivilegedTaskResult =
       candidates: { pid: number; name: string; workingSetBytes: number }[];
     }
   | {
+      kind: 'optimization';
+      status: 'completed' | 'partial' | 'failed' | 'busy' | 'unsupported';
+      backupId: string | null;
+      rules: Array<{
+        ruleId: string;
+        state: string;
+        beforeValue: string | null;
+        afterValue: string | null;
+        message: string | null;
+      }>;
+      verified: boolean;
+      message: string | null;
+    }
+  | {
       kind: 'operation';
       affectedCount: number;
       freedBytes: number | null;
@@ -134,6 +148,8 @@ export function submitPrivilegedTask(
     processCleanup?: boolean;
     preview?: boolean;
     selectedPids?: number[];
+    optimizationAction?: 'preview' | 'apply' | 'verify' | 'restore';
+    selectedRuleIds?: string[];
   } = {}
 ): Promise<PrivilegedTaskAccepted> {
   return invokeReply('privileged_task_submit', {
@@ -142,6 +158,8 @@ export function submitPrivilegedTask(
     processCleanup: options.processCleanup ?? null,
     preview: options.preview ?? null,
     selectedPids: options.selectedPids ?? null,
+    optimizationAction: options.optimizationAction ?? null,
+    selectedRuleIds: options.selectedRuleIds ?? null,
   });
 }
 

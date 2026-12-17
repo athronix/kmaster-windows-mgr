@@ -1,0 +1,34 @@
+schema_version = 1
+
+# Low-risk machine-wide registry optimizations. Only HKLM roots are allowed.
+# HKCU is intentionally forbidden because the privileged service runs as SYSTEM.
+
+[[rules]]
+id = "boot-optimize-enable"
+category = "boot"
+risk = "low"
+hive = "HKLM"
+path = "SOFTWARE\\Microsoft\\Dfrg\\BootOptimizeFunction"
+value_name = "Enable"
+value_type = "string"
+string_value = "Y"
+
+[[rules]]
+id = "clear-pagefile-at-shutdown"
+category = "memory"
+risk = "low"
+hive = "HKLM"
+path = "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management"
+value_name = "ClearPageFileAtShutdown"
+value_type = "dword"
+dword_value = 0
+
+[[rules]]
+id = "wait-to-kill-service-timeout"
+category = "shutdown"
+risk = "low"
+hive = "HKLM"
+path = "SYSTEM\\CurrentControlSet\\Control"
+value_name = "WaitToKillServiceTimeout"
+value_type = "string"
+string_value = "2000"
