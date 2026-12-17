@@ -21,3 +21,12 @@
 - 修改：`src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs`
 - 交付物：schema v2、任务/能力/事件/结果/错误模型、严格校验、64 KiB 帧编解码、10 项单测
 - 验证：`cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-privileged-protocol`，10 passed
+
+## CL-003：服务端任务执行框架
+
+- 日期：2026-12-17
+- 类型：feat / runtime
+- 状态：已完成
+- 新增：`src-tauri/crates/mangodisk-privileged/src/runtime.rs`
+- 修改：`src-tauri/crates/mangodisk-privileged/src/lib.rs`、`src-tauri/crates/mangodisk-privileged/src/windows/server.rs`（协议 v2 最小适配）
+- 验证：`cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-privileged --lib runtime`，6 passed

@@ -16,6 +16,7 @@
 |------|------|------|
 | CL-001 | `docs/changes/CL-001-service-upgrade-design/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-002 | `docs/changes/CL-002-protocol-v2/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
+| CL-003 | `docs/changes/CL-003-service-task-framework/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 
 ## 更新记录
 

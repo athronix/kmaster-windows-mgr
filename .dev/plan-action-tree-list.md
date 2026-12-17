@@ -27,7 +27,7 @@
 - `task_uuid`: t-003
 - `task_node_id`: T3
 - `goal`: 在特权服务中实现 CapabilityRegistry、TaskManager、TaskContext、有界任务/事件缓存、并发组与取消
-- `status`: waiting
+- `status`: completed
 - `children`:
   - T3.1 TaskManager 状态机与有界缓存
   - T3.2 CapabilityRegistry 与 fake 模块测试

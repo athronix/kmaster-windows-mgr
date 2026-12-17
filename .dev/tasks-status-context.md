@@ -1,7 +1,7 @@
 # Tasks Status Context
 
 - 最后更新：2026-12-17
-- 当前执行节点：T2（已完成），下一步 T3.1
+- 当前执行节点：T3（已完成），下一步 T4.1
 
 ## 任务状态
 
@@ -11,7 +11,7 @@
 | T2 | t-002 | completed | 协议 v2 已实现，10 项单测通过 |
 | T2.1 | t-002-1 | completed | 任务/能力/事件/错误模型完成 |
 | T2.2 | t-002-2 | completed | 帧编解码与单测完成 |
-| T3 | t-003 | waiting | 待实现服务端任务执行框架 |
+| T3 | t-003 | completed | 任务运行时已实现，6 项 fake 单测通过 |
 | T4 | t-004 | waiting | 待完成服务/客户端 v2 接线 |
 | T5 | t-005 | waiting | 待完成 UI typed task client 与结果界面 |
 | T6 | t-006 | waiting | 待完成安装器服务注册与验证 |

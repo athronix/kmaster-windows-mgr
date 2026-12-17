@@ -181,6 +181,7 @@ async fn exchange(pipe: &mut NamedPipeServer, cpu: &RefCell<CpuState>) -> io::Re
     let reply = match request.operation {
         Operation::Health => Reply::Health {
             service_version: env!("CARGO_PKG_VERSION").into(),
+            protocol_version: protocol::SCHEMA_VERSION,
             capabilities: vec![Capability::CpuTemperature],
             cpu_temperature: if !cpu::supported() {
                 CapabilityStatus::UnsupportedHardware
@@ -191,6 +192,13 @@ async fn exchange(pipe: &mut NamedPipeServer, cpu: &RefCell<CpuState>) -> io::Re
             },
         },
         Operation::CpuTemperature => cpu.borrow_mut().read(),
+        _ => Reply::Rejected {
+            error: protocol::ProtocolError::new(
+                protocol::ProtocolErrorCode::Unsupported,
+                "operation is not available in this service build",
+                false,
+            ),
+        },
     };
     pipe.write_all(&protocol::encode(&Response::new(&request, reply))?)
         .await?;
