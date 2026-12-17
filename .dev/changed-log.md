@@ -74,3 +74,13 @@
 - 文件：`src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs`、`src-tauri/crates/mangodisk-privileged/src/windows/boost.rs`、`src-tauri/crates/mangodisk-privileged/src/windows/server.rs`、`src-tauri/crates/mangodisk-privileged/src/runtime.rs`、`src/lib/services/privileged/privileged-task-service.ts`、`src/components/tasks/md-task-center.vue`、`docs/changes/CL-008-boost-result/`。
 - 验证：protocol 11 项通过；privileged 38 项通过、2 项忽略；`vue-tsc --noEmit` 通过。
 - 说明：自动化不触发真实加速或进程结束；真实交互会话结果留待安装冒烟验证。
+
+## CL-009：进程清理候选预览与逐项确认
+
+- 日期：2026-12-17
+- 类型：feat / privileged / frontend
+- 状态：已完成
+- 变更：`BoostRequest` 增加 `preview` 与 `selected_pids`；新增 `TaskResult::BoostPreview` 候选结果；服务端只对用户选定 PID 二次校验（同一 SID/会话、非保护名单、非前台/自身、仍达到工作集阈值）后结束进程；宿主命令与任务中心透传预览/选择参数并展示候选摘要。
+- 文件：`src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs`、`src-tauri/crates/mangodisk-privileged/src/{windows/{boost,server}.rs,runtime.rs}`、`src-tauri/src/commands/privileged_tasks.rs`、`src/lib/services/privileged/privileged-task-service.ts`、`src/components/tasks/md-task-center.vue`、`docs/changes/CL-009-process-candidates/`。
+- 验证：protocol 13 passed；privileged lib 40 passed/2 ignored；前端任务服务 4 passed；`vue-tsc --noEmit` 与宿主 `cargo check -p mangodisk --lib` 通过。
+- 说明：自动化不调用真实 TerminateProcess；管理员安装后的真实预览/确认冒烟留待发布阶段。

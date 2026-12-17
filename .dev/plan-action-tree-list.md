@@ -88,7 +88,7 @@
 - `task_uuid`: t-009
 - `task_node_id`: T9
 - `goal`: 进程清理先列出候选及风险，用户确认选定 PID 后执行并二次校验保护名单
-- `status`: waiting
+- `status`: completed
 - `children`:
   - T9.1 候选查询与按 PID 确认执行
   - T9.2 UI/协议适配与测试

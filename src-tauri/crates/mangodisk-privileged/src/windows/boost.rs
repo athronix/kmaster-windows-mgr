@@ -2,7 +2,7 @@
 //! it owns the native process primitives and reads the same embedded policy as
 //! the user-mode fallback (compile-time shared source).
 use crate::runtime::RequesterIdentity;
-use mangodisk_privileged_protocol::{BoostRequest, BoostTaskStatus};
+use mangodisk_privileged_protocol::{BoostProcessCandidate, BoostRequest, BoostTaskStatus};
 use serde::Deserialize;
 use std::{
     collections::HashSet,
@@ -305,9 +305,111 @@ fn trim_memory(
     Ok(stats)
 }
 
+#[allow(clippy::too_many_arguments)]
+fn candidate_is_eligible(
+    pid: u32,
+    name: &str,
+    working_set_bytes: u64,
+    excluded_names: &HashSet<String>,
+    min_bytes: u64,
+    current_pid: u32,
+    foreground: Option<u32>,
+    accepted: usize,
+    max_processes: usize,
+) -> bool {
+    pid > 4
+        && pid != current_pid
+        && foreground != Some(pid)
+        && working_set_bytes >= min_bytes
+        && accepted < max_processes
+        && !name.is_empty()
+        && !excluded_names.contains(name)
+}
+
+fn collect_candidates(
+    target: &RequesterIdentity,
+    policy: &CleanupPolicy,
+) -> Vec<BoostProcessCandidate> {
+    let excluded_names = lowered_names(&policy.never_kill);
+    let foreground = if policy.skip_foreground {
+        foreground_pid()
+    } else {
+        None
+    };
+    let mut system = System::new();
+    system.refresh_processes_specifics(
+        ProcessesToUpdate::All,
+        true,
+        ProcessRefreshKind::nothing().with_memory(),
+    );
+    let min_bytes = policy.min_working_set_mb.saturating_mul(1024 * 1024);
+    let current_pid = std::process::id();
+    let mut candidates = Vec::new();
+    for pid in sorted_pids(&system) {
+        if candidates.len() >= policy.max_processes {
+            break;
+        }
+        let pid_value = pid.as_u32();
+        if pid_value <= 4 || pid_value == current_pid || foreground == Some(pid_value) {
+            continue;
+        }
+        let working_set = system.process(pid).map(|p| p.memory()).unwrap_or(0);
+        if working_set < min_bytes {
+            continue;
+        }
+        let handle =
+            unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid_value) };
+        if handle.is_null() {
+            continue;
+        }
+        let process = Handle(handle);
+        let Some(owner) = Owner::read(process.0) else {
+            continue;
+        };
+        if !owner.matches(target) {
+            continue;
+        }
+        let Some(path) = image_path(process.0) else {
+            continue;
+        };
+        let name = image_name(&path);
+        if !candidate_is_eligible(
+            pid_value,
+            &name,
+            working_set,
+            &excluded_names,
+            min_bytes,
+            current_pid,
+            foreground,
+            candidates.len(),
+            policy.max_processes,
+        ) {
+            continue;
+        }
+        candidates.push(BoostProcessCandidate {
+            pid: pid_value,
+            name,
+            working_set_bytes: working_set,
+        });
+    }
+    candidates
+}
+
+pub(crate) fn preview(
+    request: &BoostRequest,
+    target: &RequesterIdentity,
+) -> Vec<BoostProcessCandidate> {
+    let policy = policy();
+    if !request.preview || !request.process_cleanup || request.memory_release {
+        return Vec::new();
+    }
+    collect_candidates(target, &policy.process_cleanup)
+}
+
 fn terminate_background(
     target: &RequesterIdentity,
     policy: &CleanupPolicy,
+    selected_pids: &[u32],
 ) -> Result<ProcessCleanupStats, String> {
     let excluded_names = lowered_names(&policy.never_kill);
     let foreground = if policy.skip_foreground {
@@ -325,21 +427,32 @@ fn terminate_background(
     );
     let min_bytes = policy.min_working_set_mb.saturating_mul(1024 * 1024);
     let current_pid = std::process::id();
+    let selected = selected_pids
+        .iter()
+        .copied()
+        .collect::<HashSet<u32>>();
     let mut stats = ProcessCleanupStats::default();
     for pid in sorted_pids(&system) {
         if started.elapsed() > timeout {
             break;
         }
         let pid_value = pid.as_u32();
-        if pid_value <= 4 || pid_value == current_pid || foreground == Some(pid_value) {
+        if !selected.contains(&pid_value) {
             continue;
         }
         let working_set = system.process(pid).map(|p| p.memory()).unwrap_or(0);
-        if working_set < min_bytes {
+        if !candidate_is_eligible(
+            pid_value,
+            "",
+            working_set,
+            &excluded_names,
+            min_bytes,
+            current_pid,
+            foreground,
+            stats.matched as usize,
+            policy.max_processes,
+        ) {
             continue;
-        }
-        if stats.matched >= policy.max_processes as u32 {
-            break;
         }
         let handle = unsafe {
             OpenProcess(
@@ -362,7 +475,17 @@ fn terminate_background(
             continue;
         };
         let name = image_name(&path);
-        if name.is_empty() || excluded_names.contains(&name) {
+        if !candidate_is_eligible(
+            pid_value,
+            &name,
+            working_set,
+            &excluded_names,
+            min_bytes,
+            current_pid,
+            foreground,
+            stats.matched as usize,
+            policy.max_processes,
+        ) {
             continue;
         }
         stats.matched += 1;
@@ -402,6 +525,13 @@ pub(crate) fn run(request: &BoostRequest, target: &RequesterIdentity) -> BoostRu
             started.elapsed().as_millis() as u64,
         );
     }
+    if request.preview {
+        return empty_summary(
+            BoostTaskStatus::Unsupported,
+            "preview requests are handled before execution",
+            started.elapsed().as_millis() as u64,
+        );
+    }
     let Ok(_guard) = EXECUTION.try_lock() else {
         return empty_summary(
             BoostTaskStatus::Busy,
@@ -437,7 +567,7 @@ pub(crate) fn run(request: &BoostRequest, target: &RequesterIdentity) -> BoostRu
     let mut process_matched_count = 0u32;
     let mut processed_count = 0u32;
     if request.process_cleanup {
-        match terminate_background(target, &policy.process_cleanup) {
+        match terminate_background(target, &policy.process_cleanup, &request.selected_pids) {
             Ok(stats) => {
                 process_matched_count = stats.matched;
                 processed_count = stats.terminated;
@@ -525,6 +655,8 @@ mod tests {
             &BoostRequest {
                 memory_release: false,
                 process_cleanup: false,
+                preview: false,
+                selected_pids: Vec::new(),
             },
             &RequesterIdentity {
                 user_sid: "S-1-5-21-1".into(),
@@ -541,5 +673,74 @@ mod tests {
         assert_eq!(summary.process_matched_count, 0);
         assert!(!summary.verified);
         assert!(summary.message.is_some());
+    }
+
+    #[test]
+    fn candidate_filter_rejects_protected_small_and_unselected_processes() {
+        let excluded = lowered_names(&["lsass.exe".to_string(), "system".to_string()]);
+        let min_bytes = 20 * 1024 * 1024;
+        assert!(candidate_is_eligible(
+            100,
+            "demo.exe",
+            min_bytes,
+            &excluded,
+            min_bytes,
+            10,
+            Some(99),
+            0,
+            40,
+        ));
+        for (pid, name, working_set, accepted) in [
+            (4, "demo.exe", min_bytes, 0),
+            (10, "demo.exe", min_bytes, 0),
+            (100, "demo.exe", min_bytes, 0),
+            (100, "lsass.exe", min_bytes, 0),
+            (100, "", min_bytes, 0),
+            (100, "demo.exe", min_bytes - 1, 0),
+            (100, "demo.exe", min_bytes, 40),
+        ] {
+            let foreground = if pid == 100 && accepted == 0 && working_set == min_bytes && name == "demo.exe" { Some(100) } else { Some(99) };
+            assert!(!candidate_is_eligible(
+                pid,
+                name,
+                working_set,
+                &excluded,
+                min_bytes,
+                10,
+                foreground,
+                accepted,
+                40,
+            ));
+        }
+    }
+
+    #[test]
+    fn invalid_preview_requests_return_no_candidates_without_scanning() {
+        let target = RequesterIdentity {
+            user_sid: "S-1-5-21-1".into(),
+            session_id: 1,
+        };
+        for request in [
+            BoostRequest {
+                memory_release: false,
+                process_cleanup: false,
+                preview: true,
+                selected_pids: Vec::new(),
+            },
+            BoostRequest {
+                memory_release: true,
+                process_cleanup: true,
+                preview: true,
+                selected_pids: Vec::new(),
+            },
+            BoostRequest {
+                memory_release: false,
+                process_cleanup: true,
+                preview: false,
+                selected_pids: Vec::new(),
+            },
+        ] {
+            assert!(preview(&request, &target).is_empty());
+        }
     }
 }

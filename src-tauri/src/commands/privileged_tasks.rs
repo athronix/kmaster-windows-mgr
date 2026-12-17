@@ -26,8 +26,16 @@ pub fn privileged_task_submit(
     capability: String,
     memory_release: Option<bool>,
     process_cleanup: Option<bool>,
+    preview: Option<bool>,
+    selected_pids: Option<Vec<u32>>,
 ) -> Result<Value, String> {
-    imp::task_submit(capability, memory_release, process_cleanup)
+    imp::task_submit(
+        capability,
+        memory_release,
+        process_cleanup,
+        preview,
+        selected_pids,
+    )
 }
 
 #[cfg(windows)]
@@ -64,13 +72,22 @@ mod imp {
         capability: String,
         memory_release: Option<bool>,
         process_cleanup: Option<bool>,
+        preview: Option<bool>,
+        selected_pids: Option<Vec<u32>>,
     ) -> Result<Value, String> {
         let request = match capability.as_str() {
             "cpuTemperature" => CapabilityRequest::cpu_temperature(),
-            "boost" => CapabilityRequest::boost(
-                memory_release.unwrap_or(true),
-                process_cleanup.unwrap_or(false),
-            ),
+            "boost" => {
+                let mut request = CapabilityRequest::boost(
+                    memory_release.unwrap_or(true),
+                    process_cleanup.unwrap_or(false),
+                );
+                if let Some(boost) = request.boost.as_mut() {
+                    boost.preview = preview.unwrap_or(false);
+                    boost.selected_pids = selected_pids.unwrap_or_default();
+                }
+                request
+            }
             _ => return Err("unsupported_privileged_capability".into()),
         };
         encode_reply(client::task_submit(request), "privileged_task_submit")
@@ -99,6 +116,8 @@ mod imp {
         _capability: String,
         _memory_release: Option<bool>,
         _process_cleanup: Option<bool>,
+        _preview: Option<bool>,
+        _selected_pids: Option<Vec<u32>>,
     ) -> Result<Value, String> {
         Err(UNAVAILABLE.into())
     }

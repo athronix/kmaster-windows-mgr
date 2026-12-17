@@ -16,6 +16,8 @@ pub const MAX_TASK_PAGE: u32 = 64;
 pub const MAX_EVENTS_PER_PAGE: u32 = 128;
 pub const MAX_TASK_ID_LEN: usize = 64;
 pub const MAX_MESSAGE_LEN: usize = 240;
+pub const MAX_SELECTED_PIDS: usize = 40;
+pub const MAX_PROCESS_NAME_LEN: usize = 120;
 const MAX_TASK_OFFSET: u32 = 1_000_000;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
@@ -225,6 +227,10 @@ pub enum TaskResult {
         message: Option<String>,
     },
     #[serde(rename_all = "camelCase")]
+    BoostPreview {
+        candidates: Vec<BoostProcessCandidate>,
+    },
+    #[serde(rename_all = "camelCase")]
     Operation {
         affected_count: u32,
         freed_bytes: Option<u64>,
@@ -248,6 +254,24 @@ impl TaskResult {
                 || after_memory_load_percent.is_some_and(|value| value > 100) =>
             {
                 Err(invalid("task result memory load percent exceeds bounds"))
+            }
+            Self::BoostPreview { candidates }
+                if candidates.len() > MAX_SELECTED_PIDS =>
+            {
+                Err(invalid("boost preview exceeds candidate bounds"))
+            }
+            Self::BoostPreview { candidates } => {
+                let mut seen = std::collections::HashSet::new();
+                for candidate in candidates {
+                    if candidate.pid == 0
+                        || !seen.insert(candidate.pid)
+                        || candidate.name.trim().is_empty()
+                        || candidate.name.len() > MAX_PROCESS_NAME_LEN
+                    {
+                        return Err(invalid("boost preview contains invalid candidate"));
+                    }
+                }
+                Ok(())
             }
             Self::Boost { message, .. } | Self::Operation { message, .. }
                 if message.as_ref().is_some_and(|value| value.len() > MAX_MESSAGE_LEN) =>
@@ -391,6 +415,44 @@ pub struct BoostRequest {
     pub memory_release: bool,
     #[serde(default)]
     pub process_cleanup: bool,
+    #[serde(default)]
+    pub preview: bool,
+    #[serde(default)]
+    pub selected_pids: Vec<u32>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct BoostProcessCandidate {
+    pub pid: u32,
+    pub name: String,
+    pub working_set_bytes: u64,
+}
+
+impl BoostRequest {
+    pub fn validate(&self) -> io::Result<()> {
+        if self.selected_pids.len() > MAX_SELECTED_PIDS {
+            return Err(invalid("boost selected process list exceeds bounds"));
+        }
+        let mut seen = std::collections::HashSet::new();
+        for pid in &self.selected_pids {
+            if *pid == 0 || !seen.insert(*pid) {
+                return Err(invalid("boost selected process list must contain unique non-zero pids"));
+            }
+        }
+        if self.preview {
+            if !self.process_cleanup || self.memory_release || !self.selected_pids.is_empty() {
+                return Err(invalid(
+                    "boost preview requires cleanup only and an empty process selection",
+                ));
+            }
+        } else if self.process_cleanup && self.selected_pids.is_empty() {
+            return Err(invalid("boost process cleanup requires explicit selected pids"));
+        } else if !self.process_cleanup && !self.selected_pids.is_empty() {
+            return Err(invalid("boost selected pids require process cleanup"));
+        }
+        Ok(())
+    }
 }
 
 fn default_true() -> bool {
@@ -402,6 +464,8 @@ impl Default for BoostRequest {
         Self {
             memory_release: true,
             process_cleanup: false,
+            preview: false,
+            selected_pids: Vec::new(),
         }
     }
 }
@@ -421,6 +485,8 @@ impl CapabilityRequest {
             boost: Some(BoostRequest {
                 memory_release,
                 process_cleanup,
+                preview: false,
+                selected_pids: Vec::new(),
             }),
         }
     }
@@ -433,7 +499,9 @@ impl CapabilityRequest {
     pub fn validate(&self) -> io::Result<()> {
         match self.capability {
             Capability::CpuTemperature if self.boost.is_none() => Ok(()),
-            Capability::Boost if self.boost.is_some() => Ok(()),
+            Capability::Boost if self.boost.is_some() => {
+                self.boost.as_ref().expect("checked").validate()
+            }
             _ => Err(invalid("capability request payload does not match capability")),
         }
     }
@@ -676,7 +744,9 @@ mod tests {
 
     #[test]
     fn capability_payloads_are_strict_and_validated() {
-        let request = CapabilityRequest::boost(false, true);
+        assert!(CapabilityRequest::boost(false, true).validate().is_err());
+        let mut request = CapabilityRequest::boost(false, true);
+        request.boost.as_mut().unwrap().selected_pids = vec![101];
         assert!(request.validate().is_ok());
         let missing = CapabilityRequest {
             capability: Capability::Boost,
@@ -909,8 +979,76 @@ mod tests {
         let submit = Request::task_submit(CapabilityRequest::boost(true, false));
         assert_eq!(
             String::from_utf8(encode(&submit).unwrap()[4..].to_vec()).unwrap(),
-            r#"{"schemaVersion":2,"requestId":1,"operation":"taskSubmit","params":{"kind":"taskSubmit","request":{"capability":"boost","boost":{"memoryRelease":true,"processCleanup":false}}}}"#
+            r#"{"schemaVersion":2,"requestId":1,"operation":"taskSubmit","params":{"kind":"taskSubmit","request":{"capability":"boost","boost":{"memoryRelease":true,"processCleanup":false,"preview":false,"selectedPids":[]}}}}"#
         );
+    }
+
+    #[test]
+    fn boost_preview_requires_bounded_unique_named_candidates() {
+        let candidate = |pid, name: &str| BoostProcessCandidate {
+            pid,
+            name: name.into(),
+            working_set_bytes: 256 * 1024 * 1024,
+        };
+        assert!(TaskResult::BoostPreview {
+            candidates: vec![candidate(42, "worker.exe")]
+        }
+        .validate()
+        .is_ok());
+        for invalid in [
+            TaskResult::BoostPreview {
+                candidates: vec![candidate(0, "worker.exe")],
+            },
+            TaskResult::BoostPreview {
+                candidates: vec![candidate(42, "worker.exe"), candidate(42, "other.exe")],
+            },
+            TaskResult::BoostPreview {
+                candidates: vec![candidate(42, " ")],
+            },
+            TaskResult::BoostPreview {
+                candidates: vec![candidate(42, &"a".repeat(MAX_PROCESS_NAME_LEN + 1))],
+            },
+            TaskResult::BoostPreview {
+                candidates: (1..=41).map(|pid| candidate(pid, "worker.exe")).collect(),
+            },
+        ] {
+            assert!(invalid.validate().is_err());
+        }
+    }
+
+    #[test]
+    fn boost_request_enforces_preview_and_selection_constraints() {
+        let mut request = BoostRequest::default();
+        assert!(request.validate().is_ok());
+        request.process_cleanup = true;
+        assert!(request.validate().is_err());
+        request.selected_pids = vec![10];
+        assert!(request.validate().is_ok());
+        request.selected_pids = vec![10, 10];
+        assert!(request.validate().is_err());
+        request.selected_pids = vec![0];
+        assert!(request.validate().is_err());
+        request.selected_pids = (1..=41).collect();
+        assert!(request.validate().is_err());
+        let preview = BoostRequest {
+            memory_release: false,
+            process_cleanup: true,
+            preview: true,
+            selected_pids: Vec::new(),
+        };
+        assert!(preview.validate().is_ok());
+        assert!(BoostRequest {
+            memory_release: true,
+            ..preview.clone()
+        }
+        .validate()
+        .is_err());
+        assert!(BoostRequest {
+            selected_pids: vec![10],
+            ..preview
+        }
+        .validate()
+        .is_err());
     }
 
     #[test]

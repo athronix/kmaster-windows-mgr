@@ -1,7 +1,7 @@
 # Tasks Status Context
 
 - 最后更新：2026-12-17
-- 当前执行节点：T8（已完成）；待开始 T9 CL-009 进程清理候选预览与逐项确认
+- 当前执行节点：T9（已完成）；待开始 T10 CL-010 可恢复启动项与系统优化规则
 
 ## 任务状态
 
@@ -17,7 +17,7 @@
 | T6 | t-006 | completed | `--install-service`、bundle resource、NSIS hooks 已完成；helper 构建与测试通过，真实安装冒烟待发布阶段 |
 | T7 | t-007 | completed | BoostTaskHandler、请求者 SID/会话身份、任务所有权隔离与平台目标身份完成；privileged lib 38 passed/2 ignored、platform release 5 passed |
 | T8 | t-008 | completed | 结构化加速结果与验证 |
-| T9 | t-009 | waiting | 进程清理候选预览与逐项确认 |
+| T9 | t-009 | completed | 进程清理候选预览与逐项确认；protocol 13 passed、privileged lib 40 passed/2 ignored、宿主 cargo check 通过 |
 | T10 | t-010 | waiting | 可恢复启动项与系统优化规则 |
 
 ## 检查点

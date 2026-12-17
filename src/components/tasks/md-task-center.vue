@@ -118,6 +118,15 @@ function resultSummary(value: PrivilegedTaskResult): string {
       if (value.message) parts.push(value.message);
       return parts.join(' · ');
     }
+    case 'boostPreview': {
+      const preview = value.candidates
+        .slice(0, 3)
+        .map(candidate => `${candidate.name}(${candidate.pid}) ${Math.round(candidate.workingSetBytes / 1024 / 1024)} MB`)
+        .join(', ');
+      return value.candidates.length === 0
+        ? 'no candidates'
+        : `${value.candidates.length} candidates${preview ? ` · ${preview}` : ''}`;
+    }
     case 'operation':
       return `${value.affectedCount}${value.message ? ` · ${value.message}` : ''}`;
   }

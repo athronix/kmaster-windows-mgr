@@ -519,6 +519,7 @@ fn result_state(result: &TaskResult) -> TaskState {
                 TaskState::Failed
             }
         },
+        TaskResult::BoostPreview { .. } => TaskState::Completed,
         TaskResult::Operation { .. } => TaskState::Completed,
     }
 }
@@ -742,9 +743,9 @@ mod tests {
     #[test]
     fn result_and_error_mapping_covers_partial_failed_and_unsupported() {
         let partial = manager_with(Arc::new(PartialHandler));
-        let summary = partial
-            .submit(CapabilityRequest::boost(true, true), 1)
-            .unwrap();
+        let mut request = CapabilityRequest::boost(true, true);
+        request.boost.as_mut().unwrap().selected_pids = vec![101];
+        let summary = partial.submit(request, 1).unwrap();
         let snapshot = partial
             .wait_for_terminal(&summary.task_id, Duration::from_secs(2))
             .unwrap();

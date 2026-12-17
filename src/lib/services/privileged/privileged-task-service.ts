@@ -66,6 +66,10 @@ export type PrivilegedTaskResult =
       message: string | null;
     }
   | {
+      kind: 'boostPreview';
+      candidates: { pid: number; name: string; workingSetBytes: number }[];
+    }
+  | {
       kind: 'operation';
       affectedCount: number;
       freedBytes: number | null;
@@ -125,12 +129,19 @@ export function cancelPrivilegedTask(taskId: string): Promise<PrivilegedTaskStat
 
 export function submitPrivilegedTask(
   capability: PrivilegedCapability,
-  options: { memoryRelease?: boolean; processCleanup?: boolean } = {}
+  options: {
+    memoryRelease?: boolean;
+    processCleanup?: boolean;
+    preview?: boolean;
+    selectedPids?: number[];
+  } = {}
 ): Promise<PrivilegedTaskAccepted> {
   return invokeReply('privileged_task_submit', {
     capability,
     memoryRelease: options.memoryRelease ?? null,
     processCleanup: options.processCleanup ?? null,
+    preview: options.preview ?? null,
+    selectedPids: options.selectedPids ?? null,
   });
 }
 

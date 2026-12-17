@@ -37,6 +37,28 @@ describe('privileged task service', () => {
       capability: 'cpuTemperature',
       memoryRelease: null,
       processCleanup: null,
+      preview: null,
+      selectedPids: null,
+    });
+
+    invoke.mockResolvedValueOnce({ kind: 'taskAccepted', task });
+    await submitPrivilegedTask('boost', { memoryRelease: false, processCleanup: true, preview: true });
+    expect(invoke).toHaveBeenLastCalledWith('privileged_task_submit', {
+      capability: 'boost',
+      memoryRelease: false,
+      processCleanup: true,
+      preview: true,
+      selectedPids: null,
+    });
+
+    invoke.mockResolvedValueOnce({ kind: 'taskAccepted', task });
+    await submitPrivilegedTask('boost', { memoryRelease: false, processCleanup: true, selectedPids: [101, 202] });
+    expect(invoke).toHaveBeenLastCalledWith('privileged_task_submit', {
+      capability: 'boost',
+      memoryRelease: false,
+      processCleanup: true,
+      preview: null,
+      selectedPids: [101, 202],
     });
 
     invoke.mockResolvedValueOnce({ kind: 'taskStatus', task, events: [] });

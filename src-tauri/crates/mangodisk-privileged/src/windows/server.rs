@@ -173,6 +173,12 @@ impl CapabilityHandler for BoostTaskHandler {
                 false,
             ));
         }
+        if boost.preview {
+            context.stage("scanningProcesses", Some(15));
+            return Ok(TaskResult::BoostPreview {
+                candidates: super::boost::preview(boost, context.requester()),
+            });
+        }
         context.stage(
             if boost.memory_release {
                 "releasingMemory"
