@@ -4745,5 +4745,22 @@
     "cleanupWarning": "清理进程可能丢失未保存的数据，仅会结束当前用户会话中占用超过 100 MB 且不在系统保护名单内的进程。确认继续？",
     "confirm": "确认清理",
     "cancel": "取消"
+  },
+  "taskCenter": {
+    "title": "任务中心",
+    "refresh": "刷新",
+    "empty": "暂无服务任务",
+    "loadFailed": "任务加载失败",
+    "cancel": "取消任务",
+    "cancelFailed": "取消任务失败",
+    "state": {
+      "queued": "排队中",
+      "running": "执行中",
+      "completed": "已完成",
+      "partial": "部分完成",
+      "failed": "失败",
+      "cancelled": "已取消"
+    },
+    "resultLabel": "结果"
   }
 }

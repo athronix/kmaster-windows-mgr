@@ -4745,5 +4745,22 @@
     "cleanupWarning": "Process cleanup may discard unsaved data. Only processes in your session using more than 100 MB and outside the protected list are closed. Continue?",
     "confirm": "Confirm cleanup",
     "cancel": "Cancel"
+  },
+  "taskCenter": {
+    "title": "Task Center",
+    "refresh": "Refresh",
+    "empty": "No service tasks",
+    "loadFailed": "Failed to load tasks",
+    "cancel": "Cancel task",
+    "cancelFailed": "Failed to cancel task",
+    "state": {
+      "queued": "Queued",
+      "running": "Running",
+      "completed": "Completed",
+      "partial": "Partial",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "resultLabel": "Result"
   }
 }

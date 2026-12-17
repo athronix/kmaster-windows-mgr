@@ -1,0 +1,214 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import {
+  cancelPrivilegedTask,
+  getPrivilegedTaskResult,
+  getPrivilegedTaskStatus,
+  listPrivilegedTasks,
+  PrivilegedTaskError,
+  waitForPrivilegedTask,
+} from '@/lib/services/privileged/privileged-task-service';
+import type {
+  PrivilegedTaskResult,
+  PrivilegedTaskSnapshot,
+  PrivilegedTaskSummary,
+} from '@/lib/services/privileged/privileged-task-service';
+
+const { t } = useI18n({ useScope: 'global' });
+const open = ref(false);
+const loading = ref(false);
+const tasks = ref<PrivilegedTaskSummary[]>([]);
+const selected = ref<PrivilegedTaskSnapshot | null>(null);
+const events = ref<{ seq: number; stage: string; progress: number | null }[]>([]);
+const result = ref<PrivilegedTaskResult | null>(null);
+const message = ref('');
+let active = true;
+
+const activeTask = computed(
+  () => selected.value !== null && (selected.value.state === 'queued' || selected.value.state === 'running')
+);
+
+function errorMessage(error: unknown, fallbackKey: string): string {
+  if (error instanceof PrivilegedTaskError) {
+    return `${t(fallbackKey)}: ${error.message}`;
+  }
+  return t(fallbackKey);
+}
+
+async function refresh(): Promise<void> {
+  loading.value = true;
+  try {
+    const reply = await listPrivilegedTasks(0, 32);
+    if (!active) return;
+    tasks.value = reply.tasks;
+    message.value = '';
+  } catch (error) {
+    if (active) message.value = errorMessage(error, 'taskCenter.loadFailed');
+  } finally {
+    if (active) loading.value = false;
+  }
+}
+
+async function toggle(): Promise<void> {
+  open.value = !open.value;
+  if (open.value) await refresh();
+}
+
+async function openTask(taskId: string): Promise<void> {
+  message.value = '';
+  result.value = null;
+  try {
+    const status = await getPrivilegedTaskStatus(taskId, 0);
+    if (!active) return;
+    selected.value = status.task;
+    events.value = status.events.slice(-3);
+    if (status.task.state !== 'queued' && status.task.state !== 'running') {
+      const reply = await getPrivilegedTaskResult(taskId);
+      if (active) result.value = reply.result;
+      return;
+    }
+    const reply = await waitForPrivilegedTask(taskId, {
+      timeoutMs: 60_000,
+      onUpdate: update => {
+        if (!active) return;
+        selected.value = update.task;
+        events.value = [...events.value, ...update.events].slice(-3);
+      },
+    });
+    if (!active) return;
+    selected.value = reply.task;
+    result.value = reply.result;
+  } catch (error) {
+    if (active) message.value = errorMessage(error, 'taskCenter.loadFailed');
+  }
+}
+
+async function cancelSelected(): Promise<void> {
+  if (!selected.value) return;
+  try {
+    const status = await cancelPrivilegedTask(selected.value.taskId);
+    if (!active) return;
+    selected.value = status.task;
+    events.value = status.events.slice(-3);
+    await refresh();
+  } catch (error) {
+    if (active) message.value = errorMessage(error, 'taskCenter.cancelFailed');
+  }
+}
+
+function resultSummary(value: PrivilegedTaskResult): string {
+  switch (value.kind) {
+    case 'cpuTemperature':
+      return value.reading ? `${value.status} · ${value.reading.celsius.toFixed(1)}°C` : value.status;
+    case 'boost': {
+      const mb = value.totalObservedReductionBytes === null ? '—' : Math.round(value.totalObservedReductionBytes / 1024 / 1024);
+      return `${value.status} · ${mb} MB · ${value.processedCount}`;
+    }
+    case 'operation':
+      return `${value.affectedCount}${value.message ? ` · ${value.message}` : ''}`;
+  }
+}
+
+onBeforeUnmount(() => {
+  active = false;
+});
+
+function formatProgress(value: number | null): string {
+  return value === null ? '' : `${value}%`;
+}
+</script>
+
+<template>
+  <section class="task-center">
+    <button
+      type="button"
+      class="task-toggle"
+      :aria-expanded="open"
+      :title="t('taskCenter.title')"
+      :aria-label="t('taskCenter.title')"
+      @click="toggle"
+    >
+      {{ t('taskCenter.title') }}
+    </button>
+    <div v-if="open" class="task-panel" role="region" :aria-label="t('taskCenter.title')">
+      <div class="task-head">
+        <strong>{{ t('taskCenter.title') }}</strong>
+        <button type="button" :disabled="loading" @click="refresh">{{ t('taskCenter.refresh') }}</button>
+      </div>
+      <p v-if="message" class="task-message" role="status">{{ message }}</p>
+      <p v-else-if="!tasks.length" class="task-empty">{{ t('taskCenter.empty') }}</p>
+      <ul v-if="tasks.length" class="task-list">
+        <li v-for="task in tasks" :key="task.taskId">
+          <button type="button" class="task-row" :class="{ selected: selected?.taskId === task.taskId }" @click="openTask(task.taskId)">
+            <span>{{ task.taskId }} · {{ task.capability }}</span>
+            <span class="task-state">{{ t(`taskCenter.state.${task.state}`) }} {{ formatProgress(task.progress) }}</span>
+          </button>
+        </li>
+      </ul>
+      <div v-if="selected" class="task-detail">
+        <p class="task-detail-title">
+          {{ selected.taskId }} · {{ t(`taskCenter.state.${selected.state}`) }} {{ formatProgress(selected.progress) }}
+        </p>
+        <ul v-if="events.length" class="task-events">
+          <li v-for="event in events" :key="event.seq">
+            {{ event.stage }} <span v-if="event.progress !== null">{{ event.progress }}%</span>
+          </li>
+        </ul>
+        <p v-if="result" class="task-result">
+          {{ t('taskCenter.resultLabel') }}: {{ resultSummary(result) }}
+        </p>
+        <button v-if="activeTask && !selected.cancelRequested" type="button" class="task-cancel" @click="cancelSelected">
+          {{ t('taskCenter.cancel') }}
+        </button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.task-center { font-size: 12px; }
+.task-toggle {
+  width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--border, #d5d9e2);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground, #666);
+  cursor: pointer;
+}
+.task-panel {
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid var(--border, #d5d9e2);
+  border-radius: 8px;
+  background: var(--background, #fff);
+}
+.task-head { display: flex; align-items: center; justify-content: space-between; }
+.task-head button, .task-cancel {
+  border: 1px solid var(--primary, #3871ff);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--primary, #3871ff);
+  cursor: pointer;
+}
+.task-message, .task-empty { margin: 6px 0 0; color: var(--muted-foreground, #777); }
+.task-list, .task-events { margin: 6px 0 0; padding: 0; list-style: none; }
+.task-row {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.task-row.selected { color: var(--primary, #3871ff); font-weight: 600; }
+.task-state { color: var(--muted-foreground, #777); }
+.task-detail { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border, #e2e5ec); }
+.task-detail-title, .task-result { margin: 4px 0; }
+.task-cancel { margin-top: 4px; padding: 3px 8px; }
+</style>

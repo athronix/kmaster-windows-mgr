@@ -48,7 +48,7 @@
 - `task_uuid`: t-005
 - `task_node_id`: T5
 - `goal`: 前端新增 typed task client、任务中心/结果模型与可恢复的结果页面，接入现有 boost 能力
-- `status`: waiting
+- `status`: completed
 - `children`:
   - T5.1 typed task client 与错误码映射
   - T5.2 任务中心/结果页组件与 i18n

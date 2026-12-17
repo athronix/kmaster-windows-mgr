@@ -8,7 +8,7 @@
 
 | 目录 | 说明 | 关键文件 |
 |------|------|----------|
-| `src/` | Vue 3 前端适配层 | `src/lib/services/boost/boost-service.ts`、`src/components/boost/md-boost-strip.vue`、`src/layouts/components/md-sidebar.vue` |
+| `src/` | Vue 3 前端适配层 | `src/lib/services/boost/boost-service.ts`、`src/lib/services/privileged/privileged-task-service.ts`、`src/components/tasks/md-task-center.vue`、`src/layouts/components/md-sidebar.vue` |
 | `src-tauri/src/` | Tauri 宿主与桌面常驻 UI | `src-tauri/src/lib.rs`、`src-tauri/src/commands/boost.rs`、`src-tauri/src/commands/privileged_tasks.rs`、`src-tauri/src/web_panel/mod.rs` |
 | `src-tauri/crates/mangodisk-core/` | 领域核心 | `src-tauri/crates/mangodisk-core/src/boost/`、`rules/boost/policy.toml` |
 | `src-tauri/crates/mangodisk-platform/` | OS 契约与实现 | `src-tauri/crates/mangodisk-platform/src/system_resources/release.rs` |

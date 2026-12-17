@@ -1,7 +1,7 @@
 # Tasks Status Context
 
 - 最后更新：2026-12-17
-- 当前执行节点：T4（已完成），下一步 T5.1
+- 当前执行节点：T5（已完成），下一步 T6.1
 
 ## 任务状态
 
@@ -13,7 +13,7 @@
 | T2.2 | t-002-2 | completed | 帧编解码与单测完成 |
 | T3 | t-003 | completed | 任务运行时已实现，6 项 fake 单测通过 |
 | T4 | t-004 | completed | 服务端/客户端 v2 与宿主任务命令已接线；测试通过 |
-| T5 | t-005 | waiting | 待完成 UI typed task client 与结果界面 |
+| T5 | t-005 | completed | typed task client、任务中心组件与 11 语言文案完成；Vitest/vue-tsc 通过 |
 | T6 | t-006 | waiting | 待完成安装器服务注册与验证 |
 
 ## 检查点

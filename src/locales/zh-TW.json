@@ -4745,5 +4745,22 @@
     "cleanupWarning": "清理處理程序可能遺失未儲存的資料，僅會結束目前使用者工作階段中佔用超過 100 MB 且不在系統保護名單內的處理程序。確認繼續？",
     "confirm": "確認清理",
     "cancel": "取消"
+  },
+  "taskCenter": {
+    "title": "任務中心",
+    "refresh": "重新整理",
+    "empty": "暫無服務任務",
+    "loadFailed": "任務載入失敗",
+    "cancel": "取消任務",
+    "cancelFailed": "取消任務失敗",
+    "state": {
+      "queued": "排隊中",
+      "running": "執行中",
+      "completed": "已完成",
+      "partial": "部分完成",
+      "failed": "失敗",
+      "cancelled": "已取消"
+    },
+    "resultLabel": "結果"
   }
 }

@@ -18,6 +18,7 @@
 | CL-002 | `docs/changes/CL-002-protocol-v2/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-003 | `docs/changes/CL-003-service-task-framework/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-004 | `docs/changes/CL-004-service-client-v2/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
+| CL-005 | `docs/changes/CL-005-ui-task-framework/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 
 ## 更新记录
 
