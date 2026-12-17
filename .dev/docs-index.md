@@ -1,0 +1,23 @@
+# 文档索引
+
+- 版本：v1.0
+- 最后更新：2026-12-17
+
+## 架构文档
+
+| 文档 | 说明 | 版本 | 状态 |
+|------|------|------|------|
+| `docs/architecture/service-upgrade.md` | KMaster 服务执行框架与 UI 展示框架升级总体设计 | v2.0 | 已基线化 |
+| `docs/research-and-enhance-plan.md` | 品牌化、一键加速、局域网面板与发布调研规划 | v1.0 | 基线 |
+
+## 变更文档
+
+| 变更 | 文档 | 状态 |
+|------|------|------|
+| CL-001 | `docs/changes/CL-001-service-upgrade-design/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
+
+## 更新记录
+
+| 日期 | 文档 | 变更内容 | 作者 |
+|------|------|----------|------|
+| 2026-12-17 | `docs/architecture/service-upgrade.md` 等 | 完成 CL-001 服务升级调研、总体设计与测试方案，初始化 .dev 索引 | agent |

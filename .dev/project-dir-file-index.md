@@ -1,0 +1,33 @@
+# 项目目录与文件索引
+
+- 当前版本：1.0.0
+- 最后更新：2026-12-17
+- 文档版本：v1.0
+
+## 核心目录
+
+| 目录 | 说明 | 关键文件 |
+|------|------|----------|
+| `src/` | Vue 3 前端适配层 | `src/lib/services/boost/boost-service.ts`、`src/components/boost/md-boost-strip.vue`、`src/layouts/components/md-sidebar.vue` |
+| `src-tauri/src/` | Tauri 宿主与桌面常驻 UI | `src-tauri/src/lib.rs`、`src-tauri/src/commands/boost.rs`、`src-tauri/src/web_panel/mod.rs` |
+| `src-tauri/crates/mangodisk-core/` | 领域核心 | `src-tauri/crates/mangodisk-core/src/boost/`、`rules/boost/policy.toml` |
+| `src-tauri/crates/mangodisk-platform/` | OS 契约与实现 | `src-tauri/crates/mangodisk-platform/src/system_resources/release.rs` |
+| `src-tauri/crates/mangodisk-privileged-protocol/` | 特权服务 IPC 协议 | `src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs` |
+| `src-tauri/crates/mangodisk-privileged/` | Windows 特权服务 | `src-tauri/crates/mangodisk-privileged/src/windows/{server,client,deployment,service}.rs` |
+| `src-tauri/nsis/` | Windows 安装器脚本 | `src-tauri/nsis/installer.nsi` |
+| `docs/` | 架构与变更文档 | `docs/architecture/service-upgrade.md`、`docs/changes/CL-001-service-upgrade-design/` |
+| `.dev/` | DDD 与 plan-first 索引 | 本目录 |
+
+## 关键文件索引
+
+| 文件 | 用途 | 版本 |
+|------|------|------|
+| `brand/product.json` | 品牌与产品身份基线 | v1.0 |
+| `src-tauri/tauri.conf.json` | Tauri 打包、产品名、NSIS 配置 | v1.0.0 |
+| `src-tauri/crates/mangodisk-core/rules/boost/policy.toml` | 一键加速声明式策略 | v1.0 |
+| `src-tauri/crates/mangodisk-privileged/README.md` | 特权服务安全边界说明 | v1.0 |
+| `docs/architecture/service-upgrade.md` | 服务执行框架与 UI 展示框架升级设计 | v2.0 |
+
+## 文档索引
+
+完整文档清单见 `.dev/docs-index.md`。
