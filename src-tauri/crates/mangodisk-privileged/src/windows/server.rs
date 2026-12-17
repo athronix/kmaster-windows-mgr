@@ -1,13 +1,15 @@
 use super::{cpu, security};
+use crate::runtime::{now_ms, CapabilityHandler, TaskContext, TaskManager};
 use mangodisk_privileged_protocol::{
-    self as protocol, Capability, CapabilityStatus, Operation, Reply, Request, Response,
-    SERVICE_NAME,
+    self as protocol, Capability, CapabilityRequest, CapabilityStatus, Operation, ProtocolError,
+    ProtocolErrorCode, Reply, Request, RequestParams, Response, TaskResult, SERVICE_NAME,
 };
 use std::{
     cell::RefCell,
     ffi::OsString,
     io,
     rc::Rc,
+    sync::Arc,
     time::{Duration, Instant},
 };
 use tokio::{
@@ -69,12 +71,20 @@ fn service_main(_arguments: Vec<OsString>) {
             handle
                 .set_service_status(status(ServiceState::Running, 0))
                 .map_err(io::Error::other)?;
+            let tasks = TaskManager::new();
+            tasks
+                .register_capability(
+                    Capability::CpuTemperature,
+                    "cpuTemperature",
+                    Arc::new(CpuTaskHandler),
+                )
+                .map_err(|error| io::Error::other(error.message))?;
             super::diagnostics::info(format!(
                 "privileged_service_started version={} protocol={}",
                 env!("CARGO_PKG_VERSION"),
                 protocol::SCHEMA_VERSION
             ));
-            serve(pipe, receiver).await
+            serve(pipe, receiver, tasks).await
         })
     })();
     if let Err(error) = &result {
@@ -98,6 +108,43 @@ fn create_pipe(first: bool) -> io::Result<NamedPipeServer> {
                 protocol::PIPE_NAME,
                 (&mut attributes as *mut windows_sys::Win32::Security::SECURITY_ATTRIBUTES).cast(),
             )
+    }
+}
+
+struct CpuTaskHandler;
+impl CapabilityHandler for CpuTaskHandler {
+    fn execute(
+        &self,
+        request: &CapabilityRequest,
+        context: &TaskContext,
+    ) -> Result<TaskResult, ProtocolError> {
+        if request.capability != Capability::CpuTemperature {
+            return Err(ProtocolError::new(
+                ProtocolErrorCode::InvalidRequest,
+                "capability request does not match handler",
+                false,
+            ));
+        }
+        context.stage("reading", Some(10));
+        let mut reader = match cpu::Reader::new() {
+            Ok(reader) => reader,
+            Err(status) => {
+                return Ok(TaskResult::CpuTemperature {
+                    status,
+                    reading: None,
+                })
+            }
+        };
+        match reader.read() {
+            Ok(reading) => Ok(TaskResult::CpuTemperature {
+                status: CapabilityStatus::Ready,
+                reading: Some(reading),
+            }),
+            Err(status) => Ok(TaskResult::CpuTemperature {
+                status,
+                reading: None,
+            }),
+        }
     }
 }
 
@@ -145,7 +192,11 @@ async fn idle(deadline: Option<Instant>) {
         None => std::future::pending::<()>().await,
     }
 }
-async fn serve(mut pipe: NamedPipeServer, mut stop: watch::Receiver<bool>) -> io::Result<()> {
+async fn serve(
+    mut pipe: NamedPipeServer,
+    mut stop: watch::Receiver<bool>,
+    tasks: TaskManager,
+) -> io::Result<()> {
     let cpu = Rc::new(RefCell::new(CpuState::default()));
     let mut peers = tokio::task::JoinSet::new();
     loop {
@@ -159,10 +210,15 @@ async fn serve(mut pipe: NamedPipeServer, mut stop: watch::Receiver<bool>) -> io
                 let next = create_pipe(false)?;
                 let mut connected = std::mem::replace(&mut pipe, next);
                 let cpu = cpu.clone();
+                let tasks = tasks.clone();
                 // Keep one listener and at most eight bounded peers. A slow
                 // client cannot serialize unrelated clients behind its frame.
                 peers.spawn_local(async move {
-                    let _ = tokio::time::timeout(Duration::from_millis(750), exchange(&mut connected, &cpu)).await;
+                    let _ = tokio::time::timeout(
+                        Duration::from_millis(750),
+                        exchange(&mut connected, &cpu, &tasks),
+                    )
+                    .await;
                 });
             }
         }
@@ -171,36 +227,103 @@ async fn serve(mut pipe: NamedPipeServer, mut stop: watch::Receiver<bool>) -> io
     while peers.join_next().await.is_some() {}
     Ok(())
 }
-async fn exchange(pipe: &mut NamedPipeServer, cpu: &RefCell<CpuState>) -> io::Result<()> {
+async fn exchange(
+    pipe: &mut NamedPipeServer,
+    cpu: &RefCell<CpuState>,
+    tasks: &TaskManager,
+) -> io::Result<()> {
     let length = pipe.read_u32_le().await? as usize;
     protocol::frame_length(length)?;
     let mut body = vec![0; length];
     pipe.read_exact(&mut body).await?;
     let request: Request = serde_json::from_slice(&body).map_err(io::Error::other)?;
-    request.validate()?;
-    let reply = match request.operation {
-        Operation::Health => Reply::Health {
-            service_version: env!("CARGO_PKG_VERSION").into(),
-            protocol_version: protocol::SCHEMA_VERSION,
-            capabilities: vec![Capability::CpuTemperature],
-            cpu_temperature: if !cpu::supported() {
-                CapabilityStatus::UnsupportedHardware
-            } else if !super::deployment::driver_available() {
-                CapabilityStatus::DriverMissing
-            } else {
-                CapabilityStatus::Ready
-            },
+    let reply = match request.validate() {
+        Err(error) => Reply::Rejected {
+            error: ProtocolError::new(ProtocolErrorCode::InvalidRequest, error.to_string(), false),
         },
-        Operation::CpuTemperature => cpu.borrow_mut().read(),
-        _ => Reply::Rejected {
-            error: protocol::ProtocolError::new(
-                protocol::ProtocolErrorCode::Unsupported,
-                "operation is not available in this service build",
-                false,
-            ),
-        },
+        Ok(()) => dispatch(&request, cpu, tasks),
     };
     pipe.write_all(&protocol::encode(&Response::new(&request, reply))?)
         .await?;
     Ok(())
+}
+
+fn dispatch(request: &Request, cpu: &RefCell<CpuState>, tasks: &TaskManager) -> Reply {
+    match (&request.operation, &request.params) {
+        (Operation::Health, None) => {
+            let mut capabilities = tasks.registered_capabilities();
+            if !capabilities.contains(&Capability::CpuTemperature) {
+                capabilities.push(Capability::CpuTemperature);
+            }
+            Reply::Health {
+                service_version: env!("CARGO_PKG_VERSION").into(),
+                protocol_version: protocol::SCHEMA_VERSION,
+                capabilities,
+                cpu_temperature: if !cpu::supported() {
+                    CapabilityStatus::UnsupportedHardware
+                } else if !super::deployment::driver_available() {
+                    CapabilityStatus::DriverMissing
+                } else {
+                    CapabilityStatus::Ready
+                },
+            }
+        }
+        (Operation::CpuTemperature, None) => cpu.borrow_mut().read(),
+        (
+            Operation::TaskList,
+            Some(RequestParams::TaskList {
+                offset,
+                limit,
+            }),
+        ) => {
+            let (list, total) = tasks.list_tasks(*offset, *limit);
+            Reply::TaskList {
+                tasks: list,
+                total,
+            }
+        }
+        (
+            Operation::TaskStatus,
+            Some(RequestParams::TaskStatus {
+                task_id,
+                since_seq,
+            }),
+        ) => match tasks.task_status(task_id, *since_seq) {
+            Ok((task, events)) => Reply::TaskStatus { task, events },
+            Err(error) => Reply::Rejected { error },
+        },
+        (
+            Operation::TaskResult,
+            Some(RequestParams::TaskResult { task_id }),
+        ) => match tasks.task_result(task_id) {
+            Ok((task, result)) => Reply::TaskResult { task, result },
+            Err(error) => Reply::Rejected { error },
+        },
+        (
+            Operation::TaskCancel,
+            Some(RequestParams::TaskCancel { task_id }),
+        ) => {
+            if let Err(error) = tasks.cancel(task_id, now_ms()) {
+                return Reply::Rejected { error };
+            }
+            match tasks.task_status(task_id, 0) {
+                Ok((task, events)) => Reply::TaskStatus { task, events },
+                Err(error) => Reply::Rejected { error },
+            }
+        }
+        (
+            Operation::TaskSubmit,
+            Some(RequestParams::TaskSubmit { request: capability }),
+        ) => match tasks.submit(capability.clone(), now_ms()) {
+            Ok(task) => Reply::TaskAccepted { task },
+            Err(error) => Reply::Rejected { error },
+        },
+        _ => Reply::Rejected {
+            error: ProtocolError::new(
+                ProtocolErrorCode::InvalidRequest,
+                "operation does not match request parameters",
+                false,
+            ),
+        },
+    }
 }

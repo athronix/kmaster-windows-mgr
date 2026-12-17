@@ -30,3 +30,11 @@
 - 新增：`src-tauri/crates/mangodisk-privileged/src/runtime.rs`
 - 修改：`src-tauri/crates/mangodisk-privileged/src/lib.rs`、`src-tauri/crates/mangodisk-privileged/src/windows/server.rs`（协议 v2 最小适配）
 - 验证：`cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-privileged --lib runtime`，6 passed
+
+## CL-004：服务端/客户端协议 v2 接线
+
+- 日期：2026-12-17
+- 类型：feat / protocol / host
+- 状态：已完成
+- 修改：`src-tauri/crates/mangodisk-privileged/src/windows/{server,client,cpu}.rs`、`src-tauri/src/commands/{privileged_tasks,mod}.rs`、`src-tauri/src/lib.rs`
+- 验证：privileged lib 34 passed/2 ignored；protocol 10 passed；嵌入服务 `node scripts/build-privileged.mjs` 成功；宿主 cargo check 单独低内存重试

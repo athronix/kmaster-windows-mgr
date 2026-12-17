@@ -132,6 +132,9 @@ pub(crate) struct Reader {
     sensor: CpuTemperatureSensor,
     pci_bus: Option<PciBus>,
 }
+// The collector owns process-wide module/handle resources and binds the calling
+// thread only for the duration of a register read, restoring affinity on drop.
+unsafe impl Send for Reader {}
 impl Reader {
     pub(crate) fn new() -> Result<Self, CapabilityStatus> {
         let sensor = sensor().ok_or(CapabilityStatus::UnsupportedHardware)?;

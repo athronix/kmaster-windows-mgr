@@ -1,11 +1,14 @@
 //! Bounded ordinary-user client with SCM and native pipe-server authentication.
 use super::{deployment, security};
-use mangodisk_privileged_protocol::{self as protocol, Operation, Request, Response, SERVICE_NAME};
+use mangodisk_privileged_protocol::{
+    self as protocol, CapabilityRequest, Operation, Request, Response, SERVICE_NAME,
+};
 use std::{
     io,
     mem::size_of,
     path::{Path, PathBuf},
     ptr,
+    sync::atomic::{AtomicU64, Ordering},
     time::{Duration, Instant},
 };
 use windows_service::{
@@ -184,7 +187,34 @@ fn transfer(pipe: HANDLE, bytes: &mut [u8], writing: bool, deadline: Instant) ->
     }
     Ok(())
 }
+static NEXT_REQUEST_ID: AtomicU64 = AtomicU64::new(1);
+
+fn next_request_id() -> u64 {
+    NEXT_REQUEST_ID.fetch_add(1, Ordering::Relaxed).max(1)
+}
+
 pub fn request(operation: Operation) -> io::Result<Response> {
+    send(Request::new(operation))
+}
+pub fn task_list(offset: u32, limit: u32) -> io::Result<Response> {
+    send(Request::task_list(offset, limit))
+}
+pub fn task_status(task_id: &str, since_seq: u32) -> io::Result<Response> {
+    send(Request::task_status(task_id, since_seq))
+}
+pub fn task_result(task_id: &str) -> io::Result<Response> {
+    send(Request::task_result(task_id))
+}
+pub fn task_cancel(task_id: &str) -> io::Result<Response> {
+    send(Request::task_cancel(task_id))
+}
+pub fn task_submit(capability: CapabilityRequest) -> io::Result<Response> {
+    send(Request::task_submit(capability))
+}
+
+fn send(mut request: Request) -> io::Result<Response> {
+    request.request_id = next_request_id();
+    request.validate()?;
     let deadline = Instant::now() + Duration::from_secs(2);
     let handle = loop {
         // Specific data rights avoid granting clients CREATE_PIPE_INSTANCE.
@@ -218,7 +248,6 @@ pub fn request(operation: Operation) -> io::Result<Response> {
             format!("ipc_authentication_failed error={error}"),
         )
     })?;
-    let request = Request::new(operation);
     let mut frame = protocol::encode(&request)?;
     transfer(handle.0, &mut frame, true, deadline).map_err(|error| {
         io::Error::new(

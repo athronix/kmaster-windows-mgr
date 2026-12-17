@@ -18,6 +18,7 @@ pub(crate) mod large_files;
 pub(crate) mod network_addresses;
 pub(crate) mod permanent_delete;
 pub(crate) mod privacy;
+pub(crate) mod privileged_tasks;
 pub(crate) mod resident;
 pub(crate) mod startup;
 pub(crate) mod system_maintenance;

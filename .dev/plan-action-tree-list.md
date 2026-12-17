@@ -37,7 +37,7 @@
 - `task_uuid`: t-004
 - `task_node_id`: T4
 - `goal`: 将命名管道服务端与客户端切换到协议 v2，兼容原有 Health/CpuTemperature，提供 taskSubmit/taskStatus/taskResult/taskList/taskCancel 与 typed client
-- `status`: waiting
+- `status`: completed
 - `children`:
   - T4.1 服务端 v2 调度接线
   - T4.2 客户端 typed API 与认证保持
