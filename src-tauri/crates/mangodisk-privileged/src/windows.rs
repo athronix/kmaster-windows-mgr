@@ -1,3 +1,4 @@
+mod boost;
 mod bootstrap;
 pub mod client;
 mod cpu;

@@ -6,6 +6,14 @@ mod windows;
 
 use crate::PlatformResult;
 
+/// Identity that authorized a privileged process operation. `None` on an
+/// options struct keeps the historical current-process-token behavior.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProcessOwnerTarget {
+    pub user_sid: String,
+    pub session_id: u32,
+}
+
 #[derive(Debug)]
 pub struct ReleaseOptions {
     pub excluded_paths: Vec<String>,
@@ -14,6 +22,7 @@ pub struct ReleaseOptions {
     pub min_working_set_bytes: u64,
     pub max_processes: usize,
     pub timeout_seconds: u64,
+    pub target: Option<ProcessOwnerTarget>,
 }
 
 impl Default for ReleaseOptions {
@@ -25,6 +34,7 @@ impl Default for ReleaseOptions {
             min_working_set_bytes: 0,
             max_processes: 0,
             timeout_seconds: 10,
+            target: None,
         }
     }
 }
@@ -36,6 +46,7 @@ pub struct ProcessCleanupOptions {
     pub min_working_set_bytes: u64,
     pub max_processes: usize,
     pub timeout_seconds: u64,
+    pub target: Option<ProcessOwnerTarget>,
 }
 
 impl ProcessCleanupOptions {
@@ -69,6 +80,7 @@ pub fn release_memory_with(options: &ReleaseOptions) -> PlatformResult<()> {
             || options.min_working_set_bytes != 0
             || options.max_processes != 0
             || options.timeout_seconds != 10
+            || options.target.is_some()
         {
             return Err(crate::PlatformError::new(
                 crate::PlatformErrorCode::Unsupported,

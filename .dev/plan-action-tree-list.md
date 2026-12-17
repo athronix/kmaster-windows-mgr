@@ -62,3 +62,43 @@
 - `children`:
   - T6.1 NSIS 安装器服务注册与迁移脚本
   - T6.2 构建与验证、发布说明
+
+## T7 CL-007 服务端一键加速与请求者身份授权
+
+- `task_uuid`: t-007
+- `task_node_id`: T7
+- `goal`: 特权服务注册 Boost 任务能力，按管道客户端 SID/会话执行策略化一键加速，并隔离不同用户任务
+- `status`: completed
+- `children`:
+  - T7.1 请求者身份、任务所有权与平台目标身份
+  - T7.2 特权服务 BoostTaskHandler 接线与测试
+
+## T8 CL-008 结构化加速结果与验证
+
+- `task_uuid`: t-008
+- `task_node_id`: T8
+- `goal`: 扩展加速结果模型，提供整理前后内存/可用内存、步骤统计与验证状态
+- `status`: waiting
+- `children`:
+  - T8.1 协议与核心结果模型
+  - T8.2 服务/前端结果展示适配
+
+## T9 CL-009 进程清理候选预览与逐项确认
+
+- `task_uuid`: t-009
+- `task_node_id`: T9
+- `goal`: 进程清理先列出候选及风险，用户确认选定 PID 后执行并二次校验保护名单
+- `status`: waiting
+- `children`:
+  - T9.1 候选查询与按 PID 确认执行
+  - T9.2 UI/协议适配与测试
+
+## T10 CL-010 可恢复启动项与系统优化规则
+
+- `task_uuid`: t-010
+- `task_node_id`: T10
+- `goal`: 增加声明式 TOML 优化规则、预览/备份/应用/验证/恢复闭环，并接入服务任务框架
+- `status`: waiting
+- `children`:
+  - T10.1 优化规则模型、解析校验与计划生成
+  - T10.2 服务能力与恢复验证

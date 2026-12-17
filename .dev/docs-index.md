@@ -20,6 +20,7 @@
 | CL-004 | `docs/changes/CL-004-service-client-v2/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-005 | `docs/changes/CL-005-ui-task-framework/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-006 | `docs/changes/CL-006-installer-service/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
+| CL-007 | `docs/changes/CL-007-service-boost/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 
 ## 更新记录
 

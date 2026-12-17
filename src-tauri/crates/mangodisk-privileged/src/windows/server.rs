@@ -1,5 +1,5 @@
 use super::{cpu, security};
-use crate::runtime::{now_ms, CapabilityHandler, TaskContext, TaskManager};
+use crate::runtime::{now_ms, CapabilityHandler, RequesterIdentity, TaskContext, TaskManager};
 use mangodisk_privileged_protocol::{
     self as protocol, Capability, CapabilityRequest, CapabilityStatus, Operation, ProtocolError,
     ProtocolErrorCode, Reply, Request, RequestParams, Response, TaskResult, SERVICE_NAME,
@@ -8,6 +8,7 @@ use std::{
     cell::RefCell,
     ffi::OsString,
     io,
+    os::windows::io::AsRawHandle,
     rc::Rc,
     sync::Arc,
     time::{Duration, Instant},
@@ -79,6 +80,9 @@ fn service_main(_arguments: Vec<OsString>) {
                     Arc::new(CpuTaskHandler),
                 )
                 .map_err(|error| io::Error::other(error.message))?;
+            tasks
+                .register_capability(Capability::Boost, "boost", Arc::new(BoostTaskHandler))
+                .map_err(|error| io::Error::other(error.message))?;
             super::diagnostics::info(format!(
                 "privileged_service_started version={} protocol={}",
                 env!("CARGO_PKG_VERSION"),
@@ -145,6 +149,48 @@ impl CapabilityHandler for CpuTaskHandler {
                 reading: None,
             }),
         }
+    }
+}
+
+struct BoostTaskHandler;
+impl CapabilityHandler for BoostTaskHandler {
+    fn execute(
+        &self,
+        request: &CapabilityRequest,
+        context: &TaskContext,
+    ) -> Result<TaskResult, ProtocolError> {
+        let boost = request.boost.as_ref().ok_or_else(|| {
+            ProtocolError::new(
+                ProtocolErrorCode::InvalidRequest,
+                "boost request payload is missing",
+                false,
+            )
+        })?;
+        if request.capability != Capability::Boost {
+            return Err(ProtocolError::new(
+                ProtocolErrorCode::InvalidRequest,
+                "capability request does not match handler",
+                false,
+            ));
+        }
+        context.stage(
+            if boost.memory_release {
+                "releasingMemory"
+            } else {
+                "cleaningProcesses"
+            },
+            Some(15),
+        );
+        let summary = super::boost::run(boost, context.requester());
+        if boost.process_cleanup {
+            context.stage("finishing", Some(95));
+        }
+        Ok(TaskResult::Boost {
+            status: summary.status,
+            total_observed_reduction_bytes: summary.total_observed_reduction_bytes,
+            processed_count: summary.processed_count,
+            message: None,
+        })
     }
 }
 
@@ -237,18 +283,33 @@ async fn exchange(
     let mut body = vec![0; length];
     pipe.read_exact(&mut body).await?;
     let request: Request = serde_json::from_slice(&body).map_err(io::Error::other)?;
-    let reply = match request.validate() {
-        Err(error) => Reply::Rejected {
+    let requester = security::pipe_client_identity(
+        pipe.as_raw_handle() as windows_sys::Win32::Foundation::HANDLE,
+    );
+    let reply = match (request.validate(), requester) {
+        (Err(error), _) => Reply::Rejected {
             error: ProtocolError::new(ProtocolErrorCode::InvalidRequest, error.to_string(), false),
         },
-        Ok(()) => dispatch(&request, cpu, tasks),
+        (Ok(()), Ok(requester)) => dispatch(&request, cpu, tasks, &requester),
+        (Ok(()), Err(_)) => Reply::Rejected {
+            error: ProtocolError::new(
+                ProtocolErrorCode::InvalidRequest,
+                "client identity could not be verified",
+                false,
+            ),
+        },
     };
     pipe.write_all(&protocol::encode(&Response::new(&request, reply))?)
         .await?;
     Ok(())
 }
 
-fn dispatch(request: &Request, cpu: &RefCell<CpuState>, tasks: &TaskManager) -> Reply {
+fn dispatch(
+    request: &Request,
+    cpu: &RefCell<CpuState>,
+    tasks: &TaskManager,
+    requester: &RequesterIdentity,
+) -> Reply {
     match (&request.operation, &request.params) {
         (Operation::Health, None) => {
             let mut capabilities = tasks.registered_capabilities();
@@ -276,7 +337,7 @@ fn dispatch(request: &Request, cpu: &RefCell<CpuState>, tasks: &TaskManager) -> 
                 limit,
             }),
         ) => {
-            let (list, total) = tasks.list_tasks(*offset, *limit);
+            let (list, total) = tasks.list_tasks_for(*offset, *limit, requester);
             Reply::TaskList {
                 tasks: list,
                 total,
@@ -288,14 +349,14 @@ fn dispatch(request: &Request, cpu: &RefCell<CpuState>, tasks: &TaskManager) -> 
                 task_id,
                 since_seq,
             }),
-        ) => match tasks.task_status(task_id, *since_seq) {
+        ) => match tasks.task_status_for(task_id, *since_seq, requester) {
             Ok((task, events)) => Reply::TaskStatus { task, events },
             Err(error) => Reply::Rejected { error },
         },
         (
             Operation::TaskResult,
             Some(RequestParams::TaskResult { task_id }),
-        ) => match tasks.task_result(task_id) {
+        ) => match tasks.task_result_for(task_id, requester) {
             Ok((task, result)) => Reply::TaskResult { task, result },
             Err(error) => Reply::Rejected { error },
         },
@@ -303,10 +364,10 @@ fn dispatch(request: &Request, cpu: &RefCell<CpuState>, tasks: &TaskManager) -> 
             Operation::TaskCancel,
             Some(RequestParams::TaskCancel { task_id }),
         ) => {
-            if let Err(error) = tasks.cancel(task_id, now_ms()) {
+            if let Err(error) = tasks.cancel_for(task_id, now_ms(), requester) {
                 return Reply::Rejected { error };
             }
-            match tasks.task_status(task_id, 0) {
+            match tasks.task_status_for(task_id, 0, requester) {
                 Ok((task, events)) => Reply::TaskStatus { task, events },
                 Err(error) => Reply::Rejected { error },
             }
@@ -314,7 +375,7 @@ fn dispatch(request: &Request, cpu: &RefCell<CpuState>, tasks: &TaskManager) -> 
         (
             Operation::TaskSubmit,
             Some(RequestParams::TaskSubmit { request: capability }),
-        ) => match tasks.submit(capability.clone(), now_ms()) {
+        ) => match tasks.submit_for(capability.clone(), now_ms(), requester.clone()) {
             Ok(task) => Reply::TaskAccepted { task },
             Err(error) => Reply::Rejected { error },
         },
@@ -325,5 +386,15 @@ fn dispatch(request: &Request, cpu: &RefCell<CpuState>, tasks: &TaskManager) -> 
                 false,
             ),
         },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn boost_handler_is_registered_under_boost_capability() {
+        assert_eq!(Capability::Boost.as_str(), "boost");
     }
 }

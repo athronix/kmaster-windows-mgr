@@ -9,7 +9,7 @@ use crate::system_resources::release::{
 };
 use mangodisk_platform::{
     system_resources::release::{
-        terminate_processes_with, ProcessCleanupOptions, ReleaseOptions,
+        terminate_processes_with, ProcessCleanupOptions, ProcessOwnerTarget, ReleaseOptions,
     },
     PlatformErrorCode,
 };
@@ -33,7 +33,7 @@ fn record(outcome: &BoostOutcome) {
     }
 }
 
-fn memory_release_options() -> ReleaseOptions {
+fn memory_release_options(target: Option<&ProcessOwnerTarget>) -> ReleaseOptions {
     let policy = policy();
     ReleaseOptions {
         excluded_names: policy.memory.excluded_names(),
@@ -41,11 +41,12 @@ fn memory_release_options() -> ReleaseOptions {
         min_working_set_bytes: policy.memory.min_working_set_bytes(),
         max_processes: policy.memory.max_processes,
         timeout_seconds: policy.memory.timeout_seconds,
+        target: target.cloned(),
         ..Default::default()
     }
 }
 
-fn process_cleanup_options() -> ProcessCleanupOptions {
+fn process_cleanup_options(target: Option<&ProcessOwnerTarget>) -> ProcessCleanupOptions {
     let policy = policy();
     ProcessCleanupOptions {
         excluded_names: policy.process_cleanup.never_kill.clone(),
@@ -53,11 +54,18 @@ fn process_cleanup_options() -> ProcessCleanupOptions {
         min_working_set_bytes: policy.process_cleanup.min_working_set_bytes(),
         max_processes: policy.process_cleanup.max_processes,
         timeout_seconds: policy.process_cleanup.timeout_seconds,
+        target: target.cloned(),
     }
 }
 
-/// Run one boost pass. A second concurrent call returns Busy without touching the system.
+/// Run one boost pass for the current process identity.
 pub fn run(options: &BoostOptions) -> BoostOutcome {
+    run_for(options, None)
+}
+
+/// Run one boost pass for an explicit requester identity (used by the
+/// privileged service). `None` keeps the current-process-token behavior.
+pub fn run_for(options: &BoostOptions, target: Option<&ProcessOwnerTarget>) -> BoostOutcome {
     let plan = build_plan(options);
     if !plan.supported {
         return BoostOutcome {
@@ -91,7 +99,7 @@ pub fn run(options: &BoostOptions) -> BoostOutcome {
         let step_started = Instant::now();
         match step.kind {
             BoostStepKind::MemoryRelease => {
-                let result = release_memory_with(&memory_release_options());
+                let result = release_memory_with(&memory_release_options(target));
                 let status = match result.status {
                     MemoryReleaseStatus::Completed => BoostStepStatus::Completed,
                     MemoryReleaseStatus::Cancelled => BoostStepStatus::Cancelled,
@@ -111,8 +119,8 @@ pub fn run(options: &BoostOptions) -> BoostOutcome {
             }
             BoostStepKind::ProcessCleanup => {
                 // This step is only planned when the caller explicitly opted in.
-                let (status, processed_count) = match terminate_processes_with(&process_cleanup_options())
-                {
+                let (status, processed_count) =
+                    match terminate_processes_with(&process_cleanup_options(target)) {
                     Ok(summary) => {
                         log::info!(
                             "boost_process_cleanup_step matched={} terminated={} failed={} skipped={}",
@@ -260,21 +268,34 @@ mod tests {
 
     #[test]
     fn memory_options_follow_embedded_policy() {
-        let options = memory_release_options();
+        let options = memory_release_options(None);
         assert!(options.excluded_names.contains(&"lsass.exe".to_string()));
         assert!(options.excluded_names.contains(&"system".to_string()));
         assert_eq!(options.min_working_set_bytes, 20 * 1024 * 1024);
         assert_eq!(options.max_processes, 200);
         assert_eq!(options.timeout_seconds, 10);
         assert!(!options.skip_foreground);
+        assert!(options.target.is_none());
     }
 
     #[test]
     fn process_cleanup_options_protect_critical_processes() {
-        let options = process_cleanup_options();
+        let options = process_cleanup_options(None);
         assert!(options.excluded_names.contains(&"winlogon.exe".to_string()));
         assert_eq!(options.min_working_set_bytes, 100 * 1024 * 1024);
         assert_eq!(options.max_processes, 40);
         assert!(options.skip_foreground);
+    }
+
+    #[test]
+    fn explicit_target_identity_is_forwarded_to_process_operations() {
+        let target = ProcessOwnerTarget {
+            user_sid: "S-1-5-21-1000".into(),
+            session_id: 2,
+        };
+        let memory = memory_release_options(Some(&target));
+        let cleanup = process_cleanup_options(Some(&target));
+        assert_eq!(memory.target, Some(target.clone()));
+        assert_eq!(cleanup.target, Some(target));
     }
 }

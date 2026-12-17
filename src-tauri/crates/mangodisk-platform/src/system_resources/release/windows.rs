@@ -7,8 +7,11 @@ use std::{
 };
 use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System};
 use windows_sys::Win32::{
-    Foundation::{CloseHandle, GetLastError, WAIT_OBJECT_0, HANDLE},
-    Security::{EqualSid, GetTokenInformation, TokenSessionId, TokenUser, TOKEN_QUERY, TOKEN_USER},
+    Foundation::{CloseHandle, GetLastError, LocalFree, WAIT_OBJECT_0, HANDLE},
+    Security::{
+        Authorization::ConvertSidToStringSidW, GetTokenInformation, TokenSessionId, TokenUser,
+        TOKEN_QUERY, TOKEN_USER,
+    },
     System::{
         ProcessStatus::EmptyWorkingSet,
         Threading::{
@@ -31,8 +34,9 @@ impl Drop for Handle {
 
 // TOKEN_USER contains a pointer into this aligned allocation. Keep the allocation
 // alive while comparing SIDs; reading the opened handle also closes the PID-reuse race.
+#[derive(Debug)]
 struct Owner {
-    user: Vec<usize>,
+    sid: String,
     session: u32,
 }
 impl Owner {
@@ -59,6 +63,18 @@ impl Owner {
             {
                 return None;
             }
+            let sid = (*(user.as_ptr().cast::<TOKEN_USER>())).User.Sid;
+            let mut raw_sid = null_mut();
+            if sid.is_null() || ConvertSidToStringSidW(sid, &mut raw_sid) == 0 || raw_sid.is_null()
+            {
+                return None;
+            }
+            let mut sid_len = 0;
+            while *raw_sid.add(sid_len) != 0 {
+                sid_len += 1;
+            }
+            let sid = String::from_utf16_lossy(std::slice::from_raw_parts(raw_sid, sid_len));
+            LocalFree(raw_sid.cast());
             let mut session = 0u32;
             if GetTokenInformation(
                 token.0,
@@ -70,17 +86,14 @@ impl Owner {
             {
                 return None;
             }
-            Some(Self { user, session })
+            Some(Self { sid, session })
         }
     }
     fn matches(&self, other: &Self) -> bool {
-        unsafe {
-            self.session == other.session
-                && EqualSid(
-                    (*(self.user.as_ptr().cast::<TOKEN_USER>())).User.Sid,
-                    (*(other.user.as_ptr().cast::<TOKEN_USER>())).User.Sid,
-                ) != 0
-        }
+        self.session == other.session && self.sid.eq_ignore_ascii_case(&other.sid)
+    }
+    fn matches_target(&self, target: &super::ProcessOwnerTarget) -> bool {
+        self.session == target.session_id && self.sid.eq_ignore_ascii_case(&target.user_sid)
     }
 }
 
@@ -241,7 +254,11 @@ pub(super) fn release(options: &super::ReleaseOptions) -> PlatformResult<()> {
             owner_unavailable += 1;
             continue;
         };
-        if !owner.matches(&other) {
+        let authorized = match &options.target {
+            Some(target) => other.matches_target(target),
+            None => owner.matches(&other),
+        };
+        if !authorized {
             owner_mismatch += 1;
             continue;
         }
@@ -384,7 +401,11 @@ pub(super) fn terminate_processes(
             identity_unavailable += 1;
             continue;
         };
-        if !owner.matches(&other) {
+        let authorized = match &options.target {
+            Some(target) => other.matches_target(target),
+            None => owner.matches(&other),
+        };
+        if !authorized {
             owner_mismatch += 1;
             continue;
         }
@@ -453,25 +474,20 @@ mod tests {
     }
     #[test]
     fn different_user_sids_are_excluded_even_in_the_same_session() {
-        use windows_sys::Win32::Security::{
-            CreateWellKnownSid, WinLocalServiceSid, WinLocalSystemSid, WELL_KNOWN_SID_TYPE,
+        let owner = Owner {
+            sid: "S-1-5-18".into(),
+            session: 1,
         };
-        fn owner(kind: WELL_KNOWN_SID_TYPE) -> Owner {
-            let mut user = vec![0usize; 32];
-            unsafe {
-                let sid = user
-                    .as_mut_ptr()
-                    .cast::<u8>()
-                    .add(size_of::<TOKEN_USER>())
-                    .cast();
-                let mut size = (size_of_val(user.as_slice()) - size_of::<TOKEN_USER>()) as u32;
-                assert_ne!(CreateWellKnownSid(kind, null_mut(), sid, &mut size), 0);
-                (*user.as_mut_ptr().cast::<TOKEN_USER>()).User.Sid = sid;
-            }
-            Owner { user, session: 1 }
-        }
-        assert!(owner(WinLocalSystemSid).matches(&owner(WinLocalSystemSid)));
-        assert!(!owner(WinLocalSystemSid).matches(&owner(WinLocalServiceSid)));
+        let service = Owner {
+            sid: "S-1-5-19".into(),
+            session: 1,
+        };
+        assert!(owner.matches(&owner));
+        assert!(!owner.matches(&service));
+        assert!(owner.matches_target(&super::super::ProcessOwnerTarget {
+            user_sid: "s-1-5-18".into(),
+            session_id: 1,
+        }));
     }
 
     #[test]

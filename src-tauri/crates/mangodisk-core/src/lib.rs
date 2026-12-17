@@ -20,7 +20,8 @@ pub const APPLICATION_IDENTIFIER: &str = "tech.sanway.kmaster";
 
 pub use boost::{
     build_plan as build_boost_plan, last_result as last_boost_result, level_for as boost_level_for,
-    policy as boost_policy, run as run_boost, BoostMonitorSnapshot, BoostOptions, BoostOutcome,
+    policy as boost_policy, run as run_boost, run_for as run_boost_for, BoostMonitorSnapshot,
+    BoostOptions, BoostOutcome,
     BoostOutcomeStatus, BoostPlan, BoostPolicy, BoostStep, BoostStepKind, BoostStepResult,
     BoostStepStatus, BoostThresholdLevel, BoostThresholds, MemoryReclaimPolicy,
     ProcessCleanupPolicy,

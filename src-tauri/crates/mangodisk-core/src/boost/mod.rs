@@ -5,7 +5,7 @@ pub mod plan;
 pub mod policy;
 pub mod thresholds;
 
-pub use execute::{last_result, run};
+pub use execute::{last_result, run, run_for};
 pub use models::{
     BoostMonitorSnapshot, BoostOptions, BoostOutcome, BoostOutcomeStatus, BoostPlan, BoostStep,
     BoostStepKind, BoostStepResult, BoostStepStatus,

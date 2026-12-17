@@ -21,6 +21,14 @@ pub fn now_ms() -> u64 {
         .as_millis() as u64
 }
 
+/// Authenticated interactive client identity derived by the service from the
+/// named pipe peer process token. Never accepted from the request payload.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RequesterIdentity {
+    pub user_sid: String,
+    pub session_id: u32,
+}
+
 pub trait CapabilityHandler: Send + Sync {
     fn execute(
         &self,
@@ -37,6 +45,7 @@ struct RegisteredCapability {
 
 struct TaskRecord {
     summary: TaskSummary,
+    owner_sid: String,
     cancel_requested: bool,
     cancel: Arc<AtomicBool>,
     events: VecDeque<TaskEvent>,
@@ -152,10 +161,11 @@ impl TaskManager {
         state.handlers.contains_key(&capability)
     }
 
-    pub fn submit(
+    pub fn submit_for(
         &self,
         request: CapabilityRequest,
         at_ms: u64,
+        requester: RequesterIdentity,
     ) -> Result<TaskSummary, ProtocolError> {
         request.validate().map_err(|error| {
             ProtocolError::new(ProtocolErrorCode::InvalidRequest, error.to_string(), false)
@@ -210,6 +220,7 @@ impl TaskManager {
             let cancel = Arc::new(AtomicBool::new(false));
             state.tasks.push_back(TaskRecord {
                 summary: summary.clone(),
+                owner_sid: requester.user_sid.clone(),
                 cancel_requested: false,
                 cancel: cancel.clone(),
                 events: VecDeque::new(),
@@ -223,7 +234,9 @@ impl TaskManager {
         let spawn = std::thread::Builder::new()
             .name(format!("kmaster-{worker_id}"))
             .spawn(move || {
-                run_worker(shared, worker_id, handler, request, cancel, at_ms);
+                run_worker(
+                    shared, worker_id, handler, request, cancel, requester, at_ms,
+                );
             });
         if let Err(error) = spawn {
             let message = format!("task worker failed to start: {error}");
@@ -252,12 +265,21 @@ impl TaskManager {
         Ok(summary)
     }
 
-    pub fn list_tasks(&self, offset: u32, limit: u32) -> (Vec<TaskSummary>, u32) {
+    pub fn list_tasks_for(
+        &self,
+        offset: u32,
+        limit: u32,
+        requester: &RequesterIdentity,
+    ) -> (Vec<TaskSummary>, u32) {
         let state = self.shared.state.lock().expect("task state mutex poisoned");
-        let total = state.tasks.len() as u32;
-        let tasks = state
+        let owned: Vec<&TaskRecord> = state
             .tasks
             .iter()
+            .filter(|record| record.owner_sid.eq_ignore_ascii_case(&requester.user_sid))
+            .collect();
+        let total = owned.len() as u32;
+        let tasks = owned
+            .into_iter()
             .rev()
             .skip(offset as usize)
             .take(limit.min(MAX_TASK_PAGE) as usize)
@@ -266,13 +288,14 @@ impl TaskManager {
         (tasks, total)
     }
 
-    pub fn task_status(
+    pub fn task_status_for(
         &self,
         task_id: &str,
         since_seq: u32,
+        requester: &RequesterIdentity,
     ) -> Result<(TaskSnapshot, Vec<TaskEvent>), ProtocolError> {
         let state = self.shared.state.lock().expect("task state mutex poisoned");
-        let record = find_task(&state, task_id)?;
+        let record = find_owned_task(&state, task_id, requester)?;
         let events = record
             .events
             .iter()
@@ -283,26 +306,39 @@ impl TaskManager {
         Ok((record.snapshot(), events))
     }
 
-    pub fn task_result(
+    pub fn task_result_for(
         &self,
         task_id: &str,
+        requester: &RequesterIdentity,
     ) -> Result<(TaskSnapshot, Option<TaskResult>), ProtocolError> {
         let state = self.shared.state.lock().expect("task state mutex poisoned");
-        let record = find_task(&state, task_id)?;
+        let record = find_owned_task(&state, task_id, requester)?;
         Ok((record.snapshot(), record.result.clone()))
     }
 
-    pub fn task_error(&self, task_id: &str) -> Result<Option<ProtocolError>, ProtocolError> {
+    pub fn task_error_for(
+        &self,
+        task_id: &str,
+        requester: &RequesterIdentity,
+    ) -> Result<Option<ProtocolError>, ProtocolError> {
         let state = self.shared.state.lock().expect("task state mutex poisoned");
-        Ok(find_task(&state, task_id)?.error.clone())
+        Ok(find_owned_task(&state, task_id, requester)?.error.clone())
     }
 
-    pub fn cancel(&self, task_id: &str, at_ms: u64) -> Result<TaskSnapshot, ProtocolError> {
+    pub fn cancel_for(
+        &self,
+        task_id: &str,
+        at_ms: u64,
+        requester: &RequesterIdentity,
+    ) -> Result<TaskSnapshot, ProtocolError> {
         let mut state = self.shared.state.lock().expect("task state mutex poisoned");
         let record = state
             .tasks
             .iter_mut()
-            .find(|record| record.summary.task_id == task_id)
+            .find(|record| {
+                record.summary.task_id == task_id
+                    && record.owner_sid.eq_ignore_ascii_case(&requester.user_sid)
+            })
             .ok_or_else(not_found)?;
         if record.summary.state.is_terminal() || record.cancel_requested {
             return Ok(record.snapshot());
@@ -359,11 +395,18 @@ fn group_for<'a>(
         .unwrap_or("")
 }
 
-fn find_task<'a>(state: &'a ManagerState, task_id: &str) -> Result<&'a TaskRecord, ProtocolError> {
+fn find_owned_task<'a>(
+    state: &'a ManagerState,
+    task_id: &str,
+    requester: &RequesterIdentity,
+) -> Result<&'a TaskRecord, ProtocolError> {
     state
         .tasks
         .iter()
-        .find(|record| record.summary.task_id == task_id)
+        .find(|record| {
+            record.summary.task_id == task_id
+                && record.owner_sid.eq_ignore_ascii_case(&requester.user_sid)
+        })
         .ok_or_else(not_found)
 }
 
@@ -377,6 +420,7 @@ fn run_worker(
     handler: Arc<dyn CapabilityHandler>,
     request: CapabilityRequest,
     cancel: Arc<AtomicBool>,
+    requester: RequesterIdentity,
     at_ms: u64,
 ) {
     let started = now_ms().max(at_ms);
@@ -396,6 +440,7 @@ fn run_worker(
         shared: shared.clone(),
         task_id: task_id.clone(),
         cancel: cancel.clone(),
+        requester,
     };
     let execution = handler.execute(&request, &context);
     let finished = now_ms().max(started);
@@ -482,11 +527,15 @@ pub struct TaskContext {
     shared: Arc<ManagerShared>,
     task_id: String,
     cancel: Arc<AtomicBool>,
+    requester: RequesterIdentity,
 }
 
 impl TaskContext {
     pub fn task_id(&self) -> &str {
         &self.task_id
+    }
+    pub fn requester(&self) -> &RequesterIdentity {
+        &self.requester
     }
     pub fn is_cancelled(&self) -> bool {
         self.cancel.load(Ordering::Acquire)
@@ -506,6 +555,45 @@ impl TaskContext {
                 record.push_event(stage, progress, message, at);
             }
         }
+    }
+}
+
+#[cfg(test)]
+impl TaskManager {
+    fn test_requester() -> RequesterIdentity {
+        RequesterIdentity {
+            user_sid: "S-1-5-18".into(),
+            session_id: 0,
+        }
+    }
+    pub fn submit(
+        &self,
+        request: CapabilityRequest,
+        at_ms: u64,
+    ) -> Result<TaskSummary, ProtocolError> {
+        self.submit_for(request, at_ms, Self::test_requester())
+    }
+    pub fn list_tasks(&self, offset: u32, limit: u32) -> (Vec<TaskSummary>, u32) {
+        self.list_tasks_for(offset, limit, &Self::test_requester())
+    }
+    pub fn task_status(
+        &self,
+        task_id: &str,
+        since_seq: u32,
+    ) -> Result<(TaskSnapshot, Vec<TaskEvent>), ProtocolError> {
+        self.task_status_for(task_id, since_seq, &Self::test_requester())
+    }
+    pub fn task_result(
+        &self,
+        task_id: &str,
+    ) -> Result<(TaskSnapshot, Option<TaskResult>), ProtocolError> {
+        self.task_result_for(task_id, &Self::test_requester())
+    }
+    pub fn task_error(&self, task_id: &str) -> Result<Option<ProtocolError>, ProtocolError> {
+        self.task_error_for(task_id, &Self::test_requester())
+    }
+    pub fn cancel(&self, task_id: &str, at_ms: u64) -> Result<TaskSnapshot, ProtocolError> {
+        self.cancel_for(task_id, at_ms, &Self::test_requester())
     }
 }
 
@@ -795,5 +883,75 @@ mod tests {
             .wait_for_terminal(&summary.task_id, Duration::from_secs(2))
             .unwrap();
         assert_eq!(snapshot.summary.state, TaskState::Completed);
+    }
+
+    struct IdentityHandler {
+        seen: Arc<Mutex<Option<RequesterIdentity>>>,
+    }
+    impl CapabilityHandler for IdentityHandler {
+        fn execute(
+            &self,
+            _request: &CapabilityRequest,
+            context: &TaskContext,
+        ) -> Result<TaskResult, ProtocolError> {
+            *self.seen.lock().unwrap() = Some(context.requester().clone());
+            Ok(TaskResult::Operation {
+                affected_count: 1,
+                freed_bytes: None,
+                message: None,
+            })
+        }
+    }
+
+    #[test]
+    fn handlers_receive_authenticated_requester_and_tasks_are_owner_isolated() {
+        let seen = Arc::new(Mutex::new(None));
+        let manager = manager_with(Arc::new(IdentityHandler { seen: seen.clone() }));
+        let alice = RequesterIdentity {
+            user_sid: "S-1-5-21-1000".into(),
+            session_id: 1,
+        };
+        let bob = RequesterIdentity {
+            user_sid: "S-1-5-21-2000".into(),
+            session_id: 2,
+        };
+        let summary = manager
+            .submit_for(CapabilityRequest::boost(true, false), 10, alice.clone())
+            .unwrap();
+        manager
+            .wait_for_terminal(&summary.task_id, Duration::from_secs(2))
+            .unwrap();
+        assert_eq!(seen.lock().unwrap().as_ref(), Some(&alice));
+        let (alice_tasks, total) = manager.list_tasks_for(0, MAX_TASK_PAGE, &alice);
+        assert_eq!((alice_tasks.len(), total), (1, 1));
+        let (bob_tasks, bob_total) = manager.list_tasks_for(0, MAX_TASK_PAGE, &bob);
+        assert!(bob_tasks.is_empty());
+        assert_eq!(bob_total, 0);
+        assert_eq!(
+            manager
+                .task_status_for(&summary.task_id, 0, &bob)
+                .unwrap_err()
+                .code,
+            ProtocolErrorCode::TaskNotFound
+        );
+        assert_eq!(
+            manager
+                .task_result_for(&summary.task_id, &bob)
+                .unwrap_err()
+                .code,
+            ProtocolErrorCode::TaskNotFound
+        );
+        assert_eq!(
+            manager
+                .cancel_for(&summary.task_id, 11, &bob)
+                .unwrap_err()
+                .code,
+            ProtocolErrorCode::TaskNotFound
+        );
+        assert!(manager
+            .task_result_for(&summary.task_id, &alice)
+            .unwrap()
+            .1
+            .is_some());
     }
 }

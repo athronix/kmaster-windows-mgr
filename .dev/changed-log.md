@@ -55,3 +55,13 @@
 - 状态：已完成
 - 修改：`src-tauri/crates/mangodisk-privileged/src/windows/{deployment,windows}.rs`、`src-tauri/tauri.conf.json`、`src-tauri/nsis/installer-hooks.nsh`
 - 验证：helper 构建成功；privileged lib 34 passed/2 ignored；宿主 cargo check 通过；配置/身份/规则/Vitest 检查通过；未做管理员安装冒烟
+
+## CL-007：服务端一键加速与请求者身份授权
+
+- 日期：2026-12-17
+- 类型：feat / privileged / security
+- 状态：已完成
+- 新增：`docs/changes/CL-007-service-boost/{INVESTIGATION,TECHNICAL-SOLUTION,TEST-PLAN}.md`、`src-tauri/crates/mangodisk-privileged/src/windows/boost.rs`
+- 修改：`mangodisk-privileged/src/{runtime.rs,windows/{server,security,windows}.rs,Cargo.toml}`、`mangodisk-platform/src/system_resources/release{, /windows}.rs`、`mangodisk-core/src/{boost/{mod,execute}.rs,lib.rs}`
+- 验证：protocol 10 passed；privileged lib 38 passed/2 ignored；platform release 5 passed；core boost 重跑通过后提交
+- 说明：特权服务注册 Boost 能力，按管道客户端 SID/会话隔离任务与目标进程；共享同一份 boost policy TOML。
