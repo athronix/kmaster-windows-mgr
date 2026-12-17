@@ -36,32 +36,29 @@ mod imp {
     use mangodisk_privileged::windows::client;
     use mangodisk_privileged_protocol::{CapabilityRequest, Response, DEFAULT_TASK_PAGE};
 
-    fn encode_reply(response: Response) -> Result<Value, String> {
-        serde_json::to_value(response.reply).map_err(|error| error.to_string())
+    fn encode_reply(result: std::io::Result<Response>, operation: &str) -> Result<Value, String> {
+        let response = result.map_err(|error| format!("{operation}_failed error={error}"))?;
+        serde_json::to_value(response.reply)
+            .map_err(|error| format!("{operation}_serialize_failed error={error}"))
     }
 
     pub(super) fn task_list(offset: Option<u32>, limit: Option<u32>) -> Result<Value, String> {
         let offset = offset.unwrap_or(0);
         let limit = limit.unwrap_or(DEFAULT_TASK_PAGE);
-        client::task_list(offset, limit)
-            .and_then(encode_reply)
-            .map_err(|error| format!("privileged_task_list_failed error={error}"))
+        encode_reply(client::task_list(offset, limit), "privileged_task_list")
     }
     pub(super) fn task_status(task_id: String, since_seq: Option<u32>) -> Result<Value, String> {
         let since_seq = since_seq.unwrap_or(0);
-        client::task_status(&task_id, since_seq)
-            .and_then(encode_reply)
-            .map_err(|error| format!("privileged_task_status_failed error={error}"))
+        encode_reply(
+            client::task_status(&task_id, since_seq),
+            "privileged_task_status",
+        )
     }
     pub(super) fn task_result(task_id: String) -> Result<Value, String> {
-        client::task_result(&task_id)
-            .and_then(encode_reply)
-            .map_err(|error| format!("privileged_task_result_failed error={error}"))
+        encode_reply(client::task_result(&task_id), "privileged_task_result")
     }
     pub(super) fn task_cancel(task_id: String) -> Result<Value, String> {
-        client::task_cancel(&task_id)
-            .and_then(encode_reply)
-            .map_err(|error| format!("privileged_task_cancel_failed error={error}"))
+        encode_reply(client::task_cancel(&task_id), "privileged_task_cancel")
     }
     pub(super) fn task_submit(
         capability: String,
@@ -76,9 +73,7 @@ mod imp {
             ),
             _ => return Err("unsupported_privileged_capability".into()),
         };
-        client::task_submit(request)
-            .and_then(encode_reply)
-            .map_err(|error| format!("privileged_task_submit_failed error={error}"))
+        encode_reply(client::task_submit(request), "privileged_task_submit")
     }
 }
 
