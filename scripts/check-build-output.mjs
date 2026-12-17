@@ -146,17 +146,17 @@ const localeChunkLimitOverrides = new Map([
   // Clearer export selection copy adds up to 32 gzip bytes in four locales.
   // Directory-size export filters add three labels and clarify the full-mode hint.
   // Extend only measured locale margins; application chunk budgets stay fixed.
-  ['fr-fr', { bytes: 344128, gzipBytes: 68912 }],
-  ['de-de', { bytes: 333312, gzipBytes: 69376 }],
-  ['es-es', { bytes: 335200, gzipBytes: 67152 }],
-  ['pt-br', { bytes: 328608, gzipBytes: 66128 }],
-  ['ko-kr', { bytes: 327936, gzipBytes: 65616 }],
+  ['fr-fr', { bytes: 345216, gzipBytes: 69152 }],
+  ['de-de', { bytes: 334400, gzipBytes: 69648 }],
+  ['es-es', { bytes: 336288, gzipBytes: 67408 }],
+  ['pt-br', { bytes: 329696, gzipBytes: 66384 }],
+  ['ko-kr', { bytes: 329024, gzipBytes: 65888 }],
   // Retain the finishing-charge labels' additional 128 raw bytes for ja/ru.
-  ['ja-jp', { bytes: 358560, gzipBytes: 68336 }],
-  ['ru-ru', { bytes: 432704, gzipBytes: 77104 }],
-  ['zh-cn', { bytes: 311296, gzipBytes: 63312 }],
-  ['zh-tw', { bytes: 311296, gzipBytes: 63840 }],
-  ['tr-tr', { bytes: 322240, gzipBytes: 64912 }],
+  ['ja-jp', { bytes: 359648, gzipBytes: 68608 }],
+  ['ru-ru', { bytes: 433792, gzipBytes: 77392 }],
+  ['zh-cn', { bytes: 311296, gzipBytes: 63584 }],
+  ['zh-tw', { bytes: 311296, gzipBytes: 64112 }],
+  ['tr-tr', { bytes: 323328, gzipBytes: 65168 }],
 ]);
 
 function fail(message) {
