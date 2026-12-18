@@ -76,6 +76,7 @@ Var UpdateMode
 Var NoShortcutMode
 Var WixMode
 Var OldMainBinaryName
+Var DetectedPreviousInstallDir
 
 Name "${PRODUCTNAME}"
 BrandingText "${COPYRIGHT}"
@@ -187,6 +188,11 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 Var ReinstallPageCheck
 Page custom PageReinstall PageLeaveReinstall
 Function PageReinstall
+  ; Updates detected by .onInit replace runtime files in place and skip uninstall.
+  ${If} $UpdateMode = 1
+    Abort
+  ${EndIf}
+
   ; Uninstall previous WiX installation if exists.
   ;
   ; A WiX installer stores the installation info in registry
@@ -496,6 +502,42 @@ Function .onInit
   !endif
 
   !insertmacro SetContext
+
+  ; Detect an existing installation before choosing the fresh-install default.
+  ; Only use the saved directory when it still contains the runtime binary.
+  StrCpy $DetectedPreviousInstallDir ""
+  ${If} $INSTDIR == "${PLACEHOLDER_INSTALL_DIR}"
+    ReadRegStr $R8 SHCTX "${MANUPRODUCTKEY}" ""
+    ${If} $R8 != ""
+    ${AndIf} ${FileExists} "$R8\${MAINBINARYNAME}.exe"
+      StrCpy $DetectedPreviousInstallDir $R8
+    ${EndIf}
+
+    ${If} $DetectedPreviousInstallDir == ""
+      ReadRegStr $R8 SHCTX "${UNINSTKEY}" "InstallLocation"
+      ${If} $R8 != ""
+        ; InstallLocation is written quoted; remove surrounding quotes.
+        StrCpy $R9 $R8 1
+        ${If} $R9 == '"'
+          StrCpy $R8 $R8 -1 1
+          StrLen $R9 $R8
+          ${If} $R9 > 0
+            IntOp $R9 $R9 - 1
+            StrCpy $R8 $R8 $R9
+          ${EndIf}
+        ${EndIf}
+        ${If} ${FileExists} "$R8\${MAINBINARYNAME}.exe"
+          StrCpy $DetectedPreviousInstallDir $R8
+        ${EndIf}
+      ${EndIf}
+    ${EndIf}
+
+    ${If} $DetectedPreviousInstallDir != ""
+      DetailPrint "Existing installation detected; updating in place at $DetectedPreviousInstallDir"
+      StrCpy $INSTDIR $DetectedPreviousInstallDir
+      StrCpy $UpdateMode 1
+    ${EndIf}
+  ${EndIf}
 
   ${If} $INSTDIR == "${PLACEHOLDER_INSTALL_DIR}"
     ; Set default install location

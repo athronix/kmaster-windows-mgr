@@ -94,3 +94,12 @@
 - 文件：`src-tauri/crates/mangodisk-core/rules/optimization/rules.toml`、`src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs`、`src-tauri/crates/mangodisk-privileged/src/{windows/{optimization,server}.rs,windows.rs,runtime.rs,Cargo.toml}`、`src-tauri/src/commands/privileged_tasks.rs`、`src/lib/services/privileged/privileged-task-service.ts`、`src/components/tasks/md-task-center.vue`、`docs/changes/CL-010-optimization-rules/`。
 - 验证：protocol 13 passed；privileged lib 44 passed/2 ignored；前端任务服务 4 passed 与 `vue-tsc --noEmit`；宿主 `cargo check -p mangodisk --lib` 通过。
 - 说明：自动化测试不修改真实 HKLM 注册表；仅管理员安装后手工冒烟验证实际应用/恢复。
+
+## CL-011：安装器旧版本检测与原地升级
+
+- 日期：2026-12-18
+- 类型：feat / installer
+- 状态：已完成
+- 变更：installer.nsi 在初始化阶段检测旧版本安装目录（注册表产品键默认值与卸载项 InstallLocation，校验 KMaster.exe 存在），存在旧版本时设置 UpdateMode 并默认使用原安装目录原地替换运行时文件，跳过旧版本卸载页以保留历史数据；全新安装继续使用 %APPDATA%\\kmaster-windows-manager 并允许用户修改目录。
+- 文件：src-tauri/nsis/installer.nsi、docs/changes/CL-011-installer-upgrade/、.dev/ 索引。
+- 验证：Tauri NSIS 打包编译通过，生成 KMaster Windows Manager_1.0.0_x64-setup.exe（19,158,339 字节，SHA-256 572DA7BF1D0FE0BC1E1E30A831FA8CF763894E23CD9D8045B1567372A95261EA）；未执行真实旧版本覆盖安装冒烟。
