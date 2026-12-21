@@ -121,3 +121,12 @@
 - 变更：Web 服务 `access_url` 改为 `http://{ip}:{port}/?token={token}`；嵌入式面板移除令牌输入框与连接按钮，改为从 URL 查询参数读取 token，缺少 token 时提示使用带令牌的访问地址；桌面端仅展示完整访问 URL；现有健康检查、监控、加速配置/计划/执行/最近结果 API 继续以 Bearer 鉴权供远程 App 自建 UI；补充 Web API 文档与 CL-013 调研/方案/测试文档。
 - 文件：`src-tauri/src/web_panel/{mod.rs,panel.html}`、`src/components/boost/md-boost-strip.vue`、`docs/web-api.md`、`docs/changes/CL-013-web-panel-api/`、`.dev/` 索引。
 - 验证：`cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk web_panel` 通过（access_url 单元测试）；`pnpm exec vue-tsc --noEmit` 通过；未执行真实局域网浏览器访问冒烟。
+
+## 构建修复：AI 测试夹具与品牌改名对齐
+
+- 日期：2026-12-21
+- 类型：fix / test
+- 状态：已完成
+- 变更：按当前 `https://sanway.tech` origin 重新生成 `ai-signature-v1.json` 三条签名向量；将反馈流测试响应头恢复为生产代码与协议文档一致格式 `X-MangoDisk-AI-Feedback`。
+- 文件：`tests/fixtures/ai-signature-v1.json`、`src-tauri/crates/mangodisk-core/src/ai/feedback.rs`。
+- 验证：`cargo test -p mangodisk-core --lib signatures_match_the_server_golden_vectors`、`only_complete_official_streams_carry_feedback_targets` 通过。

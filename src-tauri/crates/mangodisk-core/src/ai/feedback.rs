@@ -202,7 +202,7 @@ mod tests {
                 if complete {
                     body.push_str("data: [DONE]\n\n");
                 }
-                write!(socket, "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nX-KMaster-AI-Feedback: v1\r\nX-Request-ID: 2c7fa490-6ab3-4c3f-b4b4-d6cb6e3d135f\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).unwrap();
+                write!(socket, "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nX-MangoDisk-AI-Feedback: v1\r\nX-Request-ID: 2c7fa490-6ab3-4c3f-b4b4-d6cb6e3d135f\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).unwrap();
             });
             let (_sender, cancel) = tokio::sync::watch::channel(false);
             let result = transport::stream_request(
