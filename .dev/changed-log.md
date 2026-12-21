@@ -130,3 +130,13 @@
 - 变更：按当前 `https://sanway.tech` origin 重新生成 `ai-signature-v1.json` 三条签名向量；将反馈流测试响应头恢复为生产代码与协议文档一致格式 `X-MangoDisk-AI-Feedback`；更新更新器 User-Agent 断言为 `KMaster/`；更新法/德/西系统菜单“打开主窗口”断言为完整产品名 `KMaster Windows Manager`。
 - 文件：`tests/fixtures/ai-signature-v1.json`、`src-tauri/crates/mangodisk-core/src/ai/feedback.rs`、`src-tauri/src/services/app_updates.rs`、`src-tauri/src/services/native_labels.rs`、`scripts/check-build-output.mjs`。
 - 验证：`cargo test -p mangodisk-core --lib` 1040 passed；`cargo test -p mangodisk --lib` 370 passed/5 ignored；Vitest 2777 passed；privileged 44 passed/2 ignored；protocol 13 passed；`pnpm build:frontend` 通过（11 个语言包预算按实测值调整）。
+
+## CL-013 发布：Windows 安装包与真实 LAN 冒烟
+
+- 日期：2026-12-21
+- 类型：release / verification
+- 状态：已完成（未签名构建）
+- 产物：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe`，18,641,478 字节，SHA-256 `18A785122A527AD3E876B9DBDDE97A88ACD2D5BC332A97B13C787F93070868C5`；同步复制为 `dist-installer/kmaster-windows-manager.exe`。
+- 构建说明：前端与全部测试通过后，使用现有 release 特权 helper 与占位 Explorer 签名命令完成未签名 NSIS 构建；更新器签名密钥 `TAURI_SIGNING_PRIVATE_KEY` 未配置，未生成签名更新产物。
+- 冒烟：新构建 `KMaster.exe` 点击“Web 面板”后展示 `http://172.19.0.1:47810/?token=<token>`；真实浏览器验证无令牌输入框、监控加载、无令牌错误提示、一键加速结果 `已释放 279.1 MB / 1887 ms` 及指标刷新；无鉴权 API 返回 401，带 Bearer 的 `health/monitor/config/plan/last/run` 均成功。
+- 限制：安装包与可执行文件仍未 Authenticode 签名；未执行管理员安装/升级冒烟。

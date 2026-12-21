@@ -21,7 +21,7 @@
 | T10 | t-010 | completed | CL-010 优化规则协议/服务/宿主/前端闭环完成，protocol 13、privileged 44/2 ignored、前端 4 与 vue-tsc、宿主 cargo check 通过 |
 | T11 | t-011 | completed | CL-011 安装器旧版本检测、原目录升级与保留用户数据实现完成；NSIS 构建验证通过 |
 | T12 | t-012 | completed | CL-012 Web 一键加速 API/面板与 GUI 一致；vue-tsc、cargo check、Vitest、i18n/identity/rule-sources 通过 |
-| T13 | t-013 | completed | CL-013 Web 访问 URL 内嵌 token、面板移除令牌输入仅保留业务界面；`cargo test -p mangodisk web_panel` 与 `vue-tsc --noEmit` 通过 |
+| T13 | t-013 | completed | CL-013 Web 访问 URL 内嵌 token、面板移除令牌输入仅保留业务界面；真实 LAN 浏览器冒烟与 API 鉴权/加速验证通过；未签名 Windows 安装包已重新构建 |
 
 ## 检查点
 

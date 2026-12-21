@@ -21,3 +21,12 @@
 - 面板页面不显示手工令牌输入控件；令牌仅从访问 URL 的查询参数读取。
 - 继续使用 `Authorization: Bearer {token}` 保护业务 API。
 - API 保持不变，供远程 App 按需组合数据与按钮能力。
+
+## 2026-12-21 冒烟结果
+
+- 新构建的 `target/release/KMaster.exe` 启动后点击 GUI 的“Web 面板”按钮，界面展示带令牌的完整访问地址 `http://172.19.0.1:47810/?token=<token>`，服务监听 `172.19.0.1:47810`。
+- 真实浏览器打开该地址：标题为 `KMaster Windows Manager · Web 面板`，页面无 `text` 输入框，仅保留 `process-cleanup` 复选框与加速按钮，CPU/内存/C盘读数正常加载。
+- 打开不带 `token` 的地址：页面无文本输入框，显示错误“请使用带令牌的访问地址”。
+- 面板点击一键加速后展示结果：`加速完成 · 已释放 279.1 MB`、`耗时：1887 ms`，随后监控读数刷新。
+- API 验证：无鉴权 `GET /api/v1/health` 返回 `401`；带 `Authorization: Bearer <token>` 调用 `health`、`monitor/snapshot`、`boost/config`、`boost/plan`、`boost/last` 成功；`POST /api/v1/boost/run` 返回 `status=completed`、`durationMs=1887`、释放约 `279.1 MB`。
+- 浏览器会话已关闭；冒烟使用的进程与窗口未影响其他系统服务。
