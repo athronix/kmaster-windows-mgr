@@ -382,7 +382,7 @@ mod tests {
             for request in [&requests[1], &cdn_server.join().unwrap()[0]] {
                 assert!(request
                     .to_ascii_lowercase()
-                    .contains("user-agent: mangodisk/"));
+                    .contains("user-agent: kmaster/"));
                 assert!(!request.to_ascii_lowercase().contains("x-mangodisk-"));
                 assert!(!request.to_ascii_lowercase().contains("x-request-id:"));
             }
