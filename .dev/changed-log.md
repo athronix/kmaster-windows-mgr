@@ -128,5 +128,5 @@
 - 类型：fix / test
 - 状态：已完成
 - 变更：按当前 `https://sanway.tech` origin 重新生成 `ai-signature-v1.json` 三条签名向量；将反馈流测试响应头恢复为生产代码与协议文档一致格式 `X-MangoDisk-AI-Feedback`；更新更新器 User-Agent 断言为 `KMaster/`；更新法/德/西系统菜单“打开主窗口”断言为完整产品名 `KMaster Windows Manager`。
-- 文件：`tests/fixtures/ai-signature-v1.json`、`src-tauri/crates/mangodisk-core/src/ai/feedback.rs`、`src-tauri/src/services/app_updates.rs`、`src-tauri/src/services/native_labels.rs`。
-- 验证：`cargo test -p mangodisk-core --lib` 1040 passed；`cargo test -p mangodisk --lib` 370 passed/5 ignored；Vitest 2777 passed；privileged 44 passed/2 ignored；protocol 13 passed。
+- 文件：`tests/fixtures/ai-signature-v1.json`、`src-tauri/crates/mangodisk-core/src/ai/feedback.rs`、`src-tauri/src/services/app_updates.rs`、`src-tauri/src/services/native_labels.rs`、`scripts/check-build-output.mjs`。
+- 验证：`cargo test -p mangodisk-core --lib` 1040 passed；`cargo test -p mangodisk --lib` 370 passed/5 ignored；Vitest 2777 passed；privileged 44 passed/2 ignored；protocol 13 passed；`pnpm build:frontend` 通过（11 个语言包预算按实测值调整）。
