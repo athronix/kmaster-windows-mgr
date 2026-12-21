@@ -4738,7 +4738,8 @@
       "failed": "加速失败",
       "busy": "正在加速中，请稍候",
       "unsupported": "当前平台不支持",
-      "cleaned": "已结束 {count} 个进程"
+      "cleaned": "已结束 {count} 个进程",
+      "freed": "已释放 {mb} MB"
     },
     "web": "Web 面板",
     "advanced": "同时结束后台高占用进程",

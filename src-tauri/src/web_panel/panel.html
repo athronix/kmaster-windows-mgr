@@ -3,18 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>铠大师 Windows 系统管家 · 远程面板</title>
+    <title>KMaster Windows Manager · Web 面板</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/kmaster.png" />
     <style>
       :root {
         --primary: #3871ff;
         --primary-dark: #2459d9;
+        --accent: #e6eeff;
         --bg: #f2f2f2;
         --surface: #ffffff;
+        --workspace: #f7f8fa;
         --text: #333333;
-        --muted: #999999;
-        --green: #2ea44f;
-        --yellow: #d99b00;
+        --muted: #777777;
+        --border: #dcdfe6;
+        --green: #22a06b;
+        --green-text: #16794f;
+        --yellow: #e2a400;
+        --yellow-text: #9a6b00;
         --red: #d93025;
+        --red-text: #b3261e;
         --unknown: #9aa0a6;
         --radius: 8px;
       }
@@ -32,34 +40,36 @@
       }
       .panel {
         width: 100%;
-        max-width: 480px;
+        max-width: 520px;
         background: var(--surface);
         border-radius: var(--radius);
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
         overflow: hidden;
       }
       header {
-        padding: 18px 20px;
+        padding: 16px 20px;
         background: var(--primary);
         color: #fff;
         display: flex;
         align-items: center;
         gap: 12px;
       }
-      header h1 { font-size: 16px; margin: 0; font-weight: 600; flex: 1; }
+      header img { width: 36px; height: 36px; border-radius: 8px; background: #fff; padding: 3px; flex: none; }
+      header .brand { flex: 1; min-width: 0; }
+      header h1 { font-size: 16px; margin: 0; font-weight: 600; }
       header .sub { font-size: 12px; opacity: 0.85; }
       .body { padding: 20px; }
       .token-row { display: flex; gap: 8px; margin-bottom: 16px; }
-      input {
+      input[type="text"] {
         flex: 1;
         min-width: 0;
         padding: 8px 10px;
-        border: 1px solid #dcdfe6;
+        border: 1px solid var(--border);
         border-radius: var(--radius);
         font: inherit;
         color: var(--text);
       }
-      input:focus { outline: 2px solid #cfe0ff; border-color: var(--primary); }
+      input[type="text"]:focus { outline: 2px solid #cfe0ff; border-color: var(--primary); }
       button {
         border: 0;
         border-radius: var(--radius);
@@ -68,102 +78,161 @@
         color: #fff;
         background: var(--primary);
         padding: 8px 14px;
-        transition: background 0.15s ease;
+        transition: background 0.15s ease, transform 0.15s ease;
       }
-      button:hover { background: var(--primary-dark); }
-      button:disabled { opacity: 0.6; cursor: not-allowed; }
-      .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-      .metric {
-        background: #f7f8fa;
+      button:hover:not(:disabled) { background: var(--primary-dark); }
+      button:disabled { opacity: 0.6; cursor: progress; }
+      .boost-card {
+        background: var(--accent);
         border-radius: var(--radius);
-        padding: 14px 10px;
-        text-align: center;
-        border-top: 3px solid var(--unknown);
+        padding: 10px;
       }
-      .metric.green { border-top-color: var(--green); }
-      .metric.yellow { border-top-color: var(--yellow); }
-      .metric.red { border-top-color: var(--red); }
-      .metric .label { color: var(--muted); font-size: 12px; }
-      .metric .value { font-size: 24px; font-weight: 700; margin-top: 4px; }
-      .metric.green .value { color: var(--green); }
-      .metric.yellow .value { color: var(--yellow); }
-      .metric.red .value { color: var(--red); }
-      .boost-row { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
-      .plane {
-        width: 52px;
-        height: 52px;
-        border-radius: 50%;
-        display: inline-flex;
+      .boost-strip { display: flex; align-items: center; gap: 8px; }
+      .boost-metrics { display: flex; flex: 1; gap: 6px; }
+      .metric {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        font-size: 24px;
+        padding: 6px 4px;
+        border-radius: 6px;
+        border-bottom: 3px solid var(--unknown);
+        background: var(--surface);
+        font-size: 12px;
+        line-height: 1.25;
+        min-width: 0;
+      }
+      .metric.level-green { border-bottom-color: var(--green); color: var(--green-text); }
+      .metric.level-yellow { border-bottom-color: var(--yellow); color: var(--yellow-text); }
+      .metric.level-red { border-bottom-color: var(--red); color: var(--red-text); }
+      .metric .label { color: var(--muted); }
+      .metric .value { font-weight: 600; font-variant-numeric: tabular-nums; }
+      .boost-action {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        flex: none;
+        border-radius: 50%;
+        padding: 0;
         background: var(--primary);
+        color: #fff;
         box-shadow: 0 4px 14px rgba(56, 113, 255, 0.35);
       }
-      .boost-row .hint { color: var(--muted); font-size: 12px; flex: 1; }
-      .option {
-        margin-top: 14px;
+      .boost-action:hover:not(:disabled) { transform: translateY(-1px); background: var(--primary); }
+      .advanced {
         display: flex;
         align-items: flex-start;
-        gap: 8px;
-        color: var(--text);
+        gap: 6px;
+        margin: 8px 2px 0;
         font-size: 12px;
-        line-height: 1.5;
+        line-height: 1.4;
+        color: var(--muted);
+        cursor: pointer;
       }
-      .option input { flex: none; width: auto; margin-top: 2px; }
-      .result {
-        margin-top: 16px;
-        padding: 12px;
-        border-radius: var(--radius);
-        background: #f7f8fa;
-        font-size: 13px;
+      .advanced input { flex: none; margin: 2px 0 0; }
+      .confirm {
+        margin-top: 8px;
+        padding: 8px;
+        border-radius: 6px;
+        background: var(--surface);
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--text);
+      }
+      .confirm-actions { display: flex; gap: 8px; margin-top: 8px; }
+      .confirm-actions button {
+        padding: 3px 8px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: transparent;
+        color: inherit;
+        font-size: 12px;
+      }
+      .confirm-actions button.confirm-btn {
+        border-color: var(--primary);
+        background: var(--primary);
+        color: #fff;
+      }
+      .message {
+        margin: 10px 2px 0;
+        font-size: 12px;
+        color: var(--muted);
         white-space: pre-wrap;
-        display: none;
       }
-      .error { color: var(--red); margin-top: 12px; font-size: 13px; min-height: 18px; }
+      .message strong { color: var(--text); }
+      .hint { margin: 12px 2px 0; color: var(--muted); font-size: 12px; }
+      .error { color: var(--red); margin-top: 10px; font-size: 12px; min-height: 18px; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
     </style>
   </head>
   <body>
     <main class="panel">
       <header>
-        <h1>铠大师 Windows 系统管家</h1>
-        <span class="sub">远程面板</span>
+        <img src="/kmaster.png" alt="" />
+        <div class="brand">
+          <h1>KMaster Windows Manager</h1>
+          <span class="sub">Web 面板 · 远程加速</span>
+        </div>
       </header>
       <section class="body">
         <div class="token-row">
-          <input id="token" type="text" placeholder="请输入配对令牌" autocomplete="off" />
-          <button id="connect">连接</button>
+          <input id="token" type="text" placeholder="请输入配对令牌" autocomplete="off" aria-label="配对令牌" />
+          <button id="connect" type="button">连接</button>
         </div>
-        <div class="metrics">
-          <div class="metric" id="cpu-metric">
-            <div class="label">CPU</div>
-            <div class="value" id="cpu">--</div>
+        <div class="boost-card">
+          <div class="boost-strip" role="group" aria-label="一键加速">
+            <div class="boost-metrics">
+              <div class="metric" id="cpu-metric" title="未知">
+                <span class="label">CPU</span>
+                <span class="value" id="cpu">--</span>
+              </div>
+              <div class="metric" id="memory-metric" title="未知">
+                <span class="label">内存</span>
+                <span class="value" id="memory">--</span>
+              </div>
+              <div class="metric" id="disk-metric" title="未知">
+                <span class="label">C盘</span>
+                <span class="value" id="disk">--</span>
+              </div>
+            </div>
+            <button id="boost" class="boost-action" type="button" title="一键加速" aria-label="一键加速" aria-busy="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path fill="currentColor" d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2A1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1l3.5 1v-1.5L13 19v-5.5z" />
+              </svg>
+            </button>
           </div>
-          <div class="metric" id="memory-metric">
-            <div class="label">内存</div>
-            <div class="value" id="memory">--</div>
+          <label class="advanced">
+            <input id="process-cleanup" type="checkbox" />
+            <span>同时结束后台高占用进程</span>
+          </label>
+          <div id="confirm-box" class="confirm" role="alertdialog" aria-live="assertive" hidden>
+            <span>清理进程可能丢失未保存的数据，仅会结束当前用户会话中占用超过 100 MB 且不在系统保护名单内的进程。确认继续？</span>
+            <div class="confirm-actions">
+              <button id="confirm-boost" class="confirm-btn" type="button">确认清理</button>
+              <button id="cancel-boost" type="button">取消</button>
+            </div>
           </div>
-          <div class="metric" id="disk-metric">
-            <div class="label">C 盘</div>
-            <div class="value" id="disk">--</div>
-          </div>
+          <p class="hint">一键加速：整理内存；默认不结束进程、不删除文件</p>
+          <div id="result" class="message" role="status" aria-live="polite" hidden></div>
         </div>
-        <div class="boost-row">
-          <button id="boost" class="plane" title="一键加速" aria-label="一键加速">✈</button>
-          <span class="hint">一键加速：整理内存；默认不结束进程、不删除文件</span>
-        </div>
-        <label class="option">
-          <input id="process-cleanup" type="checkbox" />
-          <span>同时结束后台高占用进程（需确认，可能丢失未保存的数据）</span>
-        </label>
-        <div id="result" class="result"></div>
-        <div id="error" class="error"></div>
+        <div id="error" class="error" role="alert"></div>
       </section>
     </main>
     <script>
       const $ = id => document.getElementById(id);
+      const levelText = { green: '正常', yellow: '偏高', red: '过高', unknown: '未知' };
+      const statusText = {
+        completed: '加速完成',
+        partial: '部分完成',
+        failed: '加速失败',
+        busy: '正在加速中，请稍候',
+        unsupported: '当前平台不支持',
+      };
       let token = sessionStorage.getItem('kmaster-token') || '';
       let timer = null;
+      let running = false;
+      let confirming = false;
       $('token').value = token;
 
       function setError(message) { $('error').textContent = message || ''; }
@@ -171,7 +240,11 @@
       async function api(path, options = {}) {
         const response = await fetch(path, {
           ...options,
-          headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', ...(options.headers || {}) },
+          headers: {
+            Authorization: 'Bearer ' + token,
+            'Content-Type': 'application/json',
+            ...(options.headers || {}),
+          },
         });
         const payload = await response.json().catch(() => ({}));
         if (!response.ok) {
@@ -181,16 +254,37 @@
         return payload;
       }
 
+      function formatPercent(value) {
+        return typeof value === 'number' && isFinite(value) ? Math.round(value) + '%' : '--';
+      }
+
       function applyMetric(prefix, percent, level) {
-        $(prefix).textContent = typeof percent === 'number' && isFinite(percent) ? Math.round(percent) + '%' : '--';
+        $(prefix).textContent = formatPercent(percent);
         const metric = $(prefix + '-metric');
-        metric.className = 'metric ' + (level || 'unknown');
+        const normalized = level || 'unknown';
+        metric.className = 'metric level-' + normalized;
+        metric.title = levelText[normalized] || levelText.unknown;
       }
 
       function renderSnapshot(snapshot) {
         applyMetric('cpu', snapshot.cpuPercent, snapshot.cpuLevel);
         applyMetric('memory', snapshot.memoryPercent, snapshot.memoryLevel);
         applyMetric('disk', snapshot.systemDiskPercent, snapshot.systemDiskLevel);
+      }
+
+      function renderOutcome(outcome) {
+        if (!outcome) return;
+        const freedBytes = outcome.totalObservedReductionBytes;
+        const freedMb = typeof freedBytes === 'number' && freedBytes > 0 ? (freedBytes / 1048576).toFixed(1) : null;
+        const cleaned = (outcome.steps || [])
+          .filter(step => step.kind === 'processCleanup')
+          .reduce((sum, step) => sum + (step.processedCount || 0), 0);
+        const parts = [statusText[outcome.status] || outcome.status];
+        if (freedMb) parts.push('已释放 ' + freedMb + ' MB');
+        if (cleaned > 0) parts.push('已结束 ' + cleaned + ' 个进程');
+        const result = $('result');
+        result.hidden = false;
+        result.innerHTML = '<strong>' + parts.join(' · ') + '</strong>\n耗时：' + String(outcome.durationMs || 0) + ' ms';
       }
 
       async function refresh() {
@@ -204,28 +298,61 @@
         }
       }
 
-      async function runBoost() {
-        if (!token) { setError('请先输入配对令牌'); return; }
-        const cleanup = $('process-cleanup').checked;
-        if (cleanup && !confirm('进程清理可能丢失未保存的数据，仅会结束当前用户会话中占用超过 100 MB 且不在系统保护名单内的进程。确认继续？')) {
-          return;
-        }
-        const button = $('boost');
-        button.disabled = true;
+      async function refreshLast() {
+        if (!token) return;
         try {
-          const outcome = await api('/api/v1/boost/run', { method: 'POST', body: JSON.stringify({ memoryRelease: true, processCleanup: cleanup }) });
-          const mb = outcome.totalObservedReductionBytes;
-          const cleaned = (outcome.steps || []).reduce((sum, step) => sum + (step.processedCount || 0), 0);
-          const status = { completed: '已完成', partial: '部分完成', failed: '失败', busy: '正在执行中', unsupported: '当前环境不支持' }[outcome.status] || outcome.status;
-          $('result').style.display = 'block';
-          $('result').textContent = '加速结果：' + status + (typeof mb === 'number' ? '\n观测释放：' + (mb / 1048576).toFixed(1) + ' MB' : '') + (cleaned > 0 ? '\n已结束进程：' + cleaned + ' 个' : '') + '\n耗时：' + outcome.durationMs + ' ms';
+          const last = await api('/api/v1/boost/last');
+          if (last) renderOutcome(last);
+        } catch {
+          // Last result is optional feedback; keep the panel usable.
+        }
+      }
+
+      function setBusy(busy) {
+        running = busy;
+        $('boost').disabled = busy || confirming;
+        $('boost').setAttribute('aria-busy', busy ? 'true' : 'false');
+      }
+
+      function showConfirm(show) {
+        confirming = show;
+        $('confirm-box').hidden = !show;
+        $('boost').disabled = running || confirming;
+      }
+
+      async function executeBoost() {
+        showConfirm(false);
+        setBusy(true);
+        try {
+          const options = { memoryRelease: true, processCleanup: $('process-cleanup').checked };
+          const outcome = await api('/api/v1/boost/run', { method: 'POST', body: JSON.stringify(options) });
+          renderOutcome(outcome);
           setError('');
+          refresh();
+          setTimeout(refresh, 1000);
+          setTimeout(refresh, 3200);
         } catch (error) {
           setError(String(error.message || error));
         } finally {
-          button.disabled = false;
-          refresh();
+          setBusy(false);
         }
+      }
+
+      function requestBoost() {
+        if (running || confirming) return;
+        if (!token) { setError('请先输入配对令牌'); return; }
+        if ($('process-cleanup').checked) {
+          showConfirm(true);
+          return;
+        }
+        executeBoost();
+      }
+
+      function startPolling(force) {
+        if (!token) return;
+        if (!force && timer) return;
+        clearInterval(timer);
+        timer = setInterval(refresh, 2000);
       }
 
       $('connect').addEventListener('click', async () => {
@@ -233,15 +360,19 @@
         sessionStorage.setItem('kmaster-token', token);
         await refresh();
         if (!$('error').textContent) {
-          clearInterval(timer);
-          timer = setInterval(refresh, 2000);
+          startPolling(true);
+          void refreshLast();
         }
       });
-      $('boost').addEventListener('click', runBoost);
+      $('boost').addEventListener('click', requestBoost);
+      $('confirm-boost').addEventListener('click', executeBoost);
+      $('cancel-boost').addEventListener('click', () => showConfirm(false));
+      $('process-cleanup').addEventListener('change', () => showConfirm(false));
 
       if (token) {
         refresh();
-        timer = setInterval(refresh, 2000);
+        startPolling(false);
+        void refreshLast();
       }
     </script>
   </body>

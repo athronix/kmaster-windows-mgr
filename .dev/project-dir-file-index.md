@@ -33,3 +33,5 @@
 ## 文档索引
 
 完整文档清单见 `.dev/docs-index.md`。
+- docs/web-api.md：局域网 Web 面板与一键加速 API 文档。
+- docs/changes/CL-012-web-boost-service/：CL-012 调研、方案与测试文档。

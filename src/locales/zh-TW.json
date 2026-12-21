@@ -4738,7 +4738,8 @@
       "failed": "加速失败",
       "busy": "正在加速中，请稍候",
       "unsupported": "当前平台不支持",
-      "cleaned": "已結束 {count} 個處理程序"
+      "cleaned": "已結束 {count} 個處理程序",
+      "freed": "已釋放 {mb} MB"
     },
     "web": "Web 面板",
     "advanced": "同時結束背景高佔用處理程序",

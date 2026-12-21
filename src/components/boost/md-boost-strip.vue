@@ -74,13 +74,19 @@ async function accelerate(): Promise<void> {
     const cleaned = outcome.steps
       .filter(step => step.kind === 'processCleanup')
       .reduce((sum, step) => sum + (step.processedCount ?? 0), 0);
-    const base = t(`boost.result.${outcome.status}`);
-    message.value = cleaned > 0 ? `${base} · ${t('boost.result.cleaned', { count: cleaned })}` : base;
+    const freed = outcome.totalObservedReductionBytes;
+    const parts = [t(`boost.result.${outcome.status}`)];
+    if (typeof freed === 'number' && freed > 0) {
+      parts.push(t('boost.result.freed', { mb: (freed / 1048576).toFixed(1) }));
+    }
+    if (cleaned > 0) parts.push(t('boost.result.cleaned', { count: cleaned }));
+    message.value = parts.join(' · ');
   } catch {
     message.value = t('boost.result.failed');
   } finally {
     running.value = false;
     await refresh();
+    window.setTimeout(() => void refresh(), 1200);
   }
 }
 

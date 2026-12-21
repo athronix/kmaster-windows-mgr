@@ -57,6 +57,10 @@ const dynamicKeyGroups = {
     'frequencyInterval',
     'frequencyActive',
   ],
+  // Boost metric levels and task statuses resolve through typed runtime enums.
+  'boost.level': ['green', 'yellow', 'red', 'unknown'],
+  'boost.result': ['completed', 'partial', 'failed', 'busy', 'unsupported', 'cleaned', 'freed'],
+  'taskCenter.state': ['queued', 'running', 'completed', 'partial', 'failed', 'cancelled'],
   navigation: [
     'system-optimization',
     'system-maintenance',
@@ -389,6 +393,7 @@ const coreCatalogCorpus = collectFiles(coreRoot, new Set(['.rs', '.toml']))
   .join('\n');
 const cleanupRuleIds = new Set(
   collectFiles(join(coreRoot, 'rules'), new Set(['.toml']))
+    .filter(path => path.replace(/\\/g, '/').includes('rules/filesystem/'))
     .map(path => /^id = "([^"]+)"/mu.exec(readFileSync(path, 'utf8'))?.[1])
     .filter(Boolean)
 );

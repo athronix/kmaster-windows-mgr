@@ -103,3 +103,12 @@
 - 变更：installer.nsi 在初始化阶段检测旧版本安装目录（注册表产品键默认值与卸载项 InstallLocation，校验 KMaster.exe 存在），存在旧版本时设置 UpdateMode 并默认使用原安装目录原地替换运行时文件，跳过旧版本卸载页以保留历史数据；全新安装继续使用 %APPDATA%\\kmaster-windows-manager 并允许用户修改目录。
 - 文件：src-tauri/nsis/installer.nsi、docs/changes/CL-011-installer-upgrade/、.dev/ 索引。
 - 验证：Tauri NSIS 打包编译通过，生成 KMaster Windows Manager_1.0.0_x64-setup.exe（19,158,339 字节，SHA-256 572DA7BF1D0FE0BC1E1E30A831FA8CF763894E23CD9D8045B1567372A95261EA）；未执行真实旧版本覆盖安装冒烟。
+
+## CL-012：Web 一键加速 API 与界面一致性
+
+- 日期：2026-12-21
+- 类型：feat / web / frontend
+- 状态：已完成
+- 变更：Web 面板新增可发现的能力配置、嵌入式图标资源、计划/执行/最近结果接口；Web 界面复刻 GUI 的一键加速卡片、小飞机图标、内存释放反馈、可选进程清理确认、监控轮询与延迟刷新；GUI 同步显示观测释放量与延迟刷新；补充所有支持语言文案与 Web API 文档。
+- 文件：src-tauri/src/web_panel/{mod.rs,panel.html}、src/components/boost/md-boost-strip.vue、src/locales/*.json、scripts/check-i18n-usage.mjs、docs/web-api.md、docs/changes/CL-012-web-boost-service/、.dev/ 索引。
+- 验证：ue-tsc --noEmit 通过；cargo check -p mangodisk --lib 通过；任务服务 Vitest 4 项通过；pnpm check:i18n、pnpm check:identity、pnpm check:rule-sources 通过。未执行局域网 Web 面板真实访问与服务端冒烟。

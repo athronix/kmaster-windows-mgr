@@ -113,3 +113,13 @@
   - T11.1 NSIS 旧版本检测与原目录选择
   - T11.2 升级流程跳过卸载并验证安装器构建
 
+
+## T12 CL-012 Web 一键加速 API 与界面
+
+- `task_uuid`: t-012
+- `task_node_id`: T12
+- `goal`: 将一键加速的监控、计划、执行、结果和界面能力通过局域网 Web API 与 Web 面板对外提供，体验与桌面 GUI 一致。
+- `status`: completed
+- `children`:
+  - T12.1 Web API 与后端刷新优化
+  - T12.2 Web 与 GUI 界面一致性

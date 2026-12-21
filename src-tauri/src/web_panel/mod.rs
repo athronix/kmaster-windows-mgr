@@ -171,6 +171,19 @@ fn write_json(stream: &mut TcpStream, status: u16, body: &str) -> std::io::Resul
     stream.write_all(response.as_bytes())
 }
 
+fn write_asset(
+    stream: &mut TcpStream,
+    content_type: &str,
+    body: &[u8],
+) -> std::io::Result<()> {
+    let header = format!(
+        "HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\nCache-Control: public, max-age=3600\r\n\r\n",
+        body.len()
+    );
+    stream.write_all(header.as_bytes())?;
+    stream.write_all(body)
+}
+
 fn error_body(code: &str, message: &str) -> String {
     serde_json::json!({ "error": { "code": code, "message": message } }).to_string()
 }
@@ -261,6 +274,20 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
     if path == "/" || path == "/index.html" {
         return write_html(&mut stream, include_str!("panel.html"));
     }
+    if path == "/kmaster.png" {
+        return write_asset(
+            &mut stream,
+            "image/png",
+            include_bytes!("../../../public/kmaster.png"),
+        );
+    }
+    if path == "/favicon.ico" {
+        return write_asset(
+            &mut stream,
+            "image/x-icon",
+            include_bytes!("../../icons/icon.ico"),
+        );
+    }
     if !path.starts_with("/api/v1/") {
         return write_json(&mut stream, 404, &error_body("not_found", "unknown route"));
     }
@@ -276,10 +303,63 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
             &serde_json::json!({
                 "ok": true,
                 "version": "1.0.0",
-                "capabilities": { "canBoost": true, "canSample": true }
+                "apiVersion": "v1",
+                "capabilities": {
+                    "canBoost": true,
+                    "canSample": true,
+                    "canConfigureBoost": true,
+                    "elevated": false
+                },
+                "endpoints": [
+                    "/api/v1/health",
+                    "/api/v1/monitor/snapshot",
+                    "/api/v1/boost/config",
+                    "/api/v1/boost/plan",
+                    "/api/v1/boost/run",
+                    "/api/v1/boost/last"
+                ]
             })
             .to_string(),
         ),
+        ("GET", "/api/v1/boost/config") => {
+            let policy = boost_policy();
+            let payload = serde_json::json!({
+                "schemaVersion": 1,
+                "capabilities": {
+                    "memoryRelease": true,
+                    "processCleanup": true,
+                    "preview": false,
+                    "elevated": false
+                },
+                "defaults": {
+                    "memoryRelease": true,
+                    "processCleanup": false
+                },
+                "thresholds": {
+                    "cpuYellow": policy.thresholds.cpu_yellow,
+                    "cpuRed": policy.thresholds.cpu_red,
+                    "memoryYellow": policy.thresholds.memory_yellow,
+                    "memoryRed": policy.thresholds.memory_red,
+                    "diskYellow": policy.thresholds.disk_yellow,
+                    "diskRed": policy.thresholds.disk_red
+                },
+                "memory": {
+                    "excludedNames": policy.memory.excluded_names(),
+                    "minWorkingSetMb": policy.memory.min_working_set_mb,
+                    "maxProcesses": policy.memory.max_processes,
+                    "timeoutSeconds": policy.memory.timeout_seconds,
+                    "skipForeground": policy.memory.skip_foreground
+                },
+                "processCleanup": {
+                    "neverKill": &policy.process_cleanup.never_kill,
+                    "minWorkingSetMb": policy.process_cleanup.min_working_set_mb,
+                    "maxProcesses": policy.process_cleanup.max_processes,
+                    "timeoutSeconds": policy.process_cleanup.timeout_seconds,
+                    "skipForeground": policy.process_cleanup.skip_foreground
+                }
+            });
+            write_json(&mut stream, 200, &payload.to_string())
+        }
         ("GET", "/api/v1/monitor/snapshot") => match snapshot(&resident) {
             Ok(value) => write_json(&mut stream, 200, &serde_json::to_string(&value).unwrap_or_default()),
             Err(message) => write_json(&mut stream, 500, &error_body("monitor.unavailable", &message)),
@@ -310,7 +390,7 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
             Some(outcome) => write_json(&mut stream, 200, &serde_json::to_string(&outcome).unwrap_or_default()),
             None => write_json(&mut stream, 200, "null"),
         },
-        (_, "/api/v1/health" | "/api/v1/monitor/snapshot" | "/api/v1/boost/plan" | "/api/v1/boost/run" | "/api/v1/boost/last") => {
+        (_, "/api/v1/health" | "/api/v1/monitor/snapshot" | "/api/v1/boost/config" | "/api/v1/boost/plan" | "/api/v1/boost/run" | "/api/v1/boost/last") => {
             write_json(&mut stream, 405, &error_body("method_not_allowed", "method not allowed"))
         }
         _ => write_json(&mut stream, 404, &error_body("not_found", "unknown route")),

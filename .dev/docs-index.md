@@ -25,6 +25,7 @@
 | CL-009 | `docs/changes/CL-009-process-candidates/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-010 | `docs/changes/CL-010-optimization-rules/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-011 | `docs/changes/CL-011-installer-upgrade/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
+| CL-012 | `docs/changes/CL-012-web-boost-service/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 
 ## 更新记录
 

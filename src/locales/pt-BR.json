@@ -4738,7 +4738,8 @@
       "failed": "Boost failed",
       "busy": "Boost already running",
       "unsupported": "Not supported on this platform",
-      "cleaned": "Closed {count} processes"
+      "cleaned": "Closed {count} processes",
+      "freed": "Liberado: {mb} MB"
     },
     "web": "Web panel",
     "advanced": "Also close high-memory background processes",
