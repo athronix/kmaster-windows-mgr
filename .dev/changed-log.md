@@ -112,3 +112,12 @@
 - 变更：Web 面板新增可发现的能力配置、嵌入式图标资源、计划/执行/最近结果接口；Web 界面复刻 GUI 的一键加速卡片、小飞机图标、内存释放反馈、可选进程清理确认、监控轮询与延迟刷新；GUI 同步显示观测释放量与延迟刷新；补充所有支持语言文案与 Web API 文档。
 - 文件：src-tauri/src/web_panel/{mod.rs,panel.html}、src/components/boost/md-boost-strip.vue、src/locales/*.json、scripts/check-i18n-usage.mjs、docs/web-api.md、docs/changes/CL-012-web-boost-service/、.dev/ 索引。
 - 验证：ue-tsc --noEmit 通过；cargo check -p mangodisk --lib 通过；任务服务 Vitest 4 项通过；pnpm check:i18n、pnpm check:identity、pnpm check:rule-sources 通过。未执行局域网 Web 面板真实访问与服务端冒烟。
+
+## CL-013：Web 服务 URL 内嵌令牌与 API 优先面板
+
+- 日期：2026-12-21
+- 类型：feat / web / frontend
+- 状态：已完成
+- 变更：Web 服务 `access_url` 改为 `http://{ip}:{port}/?token={token}`；嵌入式面板移除令牌输入框与连接按钮，改为从 URL 查询参数读取 token，缺少 token 时提示使用带令牌的访问地址；桌面端仅展示完整访问 URL；现有健康检查、监控、加速配置/计划/执行/最近结果 API 继续以 Bearer 鉴权供远程 App 自建 UI；补充 Web API 文档与 CL-013 调研/方案/测试文档。
+- 文件：`src-tauri/src/web_panel/{mod.rs,panel.html}`、`src/components/boost/md-boost-strip.vue`、`docs/web-api.md`、`docs/changes/CL-013-web-panel-api/`、`.dev/` 索引。
+- 验证：`cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk web_panel` 通过（access_url 单元测试）；`pnpm exec vue-tsc --noEmit` 通过；未执行真实局域网浏览器访问冒烟。

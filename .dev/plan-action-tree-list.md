@@ -123,3 +123,13 @@
 - `children`:
   - T12.1 Web API 与后端刷新优化
   - T12.2 Web 与 GUI 界面一致性
+
+## T13 CL-013 Web 服务 URL 内嵌令牌与 API 优先面板
+
+- `task_uuid`: t-013
+- `task_node_id`: T13
+- `goal`: Web 服务访问地址使用 http://{ip}:{port}/?token={{SECRET}}；面板移除令牌输入框仅保留业务体验；监控与按钮能力继续通过现有 HTTP API 供远程 App 自建 UI。
+- `status`: completed
+- `children`:
+  - T13.1 URL 内嵌令牌与面板无令牌输入改造
+  - T13.2 API 能力确认与验证

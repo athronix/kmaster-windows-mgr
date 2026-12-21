@@ -7,6 +7,7 @@ KMaster Windows Manager 可以通过内置远程面板在同一台机器或局�
 - 除 `/`、`/index.html`、`/kmaster.png`、`/favicon.ico` 外，所有 API 都要求请求头：
   `Authorization: Bearer <token>`
 - token 由 GUI 侧栏 `W` 按钮开启面板时生成，可在面板设置中轮换（`web_panel_rotate_token`）。
+- GUI 展示的访问地址已内嵌 token：`http://{ip}:{port}/?token={token}`。远程面板从 URL 查询参数读取 token 并以 Bearer 方式调用 API，页面不提供手工令牌输入框。
 - 远程面板只在内存中保存 token，不落盘。
 - 使用 HTTP，仅在可信私有网络内开启；不要把端口暴露到公网。
 - 建议仅以当前登录用户运行 KMaster，关闭共享网络。
@@ -15,7 +16,7 @@ KMaster Windows Manager 可以通过内置远程面板在同一台机器或局�
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| GET | `/`、`/index.html` | 嵌入式远程面板，无需 token |
+| GET | `/`、`/index.html` | 嵌入式远程面板，无需 `Authorization` 头；页面从 `?token=` 读取令牌 |
 | GET | `/kmaster.png` | 产品 Logo（内嵌） |
 | GET | `/favicon.ico` | 站点图标（内嵌） |
 

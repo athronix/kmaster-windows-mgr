@@ -156,7 +156,7 @@ onBeforeUnmount(() => {
       <button type="button" @click="cancelCleanup">{{ t('boost.cancel') }}</button>
     </div>
   </div>
-  <p v-if="webPanel?.enabled && webPanel.accessUrl" class="boost-message web">{{ webPanel.accessUrl }} · {{ webPanel.token }}</p>
+  <p v-if="webPanel?.enabled && webPanel.accessUrl" class="boost-message web">{{ webPanel.accessUrl }}</p>
   <p v-if="message" class="boost-message" role="status" aria-live="polite">{{ message }}</p>
 </template>
 

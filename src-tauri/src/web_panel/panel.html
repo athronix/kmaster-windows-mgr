@@ -59,17 +59,6 @@
       header h1 { font-size: 16px; margin: 0; font-weight: 600; }
       header .sub { font-size: 12px; opacity: 0.85; }
       .body { padding: 20px; }
-      .token-row { display: flex; gap: 8px; margin-bottom: 16px; }
-      input[type="text"] {
-        flex: 1;
-        min-width: 0;
-        padding: 8px 10px;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        font: inherit;
-        color: var(--text);
-      }
-      input[type="text"]:focus { outline: 2px solid #cfe0ff; border-color: var(--primary); }
       button {
         border: 0;
         border-radius: var(--radius);
@@ -176,10 +165,6 @@
         </div>
       </header>
       <section class="body">
-        <div class="token-row">
-          <input id="token" type="text" placeholder="请输入配对令牌" autocomplete="off" aria-label="配对令牌" />
-          <button id="connect" type="button">连接</button>
-        </div>
         <div class="boost-card">
           <div class="boost-strip" role="group" aria-label="一键加速">
             <div class="boost-metrics">
@@ -229,11 +214,10 @@
         busy: '正在加速中，请稍候',
         unsupported: '当前平台不支持',
       };
-      let token = sessionStorage.getItem('kmaster-token') || '';
+      let token = new URLSearchParams(location.search).get('token') || '';
       let timer = null;
       let running = false;
       let confirming = false;
-      $('token').value = token;
 
       function setError(message) { $('error').textContent = message || ''; }
 
@@ -340,7 +324,7 @@
 
       function requestBoost() {
         if (running || confirming) return;
-        if (!token) { setError('请先输入配对令牌'); return; }
+        if (!token) { setError('请使用带令牌的访问地址'); return; }
         if ($('process-cleanup').checked) {
           showConfirm(true);
           return;
@@ -355,15 +339,6 @@
         timer = setInterval(refresh, 2000);
       }
 
-      $('connect').addEventListener('click', async () => {
-        token = $('token').value.trim();
-        sessionStorage.setItem('kmaster-token', token);
-        await refresh();
-        if (!$('error').textContent) {
-          startPolling(true);
-          void refreshLast();
-        }
-      });
       $('boost').addEventListener('click', requestBoost);
       $('confirm-boost').addEventListener('click', executeBoost);
       $('cancel-boost').addEventListener('click', () => showConfirm(false));
@@ -373,6 +348,8 @@
         refresh();
         startPolling(false);
         void refreshLast();
+      } else {
+        setError('请使用带令牌的访问地址');
       }
     </script>
   </body>

@@ -65,6 +65,10 @@ pub struct WebPanelStatus {
     pub token: String,
 }
 
+fn access_url(address: &str, port: u16, token: &str) -> String {
+    format!("http://{address}:{port}/?token={token}")
+}
+
 fn status_value() -> WebPanelStatus {
     let enabled = ENABLED.load(Ordering::Relaxed);
     let lan = LAN_ENABLED.load(Ordering::Relaxed);
@@ -74,13 +78,25 @@ fn status_value() -> WebPanelStatus {
     } else {
         None
     };
+    let token = current_token();
     WebPanelStatus {
         enabled,
         lan_enabled: lan,
         port,
-        access_url: bind.as_ref().map(|address| format!("http://{address}:{port}/")),
+        access_url: bind.as_ref().map(|address| access_url(address, port, &token)),
         bind_address: bind,
-        token: current_token(),
+        token,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn access_url_embeds_the_token_as_a_query_parameter() {
+        let url = access_url("172.19.0.1", 47810, "abc123");
+        assert_eq!(url, "http://172.19.0.1:47810/?token=abc123");
     }
 }
 
