@@ -116,7 +116,8 @@
     "privacy": "隐私清理",
     "startup": "启动项管理",
     "history": "操作历史",
-    "settings": "设置"
+    "settings": "设置",
+    "overview": "概览"
   },
   "fullDiskAccessGuidance": {
     "summary": "检查磁盘访问权限",
@@ -1795,7 +1796,31 @@
   },
   "overview": {
     "startScan": "开始扫描",
-    "rescan": "重新扫描"
+    "rescan": "重新扫描",
+    "deviceStatus": "设备状态",
+    "deviceInfo": "设备信息",
+    "deviceName": "名称",
+    "system": "系统",
+    "uptime": "运行时间",
+    "uptimeFormat": "{days}天 {hours}小时 {minutes}分钟",
+    "spaceCleanup": "空间清理",
+    "recommendedCleanup": "推荐清理",
+    "checkedAt": "检查于 {time}",
+    "notScanned": "尚未扫描",
+    "reviewAndClean": "查看并清理",
+    "diskSpace": "磁盘空间",
+    "availableSpace": "可用空间",
+    "totalSpace": "共 {size}",
+    "usedSpace": "已用 {size}",
+    "analyzeSpace": "分析空间",
+    "cleanupRecords": "清理记录",
+    "dataRemoved": "已释放空间",
+    "cleanupCount": "{count} 次清理",
+    "days7": "7 天",
+    "days30": "30 天",
+    "days90": "90 天",
+    "emptyRecords": "暂无清理记录",
+    "cpuTemperature": "CPU 温度"
   },
   "cleanup": {
     "title": "深度清理",

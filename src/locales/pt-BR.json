@@ -116,7 +116,8 @@
     "privacy": "Privacidade",
     "startup": "Inicialização",
     "history": "Histórico",
-    "settings": "Configurações"
+    "settings": "Configurações",
+    "overview": "Visão geral"
   },
   "fullDiskAccessGuidance": {
     "summary": "Verificar acesso ao disco",
@@ -1795,7 +1796,31 @@
   },
   "overview": {
     "startScan": "Iniciar verificação",
-    "rescan": "Verificar novamente"
+    "rescan": "Verificar novamente",
+    "deviceStatus": "Status do dispositivo",
+    "deviceInfo": "Informações do dispositivo",
+    "deviceName": "Nome",
+    "system": "Sistema",
+    "uptime": "Tempo de atividade",
+    "uptimeFormat": "{days}d {hours}h {minutes}m",
+    "spaceCleanup": "Limpeza de espaço",
+    "recommendedCleanup": "Limpeza recomendada",
+    "checkedAt": "Verificado em {time}",
+    "notScanned": "Ainda não verificado",
+    "reviewAndClean": "Revisar e limpar",
+    "diskSpace": "Espaço em disco",
+    "availableSpace": "Espaço disponível",
+    "totalSpace": "{size} no total",
+    "usedSpace": "Usado {size}",
+    "analyzeSpace": "Analisar espaço",
+    "cleanupRecords": "Registros de limpeza",
+    "dataRemoved": "Dados removidos",
+    "cleanupCount": "{count} limpezas",
+    "days7": "7 dias",
+    "days30": "30 dias",
+    "days90": "90 dias",
+    "emptyRecords": "Ainda não há registros de limpeza",
+    "cpuTemperature": "Temp. da CPU"
   },
   "cleanup": {
     "title": "Limpeza profunda",

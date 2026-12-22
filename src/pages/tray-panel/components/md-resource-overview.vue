@@ -426,7 +426,7 @@ small {
   margin-top: 4px;
 }
 .capacity-track i {
-  background: var(--primary);
+  background: var(--control-primary);
   border-radius: inherit;
   height: 100%;
   display: block;

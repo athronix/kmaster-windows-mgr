@@ -116,7 +116,8 @@
     "privacy": "Aktivitätsspuren",
     "startup": "Autostart",
     "history": "Verlauf",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "overview": "Übersicht"
   },
   "fullDiskAccessGuidance": {
     "summary": "Überprüfen Sie den Festplattenzugriff",
@@ -1795,7 +1796,31 @@
   },
   "overview": {
     "startScan": "Scan starten",
-    "rescan": "Erneut scannen"
+    "rescan": "Erneut scannen",
+    "deviceStatus": "Gerätestatus",
+    "deviceInfo": "Geräteinformationen",
+    "deviceName": "Name",
+    "system": "System",
+    "uptime": "Laufzeit",
+    "uptimeFormat": "{days}T {hours}Std. {minutes}Min.",
+    "spaceCleanup": "Speicherplatz bereinigen",
+    "recommendedCleanup": "Empfohlene Bereinigung",
+    "checkedAt": "Geprüft am {time}",
+    "notScanned": "Noch nicht geprüft",
+    "reviewAndClean": "Prüfen und bereinigen",
+    "diskSpace": "Speicherplatz",
+    "availableSpace": "Verfügbarer Speicher",
+    "totalSpace": "{size} gesamt",
+    "usedSpace": "Belegt {size}",
+    "analyzeSpace": "Speicher analysieren",
+    "cleanupRecords": "Bereinigungsverlauf",
+    "dataRemoved": "Entfernte Daten",
+    "cleanupCount": "{count} Bereinigungen",
+    "days7": "7 Tage",
+    "days30": "30 Tage",
+    "days90": "90 Tage",
+    "emptyRecords": "Noch keine Bereinigungen",
+    "cpuTemperature": "CPU-Temp."
   },
   "cleanup": {
     "title": "Gründliche Bereinigung",

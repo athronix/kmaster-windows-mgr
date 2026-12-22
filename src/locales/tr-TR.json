@@ -116,7 +116,8 @@
     "privacy": "Gizlilik temizliği",
     "startup": "Başlangıç öğeleri",
     "history": "İşlem geçmişi",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "overview": "Genel Bakış"
   },
   "fullDiskAccessGuidance": {
     "summary": "Disk erişimini kontrol edin",
@@ -1795,7 +1796,31 @@
   },
   "overview": {
     "startScan": "Taramayı Başlat",
-    "rescan": "Tekrar Tara"
+    "rescan": "Tekrar Tara",
+    "deviceStatus": "Cihaz durumu",
+    "deviceInfo": "Cihaz bilgisi",
+    "deviceName": "Ad",
+    "system": "Sistem",
+    "uptime": "Çalışma süresi",
+    "uptimeFormat": "{days}g {hours}sa {minutes}dk",
+    "spaceCleanup": "Alan temizliği",
+    "recommendedCleanup": "Önerilen temizlik",
+    "checkedAt": "Kontrol: {time}",
+    "notScanned": "Henüz taranmadı",
+    "reviewAndClean": "İncele ve temizle",
+    "diskSpace": "Disk alanı",
+    "availableSpace": "Kullanılabilir alan",
+    "totalSpace": "Toplam {size}",
+    "usedSpace": "Kullanılan {size}",
+    "analyzeSpace": "Alanı analiz et",
+    "cleanupRecords": "Temizlik kayıtları",
+    "dataRemoved": "Kaldırılan veri",
+    "cleanupCount": "{count} temizlik",
+    "days7": "7 gün",
+    "days30": "30 gün",
+    "days90": "90 gün",
+    "emptyRecords": "Henüz temizlik kaydı yok",
+    "cpuTemperature": "CPU sıcaklığı"
   },
   "cleanup": {
     "title": "Derin Temizlik",

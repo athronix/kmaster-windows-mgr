@@ -116,7 +116,8 @@
     "privacy": "개인정보 정리",
     "startup": "시작 항목",
     "history": "작업 기록",
-    "settings": "설정"
+    "settings": "설정",
+    "overview": "개요"
   },
   "fullDiskAccessGuidance": {
     "summary": "디스크 접근 권한 확인",
@@ -1795,7 +1796,31 @@
   },
   "overview": {
     "startScan": "스캔 시작",
-    "rescan": "다시 스캔"
+    "rescan": "다시 스캔",
+    "deviceStatus": "장치 상태",
+    "deviceInfo": "장치 정보",
+    "deviceName": "이름",
+    "system": "시스템",
+    "uptime": "가동 시간",
+    "uptimeFormat": "{days}일 {hours}시간 {minutes}분",
+    "spaceCleanup": "공간 정리",
+    "recommendedCleanup": "권장 정리",
+    "checkedAt": "확인 시간 {time}",
+    "notScanned": "아직 스캔 안 됨",
+    "reviewAndClean": "확인 및 정리",
+    "diskSpace": "디스크 공간",
+    "availableSpace": "사용 가능한 공간",
+    "totalSpace": "총 {size}",
+    "usedSpace": "사용 중 {size}",
+    "analyzeSpace": "공간 분석",
+    "cleanupRecords": "정리 기록",
+    "dataRemoved": "제거된 데이터",
+    "cleanupCount": "정리 {count}회",
+    "days7": "7일",
+    "days30": "30일",
+    "days90": "90일",
+    "emptyRecords": "아직 정리 기록이 없습니다",
+    "cpuTemperature": "CPU 온도"
   },
   "cleanup": {
     "title": "심층 정리",

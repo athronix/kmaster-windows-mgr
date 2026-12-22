@@ -295,6 +295,7 @@ pub fn run() {
             commands::applications::cancel_application_leftovers,
             commands::volumes::get_system_disk,
             commands::volumes::list_disks,
+            commands::system_overview::system_overview_info,
             commands::cleanup::scan_cleanup_candidates,
             commands::cleanup::scan_windows_previous_installations_with_privileges,
             commands::cleanup::cancel_cleanup_scan,

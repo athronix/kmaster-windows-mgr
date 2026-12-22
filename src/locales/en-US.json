@@ -116,7 +116,8 @@
     "privacy": "Privacy Cleanup",
     "startup": "Startup Items",
     "history": "Operation History",
-    "settings": "Settings"
+    "settings": "Settings",
+    "overview": "Overview"
   },
   "fullDiskAccessGuidance": {
     "summary": "Check disk access",
@@ -1795,7 +1796,31 @@
   },
   "overview": {
     "startScan": "Start Scan",
-    "rescan": "Scan Again"
+    "rescan": "Scan Again",
+    "deviceStatus": "Device status",
+    "deviceInfo": "Device info",
+    "deviceName": "Name",
+    "system": "System",
+    "uptime": "Uptime",
+    "uptimeFormat": "{days}d {hours}h {minutes}m",
+    "spaceCleanup": "Space cleanup",
+    "recommendedCleanup": "Recommended cleanup",
+    "checkedAt": "Checked {time}",
+    "notScanned": "Not scanned yet",
+    "reviewAndClean": "Review and Clean",
+    "diskSpace": "Disk space",
+    "availableSpace": "Available space",
+    "totalSpace": "{size} total",
+    "usedSpace": "Used {size}",
+    "analyzeSpace": "Analyze space",
+    "cleanupRecords": "Cleanup records",
+    "dataRemoved": "Data removed",
+    "cleanupCount": "{count} cleanups",
+    "days7": "7 days",
+    "days30": "30 days",
+    "days90": "90 days",
+    "emptyRecords": "No cleanup records yet",
+    "cpuTemperature": "CPU temp"
   },
   "cleanup": {
     "title": "Deep Cleanup",

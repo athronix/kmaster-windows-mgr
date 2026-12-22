@@ -116,7 +116,8 @@
     "privacy": "プライバシークリーンアップ",
     "startup": "スタートアップ項目",
     "history": "操作履歴",
-    "settings": "設定"
+    "settings": "設定",
+    "overview": "概要"
   },
   "fullDiskAccessGuidance": {
     "summary": "アクセス権限を確認",
@@ -1795,7 +1796,31 @@
   },
   "overview": {
     "startScan": "スキャン開始",
-    "rescan": "再スキャン"
+    "rescan": "再スキャン",
+    "deviceStatus": "デバイス状態",
+    "deviceInfo": "デバイス情報",
+    "deviceName": "名前",
+    "system": "システム",
+    "uptime": "稼働時間",
+    "uptimeFormat": "{days}日 {hours}時間 {minutes}分",
+    "spaceCleanup": "スペースのクリーンアップ",
+    "recommendedCleanup": "推奨クリーンアップ",
+    "checkedAt": "確認日時 {time}",
+    "notScanned": "未スキャン",
+    "reviewAndClean": "確認してクリーンアップ",
+    "diskSpace": "ディスク容量",
+    "availableSpace": "空き容量",
+    "totalSpace": "合計 {size}",
+    "usedSpace": "使用済み {size}",
+    "analyzeSpace": "容量を分析",
+    "cleanupRecords": "クリーンアップ履歴",
+    "dataRemoved": "解放されたデータ",
+    "cleanupCount": "{count} 回のクリーンアップ",
+    "days7": "7 日",
+    "days30": "30 日",
+    "days90": "90 日",
+    "emptyRecords": "クリーンアップ履歴はまだありません",
+    "cpuTemperature": "CPU 温度"
   },
   "cleanup": {
     "title": "ディープクリーン",

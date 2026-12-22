@@ -3,6 +3,7 @@ const INTEGER_FORMATTERS = new Map<string, Intl.NumberFormat>();
 const LIST_FORMATTERS = new Map<string, Intl.ListFormat>();
 const DATE_TIME_FORMATTERS = new Map<string, Intl.DateTimeFormat>();
 const DATE_FORMATTERS = new Map<string, Intl.DateTimeFormat>();
+const MONTH_DAY_FORMATTERS = new Map<string, Intl.DateTimeFormat>();
 export const BYTE_UNIT_BASES = {
   decimal: 1000,
   binary: 1024,
@@ -60,6 +61,17 @@ export function date(timestamp: number | null | undefined, locale: string, timeZ
   if (!formatter) {
     formatter = new Intl.DateTimeFormat(locale, { year: 'numeric', month: '2-digit', day: '2-digit', timeZone });
     DATE_FORMATTERS.set(key, formatter);
+  }
+  return formatter.format(timestamp);
+}
+
+export function monthDay(timestamp: number | null | undefined, locale: string, timeZone: string): string {
+  if (timestamp === null || timestamp === undefined || !Number.isFinite(timestamp)) return EMPTY_DISPLAY_TEXT;
+  const key = `${locale}:${timeZone}`;
+  let formatter = MONTH_DAY_FORMATTERS.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', timeZone });
+    MONTH_DAY_FORMATTERS.set(key, formatter);
   }
   return formatter.format(timestamp);
 }

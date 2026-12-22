@@ -294,7 +294,7 @@ defineEmits<{ cancel: [] }>();
   width: 34%;
   height: 100%;
   border-radius: inherit;
-  @apply bg-primary;
+  background: var(--control-primary);
   animation: scan-activity 1.35s linear infinite;
 }
 .activity-track.determinate span {

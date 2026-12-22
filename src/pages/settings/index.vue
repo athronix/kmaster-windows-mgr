@@ -454,7 +454,7 @@ function updateTheme(value: unknown) {
   display: block;
   height: 100%;
   border-radius: inherit;
-  @apply bg-primary;
+  background: var(--control-primary);
 }
 
 .about-download-track > span.indeterminate {

@@ -116,7 +116,8 @@
     "privacy": "隱私清理",
     "startup": "啟動項目管理",
     "history": "操作紀錄",
-    "settings": "設定"
+    "settings": "設定",
+    "overview": "概覽"
   },
   "fullDiskAccessGuidance": {
     "summary": "檢查磁碟存取權",
@@ -1795,7 +1796,31 @@
   },
   "overview": {
     "startScan": "開始掃描",
-    "rescan": "重新掃描"
+    "rescan": "重新掃描",
+    "deviceStatus": "裝置狀態",
+    "deviceInfo": "裝置資訊",
+    "deviceName": "名稱",
+    "system": "系統",
+    "uptime": "執行時間",
+    "uptimeFormat": "{days}天 {hours}小時 {minutes}分鐘",
+    "spaceCleanup": "空間清理",
+    "recommendedCleanup": "建議清理",
+    "checkedAt": "檢查於 {time}",
+    "notScanned": "尚未掃描",
+    "reviewAndClean": "檢視並清理",
+    "diskSpace": "磁碟空間",
+    "availableSpace": "可用空間",
+    "totalSpace": "共 {size}",
+    "usedSpace": "已用 {size}",
+    "analyzeSpace": "分析空間",
+    "cleanupRecords": "清理記錄",
+    "dataRemoved": "已釋放空間",
+    "cleanupCount": "{count} 次清理",
+    "days7": "7 天",
+    "days30": "30 天",
+    "days90": "90 天",
+    "emptyRecords": "暫無清理記錄",
+    "cpuTemperature": "CPU 溫度"
   },
   "cleanup": {
     "title": "深度清理",

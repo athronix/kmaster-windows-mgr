@@ -118,7 +118,8 @@ defineEmits<{ cancel: [] }>();
   display: block;
   height: 100%;
   border-radius: inherit;
-  @apply bg-primary transition-[width] duration-300 ease-out;
+  background: var(--control-primary);
+  transition: width 300ms ease-out;
 }
 .operation-dialog-progress.indeterminate > span {
   width: 38%;

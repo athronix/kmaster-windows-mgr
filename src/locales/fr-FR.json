@@ -116,7 +116,8 @@
     "privacy": "Traces d’activité",
     "startup": "Démarrage",
     "history": "Historique",
-    "settings": "Réglages"
+    "settings": "Réglages",
+    "overview": "Aperçu"
   },
   "fullDiskAccessGuidance": {
     "summary": "Vérifier l'accès au disque",
@@ -1795,7 +1796,31 @@
   },
   "overview": {
     "startScan": "Lancer l’analyse",
-    "rescan": "Relancer l’analyse"
+    "rescan": "Relancer l’analyse",
+    "deviceStatus": "État de l'appareil",
+    "deviceInfo": "Infos de l'appareil",
+    "deviceName": "Nom",
+    "system": "Système",
+    "uptime": "Temps de fonctionnement",
+    "uptimeFormat": "{days}j {hours}h {minutes}min",
+    "spaceCleanup": "Nettoyage de l'espace",
+    "recommendedCleanup": "Nettoyage recommandé",
+    "checkedAt": "Vérifié le {time}",
+    "notScanned": "Pas encore analysé",
+    "reviewAndClean": "Vérifier et nettoyer",
+    "diskSpace": "Espace disque",
+    "availableSpace": "Espace disponible",
+    "totalSpace": "{size} au total",
+    "usedSpace": "Utilisé {size}",
+    "analyzeSpace": "Analyser l'espace",
+    "cleanupRecords": "Historique de nettoyage",
+    "dataRemoved": "Données supprimées",
+    "cleanupCount": "{count} nettoyages",
+    "days7": "7 jours",
+    "days30": "30 jours",
+    "days90": "90 jours",
+    "emptyRecords": "Aucun historique de nettoyage",
+    "cpuTemperature": "Temp. CPU"
   },
   "cleanup": {
     "title": "Nettoyage approfondi",

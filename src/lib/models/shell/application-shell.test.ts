@@ -5,6 +5,7 @@ import {
   createSidebarLayoutState,
   isAppShellExpanded,
   isPageAvailableOnPlatform,
+  OVERVIEW_NAV_ITEM,
   PAGE_IDS,
   PRIMARY_NAV_GROUPS,
   primaryNavGroupsForPlatform,
@@ -59,6 +60,11 @@ describe('application shell layout', () => {
     const narrow = createSidebarLayoutState(APP_SHELL_EXPANDED_MIN_WIDTH_PX - 1);
 
     expect(toggleSidebarLayout(narrow)).toMatchObject({ expanded: true, preferredExpanded: true });
+  });
+
+  it('provides a standalone overview destination above grouped tools', () => {
+    expect(OVERVIEW_NAV_ITEM).toEqual({ id: PAGE_IDS.overview, icon: ICON_NAMES.home });
+    expect(isPageAvailableOnPlatform(PAGE_IDS.overview, 'linux')).toBe(true);
   });
 
   it('separates storage, privacy, and system tools by user task', () => {

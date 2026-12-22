@@ -116,7 +116,8 @@
     "privacy": "Rastros de actividad",
     "startup": "Inicio automático",
     "history": "Historial",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "overview": "Resumen"
   },
   "fullDiskAccessGuidance": {
     "summary": "Verificar acceso al disco",
@@ -1795,7 +1796,31 @@
   },
   "overview": {
     "startScan": "Iniciar análisis",
-    "rescan": "Volver a analizar"
+    "rescan": "Volver a analizar",
+    "deviceStatus": "Estado del dispositivo",
+    "deviceInfo": "Información del dispositivo",
+    "deviceName": "Nombre",
+    "system": "Sistema",
+    "uptime": "Tiempo de actividad",
+    "uptimeFormat": "{days}d {hours}h {minutes}m",
+    "spaceCleanup": "Limpieza de espacio",
+    "recommendedCleanup": "Limpieza recomendada",
+    "checkedAt": "Comprobado {time}",
+    "notScanned": "Aún sin analizar",
+    "reviewAndClean": "Revisar y limpiar",
+    "diskSpace": "Espacio en disco",
+    "availableSpace": "Espacio disponible",
+    "totalSpace": "{size} en total",
+    "usedSpace": "Usado {size}",
+    "analyzeSpace": "Analizar espacio",
+    "cleanupRecords": "Registros de limpieza",
+    "dataRemoved": "Datos eliminados",
+    "cleanupCount": "{count} limpiezas",
+    "days7": "7 días",
+    "days30": "30 días",
+    "days90": "90 días",
+    "emptyRecords": "Aún no hay registros de limpieza",
+    "cpuTemperature": "Temp. CPU"
   },
   "cleanup": {
     "title": "Limpieza a fondo",

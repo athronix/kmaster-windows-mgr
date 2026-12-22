@@ -9,7 +9,7 @@
   --brand-leaf: oklch(0.6504 0.1521 128.45);
   --brand-stem: oklch(0.4334 0.0957 57.45);
 
-  /* Primary action controls use a fixed brand blue independent from panel accents. */
+  /* Primary controls, chart bars, and progress fills use a fixed brand blue independent from panel accents. */
   --control-primary: #004de5;
   --control-primary-foreground: #ffffff;
 

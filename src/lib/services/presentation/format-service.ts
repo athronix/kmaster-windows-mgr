@@ -31,6 +31,10 @@ export class FormatService {
     const context = FormatService.dateContext(locale);
     return FormatUtils.date(timestamp, context.locale, precision === 'day' ? 'UTC' : context.timeZone);
   }
+  static monthDay(timestamp: number | null | undefined, locale?: string): string {
+    const context = FormatService.dateContext(locale);
+    return FormatUtils.monthDay(timestamp, context.locale, context.timeZone);
+  }
   static timeZone(locale?: string): string {
     return FormatService.dateContext(locale).timeZone;
   }

@@ -306,7 +306,7 @@ const shortLabel = computed(() => {
   border-radius: 4px;
 }
 .memory-meter > span {
-  @apply bg-primary;
+  background: var(--control-primary);
   display: block;
   height: 100%;
   border-radius: inherit;

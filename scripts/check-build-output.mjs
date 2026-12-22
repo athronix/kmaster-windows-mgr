@@ -152,17 +152,18 @@ const localeChunkLimitOverrides = new Map([
   // zh-cn 283817/63593, zh-tw 288846/64117, tr 323406/65195.
   // Round only exceeded locale limits to 32 raw / 16 gzip bytes; application
   // and unaffected locale budgets remain unchanged.
-  ['fr-fr', { bytes: 345280, gzipBytes: 69184 }],
-  ['de-de', { bytes: 334464, gzipBytes: 69664 }],
-  ['es-es', { bytes: 336384, gzipBytes: 67424 }],
-  ['pt-br', { bytes: 329760, gzipBytes: 66400 }],
-  ['ko-kr', { bytes: 329088, gzipBytes: 65904 }],
-  // Retain the finishing-charge labels' additional 128 raw bytes for ja/ru.
-  ['ja-jp', { bytes: 359712, gzipBytes: 68624 }],
-  ['ru-ru', { bytes: 433888, gzipBytes: 77424 }],
-  ['zh-cn', { bytes: 311296, gzipBytes: 63600 }],
-  ['zh-tw', { bytes: 311296, gzipBytes: 64128 }],
-  ['tr-tr', { bytes: 323424, gzipBytes: 65200 }],
+  // Overview page labels add measured locale growth; round only exceeded
+  // locale margins to 32 raw / 16 gzip bytes while keeping application limits fixed.
+  ['fr-fr', { bytes: 346784, gzipBytes: 69520 }],
+  ['de-de', { bytes: 336000, gzipBytes: 69968 }],
+  ['es-es', { bytes: 337888, gzipBytes: 67760 }],
+  ['pt-br', { bytes: 331264, gzipBytes: 66720 }],
+  ['ko-kr', { bytes: 330560, gzipBytes: 66224 }],
+  ['ja-jp', { bytes: 361280, gzipBytes: 68976 }],
+  ['ru-ru', { bytes: 435616, gzipBytes: 77824 }],
+  ['zh-cn', { bytes: 311296, gzipBytes: 63936 }],
+  ['zh-tw', { bytes: 311296, gzipBytes: 64448 }],
+  ['tr-tr', { bytes: 324896, gzipBytes: 65520 }],
 ]);
 
 function fail(message) {

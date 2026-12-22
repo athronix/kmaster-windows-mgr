@@ -116,7 +116,8 @@
     "privacy": "Очистка конфиденциальных данных",
     "startup": "Автозагрузка",
     "history": "История операций",
-    "settings": "Параметры"
+    "settings": "Параметры",
+    "overview": "Обзор"
   },
   "fullDiskAccessGuidance": {
     "summary": "Проверьте доступ к диску",
@@ -1795,7 +1796,31 @@
   },
   "overview": {
     "startScan": "Начать сканирование",
-    "rescan": "Повторить сканирование"
+    "rescan": "Повторить сканирование",
+    "deviceStatus": "Состояние устройства",
+    "deviceInfo": "Информация об устройстве",
+    "deviceName": "Имя",
+    "system": "Система",
+    "uptime": "Время работы",
+    "uptimeFormat": "{days} д {hours} ч {minutes} мин",
+    "spaceCleanup": "Очистка диска",
+    "recommendedCleanup": "Рекомендуемая очистка",
+    "checkedAt": "Проверено {time}",
+    "notScanned": "Еще не проверено",
+    "reviewAndClean": "Проверить и очистить",
+    "diskSpace": "Место на диске",
+    "availableSpace": "Свободное место",
+    "totalSpace": "Всего {size}",
+    "usedSpace": "Использовано {size}",
+    "analyzeSpace": "Анализировать место",
+    "cleanupRecords": "История очистки",
+    "dataRemoved": "Освобождено",
+    "cleanupCount": "Очисток: {count}",
+    "days7": "7 дней",
+    "days30": "30 дней",
+    "days90": "90 дней",
+    "emptyRecords": "Истории очистки пока нет",
+    "cpuTemperature": "Темп. CPU"
   },
   "cleanup": {
     "title": "Глубокая очистка",
