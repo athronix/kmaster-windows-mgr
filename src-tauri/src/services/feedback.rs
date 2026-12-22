@@ -874,6 +874,7 @@ mod tests {
         ));
     }
 
+    #[cfg(debug_assertions)]
     #[test]
     fn debug_endpoint_override_accepts_parsed_loopback_hosts_only() {
         assert!(loopback_feedback_endpoint("http://localhost:3000/api/feedback").is_some());
