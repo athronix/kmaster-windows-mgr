@@ -57,6 +57,7 @@ curl -X POST \
   "apiVersion": "1",
   "version": "1.0.0",
   "capabilities": {
+    "canOverview": true,
     "canBoost": true,
     "canSample": true,
     "canConfigureBoost": true,
@@ -64,6 +65,7 @@ curl -X POST \
   },
   "endpoints": [
     "/api/v1/health",
+    "/api/v1/overview",
     "/api/v1/monitor/snapshot",
     "/api/v1/boost/config",
     "/api/v1/boost/plan",
@@ -72,6 +74,12 @@ curl -X POST \
   ]
 }
 ```
+
+### 概览数据
+
+`GET /api/v1/overview`
+
+一次性返回概览页的结构化数据：`deviceStatus`（CPU/内存/GPU/CPU 温度/网速/磁盘 IO）、`deviceInfo`（设备名/CPU/内存/GPU/系统/运行时间）、`spaceCleanup`（最近一次清理扫描摘要）、`diskSpace`（系统卷与全部卷）、`cleanupHistory`（7/30/90 天按日聚合清理历史）。缺失数据以 `null` 返回，不伪造零值。完整字段示例见 [docs/api/API_DOC.md](api/API_DOC.md)。
 
 ### 监控快照
 
@@ -158,6 +166,8 @@ curl -X POST \
 
 `POST /api/v1/boost/run`
 
+Windows 下会优先通过常驻的 `KMasterPrivileged` 系统服务 `boost` 任务能力执行（进程清理先做只读候选预览）；服务不可用或未注册该能力时回退到用户态 Core 实现。无论哪条路径，响应结构与状态语义保持一致。
+
 请求体为 `BoostOptions`，可省略：
 ```json
 { "memoryRelease": true, "processCleanup": false }
@@ -230,6 +240,7 @@ HTTP 状态码非 2xx 时返回：
 - `not_found`（404）：未知路由
 - `method_not_allowed`（405）：方法不支持
 - `monitor.unavailable`（500）：监控状态不可用
+- `overview.unavailable`（500）：概览快照生成失败
 
 ## Tauri 等价命令（本地 API）
 

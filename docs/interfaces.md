@@ -19,26 +19,31 @@
 | GET | `/kmaster.png` | 否 | 产品 Logo |
 | GET | `/favicon.ico` | 否 | 站点图标 |
 | GET | `/api/v1/health` | 是 | 服务与能力发现 |
+| GET | `/api/v1/overview` | 是 | 概览页结构化数据（设备状态/设备信息/清理建议/磁盘空间/清理历史） |
 | GET | `/api/v1/monitor/snapshot` | 是 | CPU/内存/磁盘/网速快照 |
 | GET | `/api/v1/boost/config` | 是 | 策略、阈值、能力与默认值 |
 | GET | `/api/v1/boost/plan` | 是 | 默认加速计划 |
 | POST | `/api/v1/boost/run` | 是 | 执行加速并返回 `BoostRunResponse` |
 | GET | `/api/v1/boost/last` | 是 | 最近一次结果 + 当前 `monitor` |
 
-- 错误响应：`{"error":{"code":"unauthorized|invalid_request|bad_request|not_found|method_not_allowed|monitor.unavailable|request_too_large","message":"..."}}`。
+- 错误响应：`{"error":{"code":"unauthorized|invalid_request|bad_request|not_found|method_not_allowed|monitor.unavailable|overview.unavailable|request_too_large","message":"..."}}`。
 - 约束：单请求 body/头总缓冲 ≤ 64 KiB；3 秒读超时；`Content-Type: application/json`（对外文档约定）。
 
 ## 2. Tauri 本地命令接口（IPC）
 
 通过 `@tauri-apps/api/core` 的 `invoke` 调用；权限由 `src-tauri/capabilities/default.json` 与命令注册表约束。
 
-### 2.1 一键加速/监控
+### 2.1 一键加速/概览/监控
 | 命令 | 参数 | 返回 |
 |------|------|------|
 | `boost_monitor_snapshot` | 无（注入 `State<Arc<ResidentState>>`） | `BoostMonitorSnapshot` |
 | `boost_plan` | `{ options?: BoostOptions }` | `BoostPlan` |
 | `boost_run` | `{ options?: BoostOptions }` | `BoostRunResponse` |
 | `boost_last_result` | 无 | `BoostRunResponse \| null` |
+| `system_overview_info` | 无 | `DeviceOverviewInfo` |
+| `overview_get_snapshot` | 无（注入 `State<Arc<ResidentState>>`） | `OverviewSnapshot` |
+
+- Windows 下 `boost_run`（以及 Web API 的 `/api/v1/boost/run`）优先通过 `KMasterPrivileged` 服务 `boost` 任务能力执行；服务不可用或未注册该能力时回退到用户态 Core，避免损失现有功能。服务任务一旦接受不会在本地重复执行。
 
 ### 2.2 Web 面板管理
 | 命令 | 参数 | 返回 |

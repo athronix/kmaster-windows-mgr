@@ -1,14 +1,34 @@
 //! Adapter commands for the one-click acceleration surface shared with the web panel.
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, OnceLock};
 use serde::Serialize;
 use tauri::State;
 
 use crate::resident::runtime::ResidentState;
+use crate::services::privileged_boost;
 use mangodisk_core::{
     boost_policy, build_boost_plan, last_boost_result, run_boost, BoostMonitorSnapshot,
     BoostOptions, BoostOutcome, BoostPlan,
     system_resources::readings::ResourceReadings,
 };
+
+static LAST_HOST_BOOST_OUTCOME: OnceLock<Mutex<Option<BoostOutcome>>> = OnceLock::new();
+
+fn last_host_outcome_slot() -> &'static Mutex<Option<BoostOutcome>> {
+    LAST_HOST_BOOST_OUTCOME.get_or_init(|| Mutex::new(None))
+}
+
+fn record_host_outcome(outcome: &BoostOutcome) {
+    if let Ok(mut slot) = last_host_outcome_slot().lock() {
+        *slot = Some(outcome.clone());
+    }
+}
+
+fn last_host_outcome() -> Option<BoostOutcome> {
+    last_host_outcome_slot()
+        .lock()
+        .ok()
+        .and_then(|slot| slot.clone())
+}
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -66,7 +86,8 @@ pub(crate) fn run_with_monitor(
     resident: &ResidentState,
     options: &BoostOptions,
 ) -> BoostRunResponse {
-    let outcome = run_boost(options);
+    let outcome = privileged_boost::run(options).unwrap_or_else(|| run_boost(options));
+    record_host_outcome(&outcome);
     BoostRunResponse {
         outcome,
         monitor: monitor_snapshot(resident).ok(),
@@ -76,10 +97,12 @@ pub(crate) fn run_with_monitor(
 pub(crate) fn last_result_with_monitor(
     resident: &ResidentState,
 ) -> Option<BoostRunResponse> {
-    last_boost_result().map(|outcome| BoostRunResponse {
-        outcome,
-        monitor: monitor_snapshot(resident).ok(),
-    })
+    last_host_outcome()
+        .or_else(last_boost_result)
+        .map(|outcome| BoostRunResponse {
+            outcome,
+            monitor: monitor_snapshot(resident).ok(),
+        })
 }
 
 #[tauri::command]

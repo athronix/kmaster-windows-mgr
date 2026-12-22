@@ -8,6 +8,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tauri::State;
 
 use crate::commands::boost::{last_result_with_monitor, monitor_snapshot, run_with_monitor};
+use crate::commands::system_overview::overview_snapshot;
 use crate::resident::runtime::ResidentState;
 use mangodisk_core::{boost_policy, build_boost_plan, BoostOptions};
 
@@ -292,6 +293,7 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
                 "version": "1.0.0",
                 "apiVersion": "v1",
                 "capabilities": {
+                    "canOverview": true,
                     "canBoost": true,
                     "canSample": true,
                     "canConfigureBoost": true,
@@ -299,6 +301,7 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
                 },
                 "endpoints": [
                     "/api/v1/health",
+                    "/api/v1/overview",
                     "/api/v1/monitor/snapshot",
                     "/api/v1/boost/config",
                     "/api/v1/boost/plan",
@@ -347,6 +350,17 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
             });
             write_json(&mut stream, 200, &payload.to_string())
         }
+        ("GET", "/api/v1/overview") => {
+            let snapshot = overview_snapshot(&resident);
+            match serde_json::to_string(&snapshot) {
+                Ok(body) => write_json(&mut stream, 200, &body),
+                Err(_) => write_json(
+                    &mut stream,
+                    500,
+                    &error_body("overview.unavailable", "overview snapshot unavailable"),
+                ),
+            }
+        }
         ("GET", "/api/v1/monitor/snapshot") => match monitor_snapshot(&resident) {
             Ok(value) => write_json(&mut stream, 200, &serde_json::to_string(&value).unwrap_or_default()),
             Err(message) => write_json(&mut stream, 500, &error_body("monitor.unavailable", &message)),
@@ -377,7 +391,7 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
             Some(response) => write_json(&mut stream, 200, &serde_json::to_string(&response).unwrap_or_default()),
             None => write_json(&mut stream, 200, "null"),
         },
-        (_, "/api/v1/health" | "/api/v1/monitor/snapshot" | "/api/v1/boost/config" | "/api/v1/boost/plan" | "/api/v1/boost/run" | "/api/v1/boost/last") => {
+        (_, "/api/v1/health" | "/api/v1/overview" | "/api/v1/monitor/snapshot" | "/api/v1/boost/config" | "/api/v1/boost/plan" | "/api/v1/boost/run" | "/api/v1/boost/last") => {
             write_json(&mut stream, 405, &error_body("method_not_allowed", "method not allowed"))
         }
         _ => write_json(&mut stream, 404, &error_body("not_found", "unknown route")),

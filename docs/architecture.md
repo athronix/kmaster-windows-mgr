@@ -70,16 +70,21 @@
 ### 4.1 一键加速（桌面端）
 1. `md-boost-strip.vue` 点击飞机 → `accelerate()` → Tauri `invoke('boost_run', options)`。
 2. `commands::boost::boost_run` 在 `spawn_blocking` 中调用 `run_with_monitor`：
-   - `run_boost(&options)` 执行 Core 计划与步骤；
+   - Windows 优先调用 `services::privileged_boost`：通过命名管道向常驻 `KMasterPrivileged` 服务提交 `boost` 任务并轮询结果；需要进程清理时先以只读 preview 任务取得候选 PID；
+   - 服务不可用、未注册 `boost` 能力或没有可清理候选时回退到 Core `run_boost(&options)`；
    - `monitor_snapshot(&ResidentState)` 读取最新发布读数；
-   - 返回 `BoostRunResponse`（flatten `BoostOutcome` + `monitor`）。
-3. Core `boost::execute::run` 通过 `EXECUTION` 互斥锁串行执行；按 policy 调用 `release_memory_with` 与可选 `terminate_processes_with`；记录 `LAST_RESULT`。
+   - 返回 `BoostRunResponse`（flatten `BoostOutcome` + `monitor`），并记录宿主最近结果供 `/api/v1/boost/last` 查询。
+3. Core `boost::execute::run`/服务端 Boost handler 各通过互斥锁串行执行；按共享 policy 调用内存整理与可选进程清理。
 4. 前端更新快照、显示结果，并延迟刷新（1.2s）与周期刷新（2s）。
 
 ### 4.2 一键加速（Web API）
 1. 客户端 `POST /api/v1/boost/run`（Bearer token）。
-2. `web_panel::handle_connection` 解析请求体为 `BoostOptions`，调用同一 `commands::boost::run_with_monitor`。
-3. 返回同一 `BoostRunResponse` JSON。`GET /api/v1/monitor/snapshot` 调用 `monitor_snapshot`；`GET /api/v1/boost/last` 调用 `last_result_with_monitor`。
+2. `web_panel::handle_connection` 解析请求体为 `BoostOptions`，调用同一 `commands::boost::run_with_monitor`（含特权服务优先与本地回退）。
+3. 返回同一 `BoostRunResponse` JSON。`GET /api/v1/monitor/snapshot` 调用 `monitor_snapshot`；`GET /api/v1/boost/last` 调用 `last_result_with_monitor`；`GET /api/v1/overview` 调用 `commands::system_overview::overview_snapshot`。
+
+### 4.2.1 概览数据（Web API / 常驻进程）
+- `commands::system_overview::overview_snapshot` 聚合 `ResidentState.published_reading`、平台设备身份/卷信息、最近一次清理扫描摘要和 `HistoryService` 7/30/90 天清理历史，返回 `OverviewSnapshot`（camelCase JSON，缺失值为 `null`）。
+- 该函数由用户会话常驻的 `KMaster.exe` 内嵌 HTTP 服务（`web_panel`）和 Tauri 命令 `overview_get_snapshot` 共用；HTTP 服务监听与鉴权边界保持不变。特权服务不监听网络、不直接承载 HTTP API。
 
 ### 4.3 常驻监控
 - `resident` 协调采样器（`sampling_workers`/`coordinator`）按周期采集 CPU、GPU、内存、网络、磁盘等，写入 `published_reading`。

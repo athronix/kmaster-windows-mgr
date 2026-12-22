@@ -44,7 +44,7 @@ pub async fn scan_cleanup_candidates(
             paths: excluded_paths.unwrap_or_default(),
             names: excluded_names.unwrap_or_default(),
         };
-        match scan_scope.unwrap_or_default() {
+        let result = match scan_scope.unwrap_or_default() {
             CleanupScanScope::Standard => {
                 CleanupScanService::scan_with_exclusions(excluded_paths, progress)
             }
@@ -65,7 +65,9 @@ pub async fn scan_cleanup_candidates(
                 excluded_paths,
                 progress,
             ),
-        }
+        }?;
+        super::system_overview::record_cleanup_scan(&result);
+        Ok::<_, mangodisk_core::CoreError>(result)
     })
     .await
 }

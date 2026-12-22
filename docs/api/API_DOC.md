@@ -31,6 +31,7 @@
   "version": "1.0.0",
   "apiVersion": "v1",
   "capabilities": {
+    "canOverview": true,
     "canBoost": true,
     "canSample": true,
     "canConfigureBoost": true,
@@ -38,6 +39,7 @@
   },
   "endpoints": [
     "/api/v1/health",
+    "/api/v1/overview",
     "/api/v1/monitor/snapshot",
     "/api/v1/boost/config",
     "/api/v1/boost/plan",
@@ -206,7 +208,78 @@
 
 返回最近一次 `BoostRunResponse`（其中 `monitor` 为查询时刻当前快照）；从未执行返回 `null`。
 
-### 2.8 错误格式
+### 2.8 `GET /api/v1/overview`
+
+返回概览页所需的全部结构化数据。数据来自常驻进程的采样状态、平台卷信息、最近一次清理扫描摘要和持久化清理历史；没有数据时对应字段为 `null`：
+
+```json
+{
+  "schemaVersion": 1,
+  "generatedAtMs": 1730000000000,
+  "observedAtMs": 1730000000000,
+  "deviceStatus": {
+    "cpuPercent": 31.0,
+    "memoryPercent": 86.0,
+    "gpuPercent": 13.0,
+    "cpuTemperatureCelsius": 61.0,
+    "network": {
+      "interfaceName": "Wi-Fi",
+      "uploadBytesPerSecond": 45000.0,
+      "downloadBytesPerSecond": 1250000.0
+    },
+    "diskIo": {
+      "readBytesPerSecond": 43400000.0,
+      "writeBytesPerSecond": 1350000.0
+    }
+  },
+  "deviceInfo": {
+    "hostName": "PC-NAME",
+    "cpuModel": "Example CPU",
+    "cpuNominalFrequencyMhz": 3600.0,
+    "memoryTotalBytes": 68719476736,
+    "gpuName": "Example GPU",
+    "operatingSystem": "Windows",
+    "osVersion": "11",
+    "architecture": "x86_64",
+    "uptimeSeconds": 1303680
+  },
+  "spaceCleanup": {
+    "recommendedBytes": 66944000000,
+    "safeBytes": 61000000000,
+    "reclaimableBytes": 74000000000,
+    "diskName": "C:",
+    "scannedAtMs": 1730000000000
+  },
+  "diskSpace": {
+    "systemVolume": {
+      "name": "C:",
+      "mountPoint": "C:\\",
+      "totalBytes": 994660000000,
+      "availableBytes": 115320000000,
+      "usedBytes": 879340000000
+    },
+    "volumes": []
+  },
+  "cleanupHistory": {
+    "ranges": [
+      {
+        "days": 30,
+        "totalReleasedBytes": 7730000000,
+        "cleanupCount": 11,
+        "buckets": [
+          { "dateKey": 20261209, "timestampMs": 1730000000000, "releasedBytes": 1024000000, "cleanupCount": 2 }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- `spaceCleanup` 取最近一次 `scan_cleanup_candidates` 结果；未扫描时各字段为 `null`。
+- `cleanupHistory.ranges` 固定包含 `7`、`30`、`90` 天窗口，按本地日期聚合实际清理字节数；干跑记录不计入。
+- 这是只读接口，不会触发扫描或清理。
+
+### 2.9 错误格式
 
 ```json
 { "error": { "code": "unauthorized", "message": "missing or invalid token" } }
@@ -221,8 +294,9 @@
 | 404 | `not_found` | 未知路由 |
 | 405 | `method_not_allowed` | 路径存在但方法不支持 |
 | 500 | `monitor.unavailable` | 监控状态不可用 |
+| 500 | `overview.unavailable` | 概览快照生成失败 |
 
-### 2.9 第三方调用示例
+### 2.10 第三方调用示例
 
 ```bash
 BASE="http://172.19.0.1:47810"
@@ -245,8 +319,10 @@ curl -sS -X POST \
 |------|----------|------|------|
 | `boost_monitor_snapshot` | 无 | `BoostMonitorSnapshot` | 与 Web 监控快照完全一致 |
 | `boost_plan` | `{ options?: BoostOptions }` | `BoostPlan` | 计划预览 |
-| `boost_run` | `{ options?: BoostOptions }` | `BoostRunResponse` | 执行加速并返回 `monitor` |
+| `boost_run` | `{ options?: BoostOptions }` | `BoostRunResponse` | 执行加速并返回 `monitor`；Windows 优先走常驻特权服务 `boost` 任务，不可用时回退用户态 |
 | `boost_last_result` | 无 | `BoostRunResponse \| null` | 最近结果 + 当前 `monitor` |
+| `system_overview_info` | 无 | `DeviceOverviewInfo` | 设备名称/系统/架构/运行时间 |
+| `overview_get_snapshot` | 无 | `OverviewSnapshot` | 与 `GET /api/v1/overview` 相同结构 |
 | `web_panel_status` | 无 | `WebPanelStatus` | 面板状态/URL/token |
 | `web_panel_set_enabled` | `{ enabled, lan?, port? }` | `WebPanelStatus` | 启停/绑定；LAN 模式绑定私有地址 |
 | `web_panel_rotate_token` | 无 | `WebPanelStatus` | 轮换 token |
