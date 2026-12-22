@@ -59,7 +59,7 @@
       "freeRateLimited": "Trop de requêtes. Réessayez dans un instant",
       "freeConcurrent": "D’autres explications sont en cours de génération. Patientez",
       "freeClockSkew": "Vérifiez l’heure du système et réessayez",
-      "freeSignatureInvalid": "Mettez à jour KMaster Windows Manager ou utilisez un service personnalisé. Cette version ne peut pas accéder à l’IA gratuite",
+      "freeSignatureInvalid": "Mettez à jour KmasterMgr ou utilisez un service personnalisé. Cette version ne peut pas accéder à l’IA gratuite",
       "freeRequestExists": "Cette requête existe déjà ou n’est plus valide. Lancez une nouvelle explication",
       "freeArchiveUnavailable": "Impossible de traiter l’explication gratuite. Réessayez plus tard",
       "disabled": "Les fonctionnalités d’IA sont désactivées"
@@ -69,7 +69,7 @@
     "completed": "Explication prête",
     "explainItem": "Explication de l'IA : {name}",
     "serviceMode": "Service IA",
-    "freeService": "KMaster Windows Manager (gratuit)",
+    "freeService": "KmasterMgr (gratuit)",
     "customService": "Service personnalisé",
     "customDescription": "Connectez un service compatible avec OpenAI à l’aide de votre clé API",
     "advancedSettings": "Paramètres avancés",
@@ -122,7 +122,7 @@
   "fullDiskAccessGuidance": {
     "summary": "Vérifier l'accès au disque",
     "title": "Vérifiez l'accès complet au disque",
-    "instructions": "Vérifiez l'accès complet au disque pour KMaster Windows Manager dans les Réglages Système, puis effectuez une nouvelle analyse. S'il est déjà activé, vérifiez les journaux d'analyse pour d'autres restrictions d'accès",
+    "instructions": "Vérifiez l'accès complet au disque pour KmasterMgr dans les Réglages Système, puis effectuez une nouvelle analyse. S'il est déjà activé, vérifiez les journaux d'analyse pour d'autres restrictions d'accès",
     "skip": "Pas maintenant",
     "openSettings": "Ouvrir les paramètres d'accès complet au disque"
   },
@@ -305,7 +305,7 @@
     "scanningDescription": "Le contrôle lit l'état des composants sans modifier le système",
     "scanFailedTitle": "Le contrôle de maintenance n'a pas pu se terminer",
     "scanFailedDescription": "Aucun contenu système n'a été modifié. Réessayez la vérification ; si le problème persiste, consultez les journaux dans Paramètres",
-    "authorizationPrompt": "KMaster Windows Manager a besoin de l'autorisation de l'administrateur pour exécuter cette tâche de maintenance",
+    "authorizationPrompt": "KmasterMgr a besoin de l'autorisation de l'administrateur pour exécuter cette tâche de maintenance",
     "rescan": "Vérifiez à nouveau",
     "filterCategory": "Filtrer les catégories de maintenance",
     "executeOne": "Exécuter",
@@ -1582,7 +1582,7 @@
       "disableNamedGroup": "Désactiver {name}",
       "futureOnly": "La désactivation du démarrage automatique n'arrête pas les programmes ou services déjà en cours d'exécution",
       "requiresElevation": "Autorisation d'administrateur requise",
-      "authorizationPromptMacos": "KMaster Windows Manager a besoin de l'autorisation de l'administrateur pour modifier les paramètres de démarrage",
+      "authorizationPromptMacos": "KmasterMgr a besoin de l'autorisation de l'administrateur pour modifier les paramètres de démarrage",
       "confirm": "Confirmer",
       "applying": "Application des changements…",
       "refreshFailedResult": "L'opération est terminée, mais la liste n'a pas pu être mise à jour. Scannez à nouveau",
@@ -1633,7 +1633,7 @@
         "find": "Dans les réglages « Ouverture », recherchez le nom de l’app ou du développeur",
         "loginItem": "Ouvrir lors de la connexion : sélectionnez l'application et cliquez sur \"−\" pour la supprimer",
         "backgroundItem": "Activité en arrière-plan : éteignez l'interrupteur ; l'ancien enregistrement peut rester",
-        "rescan": "Retournez sur KMaster Windows Manager et réanalysez ensuite",
+        "rescan": "Retournez sur KmasterMgr et réanalysez ensuite",
         "settingsPath": "macOS 12 : ouvrez « Ouverture » dans « Utilisateurs et groupes ». Sur les versions récentes, recherchez « Ouverture »"
       }
     },
@@ -1642,7 +1642,7 @@
       "description": "Description",
       "version": "Version",
       "systemManaged": "macOS gère cet élément ; vous pouvez le modifier dans les réglages d’ouverture de session",
-      "viewOnly": "Cet élément peut être consulté mais ne peut pas être modifié directement dans KMaster Windows Manager",
+      "viewOnly": "Cet élément peut être consulté mais ne peut pas être modifié directement dans KmasterMgr",
       "protectedService": "Ce service est protégé par Windows et ne peut pas être modifié ici",
       "openLoginItemsSettings": "Ouvrir les réglages d’ouverture de session",
       "source": "Type de démarrage",
@@ -1662,6 +1662,7 @@
     }
   },
   "common": {
+    "appName": "KmasterMgr",
     "retry": "Réessayer",
     "scrollbar": "Barre de défilement verticale",
     "decreaseValue": "Diminuer : {label}",
@@ -1695,8 +1696,8 @@
     "invalidInput": "Demande invalide. Vérifiez les éléments sélectionnés et réessayez",
     "operationCancelled": "Opération annulée",
     "operationFailed": "L'opération n'a pas pu être terminée. Réessayez",
-    "permissionDenied": "KMaster Windows Manager n'est pas autorisé à effectuer cette opération",
-    "persistenceFailed": "KMaster Windows Manager n'a pas pu enregistrer les données d'opération. Réessayez",
+    "permissionDenied": "KmasterMgr n'est pas autorisé à effectuer cette opération",
+    "persistenceFailed": "KmasterMgr n'a pas pu enregistrer les données d'opération. Réessayez",
     "taskJoinFailed": "Une tâche en arrière-plan s'est arrêtée de manière inattendue. Réessayez"
   },
   "errorTitles": {
@@ -1735,7 +1736,7 @@
     },
     "itemChanged": {
       "title": "L'élément vient d'être modifié",
-      "message": "Cet élément a changé lors de la préparation de la suppression. KMaster Windows Manager s'est arrêté pour éviter de supprimer le mauvais contenu ; analyse-le à nouveau"
+      "message": "Cet élément a changé lors de la préparation de la suppression. KmasterMgr s'est arrêté pour éviter de supprimer le mauvais contenu ; analyse-le à nouveau"
     },
     "scanResourcesReleasing": {
       "title": "L'analyse précédente est terminée",
@@ -1858,7 +1859,7 @@
       "sizePending": "Accès administrateur requis",
       "action": "Vérifier avec les droits admin",
       "checking": "Vérification…",
-      "restartHint": "Redémarrez KMaster Windows Manager en tant qu'administrateur et effectuez une nouvelle analyse",
+      "restartHint": "Redémarrez KmasterMgr en tant qu'administrateur et effectuez une nouvelle analyse",
       "restartAction": "Redémarrer en tant qu’administrateur",
       "restarting": "En attente d’autorisation…",
       "restartFailed": "Impossible de redémarrer en tant qu’administrateur. Réessayez"
@@ -2256,7 +2257,7 @@
     "categoryTitle": "Résidus d’apps",
     "scanning": "Vérification des données laissées par les applications supprimées…",
     "scanHint": "Seules les données clairement liées à une application qui n'est plus installée sont affichées. Le scan ne change rien",
-    "accessLimitedDescription": "Autorisez KMaster Windows Manager à accéder aux autres données de l'application dans Réglages Système → Confidentialité et sécurité, puis effectuez une nouvelle analyse",
+    "accessLimitedDescription": "Autorisez KmasterMgr à accéder aux autres données de l'application dans Réglages Système → Confidentialité et sécurité, puis effectuez une nouvelle analyse",
     "incompleteDescription": "Pour éviter les erreurs, aucun reste n'est affiché. Réessayez plus tard",
     "emptyTitle": "Aucun reste d'application vérifié trouvé",
     "emptyDescription": "Aucune donnée d'application pouvant être identifiée en toute sécurité comme restante n'a été trouvée",
@@ -2325,13 +2326,13 @@
     "incompleteTitle": "Les applications installées n'ont pas pu être lues complètement",
     "incompleteDescription": "Pour éviter les erreurs, la désinstallation n'est pas disponible. Réessayez plus tard",
     "viewOnlyTitle": "La désinstallation n'est pas disponible sur ce système",
-    "viewOnlyDescription": "Vous pouvez consulter les applications installées, mais KMaster Windows Manager ne peut pas les désinstaller ici",
+    "viewOnlyDescription": "Vous pouvez consulter les applications installées, mais KmasterMgr ne peut pas les désinstaller ici",
     "applicationRunning": "Fermer l'application",
     "closeBeforeUninstallTitle": "Fermez les applications avant de les désinstaller",
     "closeBeforeUninstallDescription": "Sélectionnez les applications en cours d'exécution à fermer avant de les désinstaller",
     "requiresElevation": "Administrateur requis",
     "requiresElevationDescriptionMacos": "macOS demandera l'approbation de l'administrateur lorsque cette application sera désinstallée. L'annulation de l'approbation laissera l'application installée",
-    "authorizationPromptMacos": "KMaster Windows Manager a besoin de l'autorisation de l'administrateur pour désinstaller cette application",
+    "authorizationPromptMacos": "KmasterMgr a besoin de l'autorisation de l'administrateur pour désinstaller cette application",
     "readyForReview": "Prêt",
     "viewOnly": "Désinstallation indisponible",
     "orphanedRegistration": "Entrée obsolète",
@@ -2447,7 +2448,7 @@
     "dateSources": {
       "spotlightLastUsed": "Dernière ouverture enregistrée par macOS",
       "spotlightUsedDates": "Date d’utilisation enregistrée par macOS",
-      "foregroundObservation": "Activité au premier plan observée par KMaster Windows Manager",
+      "foregroundObservation": "Activité au premier plan observée par KmasterMgr",
       "knowledgeUsage": "Historique d’utilisation du système local",
       "biomeFocus": "Historique local des activités au premier plan",
       "preferencesModified": "Date de modification des préférences de l’app",
@@ -2577,7 +2578,7 @@
       "recoveryRequired": "La désinstallation ne s'est pas terminée proprement ; inspectez ou restaurez l’application avant de réessayer",
       "nativeInstallerFailed": "Le programme de désinstallation n'a pas pu terminer la désinstallation",
       "nativeInstallerFailedAfterRemoval": "L'enregistrement d'installation a été supprimé, mais le programme de désinstallation a signalé une erreur",
-      "verificationFailed": "KMaster Windows Manager n'a pas pu confirmer le résultat",
+      "verificationFailed": "KmasterMgr n'a pas pu confirmer le résultat",
       "removalUnconfirmed": "Le programme de désinstallation est terminé, mais la suppression n'a pas pu être confirmée. Actualisez la liste des applications pour vérifier"
     },
     "noFilesDeleted": "Aucun fichier supprimé"
@@ -2592,7 +2593,7 @@
     "supportSection": "Assistance",
     "aboutSection": "À propos",
     "languageTitle": "Langue",
-    "languageDescription": "Choisir la langue de KMaster Windows Manager",
+    "languageDescription": "Choisir la langue de KmasterMgr",
     "languageNames": {
       "zhCN": "简体中文",
       "zhTW": "繁體中文",
@@ -2624,7 +2625,7 @@
       "limited": "Accès limité"
     },
     "feedbackTitle": "Votre avis",
-    "feedbackDescription": "Dites-nous comment améliorer KMaster Windows Manager",
+    "feedbackDescription": "Dites-nous comment améliorer KmasterMgr",
     "feedbackAction": "Envoyer un commentaire",
     "feedbackDialog": {
       "title": "Envoyer un commentaire",
@@ -2651,7 +2652,7 @@
       "submit": "Envoyer",
       "submitting": "Envoi…",
       "successTitle": "Commentaire envoyé",
-      "successDescription": "Merci pour votre retour. Il nous aidera à améliorer KMaster Windows Manager",
+      "successDescription": "Merci pour votre retour. Il nous aidera à améliorer KmasterMgr",
       "referenceId": "Référence : {id}",
       "copyReference": "Copier la référence du commentaire",
       "referenceCopied": "Référence copiée",
@@ -2667,7 +2668,7 @@
       }
     },
     "diagnosticLogsTitle": "Journaux de diagnostic",
-    "diagnosticLogsDescription": "Consulter les journaux de KMaster Windows Manager pour résoudre un problème",
+    "diagnosticLogsDescription": "Consulter les journaux de KmasterMgr pour résoudre un problème",
     "openLogFolderAction": "Ouvrir le dossier",
     "softwareUpdateTitle": "Mises à jour du logiciel",
     "updateCheckAction": "Rechercher des mises à jour",
@@ -2685,7 +2686,7 @@
     "updateCheckFailedTitle": "Impossible de vérifier les mises à jour",
     "updateCheckUnknownError": "Le service de mise à jour a renvoyé une erreur inconnue",
     "versionUnknown": "Chargement…",
-    "aboutTitle": "À propos de KMaster Windows Manager",
+    "aboutTitle": "À propos de KmasterMgr",
     "aboutDescription": "Un outil libre, léger et sûr pour nettoyer les disques et analyser le stockage sur plusieurs systèmes",
     "projectLinksLabel": "Liens du projet",
     "websiteAction": "Site officiel",
@@ -2694,8 +2695,8 @@
     "versionValue": "Version {version}",
     "explorerIntegration": {
       "title": "Menu contextuel des dossiers",
-      "description": "Afficher « Analyser l’espace avec KMaster Windows Manager » dans le menu contextuel des dossiers",
-      "command": "Analyser l’espace avec KMaster Windows Manager",
+      "description": "Afficher « Analyser l’espace avec KmasterMgr » dans le menu contextuel des dossiers",
+      "command": "Analyser l’espace avec KmasterMgr",
       "failed": "Impossible de mettre à jour le menu contextuel. Consultez le journal de l’application et réessayez",
       "retry": "Réessayer",
       "queued": "Le dossier sera analysé à la fin de l’opération en cours"
@@ -2704,24 +2705,24 @@
   "updates": {
     "noticeAvailable": "Mise à jour disponible",
     "noticeRetry": "Réessayez d'ouvrir la mise à jour",
-    "availableTitle": "KMaster Windows Manager {version} est disponible",
+    "availableTitle": "KmasterMgr {version} est disponible",
     "currentVersionDescription": "Version actuelle {version}",
     "checkDescription": "Recherchez une version plus récente",
     "checkingDescription": "Connexion au service de mise à jour…",
-    "upToDateDescription": "KMaster Windows Manager {version} est à jour",
+    "upToDateDescription": "KmasterMgr {version} est à jour",
     "releaseNotes": "Nouveautés",
     "noReleaseNotes": "Cette mise à jour inclut des améliorations et des correctifs",
     "downloadUpdate": "Télécharger la mise à jour",
     "downloadPortable": "Télécharger la version portable",
-    "portableDescription": "Cette version portable se met à jour manuellement. Téléchargez la nouvelle archive, fermez KMaster Windows Manager, puis remplacez le fichier exécutable",
+    "portableDescription": "Cette version portable se met à jour manuellement. Téléchargez la nouvelle archive, fermez KmasterMgr, puis remplacez le fichier exécutable",
     "continueInBackground": "Continuer en arrière-plan",
-    "downloadedTitle": "KMaster Windows Manager {version} est prêt",
-    "installedTitle": "KMaster Windows Manager {version} est installé",
-    "downloadComplete": "Téléchargement terminé · KMaster Windows Manager redémarrera après l'installation",
+    "downloadedTitle": "KmasterMgr {version} est prêt",
+    "installedTitle": "KmasterMgr {version} est installé",
+    "downloadComplete": "Téléchargement terminé · KmasterMgr redémarrera après l'installation",
     "installAndRestart": "Installer et redémarrer",
-    "restartRequired": "Installation terminée · Relancez KMaster Windows Manager pour finaliser la mise à jour",
+    "restartRequired": "Installation terminée · Relancez KmasterMgr pour finaliser la mise à jour",
     "restartNow": "Redémarrer maintenant",
-    "restarting": "Redémarrage de KMaster Windows Manager…",
+    "restarting": "Redémarrage de KmasterMgr…",
     "notNow": "Pas maintenant",
     "later": "Plus tard",
     "retry": "Réessayer",
@@ -2731,7 +2732,7 @@
     "downloadFailed": "Échec du téléchargement",
     "manualDownloadFailed": "Impossible d'ouvrir le téléchargement",
     "installFailed": "Échec de l'installation",
-    "restartFailed": "Impossible de redémarrer KMaster Windows Manager",
+    "restartFailed": "Impossible de redémarrer KmasterMgr",
     "navigationNotice": "Une nouvelle version est disponible"
   },
   "loading": {
@@ -2765,7 +2766,7 @@
     "validating": "Validation des éléments sélectionnés…",
     "finalizing": "Finalisation des résultats du nettoyage…",
     "cleaningSafetyHint": "Nettoyage de la sélection ; le contenu modifié ou utilisé est ignoré pour éviter toute suppression accidentelle",
-    "windowsPreviousInstallationsCleanupHint": "Confirmez l'invite système Windows, puis laissez KMaster Windows Manager ouvert pendant que Windows termine le nettoyage",
+    "windowsPreviousInstallationsCleanupHint": "Confirmez l'invite système Windows, puis laissez KmasterMgr ouvert pendant que Windows termine le nettoyage",
     "previewingSafetyHint": "Vérification de la sélection sans supprimer ni modifier de données",
     "elapsedSeconds": "{count} s | {count} s",
     "cleanupItemList": "Progression de l'élément de nettoyage",
@@ -4122,7 +4123,7 @@
       "requiredToolUnavailable": "L'application ou l'outil nécessaire à ce nettoyage n'est pas disponible. Rien n'a changé",
       "preflightFailed": "Les fichiers sélectionnés n'ont pas pu être vérifiés en toute sécurité. Rien n'a changé",
       "executionFailed": "Le nettoyage n'est pas terminé. Aucun autre fichier n'a été supprimé",
-      "verificationFailed": "Nettoyage terminé, mais KMaster Windows Manager n'a pas pu confirmer le résultat. Scannez à nouveau",
+      "verificationFailed": "Nettoyage terminé, mais KmasterMgr n'a pas pu confirmer le résultat. Scannez à nouveau",
       "cleanerUnavailable": "Cette option de nettoyage est actuellement indisponible. Rien n'a changé",
       "nameExclusionsUnsupported": "Ignoré car cet élément de nettoyage ne peut pas appliquer en toute sécurité des exclusions de noms"
     }
@@ -4143,9 +4144,9 @@
     "processExited": "Ce processus est terminé",
     "locationUnavailable": "Localisation indisponible",
     "revealFailed": "Impossible d’afficher cet élément. Il a peut-être été déplacé ou supprimé",
-    "autostartHint": "Ouvrir KMaster Windows Manager automatiquement à l’ouverture de session",
+    "autostartHint": "Ouvrir KmasterMgr automatiquement à l’ouverture de session",
     "autostart": "Ouvrir à la connexion",
-    "openMain": "Ouvrir KMaster Windows Manager",
+    "openMain": "Ouvrir KmasterMgr",
     "title": "Moniteur système",
     "memory": "Mémoire",
     "memoryUsage": "Utilisation de la mémoire",
@@ -4301,7 +4302,7 @@
     "unsupported": "Non pris en charge",
     "failed": "Impossible de lire les données",
     "details": "État du système",
-    "openMain": "Ouvrir KMaster Windows Manager",
+    "openMain": "Ouvrir KmasterMgr",
     "settings": "Réglages",
     "quit": "Quitter",
     "upload": "Envoi",
@@ -4410,11 +4411,11 @@
     "componentPowerHint": "Puissance estimée du composant, hors reste du système"
   },
   "webviewRuntime": {
-    "updateRequired": "Le composant d’affichage de KMaster Windows Manager est obsolète. Mettez à jour Microsoft Edge WebView2 Runtime, puis relancez KMaster Windows Manager",
+    "updateRequired": "Le composant d’affichage de KmasterMgr est obsolète. Mettez à jour Microsoft Edge WebView2 Runtime, puis relancez KmasterMgr",
     "update": "Obtenir la mise à jour",
     "exit": "Quitter",
     "openFailed": "Impossible d’ouvrir le navigateur. Pour mettre à jour Microsoft Edge WebView2 Runtime, rendez-vous à cette adresse :\n{url}",
-    "recoveryFailed": "Impossible de rétablir l’interface. Des tâches peuvent encore s’exécuter en arrière-plan. Vérifiez leur état avant de relancer une opération, puis quittez et rouvrez KMaster Windows Manager"
+    "recoveryFailed": "Impossible de rétablir l’interface. Des tâches peuvent encore s’exécuter en arrière-plan. Vérifiez leur état avant de relancer une opération, puis quittez et rouvrez KmasterMgr"
   },
   "memoryRelease": {
     "title": "Libération de mémoire",
@@ -4510,7 +4511,7 @@
     "coreMaximumHint": "Température maximale des cœurs CPU · Capteurs : {count}",
     "diodeHint": "Température de la diode du processeur",
     "proximityHint": "Température mesurée à proximité du CPU ; diffère des températures à cœur et de l’emballage",
-    "unsupportedHint": "KMaster Windows Manager ne peut pas lire un capteur de température CPU identifié sur cet appareil",
+    "unsupportedHint": "KmasterMgr ne peut pas lire un capteur de température CPU identifié sur cet appareil",
     "trend": "Température du processeur au cours de la dernière minute, en degrés Celsius"
   },
   "windowsMonitoring": {
@@ -4544,10 +4545,10 @@
     "collectionOff": "La collecte de température est désactivée",
     "goToSettings": "Ouvrir les réglages",
     "supportHint": "Prend en charge les températures des packages Intel et des puces AMD sur les PC x64 compatibles",
-    "collectionHint": "La température est enregistrée pendant le fonctionnement de KMaster Windows Manager",
+    "collectionHint": "La température est enregistrée pendant le fonctionnement de KmasterMgr",
     "displayHint": "Masquer l'affichage de la température n'arrête pas l'enregistrement",
     "more": "Plus",
-    "installBody": "Installez le service de collecte KMaster Windows Manager pour afficher la température du processeur et sa tendance",
+    "installBody": "Installez le service de collecte KmasterMgr pour afficher la température du processeur et sa tendance",
     "enableHint": "Activer pour afficher la température du processeur et sa tendance",
     "supportSummary": "Prend en charge certains PC Intel et AMD",
     "repairHint": "La collecte de température n'est pas disponible. Réparer le service de collecte pour le restaurer",
@@ -4644,14 +4645,14 @@
     "cumulativeUnavailable": "Les totaux enregistrés sont temporairement indisponibles\nLe trafic de session est toujours enregistré",
     "settings": "Réglages réseau",
     "publicEnabled": "IP publique",
-    "queryHint": "IP et pays via KMaster Windows Manager. Cache de 1 heure",
+    "queryHint": "IP et pays via KmasterMgr. Cache de 1 heure",
     "settingsFailed": "Impossible de modifier les réglages. Réessayez"
   },
   "diskDetails": {
     "activity": "Activité du disque",
     "systemRead": "Lecture du système",
     "systemWritten": "Système écrit",
-    "systemHint": "E/S cumulatives signalées par le système pour tous les disques\nLe redémarrage de KMaster Windows Manager ne réinitialise pas ces compteurs\nLe point de départ dépend du système d'exploitation et du pilote\nSéparé des totaux SMART sur toute la durée de vie"
+    "systemHint": "E/S cumulatives signalées par le système pour tous les disques\nLe redémarrage de KmasterMgr ne réinitialise pas ces compteurs\nLe point de départ dépend du système d'exploitation et du pilote\nSéparé des totaux SMART sur toute la durée de vie"
   },
   "floatingMonitor": {
     "title": "État du système",

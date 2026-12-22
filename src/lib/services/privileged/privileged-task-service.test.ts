@@ -140,7 +140,11 @@ describe('privileged task service', () => {
   });
 
   it('times out active polling with a stable error', async () => {
-    invoke.mockResolvedValueOnce({ kind: 'taskStatus', task: { ...task, state: 'running', finishedAtMs: null }, events: [] });
+    invoke.mockResolvedValueOnce({
+      kind: 'taskStatus',
+      task: { ...task, state: 'running', finishedAtMs: null },
+      events: [],
+    });
     await expect(
       waitForPrivilegedTask('task-1', {
         intervalMs: 1,

@@ -102,7 +102,8 @@ function resultSummary(value: PrivilegedTaskResult): string {
     case 'cpuTemperature':
       return value.reading ? `${value.status} · ${value.reading.celsius.toFixed(1)}°C` : value.status;
     case 'boost': {
-      const mb = value.totalObservedReductionBytes === null ? '—' : Math.round(value.totalObservedReductionBytes / 1024 / 1024);
+      const mb =
+        value.totalObservedReductionBytes === null ? '—' : Math.round(value.totalObservedReductionBytes / 1024 / 1024);
       const load =
         value.beforeMemoryLoadPercent !== null && value.afterMemoryLoadPercent !== null
           ? ` · ${value.beforeMemoryLoadPercent}%→${value.afterMemoryLoadPercent}%`
@@ -121,7 +122,9 @@ function resultSummary(value: PrivilegedTaskResult): string {
     case 'boostPreview': {
       const preview = value.candidates
         .slice(0, 3)
-        .map(candidate => `${candidate.name}(${candidate.pid}) ${Math.round(candidate.workingSetBytes / 1024 / 1024)} MB`)
+        .map(
+          candidate => `${candidate.name}(${candidate.pid}) ${Math.round(candidate.workingSetBytes / 1024 / 1024)} MB`
+        )
         .join(', ');
       return value.candidates.length === 0
         ? 'no candidates'
@@ -159,14 +162,7 @@ function formatProgress(value: number | null): string {
 
 <template>
   <section class="task-center">
-    <button
-      type="button"
-      class="task-toggle"
-      :aria-expanded="open"
-      :title="t('taskCenter.title')"
-      :aria-label="t('taskCenter.title')"
-      @click="toggle"
-    >
+    <button type="button" class="task-toggle" :aria-expanded="open" :aria-label="t('taskCenter.title')" @click="toggle">
       {{ t('taskCenter.title') }}
     </button>
     <div v-if="open" class="task-panel" role="region" :aria-label="t('taskCenter.title')">
@@ -178,9 +174,16 @@ function formatProgress(value: number | null): string {
       <p v-else-if="!tasks.length" class="task-empty">{{ t('taskCenter.empty') }}</p>
       <ul v-if="tasks.length" class="task-list">
         <li v-for="task in tasks" :key="task.taskId">
-          <button type="button" class="task-row" :class="{ selected: selected?.taskId === task.taskId }" @click="openTask(task.taskId)">
+          <button
+            type="button"
+            class="task-row"
+            :class="{ selected: selected?.taskId === task.taskId }"
+            @click="openTask(task.taskId)"
+          >
             <span>{{ task.taskId }} · {{ task.capability }}</span>
-            <span class="task-state">{{ t(`taskCenter.state.${task.state}`) }} {{ formatProgress(task.progress) }}</span>
+            <span class="task-state"
+              >{{ t(`taskCenter.state.${task.state}`) }} {{ formatProgress(task.progress) }}</span
+            >
           </button>
         </li>
       </ul>
@@ -193,10 +196,13 @@ function formatProgress(value: number | null): string {
             {{ event.stage }} <span v-if="event.progress !== null">{{ event.progress }}%</span>
           </li>
         </ul>
-        <p v-if="result" class="task-result">
-          {{ t('taskCenter.resultLabel') }}: {{ resultSummary(result) }}
-        </p>
-        <button v-if="activeTask && !selected.cancelRequested" type="button" class="task-cancel" @click="cancelSelected">
+        <p v-if="result" class="task-result">{{ t('taskCenter.resultLabel') }}: {{ resultSummary(result) }}</p>
+        <button
+          v-if="activeTask && !selected.cancelRequested"
+          type="button"
+          class="task-cancel"
+          @click="cancelSelected"
+        >
           {{ t('taskCenter.cancel') }}
         </button>
       </div>
@@ -205,33 +211,49 @@ function formatProgress(value: number | null): string {
 </template>
 
 <style scoped>
-.task-center { font-size: 12px; }
+.task-center {
+  font-size: 12px;
+}
 .task-toggle {
   width: 100%;
   padding: 4px 8px;
-  border: 1px solid var(--border, #d5d9e2);
+  border: 1px solid var(--border);
   border-radius: 6px;
   background: transparent;
-  color: var(--muted-foreground, #666);
+  color: var(--muted-foreground);
   cursor: pointer;
 }
 .task-panel {
   margin-top: 6px;
   padding: 8px;
-  border: 1px solid var(--border, #d5d9e2);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--background, #fff);
+  background: var(--background);
 }
-.task-head { display: flex; align-items: center; justify-content: space-between; }
-.task-head button, .task-cancel {
-  border: 1px solid var(--control-primary, #004de5);
+.task-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.task-head button,
+.task-cancel {
+  border: 1px solid var(--control-primary);
   border-radius: 5px;
   background: transparent;
-  color: var(--control-primary, #004de5);
+  color: var(--control-primary);
   cursor: pointer;
 }
-.task-message, .task-empty { margin: 6px 0 0; color: var(--muted-foreground, #777); }
-.task-list, .task-events { margin: 6px 0 0; padding: 0; list-style: none; }
+.task-message,
+.task-empty {
+  margin: 6px 0 0;
+  color: var(--muted-foreground);
+}
+.task-list,
+.task-events {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
 .task-row {
   display: flex;
   width: 100%;
@@ -244,9 +266,24 @@ function formatProgress(value: number | null): string {
   cursor: pointer;
   text-align: left;
 }
-.task-row.selected { color: var(--primary, #3871ff); font-weight: 600; }
-.task-state { color: var(--muted-foreground, #777); }
-.task-detail { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border, #e2e5ec); }
-.task-detail-title, .task-result { margin: 4px 0; }
-.task-cancel { margin-top: 4px; padding: 3px 8px; }
+.task-row.selected {
+  color: var(--primary-text);
+  font-weight: 600;
+}
+.task-state {
+  color: var(--muted-foreground);
+}
+.task-detail {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.task-detail-title,
+.task-result {
+  margin: 4px 0;
+}
+.task-cancel {
+  margin-top: 4px;
+  padding: 3px 8px;
+}
 </style>

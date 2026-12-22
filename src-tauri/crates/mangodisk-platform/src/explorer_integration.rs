@@ -241,7 +241,7 @@ fn stage(executable: &Path, payload: &Payload<'_>, modern: bool) -> io::Result<P
         // external root. Reuse this exact main executable without another helper
         // implementation. A hard link adds no image copy on the usual same-volume
         // layout; portable executables on another volume use an ordinary copy.
-        let anchor = directory.join("KMaster.exe");
+        let anchor = directory.join("KmasterMgr.exe");
         match fs::symlink_metadata(&anchor) {
             Ok(_) => reject_reparse(&anchor)?,
             Err(error) if error.kind() == io::ErrorKind::NotFound => {
@@ -329,6 +329,7 @@ fn cleanup_old_versions(current: &Path) {
         // and running executable links can survive until a later launch.
         for name in [
             "KMasterExplorer.dll",
+            "KmasterMgr.exe",
             "KMaster.exe",
             "identity.msix",
             "logo.png",

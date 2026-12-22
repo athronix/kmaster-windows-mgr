@@ -1,6 +1,6 @@
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
 
-export const APP_NAME = 'KMaster Windows Manager' as const;
+export const APP_NAME_KEY = 'common.appName' as const;
 export const APP_ICON_PATH = '/kmaster.png' as const;
 export const APP_SHELL_EXPANDED_MIN_WIDTH_PX = 1100;
 

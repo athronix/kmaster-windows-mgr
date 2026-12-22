@@ -1,9 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "KMaster Windows Manager",
+  "productName": "KmasterMgr",
   "version": "1.0.0",
   "identifier": "tech.sanway.kmaster",
-  "mainBinaryName": "KMaster",
+  "mainBinaryName": "KmasterMgr",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://127.0.0.1:1420",
@@ -20,7 +20,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "KMaster Windows Manager",
+        "title": "虚拟机管家",
         "width": 1280,
         "height": 800,
         "minWidth": 1000,

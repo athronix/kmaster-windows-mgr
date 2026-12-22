@@ -1,4 +1,4 @@
-# KMaster Windows Manager 测试报告
+# 虚拟机管家 测试报告
 
 - 版本：v1.0
 - 报告日期：2026-12-22
@@ -30,7 +30,7 @@
 ## 3. 真实 LAN 浏览器冒烟（CL-013 发布版）
 
 - 构建产物启动后点击 GUI `W`，界面展示 `http://172.19.0.1:47810/?token=<token>`，端口监听 `172.19.0.1:47810`。
-- 浏览器打开带 token URL：标题 `KMaster Windows Manager · Web 面板`；无 `text` 输入框（仅 `process-cleanup` 复选框）；指标加载 CPU/内存/C盘读数。
+- 浏览器打开带 token URL：标题 `虚拟机管家 · Web 面板`；无 `text` 输入框（仅 `process-cleanup` 复选框）；指标加载 CPU/内存/C盘读数。
 - 打开无 token URL：无文本输入框，显示“请使用带令牌的访问地址”。
 - 面板一键加速结果：`加速完成 · 已释放 279.1 MB`、`耗时：1887 ms`；指标随后刷新（内存 87% → 70% 观测）。
 - API：无鉴权 `/health` 返回 401；Bearer token 调用 `health`、`monitor/snapshot`、`boost/config`、`boost/plan`、`boost/last`、`POST boost/run` 成功；`boost/run` 返回 `status=completed, durationMs=1887, freedMB≈279.1`。
@@ -39,10 +39,10 @@
 ## 4. 安装包与发布记录
 
 ### CL-014 发布包（当前最新 Release 资产）
-- 文件：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe`
+- 文件：`dist-installer/KmasterMgr-1.0.0-x64-setup.exe`
 - 大小：18,640,998 字节
 - SHA-256：`742D1CBB3101ED3E7BB2E4E98D81339ACFE0BC71627401E18E1D0562F03E467D`
-- GitHub Release：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.0>（资产名 `KMaster-Windows-Manager-1.0.0-x64-setup.exe`，digest 与本地一致）
+- GitHub Release：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.0>（资产名 `KmasterMgr-1.0.0-x64-setup.exe`，digest 与本地一致）
 
 ### 历史发布包
 - CL-013 构建：18,641,478 字节，SHA-256 `18A785122A527AD3E876B9DBDDE97A88ACD2D5BC332A97B13C787F93070868C5`
@@ -53,7 +53,7 @@
 
 1. **AI 签名 golden 夹具**：品牌改名只改了 origin 未重算签名，按 `https://sanway.tech` 重算三条向量。
 2. **反馈流测试响应头**：测试头被改为 `X-KMaster-AI-Feedback`，与生产/协议文档 `X-MangoDisk-AI-Feedback` 不一致，已恢复。
-3. **宿主机断言**：更新器 User-Agent 应为 `KMaster/`；法/德/西系统菜单“打开主窗口”应为完整产品名 `KMaster Windows Manager`。
+3. **宿主机断言**：更新器 User-Agent 应为 `KmasterMgr/`；法/德/西系统菜单“打开主窗口”应为完整产品名 `虚拟机管家`。
 4. **语言包 chunk 预算**：CL-012/014 新增文案导致 10 个 locale 略超旧预算，按实测值向上取整到 32 原始 / 16 gzip 字节。
 5. **release 测试编译门控**：`services/feedback.rs` 中仅 debug 存在的 `loopback_feedback_endpoint` 测试缺少 `cfg(debug_assertions)`，已补充。
 6. **构建环境**：未配置 Authenticode 证书与 `TAURI_SIGNING_PRIVATE_KEY`，使用占位签名命令完成内部未签名构建；`pnpm tauri build` 会因缺少更新私钥在生成签名更新产物时报错，但 NSIS 安装包已生成。

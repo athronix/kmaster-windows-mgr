@@ -136,7 +136,7 @@ onBeforeUnmount(() => {
       <div
         class="metric"
         :class="`level-${snapshot?.cpuLevel ?? 'unknown'}`"
-        :title="levelText(snapshot?.cpuLevel ?? 'unknown')"
+        :aria-label="levelText(snapshot?.cpuLevel ?? 'unknown')"
       >
         <span class="metric-label">{{ t('boost.cpu') }}</span>
         <span class="metric-value">{{ formatPercent(snapshot?.cpuPercent ?? null) }}</span>
@@ -144,7 +144,7 @@ onBeforeUnmount(() => {
       <div
         class="metric"
         :class="`level-${snapshot?.memoryLevel ?? 'unknown'}`"
-        :title="levelText(snapshot?.memoryLevel ?? 'unknown')"
+        :aria-label="levelText(snapshot?.memoryLevel ?? 'unknown')"
       >
         <span class="metric-label">{{ t('boost.memory') }}</span>
         <span class="metric-value">{{ formatPercent(snapshot?.memoryPercent ?? null) }}</span>
@@ -152,7 +152,7 @@ onBeforeUnmount(() => {
       <div
         class="metric"
         :class="`level-${snapshot?.systemDiskLevel ?? 'unknown'}`"
-        :title="levelText(snapshot?.systemDiskLevel ?? 'unknown')"
+        :aria-label="levelText(snapshot?.systemDiskLevel ?? 'unknown')"
       >
         <span class="metric-label">{{ t('boost.disk') }}</span>
         <span class="metric-value">{{ formatPercent(snapshot?.systemDiskPercent ?? null) }}</span>
@@ -164,7 +164,6 @@ onBeforeUnmount(() => {
       :class="{ launching }"
       :disabled="running || confirmingCleanup"
       :aria-busy="running"
-      :title="t('boost.action')"
       :aria-label="t('boost.action')"
       @click="accelerate"
     >
@@ -180,7 +179,6 @@ onBeforeUnmount(() => {
       class="web-action"
       :class="{ active: webPanel?.enabled }"
       :disabled="webBusy"
-      :title="t('boost.web')"
       :aria-label="t('boost.web')"
       @click="openWebPanel"
     >
@@ -209,7 +207,7 @@ onBeforeUnmount(() => {
   gap: 8px;
   padding: 8px;
   border-radius: 8px;
-  background: var(--sidebar-accent, #e6eeff);
+  background: var(--sidebar-accent);
 }
 .boost-metrics {
   display: flex;
@@ -223,25 +221,25 @@ onBeforeUnmount(() => {
   align-items: center;
   padding: 4px 2px;
   border-radius: 6px;
-  border-bottom: 3px solid var(--muted-foreground, #999);
-  background: var(--background, #fff);
+  border-bottom: 3px solid var(--muted-foreground);
+  background: var(--background);
   font-size: 11px;
   line-height: 1.2;
 }
 .metric.level-green {
-  border-bottom-color: #22a06b;
-  color: #16794f;
+  border-bottom-color: var(--usage-green);
+  color: var(--usage-green);
 }
 .metric.level-yellow {
-  border-bottom-color: #e2a400;
-  color: #9a6b00;
+  border-bottom-color: var(--usage-yellow);
+  color: var(--usage-yellow);
 }
 .metric.level-red {
-  border-bottom-color: #d93025;
-  color: #b3261e;
+  border-bottom-color: var(--usage-critical);
+  color: var(--usage-critical);
 }
 .metric-label {
-  color: var(--muted-foreground, #777);
+  color: var(--muted-foreground);
 }
 .metric-value {
   font-weight: 600;
@@ -255,8 +253,8 @@ onBeforeUnmount(() => {
   flex: none;
   border: none;
   border-radius: 50%;
-  background: var(--control-primary, #004de5);
-  color: #fff;
+  background: var(--control-primary);
+  color: var(--control-primary-foreground);
   cursor: pointer;
   transition:
     transform 0.15s ease,
@@ -300,13 +298,13 @@ onBeforeUnmount(() => {
 }
 @keyframes boost-launch-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(0, 77, 229, 0.6);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--control-primary) 60%, transparent);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(0, 77, 229, 0);
+    box-shadow: 0 0 0 10px transparent;
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(0, 77, 229, 0);
+    box-shadow: 0 0 0 0 transparent;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -319,17 +317,17 @@ onBeforeUnmount(() => {
   width: 26px;
   height: 26px;
   flex: none;
-  border: 1px solid var(--control-primary, #004de5);
+  border: 1px solid var(--control-primary);
   border-radius: 6px;
   background: transparent;
-  color: var(--control-primary, #004de5);
+  color: var(--control-primary);
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
 .web-action.active {
-  background: var(--control-primary, #004de5);
-  color: #fff;
+  background: var(--control-primary);
+  color: var(--control-primary-foreground);
 }
 .boost-advanced {
   display: flex;
@@ -338,7 +336,7 @@ onBeforeUnmount(() => {
   margin: 4px 4px 0;
   font-size: 11px;
   line-height: 1.4;
-  color: var(--muted-foreground, #777);
+  color: var(--muted-foreground);
   cursor: pointer;
 }
 .boost-advanced input {
@@ -349,10 +347,10 @@ onBeforeUnmount(() => {
   margin: 4px 4px 0;
   padding: 6px;
   border-radius: 6px;
-  background: var(--background, #fff);
+  background: var(--background);
   font-size: 11px;
   line-height: 1.4;
-  color: var(--foreground, #333);
+  color: var(--foreground);
 }
 .boost-confirm-actions {
   display: flex;
@@ -360,7 +358,7 @@ onBeforeUnmount(() => {
   margin-top: 6px;
 }
 .boost-confirm-actions button {
-  border: 1px solid var(--border, #dcdfe6);
+  border: 1px solid var(--border);
   border-radius: 4px;
   background: transparent;
   color: inherit;
@@ -369,9 +367,9 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .boost-confirm-actions button.confirm {
-  border-color: var(--control-primary, #004de5);
-  background: var(--control-primary, #004de5);
-  color: #fff;
+  border-color: var(--control-primary);
+  background: var(--control-primary);
+  color: var(--control-primary-foreground);
 }
 .boost-message.web {
   word-break: break-all;
@@ -380,6 +378,6 @@ onBeforeUnmount(() => {
 .boost-message {
   margin: 4px 8px 0;
   font-size: 11px;
-  color: var(--muted-foreground, #777);
+  color: var(--muted-foreground);
 }
 </style>

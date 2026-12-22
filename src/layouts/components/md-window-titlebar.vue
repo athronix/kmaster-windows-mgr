@@ -5,7 +5,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import MdIconAction from '@/components/custom/md-icon-action.vue';
 import MdIcon from '@/components/icons/md-icon.vue';
 import MdIconKmaster from '@/components/icons/md-icon-kmaster.vue';
-import { APP_NAME } from '@/lib/models/shell/application-shell';
+import { APP_NAME_KEY } from '@/lib/models/shell/application-shell';
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
 import { ApplicationWindowService } from '@/lib/services/shell/application-window-service';
 
@@ -62,7 +62,7 @@ function close() {
       <span data-tauri-drag-region class="window-title-icon">
         <MdIconKmaster :size="28" />
       </span>
-      <strong data-tauri-drag-region :aria-hidden="!sidebarExpanded">{{ APP_NAME }}</strong>
+      <strong data-tauri-drag-region :aria-hidden="!sidebarExpanded">{{ t(APP_NAME_KEY) }}</strong>
     </div>
 
     <div v-if="platform !== 'macos'" class="window-controls" @dblclick.stop>

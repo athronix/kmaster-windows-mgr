@@ -1,4 +1,4 @@
-# KMaster Windows Manager 产品功能详细说明
+# 虚拟机管家 产品功能详细说明
 
 - 版本：v1.0
 - 更新：2026-12-22
@@ -120,9 +120,9 @@
 ## 9. 安装、升级与交付（本项目改造）
 
 - NSIS 安装包（Windows x64），安装模式 `currentUser`，多语言安装器（16 种 UI 语言）。
-- 旧版本检测：读取注册表产品键默认值与卸载项 `InstallLocation`，确认 `KMaster.exe` 存在后进入 `UpdateMode`，原目录覆盖 runtime、跳过旧卸载页并保留数据。
+- 旧版本检测：读取注册表产品键默认值与卸载项 `InstallLocation`，确认 `KmasterMgr.exe` 存在后进入 `UpdateMode`，原目录覆盖 runtime、跳过旧卸载页并保留数据。
 - 全新安装默认目录：`%APPDATA%\kmaster-windows-manager`；安装时调用 helper 注册服务。
-- 发布产物：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe`（本地副本）与 GitHub Release 资产；SHA-256 记录于测试报告/变更日志。
+- 发布产物：`dist-installer/KmasterMgr-1.0.0-x64-setup.exe`（本地副本）与 GitHub Release 资产；SHA-256 记录于测试报告/变更日志。
 
 ## 10. 日志、数据与隐私
 

@@ -6,7 +6,7 @@ import MdBoostStrip from '@/components/boost/md-boost-strip.vue';
 import MdTaskCenter from '@/components/tasks/md-task-center.vue';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import {
-  APP_NAME,
+  APP_NAME_KEY,
   OVERVIEW_NAV_ITEM,
   primaryNavGroupsForPlatform,
   SECONDARY_NAV_ITEMS,
@@ -67,7 +67,7 @@ watch(
 
 <template>
   <aside class="sidebar" :class="{ expanded }">
-    <nav class="nav-list" :aria-label="APP_NAME">
+    <nav class="nav-list" :aria-label="t(APP_NAME_KEY)">
       <div class="nav-group nav-overview">
         <div class="nav-group-items">
           <Tooltip

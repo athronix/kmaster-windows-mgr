@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="public/kmaster.png" width="40" alt="KMaster application icon"> KMaster
+  <img src="public/kmaster.png" width="40" alt="KmasterMgr application icon"> KmasterMgr
 </h1>
 
 <p align="center">Open-source disk cleanup and storage analysis for <b>macOS</b>, <b>Windows</b>, and <b>Linux</b></p>

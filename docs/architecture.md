@@ -1,4 +1,4 @@
-# KMaster Windows Manager 技术架构文档
+# 虚拟机管家 技术架构文档
 
 - 版本：v1.0
 - 更新：2026-12-22
@@ -34,7 +34,7 @@
 
 | 进程/组件 | 身份 | 职责 | 边界 |
 |-----------|------|------|------|
-| `KMaster.exe` | 当前登录用户 | 主窗口、托盘、常驻采样、Web 面板（用户态）、调用本地 Core/Tauri 命令 | 不加载 SYSTEM 权限；高权限操作经命名管道交给服务 |
+| `KmasterMgr.exe` | 当前登录用户 | 主窗口、托盘、常驻采样、Web 面板（用户态）、调用本地 Core/Tauri 命令 | 不加载 SYSTEM 权限；高权限操作经命名管道交给服务 |
 | `KMasterPrivileged.exe` | LocalSystem（Windows 服务） | 本地命名管道 IPC、能力白名单、任务调度、受控高权限执行 | 不监听网络、不运行 UI、不接收任意命令/路径 |
 | `KMasterService.exe` | 系统服务（安装器/监控辅助） | 安装/监控相关服务入口（Windows monitoring） | 由安装/服务模块管理 |
 | Web 面板 HTTP 线程 | 用户进程内 | 静态页面与 JSON API；同进程调用 Core/ResidentState | 仅绑定回环或当前私有网段 IP，Bearer token 鉴权 |
@@ -84,7 +84,7 @@
 
 ### 4.2.1 概览数据（Web API / 常驻进程）
 - `commands::system_overview::overview_snapshot` 聚合 `ResidentState.published_reading`、平台设备身份/卷信息、最近一次清理扫描摘要和 `HistoryService` 7/30/90 天清理历史，返回 `OverviewSnapshot`（camelCase JSON，缺失值为 `null`）。
-- 该函数由用户会话常驻的 `KMaster.exe` 内嵌 HTTP 服务（`web_panel`）和 Tauri 命令 `overview_get_snapshot` 共用；HTTP 服务监听与鉴权边界保持不变。特权服务不监听网络、不直接承载 HTTP API。
+- 该函数由用户会话常驻的 `KmasterMgr.exe` 内嵌 HTTP 服务（`web_panel`）和 Tauri 命令 `overview_get_snapshot` 共用；HTTP 服务监听与鉴权边界保持不变。特权服务不监听网络、不直接承载 HTTP API。
 
 ### 4.3 常驻监控
 - `resident` 协调采样器（`sampling_workers`/`coordinator`）按周期采集 CPU、GPU、内存、网络、磁盘等，写入 `published_reading`。
@@ -126,7 +126,7 @@
 
 - 前端：Vue 3 + Vite 8 + TypeScript 6 + Tailwind 4；`pnpm build:frontend` 运行 `vue-tsc --build --force`、Vite 构建与 `scripts/check-build-output.mjs`（应用与语言包 chunk 预算）。
 - Rust：Cargo workspace（`src-tauri/Cargo.toml` + crates）；Windows helper 由 `scripts/build-privileged.mjs --release` 构建并复制到 `src-tauri/resources/privileged/KMasterPrivileged.exe`。
-- Tauri：`pnpm tauri build --bundles nsis` 生成 `target/release/bundle/nsis/KMaster Windows Manager_1.0.0_x64-setup.exe`。
+- Tauri：`pnpm tauri build --bundles nsis` 生成 `target/release/bundle/nsis/虚拟机管家_1.0.0_x64-setup.exe`。
 - release 约束：`build-privileged.mjs` 和 `windows/explorer/build.rs` 要求有效 Authenticode 签名与签名命令环境变量；当前环境未配置证书，发布流程使用占位命令生成未签名包（见 `docs/deployment-operations.md` 限制说明）。
 - 更新：`tauri-plugin-updater` 配置公钥；未配置 `TAURI_SIGNING_PRIVATE_KEY` 时无法生成签名更新产物（不影响安装包本体构建）。
 

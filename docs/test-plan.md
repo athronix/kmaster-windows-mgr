@@ -1,4 +1,4 @@
-# KMaster Windows Manager 测试方案
+# 虚拟机管家 测试方案
 
 - 版本：v1.0
 - 更新：2026-12-22

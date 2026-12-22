@@ -1,7 +1,8 @@
-# KMaster Windows Manager API 文档
+# 虚拟机管家 API 文档
 
-- 版本：v1.0（CL-015 扩展）
+- 版本：v1.0（产品改名同步 + 概览/监控/加速 API 扩展）
 - 更新：2026-12-22
+- 产品身份：中文名 `虚拟机管家`，英文/包名 `KmasterMgr`；Web 面板标题使用 `虚拟机管家`，日志/User-Agent 使用 `KmasterMgr/`
 - 适用范围：Web HTTP API、Tauri 本地 API、特权服务协议摘要
 - 快速参考：`docs/web-api.md`
 
@@ -12,6 +13,7 @@
 - 地址：`http://{lan-ip}:{port}`，默认端口 `47810`；桌面端 `W` 按钮启用后生成带 `?token=` 的访问 URL。
 - 空值：采样不可用时字段为 `null`，不伪造 0；`level` 为 `green`/`yellow`/`red`/`unknown`。
 - 时间/单位：`observedAtMs` 毫秒时间戳；字节字段单位 bytes；网速单位 bytes/second；百分比 0–100；耗时 `durationMs` 毫秒。
+- 版本兼容：`apiVersion` 为 `v1`；新增字段保持向后兼容，客户端应忽略未知字段并对 `null` 做降级处理。
 
 ## 2. Web HTTP API
 
@@ -305,7 +307,10 @@ TOKEN="<token>"
 # 1) 获取监控数据
 curl -sS -H "Authorization: Bearer ${TOKEN}" "${BASE}/api/v1/monitor/snapshot"
 
-# 2) 一键加速（返回清理效用、耗时与操作后监控数据）
+# 2) 获取概览页结构化数据
+curl -sS -H "Authorization: Bearer ${TOKEN}" "${BASE}/api/v1/overview"
+
+# 3) 一键加速（返回清理效用、耗时与操作后监控数据）
 curl -sS -X POST \
   -H "Authorization: Bearer ${TOKEN}" \
   -H "Content-Type: application/json" \

@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="public/mangodisk.svg" width="40" alt="KMaster 应用图标"> KMaster - 芒果磁盘清理
+  <img src="public/mangodisk.svg" width="40" alt="虚拟机管家 应用图标"> 虚拟机管家 - 磁盘清理
 </h1>
 
 <p align="center">适用于 <b>macOS</b>、<b>Windows</b> 和 <b>Linux</b> 的开源磁盘清理与空间分析工具</p>

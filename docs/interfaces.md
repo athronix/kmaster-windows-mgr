@@ -1,4 +1,4 @@
-# KMaster Windows Manager 接口文档
+# 虚拟机管家 接口文档
 
 - 版本：v1.0
 - 更新：2026-12-22
@@ -8,7 +8,7 @@
 
 ## 1. Web HTTP 接口
 
-- 服务：用户态 `KMaster.exe` 内嵌 HTTP 服务（`src-tauri/src/web_panel/mod.rs`）。
+- 服务：用户态 `KmasterMgr.exe` 内嵌 HTTP 服务（`src-tauri/src/web_panel/mod.rs`）。
 - 监听：非 LAN 模式 `127.0.0.1:47810`；LAN 模式绑定当前主私有 IP:47810（可配置端口）。
 - 鉴权：`Authorization: Bearer <token>`；token 仅进程内存保存，可通过 `web_panel_rotate_token` 轮换。
 - 路由表：

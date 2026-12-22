@@ -1,4 +1,4 @@
-# KMaster Windows Manager 项目移交书
+# 虚拟机管家 项目移交书
 
 - 版本：v1.0
 - 日期：2026-12-22
@@ -7,7 +7,7 @@
 
 ## 1. 开发背景
 
-- 上游：MangoDisk 3.0.1 / KMaster（GPL-3.0-only）。目标是在保留上游磁盘清理、空间分析、隐私清理、系统工具、监控与 AI 解读能力的基础上，打造面向 Windows 的 **KMaster Windows Manager / 铠大师 Windows 系统管家**。
+- 上游：MangoDisk 3.0.1 / KMaster（GPL-3.0-only）。目标是在保留上游磁盘清理、空间分析、隐私清理、系统工具、监控与 AI 解读能力的基础上，打造面向 Windows 的 **虚拟机管家（KmasterMgr）**。
 - 权属：晟为数科（深圳）科技有限公司 / Sanway Tech Ltd.；标识 `tech.sanway.kmaster`；官网 `https://sanway.tech`；更新端点 `https://sanway.tech/api/updates/latest`。
 - 改造主线：
   1. 品牌与属主迁移（CL-001 之前基线 `82f8157`，含产品身份门禁、图标、locale）；
@@ -40,9 +40,9 @@
 ### 当前发布状态
 - GitHub Release v1.0.0：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.0>
 - 最新 Release 资产（CL-014 构建）：
-  - `KMaster-Windows-Manager-1.0.0-x64-setup.exe`
+  - `KmasterMgr-1.0.0-x64-setup.exe`
   - 大小 18,640,998 字节；SHA-256 `742D1CBB3101ED3E7BB2E4E98D81339ACFE0BC71627401E18E1D0562F03E467D`
-  - 本地副本：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe` 与 `dist-installer/kmaster-windows-manager.exe`
+  - 本地副本：`dist-installer/KmasterMgr-1.0.0-x64-setup.exe` 与 `dist-installer/kmastermgr.exe`
 - CL-015/CL-016 尚未重新打包发布；若需要发布，请先按 `docs/deployment-operations.md` 重新构建、冒烟、更新 Release 资产与说明。
 
 ### 当前验证基线
@@ -97,8 +97,8 @@
 
 ### 5.1 品牌改名连带问题
 - 品牌迁移不是全局搜索替换就结束：测试夹具（AI 签名向量 origin）、HTTP 响应头/User-Agent 断言、原生菜单文案、locale chunk 预算、安装器/资源路径都可能残留旧值或只改一半。
-- 已修复的典型：AI golden vector 只改 origin 未重算签名；`X-MangoDisk-AI-Feedback` 被误改名；`KMaster/` User-Agent 断言；法/德/西菜单完整名称；语言包 chunk 预算。
-- `brand/product.json` 中 `displayName` 为“铠大师 Windows 系统管家”/`KMaster Windows System Manager`，而 `tauri.conf.json` 产品名为 `KMaster Windows Manager`；发布/UI 文案请遵循身份门禁并在必要时统一说明。
+- 已修复的典型：AI golden vector 只改 origin 未重算签名；`X-MangoDisk-AI-Feedback` 被误改名；`KmasterMgr/` User-Agent 断言；法/德/西菜单完整名称；语言包 chunk 预算。
+- 产品身份基线：中文名 `虚拟机管家`，英文/包名 `KmasterMgr`，npm 包名 `kmastermgr`；UI 标题固定为 `虚拟机管家`。技术标识 `tech.sanway.kmaster`、`KMasterPrivileged`、`KMasterExplorer` 与 CLI `kmaster` 为兼容既有数据与服务保持不变。
 
 ### 5.2 构建与磁盘空间
 - Release target 很大；debug+release 同时存在容易占满 D 盘（曾出现 `os error 112` 磁盘空间不足）。测试后可删除 `target/debug`；或把 `CARGO_TARGET_DIR` 指向更大磁盘。

@@ -59,7 +59,7 @@
       "freeRateLimited": "リクエストが多すぎます。しばらくしてから再試行してください",
       "freeConcurrent": "他の解説を生成中です。しばらくお待ちください",
       "freeClockSkew": "システム時刻を確認して再試行してください",
-      "freeSignatureInvalid": "KMaster Windows Manager を更新するかカスタムサービスをご利用ください",
+      "freeSignatureInvalid": "KmasterMgr を更新するかカスタムサービスをご利用ください",
       "freeRequestExists": "リクエストが重複しているか、無効になっています。新しく解説を開始してください",
       "freeArchiveUnavailable": "無料解説を処理できませんでした。しばらくしてから再試行してください",
       "disabled": "AI 機能はオフになっています"
@@ -69,7 +69,7 @@
     "completed": "解説が完了しました",
     "explainItem": "AI 解説：{name}",
     "serviceMode": "AI サービス",
-    "freeService": "KMaster Windows Manager 無料サービス",
+    "freeService": "KmasterMgr 無料サービス",
     "customService": "カスタムサービス",
     "customDescription": "自分の API Key で OpenAI 互換サービスに接続",
     "advancedSettings": "詳細設定",
@@ -122,7 +122,7 @@
   "fullDiskAccessGuidance": {
     "summary": "アクセス権限を確認",
     "title": "フルディスクアクセスを確認",
-    "instructions": "システム設定で KMaster Windows Manager のフルディスクアクセスを確認し、再スキャンしてください。有効な場合はログで原因を確認できます",
+    "instructions": "システム設定で KmasterMgr のフルディスクアクセスを確認し、再スキャンしてください。有効な場合はログで原因を確認できます",
     "skip": "今はしない",
     "openSettings": "フルディスクアクセス設定を開く"
   },
@@ -305,7 +305,7 @@
     "scanningDescription": "システムを変更せず、コンポーネントの状態だけを確認します",
     "scanFailedTitle": "メンテナンスの確認を完了できませんでした",
     "scanFailedDescription": "システムは変更されていません。もう一度確認し、問題が続く場合は設定画面でログを確認してください",
-    "authorizationPrompt": "このメンテナンスを実行するには、KMaster Windows Manager に管理者権限が必要です",
+    "authorizationPrompt": "このメンテナンスを実行するには、KmasterMgr に管理者権限が必要です",
     "rescan": "再確認",
     "filterCategory": "メンテナンスのカテゴリを絞り込む",
     "executeOne": "実行",
@@ -1582,7 +1582,7 @@
       "disableNamedGroup": "{name} を無効化",
       "futureOnly": "自動起動をオフにしても、現在実行中のプログラムやサービスは停止しません",
       "requiresElevation": "管理者権限が必要です",
-      "authorizationPromptMacos": "スタートアップ設定を変更するには、KMaster Windows Manager に管理者権限が必要です",
+      "authorizationPromptMacos": "スタートアップ設定を変更するには、KmasterMgr に管理者権限が必要です",
       "confirm": "確認",
       "applying": "適用中…",
       "refreshFailedResult": "操作は完了しましたが、一覧を更新できませんでした。再スキャンしてください",
@@ -1633,7 +1633,7 @@
         "find": "ログイン項目の設定で、アプリ名または開発元名を探してください",
         "loginItem": "ログイン時に開く：アプリを選択して「−」で削除",
         "backgroundItem": "バックグラウンド動作：スイッチをオフにします。古い記録は残ることがあります",
-        "rescan": "操作後に KMaster Windows Manager に戻り、再スキャンしてください",
+        "rescan": "操作後に KmasterMgr に戻り、再スキャンしてください",
         "settingsPath": "macOS 12：「ユーザとグループ」で「ログイン項目」をクリック。新しい OS では「ログイン項目」を検索できます"
       }
     },
@@ -1642,7 +1642,7 @@
       "description": "説明",
       "version": "バージョン",
       "systemManaged": "macOS が管理する項目です。ログイン項目で変更できます",
-      "viewOnly": "この項目は表示のみ可能で、KMaster Windows Manager から直接変更することはできません",
+      "viewOnly": "この項目は表示のみ可能で、KmasterMgr から直接変更することはできません",
       "protectedService": "このサービスは Windows によって保護されているため、ここでは変更できません",
       "openLoginItemsSettings": "ログイン項目設定を開く",
       "source": "起動タイプ",
@@ -1662,6 +1662,7 @@
     }
   },
   "common": {
+    "appName": "KmasterMgr",
     "retry": "再試行",
     "scrollbar": "縦スクロールバー",
     "decreaseValue": "{label}を減らす",
@@ -1695,8 +1696,8 @@
     "invalidInput": "無効なリクエスト。選択した項目を確認して再試行してください",
     "operationCancelled": "操作がキャンセルされました",
     "operationFailed": "操作を完了できませんでした。再試行してください",
-    "permissionDenied": "KMaster Windows Manager はこの操作を完了する権限がありません",
-    "persistenceFailed": "KMaster Windows Manager は操作データを保存できませんでした。再試行してください",
+    "permissionDenied": "KmasterMgr はこの操作を完了する権限がありません",
+    "persistenceFailed": "KmasterMgr は操作データを保存できませんでした。再試行してください",
     "taskJoinFailed": "バックグラウンドタスクが予期せず停止しました。再試行してください"
   },
   "errorTitles": {
@@ -1858,7 +1859,7 @@
       "sizePending": "管理者権限が必要です",
       "action": "管理者として確認",
       "checking": "確認中…",
-      "restartHint": "KMaster Windows Manager を管理者として起動し直し、再スキャンしてください",
+      "restartHint": "KmasterMgr を管理者として起動し直し、再スキャンしてください",
       "restartAction": "管理者として再起動",
       "restarting": "承認を待っています…",
       "restartFailed": "管理者として再起動できませんでした。もう一度お試しください"
@@ -2256,7 +2257,7 @@
     "categoryTitle": "アプリの残存ファイル",
     "scanning": "削除されたアプリのデータを確認しています…",
     "scanHint": "インストールされていないアプリに明確に関連付けられたデータのみが表示されます。スキャンは何も変更しません",
-    "accessLimitedDescription": "「システム設定」→「プライバシーとセキュリティ」で KMaster Windows Manager にほかのアプリデータへのアクセスを許可してから、もう一度スキャンしてください",
+    "accessLimitedDescription": "「システム設定」→「プライバシーとセキュリティ」で KmasterMgr にほかのアプリデータへのアクセスを許可してから、もう一度スキャンしてください",
     "incompleteDescription": "間違いを避けるため、残存データは表示されません。後で再試行してください",
     "emptyTitle": "確認済みのアプリ残存データは見つかりませんでした",
     "emptyDescription": "安全に残存データと特定できるアプリデータは見つかりませんでした",
@@ -2325,13 +2326,13 @@
     "incompleteTitle": "インストール済みアプリを完全に読み取ることができませんでした",
     "incompleteDescription": "間違いを避けるため、アンインストールは利用できません。後でもう一度試してください",
     "viewOnlyTitle": "このシステムではアンインストールは利用できません",
-    "viewOnlyDescription": "インストール済みアプリを確認できますが、KMaster Windows Manager ではここでアンインストールできません",
+    "viewOnlyDescription": "インストール済みアプリを確認できますが、KmasterMgr ではここでアンインストールできません",
     "applicationRunning": "アプリを終了",
     "closeBeforeUninstallTitle": "アプリを終了してからアンインストール",
     "closeBeforeUninstallDescription": "アンインストール前に終了する実行中のアプリを選択します",
     "requiresElevation": "管理者権限",
     "requiresElevationDescriptionMacos": "このアプリをアンインストールするときに、macOS が管理者の承認を求めます。承認をキャンセルしてもアプリは削除されません",
-    "authorizationPromptMacos": "KMaster Windows Manager がこのアプリを削除するには管理者権限が必要です",
+    "authorizationPromptMacos": "KmasterMgr がこのアプリを削除するには管理者権限が必要です",
     "readyForReview": "準備完了",
     "viewOnly": "アンインストール不可",
     "orphanedRegistration": "無効な登録",
@@ -2447,7 +2448,7 @@
     "dateSources": {
       "spotlightLastUsed": "macOS の最終起動記録",
       "spotlightUsedDates": "macOS の使用日記録",
-      "foregroundObservation": "KMaster Windows Manager が確認した前面での動作",
+      "foregroundObservation": "KmasterMgr が確認した前面での動作",
       "knowledgeUsage": "この Mac のシステム使用履歴",
       "biomeFocus": "この Mac の前面動作履歴",
       "preferencesModified": "アプリの設定ファイルの更新日",
@@ -2577,7 +2578,7 @@
       "recoveryRequired": "アンインストールが正常に完了しませんでした。再試行する前にアプリを確認または復元してください",
       "nativeInstallerFailed": "アンインストーラーが処理を完了できませんでした",
       "nativeInstallerFailedAfterRemoval": "インストール情報は削除されましたが、アンインストーラーがエラーを報告しました",
-      "verificationFailed": "KMaster Windows Manager が結果を確認できませんでした",
+      "verificationFailed": "KmasterMgr が結果を確認できませんでした",
       "removalUnconfirmed": "アンインストーラーは終了しましたが、削除を確認できませんでした。アプリ一覧を更新して確認してください"
     },
     "noFilesDeleted": "削除されたファイルはありません"
@@ -2592,7 +2593,7 @@
     "supportSection": "サポート",
     "aboutSection": "概要",
     "languageTitle": "言語",
-    "languageDescription": "KMaster Windows Manager で使用する言語を選択してください",
+    "languageDescription": "KmasterMgr で使用する言語を選択してください",
     "languageNames": {
       "zhCN": "简体中文",
       "enUS": "English",
@@ -2616,7 +2617,7 @@
     "themeDark": "ダーク",
     "themeSystem": "システムに従う",
     "fullDiskAccessTitle": "フルディスクアクセス",
-    "fullDiskAccessDescription": "KMaster Windows Manager が保護されたシステムやアプリのデータをスキャンできるようにし、より詳しいクリーンアップ結果を表示します",
+    "fullDiskAccessDescription": "KmasterMgr が保護されたシステムやアプリのデータをスキャンできるようにし、より詳しいクリーンアップ結果を表示します",
     "openPrivacySettings": "システム設定",
     "permissionStatus": {
       "notChecked": "未チェック",
@@ -2624,7 +2625,7 @@
       "limited": "アクセス制限あり"
     },
     "feedbackTitle": "フィードバック",
-    "feedbackDescription": "KMaster Windows Managerをより良くするために、ぜひご意見をお寄せください",
+    "feedbackDescription": "KmasterMgrをより良くするために、ぜひご意見をお寄せください",
     "feedbackAction": "フィードバックを送信",
     "feedbackDialog": {
       "title": "フィードバックを送信",
@@ -2651,7 +2652,7 @@
       "submit": "送信",
       "submitting": "送信中…",
       "successTitle": "フィードバックを送信しました",
-      "successDescription": "ご協力ありがとうございます。KMaster Windows Manager の改善に活用します",
+      "successDescription": "ご協力ありがとうございます。KmasterMgr の改善に活用します",
       "referenceId": "受付番号：{id}",
       "copyReference": "受付番号をコピー",
       "referenceCopied": "受付番号をコピーしました",
@@ -2667,7 +2668,7 @@
       }
     },
     "diagnosticLogsTitle": "診断ログ",
-    "diagnosticLogsDescription": "トラブルシューティング用の KMaster Windows Manager 実行ログを表示します",
+    "diagnosticLogsDescription": "トラブルシューティング用の KmasterMgr 実行ログを表示します",
     "openLogFolderAction": "フォルダーを開く",
     "softwareUpdateTitle": "ソフトウェアアップデート",
     "updateCheckAction": "アップデートを確認",
@@ -2685,7 +2686,7 @@
     "updateCheckFailedTitle": "アップデートを確認できませんでした",
     "updateCheckUnknownError": "アップデートサービスで不明なエラーが発生しました",
     "versionUnknown": "読み込み中…",
-    "aboutTitle": "KMaster Windows Manager について",
+    "aboutTitle": "KmasterMgr について",
     "aboutDescription": "ディスククリーンアップとストレージ分析のための、軽量で安全なオープンソースのクロスプラットフォームツール",
     "projectLinksLabel": "プロジェクトリンク",
     "websiteAction": "公式ウェブサイト",
@@ -2694,8 +2695,8 @@
     "versionValue": "バージョン {version}",
     "explorerIntegration": {
       "title": "フォルダーの右クリックメニュー",
-      "description": "フォルダーの右クリックメニューに「KMaster Windows Manager で使用容量を分析」を表示します",
-      "command": "KMaster Windows Manager で使用容量を分析",
+      "description": "フォルダーの右クリックメニューに「KmasterMgr で使用容量を分析」を表示します",
+      "command": "KmasterMgr で使用容量を分析",
       "failed": "右クリックメニューを更新できませんでした。アプリのログを確認して再試行してください",
       "retry": "再試行",
       "queued": "現在の操作が完了すると、このフォルダーを分析します"
@@ -2704,24 +2705,24 @@
   "updates": {
     "noticeAvailable": "更新があります",
     "noticeRetry": "更新画面を再度開く",
-    "availableTitle": "KMaster Windows Manager {version} が利用可能です",
+    "availableTitle": "KmasterMgr {version} が利用可能です",
     "currentVersionDescription": "現在のバージョン {version}",
     "checkDescription": "新しいバージョンを確認",
     "checkingDescription": "アップデートサービスに接続中…",
-    "upToDateDescription": "KMaster Windows Manager {version} は最新です",
+    "upToDateDescription": "KmasterMgr {version} は最新です",
     "releaseNotes": "新機能",
     "noReleaseNotes": "このアップデートには改善点と修正が含まれています",
     "downloadUpdate": "アップデートをダウンロード",
     "downloadPortable": "ポータブル版をダウンロード",
-    "portableDescription": "ポータブル版は手動で更新する必要があります。新しいファイルをダウンロードし、KMaster Windows Manager を終了してから現在の実行ファイルと置き換えてください",
+    "portableDescription": "ポータブル版は手動で更新する必要があります。新しいファイルをダウンロードし、KmasterMgr を終了してから現在の実行ファイルと置き換えてください",
     "continueInBackground": "バックグラウンドで続行",
-    "downloadedTitle": "KMaster Windows Manager {version} が準備完了",
-    "installedTitle": "KMaster Windows Manager {version} がインストールされました",
-    "downloadComplete": "ダウンロード完了 · インストール後に KMaster Windows Manager が再起動します",
+    "downloadedTitle": "KmasterMgr {version} が準備完了",
+    "installedTitle": "KmasterMgr {version} がインストールされました",
+    "downloadComplete": "ダウンロード完了 · インストール後に KmasterMgr が再起動します",
     "installAndRestart": "インストールして再起動",
-    "restartRequired": "インストール完了 · アップデートを完了するには KMaster Windows Manager を再起動してください",
+    "restartRequired": "インストール完了 · アップデートを完了するには KmasterMgr を再起動してください",
     "restartNow": "今すぐ再起動",
-    "restarting": "KMaster Windows Manager を再起動中…",
+    "restarting": "KmasterMgr を再起動中…",
     "notNow": "今はしない",
     "later": "後で",
     "retry": "再試行",
@@ -2731,7 +2732,7 @@
     "downloadFailed": "ダウンロードに失敗しました",
     "manualDownloadFailed": "ダウンロードページを開けません",
     "installFailed": "インストールに失敗しました",
-    "restartFailed": "KMaster Windows Manager を再起動できません",
+    "restartFailed": "KmasterMgr を再起動できません",
     "navigationNotice": "新しいバージョンが利用可能です"
   },
   "loading": {
@@ -2765,7 +2766,7 @@
     "validating": "選択した項目を検証中…",
     "finalizing": "クリーンアップ結果を最終処理中…",
     "cleaningSafetyHint": "選択した項目をクリーンアップしています。内容が変更された項目や使用中の項目は、誤って削除しないようスキップします",
-    "windowsPreviousInstallationsCleanupHint": "Windows の確認画面で承認し、システムのクリーンアップが完了するまで KMaster Windows Manager を起動したままにしてください",
+    "windowsPreviousInstallationsCleanupHint": "Windows の確認画面で承認し、システムのクリーンアップが完了するまで KmasterMgr を起動したままにしてください",
     "previewingSafetyHint": "選択した項目を何も削除・変更せずに確認中",
     "elapsedSeconds": "{count} 秒 | {count} 秒",
     "cleanupItemList": "クリーンアップ項目進行状況",
@@ -4122,7 +4123,7 @@
       "requiredToolUnavailable": "このクリーンアップに必要なアプリまたはツールが利用できません。変更はありません",
       "preflightFailed": "選択したファイルを安全に確認できませんでした。変更はありません",
       "executionFailed": "クリーンアップは完了しませんでした。他のファイルは削除されませんでした",
-      "verificationFailed": "クリーンアップは完了しましたが、KMaster Windows Managerは結果を確認できませんでした。再度スキャンしてください",
+      "verificationFailed": "クリーンアップは完了しましたが、KmasterMgrは結果を確認できませんでした。再度スキャンしてください",
       "cleanerUnavailable": "このクリーンアップオプションは現在利用できません。何も変更されませんでした",
       "nameExclusionsUnsupported": "名前の除外を安全に適用できないため、この項目はスキップされました"
     }
@@ -4143,9 +4144,9 @@
     "processExited": "このプロセスは終了しました",
     "locationUnavailable": "ファイルの場所を取得できません",
     "revealFailed": "この項目を表示できません。移動または削除された可能性があります",
-    "autostartHint": "パソコンへのログイン時に KMaster Windows Manager を自動で起動します",
+    "autostartHint": "パソコンへのログイン時に KmasterMgr を自動で起動します",
     "autostart": "ログイン時に自動起動",
-    "openMain": "KMaster Windows Manager を開く",
+    "openMain": "KmasterMgr を開く",
     "title": "システムモニター",
     "memory": "メモリ",
     "memoryUsage": "メモリ使用率",
@@ -4301,7 +4302,7 @@
     "unsupported": "非対応",
     "failed": "データを取得できません",
     "details": "システムの状態",
-    "openMain": "KMaster Windows Manager を開く",
+    "openMain": "KmasterMgr を開く",
     "settings": "設定",
     "quit": "終了",
     "upload": "アップロード",
@@ -4410,7 +4411,7 @@
     "componentPowerHint": "コンポーネントの推定消費電力です。システムの他の部分は含みません"
   },
   "webviewRuntime": {
-    "updateRequired": "KMaster Windows Manager の画面表示に必要なコンポーネントが古くなっています。Microsoft Edge WebView2 Runtime を更新してから、KMaster Windows Manager を再起動してください",
+    "updateRequired": "KmasterMgr の画面表示に必要なコンポーネントが古くなっています。Microsoft Edge WebView2 Runtime を更新してから、KmasterMgr を再起動してください",
     "update": "更新ページを開く",
     "exit": "終了",
     "openFailed": "ブラウザーを開けませんでした。次のアドレスにアクセスして、Microsoft Edge WebView2 Runtime を更新してください：\n{url}",
@@ -4510,7 +4511,7 @@
     "coreMaximumHint": "CPU コアセンサー {count} 個の最高温度",
     "diodeHint": "CPU ダイオード温度",
     "proximityHint": "CPU 付近のセンサーで測定した温度です。コアやパッケージの温度とは異なります",
-    "unsupportedHint": "KMaster Windows Manager はこのデバイスで CPU 温度センサーを確認して読み取ることができません",
+    "unsupportedHint": "KmasterMgr はこのデバイスで CPU 温度センサーを確認して読み取ることができません",
     "trend": "直近1分間の CPU 温度（摂氏）"
   },
   "windowsMonitoring": {
@@ -4544,10 +4545,10 @@
     "collectionOff": "温度の収集は無効です",
     "goToSettings": "設定を開く",
     "supportHint": "対応 x64 PC の Intel CPU パッケージ温度と AMD CPU ダイ温度をサポートします",
-    "collectionHint": "KMaster Windows Manager の実行中は温度の推移を記録します",
+    "collectionHint": "KmasterMgr の実行中は温度の推移を記録します",
     "displayHint": "温度表示を非表示にしても記録は続きます",
     "more": "その他",
-    "installBody": "KMaster Windows Manager 取得サービスで CPU 温度と推移を表示します",
+    "installBody": "KmasterMgr 取得サービスで CPU 温度と推移を表示します",
     "enableHint": "有効にすると CPU 温度と推移を確認できます",
     "supportSummary": "一部の Intel・AMD PC に対応",
     "repairHint": "温度を取得できません。取得サービスを修復してください",
@@ -4644,14 +4645,14 @@
     "cumulativeUnavailable": "保存済みの累計は現在取得できません\n今回の通信量は引き続き記録されます",
     "settings": "ネットワーク設定",
     "publicEnabled": "パブリック IP",
-    "queryHint": "KMaster Windows Manager で IP と国を取得し、1 時間キャッシュします",
+    "queryHint": "KmasterMgr で IP と国を取得し、1 時間キャッシュします",
     "settingsFailed": "設定を更新できません。再試行してください"
   },
   "diskDetails": {
     "activity": "ディスク動作",
     "systemRead": "システム総読み取り",
     "systemWritten": "システム総書き込み",
-    "systemHint": "システムが報告する全ディスクの累積読み書き量\nKMaster Windows Manager の再起動ではリセットされません\n起点は OS とドライバーによります。SMART の生涯累積値とは異なります"
+    "systemHint": "システムが報告する全ディスクの累積読み書き量\nKmasterMgr の再起動ではリセットされません\n起点は OS とドライバーによります。SMART の生涯累積値とは異なります"
   },
   "floatingMonitor": {
     "title": "システム状態",

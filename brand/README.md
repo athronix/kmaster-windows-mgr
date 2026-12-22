@@ -1,6 +1,6 @@
 # 品牌资产目录
 
-本目录存放「铠大师 Windows 系统管家」的品牌源文件。`brand/product.json` 是产品身份的唯一事实源，
+本目录存放「虚拟机管家」的品牌源文件。`brand/product.json` 是产品身份的唯一事实源，
 `scripts/apply-brand.mjs` / `scripts/render-icons.mjs` 由它及本目录的源图派生各端资源。
 
 ## 需要的文件

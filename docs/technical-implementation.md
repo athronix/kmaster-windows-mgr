@@ -1,4 +1,4 @@
-# KMaster Windows Manager 技术实现文档
+# 虚拟机管家 技术实现文档
 
 - 版本：v1.0
 - 更新：2026-12-22
@@ -111,10 +111,10 @@
 ## 5. 安装器实现要点
 
 - `src-tauri/nsis/installer.nsi`：
-  - `.onInit` 读取产品注册表与卸载项 `InstallLocation`，校验 `KMaster.exe`，设置 `$DetectedPreviousInstallDir` 与 `UpdateMode=1`；
+  - `.onInit` 读取产品注册表与卸载项 `InstallLocation`，校验 `KmasterMgr.exe`，设置 `$DetectedPreviousInstallDir` 与 `UpdateMode=1`；
   - 更新模式跳过旧卸载页（`SkipIfPassive`/`UpdateMode` 判断），覆盖安装 runtime，保留数据与自启配置；
   - 安装完成运行 helper 注册服务（`installer-hooks.nsh`）。
-- `src-tauri/tauri.conf.json`：productName `KMaster Windows Manager`、version `1.0.0`、identifier `tech.sanway.kmaster`、NSIS 配置、bundle resources `resources/privileged/KMasterPrivileged.exe`。
+- `src-tauri/tauri.conf.json`：productName `虚拟机管家`、version `1.0.0`、identifier `tech.sanway.kmaster`、NSIS 配置、bundle resources `resources/privileged/KMasterPrivileged.exe`。
 - 构建脚本：
   - `scripts/build-privileged.mjs`：Cargo 构建 helper、复制资源、release 时执行签名命令与 PowerShell Authenticode 校验；
   - `src-tauri/windows/explorer/build.rs`：构建 `KMasterExplorer.dll` 与 MSIX 身份包，release 要求 `MANGODISK_EXPLORER_SIGN_COMMAND`；

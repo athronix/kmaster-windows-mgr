@@ -240,9 +240,10 @@ fn ensure_created(app: &tauri::AppHandle) -> tauri::Result<()> {
         #[cfg(windows)]
         state.panel_hide_blurs.store(0, Ordering::Relaxed);
         let started = std::time::Instant::now();
+        let title = crate::services::native_labels::NativeLabels::load(app).text("/common/appName");
         let builder =
             WebviewWindowBuilder::new(app, PANEL_LABEL, WebviewUrl::App("tray-panel.html".into()))
-                .title("KMaster")
+                .title(title)
                 .inner_size(WIDTH, HEIGHT)
                 .resizable(false)
                 .decorations(false)

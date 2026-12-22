@@ -67,7 +67,9 @@ use super::windows;
 use super::{batch, plan, preflight};
 
 #[cfg(windows)]
-const CURRENT_APPLICATION_NAME: &str = "KMaster";
+const CURRENT_APPLICATION_NAME: &str = "KmasterMgr";
+#[cfg(windows)]
+const LEGACY_APPLICATION_NAME: &str = "KMaster";
 
 struct PreflightCandidate {
     result: ApplicationUninstallResult,
@@ -1726,6 +1728,9 @@ fn is_current_application(application: &InstalledApplication) -> bool {
         application
             .name
             .eq_ignore_ascii_case(CURRENT_APPLICATION_NAME)
+            || application
+                .name
+                .eq_ignore_ascii_case(LEGACY_APPLICATION_NAME)
     }
 
     #[cfg(not(windows))]

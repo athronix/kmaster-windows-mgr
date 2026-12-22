@@ -1,4 +1,4 @@
-# KMaster Windows Manager 产品需求文档（PRD）
+# 虚拟机管家 产品需求文档（PRD）
 
 - 版本：v1.0
 - 更新：2026-12-22
@@ -8,7 +8,7 @@
 
 MangoDisk / KMaster 是一套跨平台磁盘清理与系统分析工具。为满足国内 Windows 用户与 Sanway 品牌交付需求，需要在保留原有磁盘清理、空间分析、隐私清理、系统工具、监控等能力的基础上：
 
-1. 完成品牌与属主迁移：KMaster / 铠大师、Sanway Tech Ltd.、`tech.sanway.kmaster`。
+1. 完成品牌与属主迁移：KMaster / 虚拟机管家、Sanway Tech Ltd.、`tech.sanway.kmaster`。
 2. 增加适合 Windows 的“一键加速”能力，并提供与桌面 GUI 一致的远程 Web 面板与开放 API。
 3. 将受控高权限操作沉淀到常驻特权服务中，安装后稳定可用、按登录用户身份隔离。
 4. 支持 Windows 安装、原地升级并保留用户数据；建立可复现的构建、测试与发布流程。
@@ -88,8 +88,8 @@ MangoDisk / KMaster 是一套跨平台磁盘清理与系统分析工具。为满
 
 ### 5.4 安装与升级
 
-- 安装包：NSIS（Windows x64），产品名 `KMaster Windows Manager`，版本 `1.0.0`，默认当前用户安装。
-- 旧版本检测：读取注册表产品键与卸载项 `InstallLocation`，校验 `KMaster.exe` 存在后采用原目录覆盖更新，跳过旧卸载页，保留历史数据。
+- 安装包：NSIS（Windows x64），产品名 `虚拟机管家`，版本 `1.0.0`，默认当前用户安装。
+- 旧版本检测：读取注册表产品键与卸载项 `InstallLocation`，校验 `KmasterMgr.exe` 存在后采用原目录覆盖更新，跳过旧卸载页，保留历史数据。
 - 全新安装默认目录：`%APPDATA%\kmaster-windows-manager`。
 - 安装期调用 helper 注册基础服务。
 

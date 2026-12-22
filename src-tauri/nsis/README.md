@@ -1,7 +1,7 @@
 # Windows installer hooks
 
 Automatic updates preserve the selected directory when it contains
-`KMaster.exe`. Legacy publisher registry records are consulted only when that
+`KmasterMgr.exe` (or the legacy `KMaster.exe`). Legacy publisher registry records are consulted only when that
 directory has no executable, checking the URL publisher before the original
 publisher. Invalid legacy directories are skipped. Interactive installations
 always keep the selected directory.
@@ -21,5 +21,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src-tauri/nsis/test-installe
 The script compiles and executes the production hook in a silent test installer.
 It uses temporary directories and unique product registry keys, verifies both
 the installation and output directories, and removes its fixtures afterward.
-It does not install or launch KMaster. The full packaged upgrade and reboot
+It does not install or launch KmasterMgr. The full packaged upgrade and reboot
 flow still requires separate application testing.

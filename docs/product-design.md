@@ -1,4 +1,4 @@
-# KMaster Windows Manager 产品设计文档
+# 虚拟机管家 产品设计文档
 
 - 版本：v1.0
 - 更新：2026-12-22
@@ -12,7 +12,7 @@
 
 ## 2. 视觉与品牌
 
-- 品牌中文名：铠大师 Windows 系统管家；英文：KMaster Windows System Manager（部分构建/发布字段使用 `KMaster Windows Manager`，见产品身份基线）。
+- 品牌中文名：虚拟机管家；英文：KmasterMgr。UI 标题固定使用「虚拟机管家」，产品/包名使用 `KmasterMgr`（npm 包名 `kmastermgr`）。技术标识 `tech.sanway.kmaster`、`KMasterPrivileged`、`KMasterExplorer` 与 CLI `kmaster` 保持不变以兼容已有安装与数据。
 - 主色：Sanway 蓝 `#3871ff`（深色 `#2459d9`，浅底 `#e6eeff`）；背景灰白 `#f2f2f2` / `#f7f8fa`。
 - 指标等级色：正常绿 `#22a06b`、偏高黄 `#e2a400`、过高红 `#d93025`、未知灰 `#9aa0a6`。
 - 图标：`public/kmaster.png`、`src-tauri/icons/*`；安装器位图位于 `src-tauri/icons/nsis`。

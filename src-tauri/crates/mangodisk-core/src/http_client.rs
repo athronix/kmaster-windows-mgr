@@ -24,7 +24,7 @@ fn format_user_agent(identity: &SystemIdentity) -> String {
         other => other,
     };
     format!(
-        "KMaster/{} ({} {}; {})",
+        "KmasterMgr/{} ({} {}; {})",
         env!("CARGO_PKG_VERSION"),
         comment_field(identity.operating_system),
         comment_field(identity.version.as_deref().unwrap_or("unknown")),
@@ -213,7 +213,7 @@ mod tests {
             };
             assert_eq!(
                 format_user_agent(&identity),
-                format!("KMaster/{} ({expected})", env!("CARGO_PKG_VERSION")),
+                format!("KmasterMgr/{} ({expected})", env!("CARGO_PKG_VERSION")),
             );
         }
     }

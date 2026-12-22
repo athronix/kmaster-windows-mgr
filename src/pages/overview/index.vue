@@ -864,8 +864,8 @@ onBeforeUnmount(() => {
   flex: none;
   place-items: center;
   border-radius: 50%;
-  color: var(--primary-text);
-  background: var(--surface-primary-subtle);
+  color: var(--cleanup-icon-foreground);
+  background: var(--cleanup-icon-surface);
 }
 
 .card-actions {
@@ -988,7 +988,7 @@ onBeforeUnmount(() => {
   left: 0;
   height: 2px;
   border-radius: 1px;
-  background: var(--primary);
+  background: var(--selection-indicator);
   content: '';
 }
 

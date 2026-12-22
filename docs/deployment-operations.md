@@ -1,4 +1,4 @@
-# KMaster Windows Manager 部署运维文档
+# 虚拟机管家 部署运维文档
 
 - 版本：v1.0
 - 更新：2026-12-22
@@ -39,18 +39,18 @@ cargo test --release --manifest-path src-tauri/Cargo.toml -p mangodisk --lib
 pnpm tauri build --bundles nsis
 ```
 
-3. 产物：`target/release/bundle/nsis/KMaster Windows Manager_1.0.0_x64-setup.exe`。
+3. 产物：`target/release/bundle/nsis/虚拟机管家_1.0.0_x64-setup.exe`。
 4. 复制到本地产物目录并计算哈希：
 
 ```powershell
-Copy-Item "target/release/bundle/nsis/KMaster Windows Manager_1.0.0_x64-setup.exe" "dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe" -Force
-Copy-Item "dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe" "dist-installer/kmaster-windows-manager.exe" -Force
-Get-FileHash "dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe" -Algorithm SHA256
+Copy-Item "target/release/bundle/nsis/虚拟机管家_1.0.0_x64-setup.exe" "dist-installer/KmasterMgr-1.0.0-x64-setup.exe" -Force
+Copy-Item "dist-installer/KmasterMgr-1.0.0-x64-setup.exe" "dist-installer/kmastermgr.exe" -Force
+Get-FileHash "dist-installer/KmasterMgr-1.0.0-x64-setup.exe" -Algorithm SHA256
 ```
 
 5. 发布（需用户明确授权 push/release）：
    - `git push origin main`
-   - `gh release upload v1.0.0 "dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe" --clobber`
+   - `gh release upload v1.0.0 "dist-installer/KmasterMgr-1.0.0-x64-setup.exe" --clobber`
    - `gh release edit v1.0.0 --notes-file <release-notes.md>`（注明版本、改动、SHA-256、验证结果、已知限制）。
 
 ### 内部未签名构建（仅开发/测试）
@@ -68,7 +68,7 @@ Get-FileHash "dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe" -Algor
 
 - 安装包需要管理员权限以安装到用户选择的目录并注册 `KMasterPrivileged` 服务。
 - 默认安装目录：`%APPDATA%\kmaster-windows-manager`（可在向导修改）。
-- 旧版本升级：自动检测原安装目录（注册表产品键/卸载项 `InstallLocation`，校验 `KMaster.exe`），在 `UpdateMode` 下跳过旧卸载页并覆盖 runtime，保留历史数据与自启配置。
+- 旧版本升级：自动检测原安装目录（注册表产品键/卸载项 `InstallLocation`，校验 `KmasterMgr.exe`），在 `UpdateMode` 下跳过旧卸载页并覆盖 runtime，保留历史数据与自启配置。
 - 安装期调用 helper 注册服务；服务文件位于 `C:\Program Files\KMasterPrivileged\KMasterPrivileged.exe`。
 - 卸载：运行安装目录 `uninstall.exe`；按卸载选项处理用户数据。
 

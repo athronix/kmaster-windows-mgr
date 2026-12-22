@@ -366,7 +366,7 @@ pub(super) fn reset(app: &tauri::AppHandle) {
 
 fn localized_title(locale: &str) -> String {
     let labels = crate::services::native_labels::NativeLabels::for_locale(locale);
-    format!("KMaster · {}", labels.text("/floatingMonitor/title"))
+    format!("{} · {}", labels.text("/common/appName"), labels.text("/floatingMonitor/title"))
 }
 
 #[cfg(test)]
@@ -403,9 +403,12 @@ mod tests {
             english.text("/floatingMonitor/labels/cpu"),
             chinese.text("/floatingMonitor/labels/cpu")
         );
-        assert_eq!(localized_title("en-US"), "KMaster · System status");
+        assert_eq!(
+            localized_title("en-US"),
+            format!("{} · System status", NativeLabels::for_locale("en-US").text("/common/appName"))
+        );
         let chinese_title = localized_title("zh-CN");
         assert_ne!(chinese_title, localized_title("en-US"));
-        assert_ne!(chinese_title, "KMaster · —");
+        assert_ne!(chinese_title, format!("{} · —", chinese.text("/common/appName")));
     }
 }

@@ -509,8 +509,15 @@ Function .onInit
   ${If} $INSTDIR == "${PLACEHOLDER_INSTALL_DIR}"
     ReadRegStr $R8 SHCTX "${MANUPRODUCTKEY}" ""
     ${If} $R8 != ""
-    ${AndIf} ${FileExists} "$R8\${MAINBINARYNAME}.exe"
-      StrCpy $DetectedPreviousInstallDir $R8
+      StrCpy $R7 0
+      ${If} ${FileExists} "$R8\${MAINBINARYNAME}.exe"
+        StrCpy $R7 1
+      ${ElseIf} ${FileExists} "$R8\KMaster.exe"
+        StrCpy $R7 1
+      ${EndIf}
+      ${If} $R7 == 1
+        StrCpy $DetectedPreviousInstallDir $R8
+      ${EndIf}
     ${EndIf}
 
     ${If} $DetectedPreviousInstallDir == ""
@@ -526,7 +533,13 @@ Function .onInit
             StrCpy $R8 $R8 $R9
           ${EndIf}
         ${EndIf}
+        StrCpy $R7 0
         ${If} ${FileExists} "$R8\${MAINBINARYNAME}.exe"
+          StrCpy $R7 1
+        ${ElseIf} ${FileExists} "$R8\KMaster.exe"
+          StrCpy $R7 1
+        ${EndIf}
+        ${If} $R7 == 1
           StrCpy $DetectedPreviousInstallDir $R8
         ${EndIf}
       ${EndIf}
@@ -938,7 +951,10 @@ SectionEnd
 Function RestorePreviousInstallLocation
   ReadRegStr $4 SHCTX "${MANUPRODUCTKEY}" ""
   StrCmp $4 "" done
-  IfFileExists "$4\KMaster.exe" 0 done
+  IfFileExists "$4\${MAINBINARYNAME}.exe" restore
+  IfFileExists "$4\KMaster.exe" restore
+  Goto done
+  restore:
   StrCpy $INSTDIR $4
   done:
 FunctionEnd

@@ -12,6 +12,11 @@
   /* Primary controls, chart bars, and progress fills use a fixed brand blue independent from panel accents. */
   --control-primary: #004de5;
   --control-primary-foreground: #ffffff;
+  /* Secondary brand accents own selected-tab markers and overview cleanup artwork surfaces. */
+  --brand-secondary: var(--primary);
+  --selection-indicator: var(--brand-secondary);
+  --cleanup-icon-surface: var(--surface-primary-subtle);
+  --cleanup-icon-foreground: var(--primary-text);
 
   /* Shared density and typography stay unchanged when switching color themes. */
   --font-content-empty-title: 1.25rem;
