@@ -1,7 +1,7 @@
 # Tasks Status Context
 
-- 最后更新：2026-12-21
-- 当前执行节点：T13（已完成）；CL-001 ~ CL-013 全部完成
+- 最后更新：2026-12-22
+- 当前执行节点：T14（已完成）；CL-001 ~ CL-014 全部完成
 
 ## 任务状态
 
@@ -22,6 +22,7 @@
 | T11 | t-011 | completed | CL-011 安装器旧版本检测、原目录升级与保留用户数据实现完成；NSIS 构建验证通过 |
 | T12 | t-012 | completed | CL-012 Web 一键加速 API/面板与 GUI 一致；vue-tsc、cargo check、Vitest、i18n/identity/rule-sources 通过 |
 | T13 | t-013 | completed | CL-013 Web 访问 URL 内嵌 token、面板移除令牌输入仅保留业务界面；真实 LAN 浏览器冒烟与 API 鉴权/加速验证通过；未签名 Windows 安装包已重新构建 |
+| T14 | t-014 | completed | CL-014 点击 W 图标直接打开 Web 面板 URL；GUI/Web 面板飞机按钮增加发射动画；`pnpm build:frontend` 与 i18n/identity/rule-sources 通过 |
 
 ## 检查点
 

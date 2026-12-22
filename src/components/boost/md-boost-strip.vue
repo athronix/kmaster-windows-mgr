@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { readBoostSnapshot, runBoost } from '@/lib/services/boost/boost-service';
 import type { BoostLevel, BoostMonitorSnapshot } from '@/lib/services/boost/boost-service';
+import { LinkService } from '@/lib/services/shell/link-service';
 import { readWebPanelStatus, setWebPanelEnabled } from '@/lib/services/web-panel/web-panel-service';
 import type { WebPanelStatus } from '@/lib/services/web-panel/web-panel-service';
 
@@ -14,7 +15,9 @@ const advancedCleanup = ref(false);
 const confirmingCleanup = ref(false);
 const webPanel = ref<WebPanelStatus | null>(null);
 const webBusy = ref(false);
+const launching = ref(false);
 let timer: ReturnType<typeof setInterval> | null = null;
+let launchTimer: ReturnType<typeof setTimeout> | null = null;
 let disposed = false;
 
 function formatPercent(value: number | null): string {
@@ -43,17 +46,30 @@ async function refreshWebPanel(): Promise<void> {
   }
 }
 
-async function toggleWebPanel(): Promise<void> {
+async function openWebPanel(): Promise<void> {
   if (webBusy.value) return;
   webBusy.value = true;
   try {
-    const next = !(webPanel.value?.enabled ?? false);
-    webPanel.value = await setWebPanelEnabled(next, next);
+    let status = webPanel.value;
+    if (!status?.enabled || !status.accessUrl) {
+      status = await setWebPanelEnabled(true, true);
+      webPanel.value = status;
+    }
+    if (!status.accessUrl) throw new Error('web panel URL unavailable');
+    await LinkService.open(status.accessUrl);
   } catch {
     message.value = t('boost.result.failed');
   } finally {
     webBusy.value = false;
   }
+}
+
+function playLaunchAnimation(): void {
+  launching.value = true;
+  if (launchTimer) clearTimeout(launchTimer);
+  launchTimer = window.setTimeout(() => {
+    if (!running.value) launching.value = false;
+  }, 1150);
 }
 
 function toggleAdvancedCleanup(): void {
@@ -62,12 +78,14 @@ function toggleAdvancedCleanup(): void {
 
 async function accelerate(): Promise<void> {
   if (running.value) return;
+  playLaunchAnimation();
   if (advancedCleanup.value && !confirmingCleanup.value) {
     confirmingCleanup.value = true;
     return;
   }
   confirmingCleanup.value = false;
   running.value = true;
+  launching.value = true;
   message.value = '';
   try {
     const outcome = await runBoost({ memoryRelease: true, processCleanup: advancedCleanup.value });
@@ -87,6 +105,10 @@ async function accelerate(): Promise<void> {
     running.value = false;
     await refresh();
     window.setTimeout(() => void refresh(), 1200);
+    if (launchTimer) clearTimeout(launchTimer);
+    launchTimer = window.setTimeout(() => {
+      if (!disposed) launching.value = false;
+    }, 450);
   }
 }
 
@@ -103,21 +125,34 @@ onMounted(() => {
 onBeforeUnmount(() => {
   disposed = true;
   if (timer) clearInterval(timer);
+  if (launchTimer) clearTimeout(launchTimer);
 });
 </script>
 
 <template>
   <section class="boost-strip" :aria-label="t('boost.title')">
     <div class="boost-metrics">
-      <div class="metric" :class="`level-${snapshot?.cpuLevel ?? 'unknown'}`" :title="levelText(snapshot?.cpuLevel ?? 'unknown')">
+      <div
+        class="metric"
+        :class="`level-${snapshot?.cpuLevel ?? 'unknown'}`"
+        :title="levelText(snapshot?.cpuLevel ?? 'unknown')"
+      >
         <span class="metric-label">{{ t('boost.cpu') }}</span>
         <span class="metric-value">{{ formatPercent(snapshot?.cpuPercent ?? null) }}</span>
       </div>
-      <div class="metric" :class="`level-${snapshot?.memoryLevel ?? 'unknown'}`" :title="levelText(snapshot?.memoryLevel ?? 'unknown')">
+      <div
+        class="metric"
+        :class="`level-${snapshot?.memoryLevel ?? 'unknown'}`"
+        :title="levelText(snapshot?.memoryLevel ?? 'unknown')"
+      >
         <span class="metric-label">{{ t('boost.memory') }}</span>
         <span class="metric-value">{{ formatPercent(snapshot?.memoryPercent ?? null) }}</span>
       </div>
-      <div class="metric" :class="`level-${snapshot?.systemDiskLevel ?? 'unknown'}`" :title="levelText(snapshot?.systemDiskLevel ?? 'unknown')">
+      <div
+        class="metric"
+        :class="`level-${snapshot?.systemDiskLevel ?? 'unknown'}`"
+        :title="levelText(snapshot?.systemDiskLevel ?? 'unknown')"
+      >
         <span class="metric-label">{{ t('boost.disk') }}</span>
         <span class="metric-value">{{ formatPercent(snapshot?.systemDiskPercent ?? null) }}</span>
       </div>
@@ -125,6 +160,7 @@ onBeforeUnmount(() => {
     <button
       type="button"
       class="boost-action"
+      :class="{ launching }"
       :disabled="running || confirmingCleanup"
       :aria-busy="running"
       :title="t('boost.action')"
@@ -132,7 +168,10 @@ onBeforeUnmount(() => {
       @click="accelerate"
     >
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-        <path fill="currentColor" d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2A1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1l3.5 1v-1.5L13 19v-5.5z" />
+        <path
+          fill="currentColor"
+          d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2A1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1l3.5 1v-1.5L13 19v-5.5z"
+        />
       </svg>
     </button>
     <button
@@ -142,8 +181,10 @@ onBeforeUnmount(() => {
       :disabled="webBusy"
       :title="t('boost.web')"
       :aria-label="t('boost.web')"
-      @click="toggleWebPanel"
-    >W</button>
+      @click="openWebPanel"
+    >
+      W
+    </button>
   </section>
   <label class="boost-advanced">
     <input v-model="advancedCleanup" type="checkbox" :disabled="running" @change="toggleAdvancedCleanup" />
@@ -186,11 +227,25 @@ onBeforeUnmount(() => {
   font-size: 11px;
   line-height: 1.2;
 }
-.metric.level-green { border-bottom-color: #22a06b; color: #16794f; }
-.metric.level-yellow { border-bottom-color: #e2a400; color: #9a6b00; }
-.metric.level-red { border-bottom-color: #d93025; color: #b3261e; }
-.metric-label { color: var(--muted-foreground, #777); }
-.metric-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+.metric.level-green {
+  border-bottom-color: #22a06b;
+  color: #16794f;
+}
+.metric.level-yellow {
+  border-bottom-color: #e2a400;
+  color: #9a6b00;
+}
+.metric.level-red {
+  border-bottom-color: #d93025;
+  color: #b3261e;
+}
+.metric-label {
+  color: var(--muted-foreground, #777);
+}
+.metric-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 .boost-action {
   display: grid;
   place-items: center;
@@ -202,10 +257,63 @@ onBeforeUnmount(() => {
   background: var(--primary, #3871ff);
   color: #fff;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
 }
-.boost-action:hover:not(:disabled) { transform: translateY(-1px); }
-.boost-action:disabled { opacity: 0.6; cursor: progress; }
+.boost-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.boost-action:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.boost-action svg {
+  position: relative;
+  z-index: 1;
+}
+.boost-action.launching {
+  animation: boost-launch-ring 1.15s ease-out infinite;
+}
+.boost-action.launching svg {
+  animation: boost-plane-launch 1.15s ease-in-out infinite;
+}
+@keyframes boost-plane-launch {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  18% {
+    transform: translate(-2px, 2px) rotate(-12deg) scale(0.94);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(7px, -7px) rotate(-38deg) scale(0.72);
+    opacity: 0.65;
+  }
+  78%,
+  100% {
+    transform: translate(15px, -15px) rotate(-45deg) scale(0.2);
+    opacity: 0;
+  }
+}
+@keyframes boost-launch-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 113, 255, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(56, 113, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 113, 255, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boost-action.launching,
+  .boost-action.launching svg {
+    animation: none;
+  }
+}
 .web-action {
   width: 26px;
   height: 26px;
@@ -218,7 +326,10 @@ onBeforeUnmount(() => {
   font-weight: 700;
   cursor: pointer;
 }
-.web-action.active { background: var(--primary, #3871ff); color: #fff; }
+.web-action.active {
+  background: var(--primary, #3871ff);
+  color: #fff;
+}
 .boost-advanced {
   display: flex;
   align-items: flex-start;
@@ -229,7 +340,10 @@ onBeforeUnmount(() => {
   color: var(--muted-foreground, #777);
   cursor: pointer;
 }
-.boost-advanced input { flex: none; margin: 2px 0 0; }
+.boost-advanced input {
+  flex: none;
+  margin: 2px 0 0;
+}
 .boost-confirm {
   margin: 4px 4px 0;
   padding: 6px;
@@ -239,7 +353,11 @@ onBeforeUnmount(() => {
   line-height: 1.4;
   color: var(--foreground, #333);
 }
-.boost-confirm-actions { display: flex; gap: 6px; margin-top: 6px; }
+.boost-confirm-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
 .boost-confirm-actions button {
   border: 1px solid var(--border, #dcdfe6);
   border-radius: 4px;
@@ -254,6 +372,13 @@ onBeforeUnmount(() => {
   background: var(--primary, #3871ff);
   color: #fff;
 }
-.boost-message.web { word-break: break-all; user-select: all; }
-.boost-message { margin: 4px 8px 0; font-size: 11px; color: var(--muted-foreground, #777); }
+.boost-message.web {
+  word-break: break-all;
+  user-select: all;
+}
+.boost-message {
+  margin: 4px 8px 0;
+  font-size: 11px;
+  color: var(--muted-foreground, #777);
+}
 </style>

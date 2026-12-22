@@ -133,3 +133,13 @@
 - `children`:
   - T13.1 URL 内嵌令牌与面板无令牌输入改造
   - T13.2 API 能力确认与验证
+
+## T14 CL-014 Web 面板直达打开与一键加速发射动画
+
+- `task_uuid`: t-014
+- `task_node_id`: T14
+- `goal`: 点击 GUI `W` 图标直接打开带令牌 Web 面板 URL；点击小飞机按钮展示发射动画（GUI 与 Web 面板一致）。
+- `status`: completed
+- `children`:
+  - T14.1 GUI W 图标直达打开 Web 面板
+  - T14.2 GUI/Web 面板飞机发射动画

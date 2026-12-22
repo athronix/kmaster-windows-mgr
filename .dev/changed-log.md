@@ -140,3 +140,12 @@
 - 构建说明：前端与全部测试通过后，使用现有 release 特权 helper 与占位 Explorer 签名命令完成未签名 NSIS 构建；更新器签名密钥 `TAURI_SIGNING_PRIVATE_KEY` 未配置，未生成签名更新产物。
 - 冒烟：新构建 `KMaster.exe` 点击“Web 面板”后展示 `http://172.19.0.1:47810/?token=<token>`；真实浏览器验证无令牌输入框、监控加载、无令牌错误提示、一键加速结果 `已释放 279.1 MB / 1887 ms` 及指标刷新；无鉴权 API 返回 401，带 Bearer 的 `health/monitor/config/plan/last/run` 均成功。
 - 限制：安装包与可执行文件仍未 Authenticode 签名；未执行管理员安装/升级冒烟。
+
+## CL-014：Web 面板直达打开与一键加速发射动画
+
+- 日期：2026-12-22
+- 类型：feat / frontend / web
+- 状态：已完成
+- 变更：GUI 侧边栏 `W` 图标点击时若面板未启用则启用 LAN 面板，并通过 `LinkService` 直接打开带令牌访问 URL；已启用时直接打开当前 URL。GUI 与 Web 面板小飞机按钮新增发射动画（飞机上冲 + 扩散光圈），支持 `prefers-reduced-motion`。
+- 文件：`src/components/boost/md-boost-strip.vue`、`src-tauri/src/web_panel/panel.html`、`docs/changes/CL-014-interactions/`、`.dev/` 索引。
+- 验证：`pnpm build:frontend` 通过（含 `vue-tsc --build --force`、Vite 构建和产物校验）；`pnpm check:i18n`、`pnpm check:identity`、`pnpm check:rule-sources` 通过。未执行重新打包/安装包发布。
