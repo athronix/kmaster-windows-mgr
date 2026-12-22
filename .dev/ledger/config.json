@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "enabled": true,
+  "max_pending_reminder": 5,
+  "version": "1.0.0"
+}

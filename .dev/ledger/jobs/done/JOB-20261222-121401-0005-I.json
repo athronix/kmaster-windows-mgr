@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261222-121401-0005-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-22T12:14:01+08:00",
+  "input_id": "IN-20261222-121401-0005",
+  "input_ts": "2026-12-22T12:14:01+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d82494b6bffeilUcWSIMKxwWWE",
+  "transcript_path": "D:\\Users\\towyq\\Documents\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d82494b6bffeilUcWSIMKxwWWE.jsonl",
+  "project_dir": "D:\\Users\\towyq\\Documents\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-22T12:20:31+08:00",
+  "summary": "历史输入意图梳理并写入意图台账"
+}

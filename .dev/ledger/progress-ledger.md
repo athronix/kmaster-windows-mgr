@@ -1,0 +1,142 @@
+# 项目任务进展台账（自动生成，请勿手改；源：progress-ledger.json）
+
+- 生成时间：2026-12-22T14:19:31+08:00
+- 最近审计：2026-12-22T14:18:07+08:00（job=JOB-20261222-141807-0006-P，input=IN-20261222-141807-0006）
+
+## 任务树
+- **ROOT** 项目根
+  - `REQ` 项目需求（docs: docs/product-requirements.md）
+    - `REQ.1` 项目调研
+    - `REQ.2` 项目需求定义
+      - `REQ.2.1` 业务需求
+      - `REQ.2.2` 功能需求
+      - `REQ.2.3` 架构需求
+      - `REQ.2.4` 界面需求
+      - `REQ.2.5` 产品需求
+      - `REQ.2.6` 部署需求
+      - `REQ.2.7` 运维需求
+      - `REQ.2.8` 规范与约束
+    - `REQ.3` 需求文档化（docs: docs/product-requirements.md）
+    - `REQ.4` 需求变更
+  - `DES` 产品设计
+    - `DES.1` 产品调研
+    - `DES.2` 产品形态设计
+    - `DES.3` UI 设计
+    - `DES.4` UX 设计
+    - `DES.5` 产品设计文档化（docs: docs/product-design.md）
+    - `DES.6` 产品设计变更
+  - `TEC` 技术方案设计（docs: docs/architecture.md）
+    - `TEC.1` 技术调研
+    - `TEC.2` 架构设计（docs: docs/architecture.md）
+    - `TEC.3` 模块设计
+    - `TEC.4` 类及对象设计
+    - `TEC.5` 流程设计
+    - `TEC.6` 接口设计（docs: docs/api/API_DOC.md）
+    - `TEC.7` 数据设计
+    - `TEC.8` 技术规范设计
+    - `TEC.9` 设计文档化
+    - `TEC.10` 设计变更
+  - `IMP` 实现
+    - `IMP.1` 逻辑设计
+    - `IMP.2` 算法设计
+    - `IMP.3` 单元测试用例设计
+    - `IMP.4` 设计文档化
+    - `IMP.5` 编码实现
+    - `IMP.6` 单元测试
+  - `TST` 测试（docs: docs/test-report.md）
+    - `TST.1` 测试方案设计
+    - `TST.2` 测试框架设计
+    - `TST.3` 测试设计文档（docs: docs/test-cases.md）
+    - `TST.4` 回归测试
+    - `TST.5` 联调测试
+    - `TST.6` 集成测试
+    - `TST.7` 测试报告（docs: docs/test-report.md）
+  - `OPS` 部署运维（docs: docs/deployment-operations.md）
+    - `OPS.1` 部署运维方案设计
+    - `OPS.2` 部署运维设计文档化（docs: docs/deployment-operations.md）
+    - `OPS.3` 部署运维说明（docs: docs/deployment-operations.md）
+    - `OPS.4` 用户手册（docs: docs/user-guide.md）
+    - `OPS.5` 部署运维体系实现
+    - `OPS.6` 部署运维测试验证
+  - `STD` 项目规范化
+    - `STD.1` 项目结构规范化
+    - `STD.2` 项目文档规范化（docs: .dev/docs-index.md）
+    - `STD.3` 项目开发过程规范化
+    - `STD.4` 项目产出规范化
+    - `STD.5` 项目变更处理规范化（docs: .dev/changing-log.md, .dev/changed-log.md）
+
+## 进展条目
+| ID | 名称 | 状态 | 挂载节点 | 关联意图 | 同步文档 |
+|---|---|---|---|---|---|
+| PRG-0001 | CL-011安装器升级与首版发布 | done | OPS.3 | — | docs/deployment-operations.md<br>docs/test-report.md<br>docs/handover.md<br>.dev/changed-log.md |
+| PRG-0002 | CL-012 Web加速API与GUI一致 | done | TEC.6 | INT-0002,INT-0001 | docs/product-features.md<br>docs/api/API_DOC.md<br>docs/web-api.md<br>.dev/changed-log.md |
+| PRG-0003 | CL-013内嵌令牌URL与API优先面板 | done | TEC.6 | INT-0004,INT-0005,INT-0006 | docs/product-design.md<br>docs/product-features.md<br>docs/api/API_DOC.md<br>docs/user-guide.md<br>.dev/changed-log.md |
+| PRG-0004 | CL-013真实LAN冒烟与安装包发布 | done | TST.7 | INT-0007,INT-0003,INT-0004 | docs/test-report.md<br>docs/test-cases.md<br>docs/deployment-operations.md<br>docs/handover.md<br>.dev/changed-log.md |
+| PRG-0005 | CL-014 W图标直达与飞机发射动画 | done | IMP.5 | INT-0008,INT-0009 | docs/product-design.md<br>docs/product-features.md<br>docs/user-guide.md<br>.dev/changed-log.md |
+| PRG-0006 | CL-014重新打包并更新Release | done | OPS.3 | INT-0010 | docs/deployment-operations.md<br>docs/test-report.md<br>docs/handover.md<br>.dev/changed-log.md |
+| PRG-0007 | CL-015一键加速API扩展与文档 | done | TEC.6 | INT-0011 | docs/product-features.md<br>docs/api/API_DOC.md<br>docs/interfaces.md<br>docs/web-api.md<br>.dev/changed-log.md |
+| PRG-0008 | CL-015测试验证与条件编译修复 | done | IMP.6 | INT-0011 | docs/test-report.md<br>.dev/changed-log.md |
+| PRG-0009 | CL-016全套文档移交书与台账回填 | done | STD.2 | INT-0012,INT-0013,INT-0014 | docs/README.md<br>docs/product-requirements.md<br>docs/product-design.md<br>docs/product-features.md<br>docs/architecture.md<br>docs/technical-implementation.md<br>docs/development-guide.md<br>docs/test-plan.md<br>docs/test-cases.md<br>docs/test-report.md<br>docs/product-testing.md<br>docs/user-guide.md<br>docs/deployment-operations.md<br>docs/api/API_DOC.md<br>docs/interfaces.md<br>docs/handover.md<br>.dev/changed-log.md<br>.dev/docs-index.md |
+| PRG-0010 | 提交并推送完整仓库快照 | done | STD.2 | INT-0015 | docs/handover.md<br>docs/development-guide.md<br>.dev/changed-log.md<br>.dev/docs-index.md |
+
+## 进展明细
+
+### PRG-0001 CL-011安装器升级与首版发布
+- 时间：2026-12-21T09:51:18+08:00｜状态：done｜节点：OPS.3｜意图：—
+- 描述：完成 CL-001~CL-011 服务化/加速/优化规则/安装器基线；安装器支持旧版本目录检测与原地升级；生成并发布 v1.0.0 未签名安装包。证据：提交 82f8157、6f3fbdf 及 dist-installer 产物。
+- 文件：src-tauri/nsis/installer.nsi、src-tauri/nsis/installer-hooks.nsh、src-tauri/crates/mangodisk-privileged/src/runtime.rs
+- 同步文档：docs/deployment-operations.md、docs/test-report.md、docs/handover.md、.dev/changed-log.md
+
+### PRG-0002 CL-012 Web加速API与GUI一致
+- 时间：2026-12-21T11:43:53+08:00｜状态：done｜节点：TEC.6｜意图：INT-0002, INT-0001
+- 描述：实现一键加速 Web API/面板与 GUI 一致体验：监控、配置、计划、执行、最近结果接口与嵌入式面板；更新 11 语言文案、Web API 文档；提交 93e6323。
+- 文件：src-tauri/src/web_panel/mod.rs、src-tauri/src/web_panel/panel.html、src/components/boost/md-boost-strip.vue、src/locales/
+- 同步文档：docs/product-features.md、docs/api/API_DOC.md、docs/web-api.md、.dev/changed-log.md
+
+### PRG-0003 CL-013内嵌令牌URL与API优先面板
+- 时间：2026-12-21T17:20:03+08:00｜状态：done｜节点：TEC.6｜意图：INT-0004, INT-0005, INT-0006
+- 描述：实现 Web access_url 内嵌 token、面板移除令牌输入框与连接按钮、从 location.search 读取 token；桌面端仅展示完整 URL；更新 docs/web-api.md 与 CL-013 文档；提交 db89ee3。
+- 文件：src-tauri/src/web_panel/mod.rs、src-tauri/src/web_panel/panel.html、src/components/boost/md-boost-strip.vue、docs/web-api.md
+- 同步文档：docs/product-design.md、docs/product-features.md、docs/api/API_DOC.md、docs/user-guide.md、.dev/changed-log.md
+
+### PRG-0004 CL-013真实LAN冒烟与安装包发布
+- 时间：2026-12-21T19:30:00+08:00｜状态：done｜节点：TST.7｜意图：INT-0007, INT-0003, INT-0004
+- 描述：修复品牌遗留测试与 locale 预算后构建未签名安装包；真实浏览器验证带令牌 URL、无输入框、监控与一键加速反馈（释放 279.1 MB/1887ms）、API 鉴权/调用；更新 Release v1.0.0 资产与说明。
+- 文件：tests/fixtures/ai-signature-v1.json、src-tauri/src/services/app_updates.rs、src-tauri/src/services/native_labels.rs、scripts/check-build-output.mjs、docs/web-api.md
+- 同步文档：docs/test-report.md、docs/test-cases.md、docs/deployment-operations.md、docs/handover.md、.dev/changed-log.md
+
+### PRG-0005 CL-014 W图标直达与飞机发射动画
+- 时间：2026-12-22T10:52:21+08:00｜状态：done｜节点：IMP.5｜意图：INT-0008, INT-0009
+- 描述：GUI W 图标启用/复用 LAN 面板并通过 LinkService 打开带令牌 URL；GUI 与 Web 面板飞机按钮新增发射动画并支持 prefers-reduced-motion；同步文档与 .dev 索引；提交 74cc3fa。
+- 文件：src/components/boost/md-boost-strip.vue、src-tauri/src/web_panel/panel.html
+- 同步文档：docs/product-design.md、docs/product-features.md、docs/user-guide.md、.dev/changed-log.md
+
+### PRG-0006 CL-014重新打包并更新Release
+- 时间：2026-12-22T11:21:35+08:00｜状态：done｜节点：OPS.3｜意图：INT-0010
+- 描述：构建 CL-014 未签名 NSIS 安装包（18,640,998 字节，SHA-256 742D1CBB...467D），复制到 dist-installer，推送 main 并更新 GitHub Release v1.0.0 资产与发布说明；提交 00df499。
+- 文件：dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe、docs/changes/CL-014-interactions/TEST-PLAN.md
+- 同步文档：docs/deployment-operations.md、docs/test-report.md、docs/handover.md、.dev/changed-log.md
+
+### PRG-0007 CL-015一键加速API扩展与文档
+- 时间：2026-12-22T12:10:00+08:00｜状态：done｜节点：TEC.6｜意图：INT-0011
+- 描述：扩展 BoostMonitorSnapshot（内存/系统盘容量、网速上下行与网卡名）；新增 BoostRunResponse 附加 monitor；统一 Tauri 与 Web API 投影；更新前端类型与即时刷新；补充 API/接口文档与 CL-015 文档；提交 33e01f4。
+- 文件：src-tauri/crates/mangodisk-core/src/boost/models.rs、src-tauri/src/commands/boost.rs、src-tauri/src/web_panel/mod.rs、src-tauri/src/web_panel/panel.html、src/lib/services/boost/boost-service.ts、src/components/boost/md-boost-strip.vue、docs/web-api.md
+- 同步文档：docs/product-features.md、docs/api/API_DOC.md、docs/interfaces.md、docs/web-api.md、.dev/changed-log.md
+
+### PRG-0008 CL-015测试验证与条件编译修复
+- 时间：2026-12-22T12:10:00+08:00｜状态：done｜节点：IMP.6｜意图：INT-0011
+- 描述：运行 core boost 12 项、宿主 commands::boost 1 项、web_panel 1 项测试及前端构建/门禁；修复 debug-only feedback 测试缺少 cfg(debug_assertions) 的 release 编译错误；提交 819c8c8。
+- 文件：src-tauri/src/services/feedback.rs、docs/changes/CL-015-boost-metrics-api/TEST-PLAN.md
+- 同步文档：docs/test-report.md、.dev/changed-log.md
+
+### PRG-0009 CL-016全套文档移交书与台账回填
+- 时间：2026-12-22T12:45:00+08:00｜状态：done｜节点：STD.2｜意图：INT-0012, INT-0013, INT-0014
+- 描述：生成 docs/README 及产品需求/设计/功能/架构/实现/开发/测试/使用/部署/API/接口/移交书全套文档；同步 .dev 索引与文档；按 session-backfill 写入意图/进展台账、任务树与审计游标并校验。
+- 文件：docs/README.md、docs/handover.md、.dev/ledger/intent-ledger.json、.dev/ledger/progress-ledger.json
+- 同步文档：docs/README.md、docs/product-requirements.md、docs/product-design.md、docs/product-features.md、docs/architecture.md、docs/technical-implementation.md、docs/development-guide.md、docs/test-plan.md、docs/test-cases.md、docs/test-report.md、docs/product-testing.md、docs/user-guide.md、docs/deployment-operations.md、docs/api/API_DOC.md、docs/interfaces.md、docs/handover.md、.dev/changed-log.md、.dev/docs-index.md
+
+### PRG-0010 提交并推送完整仓库快照
+- 时间：2026-12-22T14:35:00+08:00｜状态：done｜节点：STD.2｜意图：INT-0015
+- 描述：提交 CL-016 全套项目文档与移交书（5657f1f），整理 .dev/ledger 台账与 .gitignore（排除 target/dist/dist-installer/生成日志/额外生成图标），并将包含所有源目录与开发过程文件的 main 快照推送至 origin。
+- 文件：docs/README.md、docs/handover.md、.dev/ledger/、.gitignore
+- 同步文档：docs/handover.md、docs/development-guide.md、.dev/changed-log.md、.dev/docs-index.md

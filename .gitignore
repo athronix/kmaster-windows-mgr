@@ -26,6 +26,14 @@
 *.log
 pnpm-debug.log*
 
+# Local release artifacts and generated icon sets
+/dist-installer/
+/src-tauri/icons/64x64.png
+/src-tauri/icons/Square*Logo.png
+/src-tauri/icons/StoreLogo.png
+/src-tauri/icons/android/
+/src-tauri/icons/ios/
+
 # Editors and operating system metadata
 /.idea/
 /.vscode/

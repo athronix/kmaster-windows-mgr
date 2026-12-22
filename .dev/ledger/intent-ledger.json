@@ -1,0 +1,625 @@
+{
+  "schema_version": "1.0",
+  "project": "kmaster-windows-mgr",
+  "created_at": "2026-12-21T09:51:18+08:00",
+  "updated_at": "2026-12-22T14:19:31+08:00",
+  "meta": {
+    "next_intent_seq": 16,
+    "processed_input_ids": [
+      "IN-20261221-095118-0001",
+      "IN-20261221-102332-0002",
+      "IN-20261221-103648-0003",
+      "IN-20261221-111346-0004",
+      "IN-20261221-114353-0005",
+      "IN-20261221-142637-0006",
+      "IN-20261221-155332-0007",
+      "IN-20261221-165636-0008",
+      "IN-20261221-171941-0009",
+      "IN-20261221-172003-0010",
+      "IN-20261221-174919-0011",
+      "IN-20261222-095225-0001",
+      "IN-20261222-105221-0002",
+      "IN-20261222-112135-0003",
+      "IN-20261222-113052-0004",
+      "IN-20261222-121401-0005",
+      "IN-20261222-141807-0006"
+    ],
+    "last_processed_at": "2026-12-22T14:19:31+08:00"
+  },
+  "intents": [
+    {
+      "id": "INT-0001",
+      "name": "保持一键加速默认内存整理逻辑",
+      "timestamp": "2026-12-21T10:36:48+08:00",
+      "content": "接受并保留一键加速默认逻辑：仅执行内存工作集整理（不强制结束进程、不删除文件），不保证 CPU 占用百分比明显下降；高占用进程清理作为可选高级操作并需显式确认。",
+      "category": "实现方案",
+      "source": "agent+user",
+      "source_input_ids": [
+        "IN-20261221-103648-0003"
+      ],
+      "source_quotes": [
+        "好的。。"
+      ],
+      "related_intents": [],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/product-features.md",
+        "docs/api/API_DOC.md",
+        "docs/user-guide.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "默认计划与策略已保持；高级清理需确认。",
+        "docs": [
+          "docs/product-features.md",
+          "docs/api/API_DOC.md",
+          "docs/user-guide.md"
+        ]
+      },
+      "source_job_id": "JOB-20261221-103648-0003-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0002",
+      "name": "一键加速与UI以Web服务/API对外",
+      "timestamp": "2026-12-21T10:36:48+08:00",
+      "content": "一键加速功能与 UI 需以 Web API/Web Service 形式对外提供，确保远程 Web 页面也能体验相同的指标图标与加速功能，Web UI 与 GUI 体验一致。",
+      "category": "项目需求/功能需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261221-103648-0003"
+      ],
+      "source_quotes": [
+        "记得 一键加速这个功能和ui 也要以 web-api 和web-services 的形式对外服务，确保 远超通过web页面也能体验到这几个图标和加速功能。 webui 要和gui 一样的体验"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0005",
+          "relation": "supplemented_by"
+        },
+        {
+          "id": "INT-0006",
+          "relation": "supplemented_by"
+        },
+        {
+          "id": "INT-0011",
+          "relation": "supplemented_by"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/product-requirements.md",
+        "docs/product-design.md",
+        "docs/product-features.md",
+        "docs/api/API_DOC.md",
+        "docs/web-api.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "CL-012 已实现 GUI/Web 加速卡与 API 对等。",
+        "docs": [
+          "docs/product-requirements.md",
+          "docs/product-design.md",
+          "docs/product-features.md",
+          "docs/api/API_DOC.md",
+          "docs/web-api.md"
+        ]
+      },
+      "source_job_id": "JOB-20261221-103648-0003-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0003",
+      "name": "发布最新安装包并本地留档",
+      "timestamp": "2026-12-21T11:43:53+08:00",
+      "content": "发布最新版 Windows 安装包，同时在本地 `dist-installer/` 留存副本。",
+      "category": "项目需求/部署需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261221-114353-0005"
+      ],
+      "source_quotes": [
+        "要发布最新版安装包，本地也要留一份"
+      ],
+      "related_intents": [],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/deployment-operations.md",
+        "docs/test-report.md",
+        "docs/handover.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "CL-012 与 CL-014 均已发布并保留本地副本。",
+        "docs": [
+          "docs/deployment-operations.md",
+          "docs/test-report.md",
+          "docs/handover.md"
+        ]
+      },
+      "source_job_id": "JOB-20261221-114353-0005-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0004",
+      "name": "修复加速反馈刷新与Web URL",
+      "timestamp": "2026-12-21T14:26:37+08:00",
+      "content": "一键加速完成后必须显示释放 MB、执行耗时、清理进程数、本次加速结果，并立即刷新指标；Web 面板访问 URL 必须可直接打开 UI，不得因拼接空格/分隔符导致 404 unknown route。",
+      "category": "项目需求/界面需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261221-142637-0006"
+      ],
+      "source_quotes": [
+        "点击了飞机后没有显示释放了多少 MB，执行耗时、清理进程数、本次加速结果， 没有立即刷新指标",
+        "web面板 是 哪个 url ？...报错 ：{\"error\":{\"code\":\"not_found\",\"message\":\"unknown route\"}}"
+      ],
+      "related_intents": [],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/product-features.md",
+        "docs/product-design.md",
+        "docs/api/API_DOC.md",
+        "docs/user-guide.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "CL-012/013 完成结果反馈、刷新与完整 URL。",
+        "docs": [
+          "docs/product-features.md",
+          "docs/product-design.md",
+          "docs/api/API_DOC.md",
+          "docs/user-guide.md"
+        ]
+      },
+      "source_job_id": "JOB-20261221-142637-0006-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0005",
+      "name": "Web URL内嵌令牌且无令牌输入框",
+      "timestamp": "2026-12-21T15:53:32+08:00",
+      "content": "Web 服务访问 URL 使用 `http://{ip}:{port}/?token={token}` 形式；页面不显示 token 输入框，只保留业务体验元素。",
+      "category": "项目需求/界面需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261221-155332-0007"
+      ],
+      "source_quotes": [
+        "web-service 的url 应该是 http://172.19.0.1:47810/?token=... , 不要在 页面上显示token的输入框，页面仅仅包含业务体验的元素"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0002",
+          "relation": "supplements"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/product-design.md",
+        "docs/product-features.md",
+        "docs/api/API_DOC.md",
+        "docs/user-guide.md",
+        "docs/web-api.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "CL-013 已实现 access_url 内嵌 token 与无输入框面板。",
+        "docs": [
+          "docs/product-design.md",
+          "docs/product-features.md",
+          "docs/api/API_DOC.md",
+          "docs/user-guide.md",
+          "docs/web-api.md"
+        ]
+      },
+      "source_job_id": "JOB-20261221-155332-0007-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0006",
+      "name": "Web数据与按钮能力以API对外",
+      "timestamp": "2026-12-21T15:53:32+08:00",
+      "content": "将 Web 服务的数据读取与一键加速按钮能力以 JSON API 形式对外提供，支持远程 App 使用自有 UI 体验。",
+      "category": "项目需求/架构需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261221-155332-0007"
+      ],
+      "source_quotes": [
+        "将 web-service的数据和按钮功能以 api 的形式对外服务"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0002",
+          "relation": "supplements"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/api/API_DOC.md",
+        "docs/interfaces.md",
+        "docs/architecture.md",
+        "docs/product-requirements.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "Web API 与本地 API 共用 Core 与响应模型。",
+        "docs": [
+          "docs/api/API_DOC.md",
+          "docs/interfaces.md",
+          "docs/architecture.md",
+          "docs/product-requirements.md"
+        ]
+      },
+      "source_job_id": "JOB-20261221-155332-0007-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0007",
+      "name": "真实LAN冒烟并发布CL-013安装包",
+      "timestamp": "2026-12-21T17:49:19+08:00",
+      "content": "对 Web 面板执行真实局域网浏览器冒烟测试，并重新构建/发布包含该改动的 Windows 安装包。",
+      "category": "测试方案",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261221-174919-0011"
+      ],
+      "source_quotes": [
+        "继续：真实局域网浏览器冒烟测试，以及重新构建/发布包含此改动的 Windows 安装包"
+      ],
+      "related_intents": [],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/test-report.md",
+        "docs/test-cases.md",
+        "docs/deployment-operations.md",
+        "docs/handover.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "CL-013 LAN 冒烟与 Release 更新完成。",
+        "docs": [
+          "docs/test-report.md",
+          "docs/test-cases.md",
+          "docs/deployment-operations.md",
+          "docs/handover.md"
+        ]
+      },
+      "source_job_id": "JOB-20261221-174919-0011-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0008",
+      "name": "点击GUI W图标直接打开URL",
+      "timestamp": "2026-12-22T09:52:25+08:00",
+      "content": "点击 GUI 侧边栏 `W` 图标后，启用或复用 Web 面板并直接使用系统默认浏览器打开带令牌 URL。",
+      "category": "项目需求/界面需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261222-095225-0001"
+      ],
+      "source_quotes": [
+        "1. 点击 GUI“Web 面板”的图标后直接打开url。"
+      ],
+      "related_intents": [],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/product-design.md",
+        "docs/product-features.md",
+        "docs/user-guide.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "CL-014 openWebPanel 通过 LinkService 打开 URL。",
+        "docs": [
+          "docs/product-design.md",
+          "docs/product-features.md",
+          "docs/user-guide.md"
+        ]
+      },
+      "source_job_id": "JOB-20261222-095225-0001-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0009",
+      "name": "点击小飞机显示发射动画",
+      "timestamp": "2026-12-22T09:52:25+08:00",
+      "content": "点击一键加速小飞机按钮后显示发射小飞机动画，GUI 与 Web 面板保持一致，并遵循减少动态效果设置。",
+      "category": "项目需求/界面需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261222-095225-0001"
+      ],
+      "source_quotes": [
+        "2. 点击小飞机后给个发射小飞机的动画"
+      ],
+      "related_intents": [],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/product-design.md",
+        "docs/product-features.md",
+        "docs/user-guide.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "CL-014 实现 GUI/Web 发射动画与 prefers-reduced-motion。",
+        "docs": [
+          "docs/product-design.md",
+          "docs/product-features.md",
+          "docs/user-guide.md"
+        ]
+      },
+      "source_job_id": "JOB-20261222-095225-0001-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0010",
+      "name": "重新打包或发布Windows安装包",
+      "timestamp": "2026-12-22T10:52:21+08:00",
+      "content": "重新打包或发布包含最新交互改动的 Windows 安装包。",
+      "category": "项目需求/部署需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261222-105221-0002"
+      ],
+      "source_quotes": [
+        "重新打包或发布 Windows 安装包"
+      ],
+      "related_intents": [],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/deployment-operations.md",
+        "docs/test-report.md",
+        "docs/handover.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "CL-014 安装包已构建并更新 Release v1.0.0 资产。",
+        "docs": [
+          "docs/deployment-operations.md",
+          "docs/test-report.md",
+          "docs/handover.md"
+        ]
+      },
+      "source_job_id": "JOB-20261222-105221-0002-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0011",
+      "name": "完善一键加速监控与结果API",
+      "timestamp": "2026-12-22T11:30:52+08:00",
+      "content": "完善一键加速：监控 API 提供 CPU、内存、C 盘容量与网速使用数据；一键加速 API 点击后返回清理效用数据、耗时及 CPU/内存/C盘/网速使用情况；同时提供两个 Web API、本地 API 与第三方（远程）调用文档。",
+      "category": "项目需求/功能需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261222-113052-0004"
+      ],
+      "source_quotes": [
+        "完善一键加速（获取cpu,memory，c盘容量，网速的使用情况数据，一键加速功能（点击后返回 功能清理效用数据、耗时和cpu,memory，c盘容量，网速的使用情况数据）两个web-api 和本地api  和相关文档，以供第三方（远程）调用"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0002",
+          "relation": "supplements"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/api/API_DOC.md",
+        "docs/product-features.md",
+        "docs/interfaces.md",
+        "docs/web-api.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "CL-015 扩展 BoostMonitorSnapshot 与 BoostRunResponse，Web/Tauri 共用投影。",
+        "docs": [
+          "docs/api/API_DOC.md",
+          "docs/product-features.md",
+          "docs/interfaces.md",
+          "docs/web-api.md"
+        ]
+      },
+      "source_job_id": "JOB-20261222-113052-0004-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0012",
+      "name": "补全全套项目文档",
+      "timestamp": "2026-12-22T12:14:01+08:00",
+      "content": "完善补全项目文档体系，包括产品需求、产品设计、功能详细说明、技术架构、技术实现、测试方案、测试用例、测试报告、产品测试、使用说明、部署运维、API 与接口等文档；除一键加速模块外，其余可参考 https://mangodisk.app/zh/docs。",
+      "category": "规范/文档规范",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261222-121401-0005"
+      ],
+      "source_quotes": [
+        "完善补全项目文档（包括但不限于产品需求文档，产品设计文档，产品功能详细说明文档，技术架构文档，技术实现文档，测试方案文档，测试用例文档，测试报告文档，产品测试文档，产品使用说明文档，产品部署运维文档，api文档，接口文档等， 产品改造于Mangodisk，除了“一键加速”模块外，其它都可以参考 https://mangodisk.app/zh/docs ）"
+      ],
+      "related_intents": [],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/README.md",
+        "docs/product-requirements.md",
+        "docs/product-design.md",
+        "docs/product-features.md",
+        "docs/architecture.md",
+        "docs/technical-implementation.md",
+        "docs/development-guide.md",
+        "docs/test-plan.md",
+        "docs/test-cases.md",
+        "docs/test-report.md",
+        "docs/product-testing.md",
+        "docs/user-guide.md",
+        "docs/deployment-operations.md",
+        "docs/api/API_DOC.md",
+        "docs/interfaces.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "CL-016 已生成 docs/ 全套文档并更新索引。",
+        "docs": [
+          "docs/README.md",
+          "docs/product-requirements.md",
+          "docs/product-design.md",
+          "docs/product-features.md",
+          "docs/architecture.md",
+          "docs/technical-implementation.md",
+          "docs/development-guide.md",
+          "docs/test-plan.md",
+          "docs/test-cases.md",
+          "docs/test-report.md",
+          "docs/product-testing.md",
+          "docs/user-guide.md",
+          "docs/deployment-operations.md",
+          "docs/api/API_DOC.md",
+          "docs/interfaces.md"
+        ]
+      },
+      "source_job_id": "JOB-20261222-121401-0005-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0013",
+      "name": "生成项目移交书",
+      "timestamp": "2026-12-22T12:14:01+08:00",
+      "content": "生成一份完善的项目移交书，包含但不限于开发背景、开发进度、后续开发完善计划、期间经验与避坑，供下一位 OpenCode Agent 接手。",
+      "category": "规范/文档规范",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261222-121401-0005"
+      ],
+      "source_quotes": [
+        "生成一份完善的项目移交书（包含但不限于项目的 开发背景，开发进度，后续开发完善计划，期间经验与避坑）"
+      ],
+      "related_intents": [],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/handover.md",
+        "docs/README.md",
+        "docs/development-guide.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "docs/handover.md 已生成。",
+        "docs": [
+          "docs/handover.md",
+          "docs/README.md",
+          "docs/development-guide.md"
+        ]
+      },
+      "source_job_id": "JOB-20261222-121401-0005-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0014",
+      "name": "用session-backfill梳理台账并同步文档",
+      "timestamp": "2026-12-22T12:14:01+08:00",
+      "content": "使用 session-backfill skill 对本会话历史输入进行梳理，回填/校准意图台账、任务进展台账、任务树，并同步完善相关项目文档。",
+      "category": "规范/文档规范",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261222-121401-0005"
+      ],
+      "source_quotes": [
+        "同时用 session-backfill skill 梳理 意图台账、任务进展台账 及同步完善相关文档。"
+      ],
+      "related_intents": [],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        ".dev/changed-log.md",
+        ".dev/docs-index.md",
+        "docs/handover.md",
+        "docs/README.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "已写入 intent/progress 台账并同步 .dev 索引。",
+        "docs": [
+          ".dev/changed-log.md",
+          ".dev/docs-index.md",
+          "docs/handover.md",
+          "docs/README.md"
+        ]
+      },
+      "source_job_id": "JOB-20261222-121401-0005-I",
+      "created_at": "2026-12-22T12:45:00+08:00",
+      "updated_at": "2026-12-22T12:45:00+08:00"
+    },
+    {
+      "id": "INT-0015",
+      "name": "提交并推送完整项目仓库快照",
+      "timestamp": "2026-12-22T14:18:07+08:00",
+      "content": "提交并推送一版完整项目仓库，包含所有源目录与文件及开发过程文件（含 .dev/ledger/、docs/ 等），但排除编译中间产物与结果（target、dist、dist-installer、生成日志、额外生成图标等）。",
+      "category": "规范/项目规范",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261222-141807-0006"
+      ],
+      "source_quotes": [
+        "提交push一版（所有源目录和文件，包括 开发过程文件，但除去编译过程中间产物和结果）"
+      ],
+      "related_intents": [],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/handover.md",
+        "docs/development-guide.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "准备提交并推送 main。",
+        "docs": [
+          "docs/handover.md",
+          "docs/development-guide.md"
+        ]
+      },
+      "source_job_id": "JOB-20261222-141807-0006-I",
+      "created_at": "2026-12-22T14:35:00+08:00",
+      "updated_at": "2026-12-22T14:35:00+08:00"
+    }
+  ]
+}
