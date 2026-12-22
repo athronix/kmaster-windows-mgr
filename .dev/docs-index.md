@@ -1,7 +1,28 @@
 # 文档索引
 
 - 版本：v1.0
-- 最后更新：2026-12-17
+- 最后更新：2026-12-22
+
+## 项目文档
+
+| 文档 | 说明 | 版本 | 状态 |
+|------|------|------|------|
+| `docs/README.md` | 文档中心与导航 | v1.0 | 当前 |
+| `docs/product-requirements.md` | 产品需求文档（PRD） | v1.0 | 当前 |
+| `docs/product-design.md` | 产品设计文档 | v1.0 | 当前 |
+| `docs/product-features.md` | 产品功能详细说明 | v1.0 | 当前 |
+| `docs/architecture.md` | 技术架构文档 | v1.0 | 当前 |
+| `docs/technical-implementation.md` | 技术实现文档 | v1.0 | 当前 |
+| `docs/development-guide.md` | 开发指南 | v1.0 | 当前 |
+| `docs/test-plan.md` | 测试方案 | v1.0 | 当前 |
+| `docs/test-cases.md` | 测试用例 | v1.0 | 当前 |
+| `docs/test-report.md` | 测试报告 | v1.0 | 当前 |
+| `docs/product-testing.md` | 产品测试/验收文档 | v1.0 | 当前 |
+| `docs/user-guide.md` | 产品使用说明 | v1.0 | 当前 |
+| `docs/deployment-operations.md` | 部署运维文档 | v1.0 | 当前 |
+| `docs/api/API_DOC.md` | API 文档（Web/Tauri/服务协议摘要） | v1.0 | 当前 |
+| `docs/interfaces.md` | 接口文档 | v1.0 | 当前 |
+| `docs/handover.md` | 项目移交书 | v1.0 | 当前 |
 
 ## 架构文档
 
@@ -29,6 +50,7 @@
 | CL-013 | `docs/changes/CL-013-web-panel-api/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-014 | `docs/changes/CL-014-interactions/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-015 | `docs/changes/CL-015-boost-metrics-api/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
+| CL-016 | `docs/changes/CL-016-documentation-handover/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`docs/README.md` 及全套项目文档、`docs/handover.md` | 已完成 |
 
 ## 更新记录
 
@@ -40,3 +62,4 @@
 | 2026-12-21 | `docs/changes/CL-013-web-panel-api/`、`docs/web-api.md` | 完成 Web 访问 URL 内嵌令牌、无令牌输入面板、远程 API 说明与验证索引 | agent |
 | 2026-12-22 | `docs/changes/CL-014-interactions/` | 完成 GUI W 图标直达打开面板与飞机发射动画方案、实现与验证索引 | agent |
 | 2026-12-22 | `docs/changes/CL-015-boost-metrics-api/`、`docs/web-api.md` | 扩展一键加速监控与结果 API（内存/磁盘容量、网速）及第三方调用文档 | agent |
+| 2026-12-22 | `docs/README.md` 等全套文档、`docs/handover.md` | 补齐产品/架构/实现/测试/使用/部署/API/接口/开发文档与项目移交书；回填意图/进展台账 | agent |

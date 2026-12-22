@@ -153,3 +153,14 @@
 - `children`:
   - T15.1 统一快照模型与本地/Web API 投影
   - T15.2 前端类型、文档与验证
+
+## T16 CL-016 项目文档补全、移交书与台账回填
+
+- `task_uuid`: t-016
+- `task_node_id`: T16
+- `goal`: 补齐产品需求/设计/功能/架构/实现/测试/使用/部署/API/接口/开发文档，产出项目移交书，并用 session-backfill 同步意图/进展台账与索引。
+- `status`: completed
+- `children`:
+  - T16.1 全套项目文档与文档索引
+  - T16.2 项目移交书与经验避坑
+  - T16.3 session-backfill 意图/进展台账与文档同步

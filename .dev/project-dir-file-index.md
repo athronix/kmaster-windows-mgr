@@ -38,3 +38,6 @@
 - docs/changes/CL-013-web-panel-api/：CL-013 Web 访问 URL 内嵌令牌与 API 优先面板的调研、方案与测试文档。
 - docs/changes/CL-014-interactions/：CL-014 Web 面板直达打开与一键加速发射动画的调研、方案与测试文档。
 - docs/changes/CL-015-boost-metrics-api/：CL-015 一键加速监控与结果 API 扩展的调研、方案与测试文档。
+- docs/README.md：文档中心；覆盖产品/设计/功能/架构/实现/开发/测试/使用/部署/API/接口/移交书。
+- docs/handover.md：项目移交书（背景、进度、后续计划、经验与避坑）。
+- docs/changes/CL-016-documentation-handover/：CL-016 文档补全与移交调研、方案与测试文档。

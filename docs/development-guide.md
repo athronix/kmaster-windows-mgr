@@ -1,0 +1,74 @@
+# 开发指南
+
+- 版本：v1.0
+- 更新：2026-12-22
+- 适用：编码代理与新贡献者
+
+## 1. 前置环境
+
+- Windows 10/11 x64（主目标）；WebView2 Runtime ≥ 111。
+- Node.js + pnpm 11.x（`packageManager: pnpm@11.13.1`）。
+- Rust stable 1.99（`rust-toolchain.toml`），MSVC build tools、Windows SDK（MakeAppx/signtool 等）。
+- 可选：Tauri CLI（通过 `pnpm tauri` 使用本地依赖）。
+
+## 2. 常用命令
+
+| 目的 | 命令 |
+|------|------|
+| 前端开发 | `pnpm dev`（先构建 debug privileged helper） |
+| 前端类型检查 | `pnpm exec vue-tsc --noEmit` |
+| 前端测试 | `pnpm test` |
+| 前端完整门禁 | `pnpm check:frontend` |
+| 核心/服务/协议测试 | `pnpm rust:test` / `cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core --lib` |
+| 全量检查 | `pnpm check` |
+| 前端构建+产物校验 | `pnpm build:frontend` |
+| 构建安装包 | `pnpm tauri build --bundles nsis`（release 需签名环境变量，见部署运维文档） |
+| 格式 | `pnpm rust:fmt`、`pnpm format` |
+| 身份/i18n/规则门禁 | `pnpm check:identity`、`pnpm check:i18n`、`pnpm check:rule-sources` |
+
+低内存/低磁盘建议：`$env:CARGO_BUILD_JOBS='1'; $env:RUSTFLAGS='-C debuginfo=0'`；release 测试可用 `cargo test --release` 复用 release 依赖。
+
+## 3. 文档驱动与计划先行（强制）
+
+遵循仓库 `AGENTS.md` 与 DDD/plan-first 约定：
+
+1. 每个需求先建 `.dev` 任务节点（`plan-action-tree-list.md`、`tasks-status-context.md`）与 `docs/changes/CL-xxx/`（调研/方案/测试计划）。
+2. 结构性移动与行为变更尽量分提交；一次提交只做一件事，提交信息 `feat(CL-xxx): ...` / `fix(...)` / `docs(...)`。
+3. 完成后更新 `.dev` 六索引（`project-dev-status.md`、`tasks-status-context.md`、`docs-index.md`、`project-dir-file-index.md`、`changed-log.md`、`changing-log.md`）并同步公开文档（`docs/README.md`、API/部署/测试文档）。
+4. 不覆盖/删除用户已有改动；不提交 `dist-installer/`、`target/`、`.dev/ledger/`、生成的额外图标等未跟踪产物，除非需求明确要求。
+5. 未经用户明确要求不执行 `git push`。
+
+## 4. 编码规范
+
+- 领域边界稳定：`cleanup`/`storage`/`duplicates`/`applications`/`filesystem`/`history`/`reporting`/`platform`/`boost`；不要造 `common`/`misc`/`manager` 聚合服务。
+- 代码注释使用清晰、专业的英文，解释原因/边界；用户文案放 locale。
+- 规则优先声明式 TOML，不在 Rust 写分支；规则资源与 UI 本地化解耦。
+- 业务模块从具体文件导入，不加 barrel 文件。
+- 保存安全不变量：dry-run/预览、受保护路径、链接/重解析点检查、显式确认、执行后验证、能力不可用时安全降级。
+- 不通过 allow 属性/全局机器设置/未文档化 fallback 隐藏兼容性或性能回归。
+
+## 5. 测试与门禁
+
+- 前端：`pnpm test`（Vitest 253 文件/2777 用例基线）、`pnpm exec vue-tsc --noEmit`、`pnpm build:frontend`、`pnpm check:frontend`。
+- Rust：`cargo test -p mangodisk-core --lib`（1040 passed 基线）、`mangodisk-privileged-protocol` 13、`mangodisk-privileged` 44/2 ignored、宿主 `cargo test -p mangodisk --lib`（370+/5 ignored）。
+- 新增行为：高风险逻辑、协议兼容、持久化迁移、安全边界必须有测试；纯展示变更至少类型/构建/交互检查。
+- 语言包：11 个 locale 同步，运行 `pnpm check:i18n`；新增较大文案时按 `check-build-output.mjs` 实测值调整局部预算。
+- 性能/行为变更：记录测试负载、环境与可观察结果，不提交私有数据/原始机器报告。
+
+## 6. 提交与发布清单
+
+- [ ] `pnpm check`（或适用的最小集合）通过
+- [ ] `.dev` 索引与 `docs/changes/CL-xxx` 更新
+- [ ] 公开文档同步（如 API/部署/使用/移交书）
+- [ ] 不包含未跟踪构建产物/私密路径/凭据
+- [ ] 发布：本地安装包复制到 `dist-installer/`，计算 SHA-256，推送 `main`，更新 GitHub Release 资产与说明
+- [ ] 记录未验证范围（如未签名、未做管理员安装冒烟）
+
+## 7. 关键文件速查
+
+- 应用配置：`src-tauri/tauri.conf.json`、`brand/product.json`
+- 规则：`src-tauri/crates/mangodisk-core/rules/boost/policy.toml`、`rules/optimization/rules.toml`
+- Web 服务：`src-tauri/src/web_panel/{mod.rs,panel.html}`、`docs/web-api.md`
+- 加速：`src-tauri/crates/mangodisk-core/src/boost/`、`src-tauri/src/commands/boost.rs`、`src/components/boost/md-boost-strip.vue`
+- 安装器：`src-tauri/nsis/{installer.nsi,installer-hooks.nsh}`
+- 变更台账：`.dev/ledger/`、`.dev/changed-log.md`

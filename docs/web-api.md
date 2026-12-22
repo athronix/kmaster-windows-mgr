@@ -1,5 +1,7 @@
 # KMaster Web API 与远程面板
 
+> 完整 API 文档见 [docs/api/API_DOC.md](api/API_DOC.md)，产品文档总索引见 [docs/README.md](README.md)。
+
 KMaster Windows Manager 可以通过内置远程面板在同一台机器或局域网内提供监控与一键加速能力。默认关闭，仅绑定回环地址 `127.0.0.1:47810`；开启 LAN 模式时只绑定当前主机的私有网段地址。
 
 ## 安全与访问

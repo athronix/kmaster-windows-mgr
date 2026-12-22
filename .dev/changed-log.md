@@ -168,3 +168,12 @@
 - 文件：`src-tauri/crates/mangodisk-core/src/boost/models.rs`、`src-tauri/src/commands/boost.rs`、`src-tauri/src/web_panel/mod.rs`、`src-tauri/src/web_panel/panel.html`、`src/lib/services/boost/boost-service.ts`、`src/components/boost/md-boost-strip.vue`、`docs/web-api.md`、`docs/changes/CL-015-boost-metrics-api/`、`.dev/` 索引。
 - 验证：`cargo test --release -p mangodisk-core --lib boost` 12 passed；`cargo test --release -p mangodisk --lib commands::boost` 1 passed；`cargo test --release -p mangodisk --lib web_panel` 1 passed；`pnpm build:frontend`、`pnpm check:i18n`、`pnpm check:identity`、`pnpm check:rule-sources` 通过。
 - 说明：补充既有 debug-only feedback 测试的 `cfg(debug_assertions)` 门控以支持 release 测试编译；未重新打包安装包。
+
+## CL-016：项目文档补全、移交书与 session-backfill 台账回填
+
+- 日期：2026-12-22
+- 类型：docs / handover
+- 状态：已完成
+- 变更：补齐 `docs/` 全套项目文档（文档中心、产品需求、产品设计、功能详细说明、技术架构、技术实现、开发指南、测试方案、测试用例、测试报告、产品测试、使用说明、部署运维、API、接口、项目移交书），并关联上游 Mangodisk 文档边界；按 `session-backfill` 规则补录本会话全部输入的意图/进展台账、同步 `.dev` 索引与文档。
+- 文件：`docs/README.md`、`docs/product-*.md`、`docs/architecture.md`、`docs/technical-implementation.md`、`docs/development-guide.md`、`docs/test-*.md`、`docs/product-testing.md`、`docs/user-guide.md`、`docs/deployment-operations.md`、`docs/api/API_DOC.md`、`docs/interfaces.md`、`docs/handover.md`、`docs/changes/CL-016-documentation-handover/`、`.dev/ledger/`、`.dev/` 索引。
+- 验证：文档存在性与索引一致性检查；`ledger.mjs validate`、`render`、`status`；历史验证基线见 `docs/test-report.md`。

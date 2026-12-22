@@ -1,0 +1,139 @@
+# KMaster Windows Manager 项目移交书
+
+- 版本：v1.0
+- 日期：2026-12-22
+- 移交对象：下一位 OpenCode Agent / 维护开发者
+- 当前分支/基线：`main`（以 `git log -1` 为准；CL-016 文档提交尚未推送时请先检查 `git status`/`git log origin/main..HEAD`）
+
+## 1. 开发背景
+
+- 上游：MangoDisk 3.0.1 / KMaster（GPL-3.0-only）。目标是在保留上游磁盘清理、空间分析、隐私清理、系统工具、监控与 AI 解读能力的基础上，打造面向 Windows 的 **KMaster Windows Manager / 铠大师 Windows 系统管家**。
+- 权属：晟为数科（深圳）科技有限公司 / Sanway Tech Ltd.；标识 `tech.sanway.kmaster`；官网 `https://sanway.tech`；更新端点 `https://sanway.tech/api/updates/latest`。
+- 改造主线：
+  1. 品牌与属主迁移（CL-001 之前基线 `82f8157`，含产品身份门禁、图标、locale）；
+  2. 特权服务任务框架 v2（CL-001 ~ CL-006）；
+  3. 一键加速与特权执行（CL-007 ~ CL-009）；
+  4. 声明式 HKLM 优化规则与恢复（CL-010）；
+  5. Windows 安装器旧版本检测/原地升级（CL-011）；
+  6. 一键加速 Web API/面板与 GUI 一致化（CL-012）；
+  7. Web URL 内嵌令牌、无令牌输入面板、API 优先（CL-013）；
+  8. GUI `W` 直达打开面板 + 飞机发射动画（CL-014）；
+  9. 监控/加速 API 扩展（CPU/内存/C盘容量/网速 + 本地/Web 统一，CL-015）；
+  10. 文档补全、移交书与台账回填（CL-016）。
+
+## 2. 当前开发进度
+
+| CL | 内容 | 状态 | 关键产物/提交 |
+|----|------|------|---------------|
+| CL-001~006 | 服务升级设计/协议 v2/任务框架/客户端/UI/安装服务 | 已完成 | 协议 13 测试、服务 44 passed/2 ignored、宿主/前端测试 |
+| CL-007 | 服务端 boost + 请求者 SID/会话隔离 | 已完成 | `mangodisk-privileged/src/windows/boost.rs` |
+| CL-008 | 结构化 boost 结果与验证 | 已完成 | `BoostOutcome`、UI 结果 |
+| CL-009 | 进程清理候选预览与逐项确认 | 已完成 | 协议 13、privileged 40+ |
+| CL-010 | 可恢复声明式 HKLM 优化规则 | 已完成 | `rules/optimization/rules.toml`、UI 任务中心 |
+| CL-011 | 安装器旧版本检测与原地升级 | 已完成 | `installer.nsi`、提交 `6f3fbdf` |
+| CL-012 | Web 一键加速 API 与界面一致性 | 已完成 | 提交 `93e6323`、`docs/web-api.md` |
+| CL-013 | Web URL 内嵌 token、无输入框、API 优先 | 已完成 | 提交 `db89ee3`、LAN 冒烟通过 |
+| CL-014 | W 图标直达打开 URL、飞机发射动画 | 已完成 | 提交 `74cc3fa`、Release 包 SHA `742D...467D` |
+| CL-015 | 监控快照/加速结果扩展（容量、网速） | 已完成 | 提交 `33e01f4`、core 12 + host 2 测试 |
+| CL-016 | 全套文档、移交书、台账回填 | 已完成（本次） | `docs/*`、`docs/handover.md`、`.dev/ledger/` |
+
+### 当前发布状态
+- GitHub Release v1.0.0：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.0>
+- 最新 Release 资产（CL-014 构建）：
+  - `KMaster-Windows-Manager-1.0.0-x64-setup.exe`
+  - 大小 18,640,998 字节；SHA-256 `742D1CBB3101ED3E7BB2E4E98D81339ACFE0BC71627401E18E1D0562F03E467D`
+  - 本地副本：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe` 与 `dist-installer/kmaster-windows-manager.exe`
+- CL-015/CL-016 尚未重新打包发布；若需要发布，请先按 `docs/deployment-operations.md` 重新构建、冒烟、更新 Release 资产与说明。
+
+### 当前验证基线
+- `pnpm build:frontend`、`pnpm check:i18n`、`pnpm check:identity`、`pnpm check:rule-sources` 通过。
+- `cargo test --release -p mangodisk-core --lib boost` 12 passed；`commands::boost` 1 passed；`web_panel` 1 passed。
+- 历史全量：Vitest 253 文件/2777 passed；core 1040 passed/132 ignored；privileged-protocol 13 passed；privileged 44 passed/2 ignored；宿主机 370 (+新测试) passed/5 ignored。
+- 详细记录：`docs/test-report.md`、`docs/changes/CL-*/TEST-PLAN.md`、`.dev/changed-log.md`。
+
+## 3. 仓库与关键入口
+
+- 根目录：`D:\Users\towyq\Documents\Projects\kmaster-windows-mgr`
+- 规则与约束：`AGENTS.md`、`docs/development-guide.md`
+- 文档索引：`docs/README.md`、`.dev/docs-index.md`
+- 任务树/计划：`.dev/plan-action-tree-list.md`、`.dev/tasks-status-context.md`、`.dev/project-dev-status.md`
+- 变更记录：`.dev/changed-log.md`、`.dev/changing-log.md`
+- 台账：`.dev/ledger/{intent-ledger.json,progress-ledger.json}`（`ledger.mjs validate` 校验）
+- Web 面板：`src-tauri/src/web_panel/{mod.rs,panel.html}`
+- 一键加速 Core：`src-tauri/crates/mangodisk-core/src/boost/` + `rules/boost/policy.toml`
+- 本地 boost 适配：`src-tauri/src/commands/boost.rs`、`src/lib/services/boost/boost-service.ts`、`src/components/boost/md-boost-strip.vue`
+- 特权服务：`src-tauri/crates/mangodisk-privileged/`、`mangodisk-privileged-protocol/`
+- 安装器：`src-tauri/nsis/{installer.nsi,installer-hooks.nsh}`、`scripts/build-privileged.mjs`
+- 发布产物（不提交 Git）：`dist-installer/`、`target/`
+
+## 4. 后续开发完善计划（建议路线）
+
+1. **发布流程正式化（高优先）**：
+   - 申请/配置 Windows Authenticode 证书与 `MANGODISK_PRIVILEGED_SIGN_COMMAND`、`MANGODISK_EXPLORER_SIGN_COMMAND`；
+   - 配置 `TAURI_SIGNING_PRIVATE_KEY` 并生成更新产物（`latest.json`/签名）；
+   - 在干净 Windows VM 完成管理员安装/升级/卸载、服务注册、旧版本覆盖保留数据冒烟；
+   - 将 CL-015/016 重新打包并发布，同步 Release 说明与哈希。
+2. **权限能力扩展**：
+   - 将清理/启动项/系统设置等修改类操作逐步注册到协议 v2 能力白名单（当前仅 `cpuTemperature`/`boost`/`optimization`）；
+   - 复用请求者 SID/会话隔离与任务框架；新增能力先协议校验+测试，再 UI 接线。
+3. **Web API 完善**：
+   - 为远程 App 增加 SSE/WebSocket 推送监控（当前轮询）；
+   - 可选 HTTPS/更多鉴权方式、结构化访问审计（注意日志脱敏）；
+   - 第三方 SDK/示例（目前 `docs/api/API_DOC.md` 提供 curl/字段示例）。
+4. **一键加速体验/策略**：
+   - 将加速结果摘要统一展示耗时/释放/进程数/状态（Web 已有耗时行，GUI 可补充）；
+   - 评测更多 Windows 内存整理策略与阈值，保持“不伪造收益、不强制杀进程”的原则；
+   - 面板网络指标展示/趋势图（API 已返回网速，面板当前只展示 CPU/内存/C盘）。
+5. **测试与质量**：
+   - 增加 Web 面板/boost-service 组件测试与 API 集成测试；
+   - 在干净环境跑真实 HKLM 优化 apply/restore；
+   - macOS/Linux 适用检查与发布包验证（如需要跨平台交付）。
+6. **文档维护**：
+   - 每个 CL 同步 `docs/changes/CL-xxx`、`.dev` 六索引与测试报告；
+   - 接口改动同步 `docs/api/API_DOC.md`、`docs/interfaces.md`、`docs/web-api.md`；
+   - 使用 `ledger.mjs` 维护意图/进展台账。
+
+## 5. 期间经验与避坑
+
+### 5.1 品牌改名连带问题
+- 品牌迁移不是全局搜索替换就结束：测试夹具（AI 签名向量 origin）、HTTP 响应头/User-Agent 断言、原生菜单文案、locale chunk 预算、安装器/资源路径都可能残留旧值或只改一半。
+- 已修复的典型：AI golden vector 只改 origin 未重算签名；`X-MangoDisk-AI-Feedback` 被误改名；`KMaster/` User-Agent 断言；法/德/西菜单完整名称；语言包 chunk 预算。
+- `brand/product.json` 中 `displayName` 为“铠大师 Windows 系统管家”/`KMaster Windows System Manager`，而 `tauri.conf.json` 产品名为 `KMaster Windows Manager`；发布/UI 文案请遵循身份门禁并在必要时统一说明。
+
+### 5.2 构建与磁盘空间
+- Release target 很大；debug+release 同时存在容易占满 D 盘（曾出现 `os error 112` 磁盘空间不足）。测试后可删除 `target/debug`；或把 `CARGO_TARGET_DIR` 指向更大磁盘。
+- 低内存环境用 `CARGO_BUILD_JOBS=1`、`RUSTFLAGS='-C debuginfo=0'`；release 测试编译较慢（数分钟到十分钟），建议后台运行并合理超时。
+- 命令工具不要让 PowerShell 的 `&&` 进入内联 JSON 参数（会被截断）；把 Tauri `--config` JSON 写到临时文件再引用。
+- 清理/压缩历史输出时避免把巨大截图/二进制 base64 打印进上下文；使用 UIAutomation（PowerShell `UIAutomationClient`）读取 WebView 控件比大段 screenshot 更省上下文。
+
+### 5.3 签名门禁
+- `scripts/build-privileged.mjs --release` 要求 `MANGODISK_PRIVILEGED_SIGN_COMMAND` 且 PowerShell 验证 Authenticode `Valid`；`src-tauri/windows/explorer/build.rs` 在 release 下要求 `MANGODISK_EXPLORER_SIGN_COMMAND`。
+- 无证书环境内部构建可以占位命令生成未签名安装包，但绝不能在发布说明中称为已签名；正式发布必须替换为真实证书签名。
+- `TAURI_SIGNING_PRIVATE_KEY` 与 Authenticode 是两回事：前者用于 Tauri 更新产物签名；缺失时 `tauri build` 在 bundle 生成后报错，但 NSIS 安装包通常已生成。
+
+### 5.4 测试/条件编译
+- 仅 `#[cfg(debug_assertions)]` 定义的函数，其测试也必须加相同 cfg，否则 release 测试编译失败（`services/feedback.rs`）。
+- 修改 Rust 模型后仅跑 `cargo check` 不够；需跑相关 crate 单测与宿主测试（Web/Tauri 适配器都要编译）。
+- 语言包预算调整遵循 `scripts/check-build-output.mjs` 的实测值取整规则（32 raw / 16 gzip），不要全局放宽。
+- 项目格式化门禁包含 Prettier：修改 Vue 后运行 `pnpm exec prettier --write <file>` 再提交。
+
+### 5.5 Web 面板与本地 API
+- `web_panel_set_enabled(true, ...)` 会重新 bind；对已启用面板不要重复调用，否则会报 `failed to bind web panel`。GUI `W` 打开逻辑已改为复用已启用状态。
+- Web token 由 GUI 内存生成，重启会变；集成脚本应从桌面端 `accessUrl` 动态读取，不要把 token 写死/写进文档或日志。
+- `monitor` 快照来自周期采样（CPU 2s/内存 3s/网络 1s/磁盘 30s），加速后立即读数可能略有滞后；前端已有 1.2s 延迟刷新。
+- 默认加速只整理内存工作集，CPU 百分比不一定下降；进程清理为 opt-in 且必须确认。
+- 工具输出中 token 类字符串可能被环境脱敏为占位符；写文档时使用 `<token>` 占位，避免误把示例写死。
+
+### 5.6 台账/文档流程
+- 本仓库要求严格 DDD/plan-first：每次变更更新 `docs/changes/CL-xxx` 与 `.dev` 六索引；本次已用 `session-backfill` 补录全部历史输入意图与进展台账。
+- 任何提交前检查 `git status --short`，不要误提交 `dist-installer/`、`.dev/ledger/transcripts/`、生成的额外图标、临时构建日志等未跟踪文件（除非明确要求）。
+- 未明确要求不要 `git push`；发布/推送前确认用户授权。
+
+## 6. 交接检查清单
+
+- [ ] `git status` 了解本地未提交/未跟踪文件（当前已有 `.dev/ledger/`、`dist-installer/`、额外生成图标未跟踪）
+- [ ] 阅读 `AGENTS.md`、`docs/README.md`、`docs/development-guide.md`
+- [ ] 确认当前分支、提交与 Release 资产哈希
+- [ ] 运行最小验证（`pnpm exec vue-tsc --noEmit` / 相关 `cargo test`）
+- [ ] 需要发布时按 `docs/deployment-operations.md` 完成签名/打包/冒烟/Release
+- [ ] 后续修改同步文档与 `.dev` 索引，必要时运行 `ledger.mjs validate`
