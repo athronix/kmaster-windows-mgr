@@ -255,7 +255,7 @@ onBeforeUnmount(() => {
   flex: none;
   border: none;
   border-radius: 50%;
-  background: var(--primary, #3871ff);
+  background: var(--control-primary, #004de5);
   color: #fff;
   cursor: pointer;
   transition:
@@ -300,13 +300,13 @@ onBeforeUnmount(() => {
 }
 @keyframes boost-launch-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(56, 113, 255, 0.6);
+    box-shadow: 0 0 0 0 rgba(0, 77, 229, 0.6);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(56, 113, 255, 0);
+    box-shadow: 0 0 0 10px rgba(0, 77, 229, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(56, 113, 255, 0);
+    box-shadow: 0 0 0 0 rgba(0, 77, 229, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -319,16 +319,16 @@ onBeforeUnmount(() => {
   width: 26px;
   height: 26px;
   flex: none;
-  border: 1px solid var(--primary, #3871ff);
+  border: 1px solid var(--control-primary, #004de5);
   border-radius: 6px;
   background: transparent;
-  color: var(--primary, #3871ff);
+  color: var(--control-primary, #004de5);
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
 .web-action.active {
-  background: var(--primary, #3871ff);
+  background: var(--control-primary, #004de5);
   color: #fff;
 }
 .boost-advanced {
@@ -369,8 +369,8 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .boost-confirm-actions button.confirm {
-  border-color: var(--primary, #3871ff);
-  background: var(--primary, #3871ff);
+  border-color: var(--control-primary, #004de5);
+  background: var(--control-primary, #004de5);
   color: #fff;
 }
 .boost-message.web {

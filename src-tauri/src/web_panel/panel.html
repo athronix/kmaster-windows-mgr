@@ -10,6 +10,8 @@
       :root {
         --primary: #3871ff;
         --primary-dark: #2459d9;
+        --control-primary: #004de5;
+        --control-primary-foreground: #ffffff;
         --accent: #e6eeff;
         --bg: #f2f2f2;
         --surface: #ffffff;
@@ -64,12 +66,12 @@
         border-radius: var(--radius);
         font: inherit;
         cursor: pointer;
-        color: #fff;
-        background: var(--primary);
+        color: var(--control-primary-foreground);
+        background: var(--control-primary);
         padding: 8px 14px;
         transition: background 0.15s ease, transform 0.15s ease;
       }
-      button:hover:not(:disabled) { background: var(--primary-dark); }
+      button:hover:not(:disabled) { background: var(--control-primary); }
       button:disabled { opacity: 0.6; cursor: progress; }
       .boost-card {
         background: var(--accent);
@@ -104,13 +106,13 @@
         flex: none;
         border-radius: 50%;
         padding: 0;
-        background: var(--primary);
-        color: #fff;
-        box-shadow: 0 4px 14px rgba(56, 113, 255, 0.35);
+        background: var(--control-primary);
+        color: var(--control-primary-foreground);
+        box-shadow: 0 4px 14px rgba(0, 77, 229, 0.35);
       }
       .boost-action { position: relative; }
       .boost-action svg { position: relative; z-index: 1; }
-      .boost-action:hover:not(:disabled) { transform: translateY(-1px); background: var(--primary); }
+      .boost-action:hover:not(:disabled) { transform: translateY(-1px); background: var(--control-primary); }
       .boost-action.launching { animation: plane-launch-ring 1.15s ease-out infinite; }
       .boost-action.launching svg { animation: plane-launch 1.15s ease-in-out infinite; }
       @keyframes plane-launch {
@@ -120,9 +122,9 @@
         78%, 100% { transform: translate(15px, -15px) rotate(-45deg) scale(0.2); opacity: 0; }
       }
       @keyframes plane-launch-ring {
-        0% { box-shadow: 0 4px 14px rgba(56, 113, 255, 0.35), 0 0 0 0 rgba(56, 113, 255, 0.6); }
-        70% { box-shadow: 0 4px 14px rgba(56, 113, 255, 0.35), 0 0 0 12px rgba(56, 113, 255, 0); }
-        100% { box-shadow: 0 4px 14px rgba(56, 113, 255, 0.35), 0 0 0 0 rgba(56, 113, 255, 0); }
+        0% { box-shadow: 0 4px 14px rgba(0, 77, 229, 0.35), 0 0 0 0 rgba(0, 77, 229, 0.6); }
+        70% { box-shadow: 0 4px 14px rgba(0, 77, 229, 0.35), 0 0 0 12px rgba(0, 77, 229, 0); }
+        100% { box-shadow: 0 4px 14px rgba(0, 77, 229, 0.35), 0 0 0 0 rgba(0, 77, 229, 0); }
       }
       @media (prefers-reduced-motion: reduce) {
         .boost-action.launching,
@@ -158,9 +160,9 @@
         font-size: 12px;
       }
       .confirm-actions button.confirm-btn {
-        border-color: var(--primary);
-        background: var(--primary);
-        color: #fff;
+        border-color: var(--control-primary);
+        background: var(--control-primary);
+        color: var(--control-primary-foreground);
       }
       .message {
         margin: 10px 2px 0;

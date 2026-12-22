@@ -461,9 +461,12 @@ body,
   border-color: var(--destructive-border);
 }
 
-/* Generated buttons consume project-owned interaction colors without source edits. */
-[data-slot='button'].bg-primary:hover:not(:disabled) {
-  background-color: var(--primary-hover);
+/* Generated primary buttons keep the fixed control blue in default and hover states. */
+[data-slot='button'].bg-primary,
+[data-slot='button'].bg-primary:hover:not(:disabled),
+[data-slot='button'].bg-primary:active:not(:disabled) {
+  background-color: var(--control-primary);
+  color: var(--control-primary-foreground);
 }
 
 [data-slot='button'].bg-destructive:hover:not(:disabled) {

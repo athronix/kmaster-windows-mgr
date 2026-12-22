@@ -224,10 +224,10 @@ function formatProgress(value: number | null): string {
 }
 .task-head { display: flex; align-items: center; justify-content: space-between; }
 .task-head button, .task-cancel {
-  border: 1px solid var(--primary, #3871ff);
+  border: 1px solid var(--control-primary, #004de5);
   border-radius: 5px;
   background: transparent;
-  color: var(--primary, #3871ff);
+  color: var(--control-primary, #004de5);
   cursor: pointer;
 }
 .task-message, .task-empty { margin: 6px 0 0; color: var(--muted-foreground, #777); }

@@ -77,9 +77,9 @@ function toggle() {
   animation: md-switch-spin 0.72s linear infinite;
 }
 .md-switch[data-state='checked'] {
-  --switch-spinner-color: var(--primary);
-  border-color: var(--primary);
-  background: var(--primary);
+  --switch-spinner-color: var(--control-primary);
+  border-color: var(--control-primary);
+  background: var(--control-primary);
 }
 .md-switch[data-state='checked'] > span {
   background: var(--switch-thumb-checked);

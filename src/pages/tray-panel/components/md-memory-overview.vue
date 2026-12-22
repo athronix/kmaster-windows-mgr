@@ -244,7 +244,8 @@ const shortLabel = computed(() => {
   border-radius: 6px;
 }
 .release-supported {
-  @apply bg-primary text-primary-foreground;
+  @apply text-primary-foreground;
+  background-color: var(--control-primary);
 }
 .release-button,
 .release-menu-button {
@@ -284,7 +285,7 @@ const shortLabel = computed(() => {
 }
 .release-button:hover:not(:disabled),
 .release-supported .release-menu-button:hover {
-  background: color-mix(in srgb, var(--primary-foreground) 12%, transparent);
+  background: var(--control-primary);
 }
 .release-menu-button:hover {
   @apply bg-accent;

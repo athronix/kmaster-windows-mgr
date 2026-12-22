@@ -533,7 +533,13 @@ watch(
 
 .item-execute-button {
   min-width: 72px;
-  border-color: color-mix(in oklab, var(--primary) 28%, var(--border));
-  color: var(--primary-text);
+  border-color: color-mix(in oklab, var(--control-primary) 28%, var(--border));
+  color: var(--control-primary);
+}
+
+.item-execute-button:hover:not(:disabled) {
+  border-color: var(--control-primary);
+  background: transparent;
+  color: var(--control-primary);
 }
 </style>
