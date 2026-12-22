@@ -22,6 +22,28 @@ KMaster Windows Manager 可以通过内置远程面板在同一台机器或局�
 
 ## API 端点
 
+### 第三方远程调用（两个核心 API）
+
+第三方远程 App 只需调用以下两个接口即可完成监控与一键加速：
+
+1. `GET /api/v1/monitor/snapshot`：获取当前 CPU、内存、C 盘容量和网速使用情况。
+2. `POST /api/v1/boost/run`：执行一键加速，返回清理效用数据、耗时以及操作后的同类使用情况快照。
+
+请求头均需携带 `Authorization: Bearer <token>`。示例：
+
+```bash
+BASE="http://172.19.0.1:47810"
+TOKEN="<token>"
+
+curl -H "Authorization: Bearer ${TOKEN}" "${BASE}/api/v1/monitor/snapshot"
+
+curl -X POST \
+  -H "Authorization: Bearer ${TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{"memoryRelease":true,"processCleanup":false}' \
+  "${BASE}/api/v1/boost/run"
+```
+
 ### 健康检查
 
 `GET /api/v1/health`
@@ -53,20 +75,33 @@ KMaster Windows Manager 可以通过内置远程面板在同一台机器或局�
 
 `GET /api/v1/monitor/snapshot`
 
-返回 `BoostMonitorSnapshot`：
+返回 `BoostMonitorSnapshot`，包含 CPU、内存、系统盘（通常为 C 盘）容量与当前网速：
 ```json
 {
   "schemaVersion": 1,
   "observedAtMs": 1730000000000,
   "cpuPercent": 23.0,
   "memoryPercent": 58.0,
+  "memoryTotalBytes": 34359738368,
+  "memoryUsedBytes": 19900000000,
+  "memoryFreeBytes": 14400000000,
   "systemDiskPercent": 71.0,
+  "systemDiskTotalBytes": 512000000000,
+  "systemDiskUsedBytes": 363000000000,
+  "systemDiskAvailableBytes": 149000000000,
+  "networkReceivedBytesPerSecond": 1250000.0,
+  "networkTransmittedBytesPerSecond": 45000.0,
+  "networkInterfaceName": "WLAN",
   "cpuLevel": "green",
   "memoryLevel": "green",
   "systemDiskLevel": "yellow"
 }
 ```
-`cpuPercent` / `memoryPercent` / `systemDiskPercent` 可能为 `null`；`level` 为 `green`、`yellow`、`red` 或 `unknown`。
+- `cpuPercent` / `memoryPercent` / `systemDiskPercent` 为使用率百分比，可能为 `null`。
+- `memory*Bytes` 为物理内存总量、已用和空闲字节数，可能为 `null`。
+- `systemDisk*Bytes` 为系统盘总量、已用和可用字节数；`systemDiskAvailableBytes` 是系统显示可用空间（不保证分配一定成功），可能为 `null`。
+- `networkReceivedBytesPerSecond` / `networkTransmittedBytesPerSecond` 为当前选中物理网卡的接收/发送速率（字节/秒）；`networkInterfaceName` 为网卡名称；无法采样或未连接时对应字段为 `null`。
+- `cpuLevel` / `memoryLevel` / `systemDiskLevel` 为 `green`、`yellow`、`red` 或 `unknown`；网络速率当前不设风险等级。
 
 ### 一键加速配置
 
@@ -128,7 +163,7 @@ KMaster Windows Manager 可以通过内置远程面板在同一台机器或局�
 
 `processCleanup=true` 属于高级可选操作，可能丢失未保存数据，前端必须先给出显式确认。
 
-返回 `BoostOutcome`：
+返回扩展后的 `BoostRunResponse`（`BoostOutcome` 字段 + `monitor` 快照）：
 ```json
 {
   "schemaVersion": 1,
@@ -145,16 +180,39 @@ KMaster Windows Manager 可以通过内置远程面板在同一台机器或局�
   ],
   "totalObservedReductionBytes": 1449172992,
   "memory": { "schemaVersion": 1, "status": "completed", "observedReductionBytes": 1449172992 },
-  "durationMs": 2462
+  "durationMs": 2462,
+  "monitor": {
+    "schemaVersion": 1,
+    "observedAtMs": 1730000002462,
+    "cpuPercent": 23.0,
+    "memoryPercent": 54.0,
+    "memoryTotalBytes": 34359738368,
+    "memoryUsedBytes": 18500000000,
+    "memoryFreeBytes": 15800000000,
+    "systemDiskPercent": 71.0,
+    "systemDiskTotalBytes": 512000000000,
+    "systemDiskUsedBytes": 363000000000,
+    "systemDiskAvailableBytes": 149000000000,
+    "networkReceivedBytesPerSecond": 1250000.0,
+    "networkTransmittedBytesPerSecond": 45000.0,
+    "networkInterfaceName": "WLAN",
+    "cpuLevel": "green",
+    "memoryLevel": "green",
+    "systemDiskLevel": "yellow"
+  }
 }
 ```
-`totalObservedReductionBytes` 是系统级内存使用量前后采样差值，不代表每个进程释放量精确相加。`status` 取值：`completed`、`partial`、`failed`、`busy`、`unsupported`。
+- 清理效用数据：`steps`（每步状态、`observedReductionBytes`、`processedCount`、`durationMs`）、`totalObservedReductionBytes` 和 `memory`。
+- `totalObservedReductionBytes` 是系统级内存使用量前后采样差值，不代表每个进程释放量精确相加。
+- 总耗时：`durationMs`。
+- 操作后使用情况数据：`monitor` 为响应时刻最新发布的监控快照，字段与 `/api/v1/monitor/snapshot` 完全一致；监控不可用时为 `null`（采样存在周期，读数可能略滞后于操作完成瞬间）。
+- `status` 取值：`completed`、`partial`、`failed`、`busy`、`unsupported`。
 
 ### 最近一次加速结果
 
 `GET /api/v1/boost/last`
 
-返回最近一次 `BoostOutcome`，尚未执行过则返回 `null`。
+返回最近一次 `BoostRunResponse`（结构同 `/api/v1/boost/run`，其中 `monitor` 为查询时刻的当前监控快照），尚未执行过则返回 `null`。
 
 ## 错误格式
 
@@ -171,13 +229,13 @@ HTTP 状态码非 2xx 时返回：
 - `method_not_allowed`（405）：方法不支持
 - `monitor.unavailable`（500）：监控状态不可用
 
-## Tauri 等价命令
+## Tauri 等价命令（本地 API）
 
-GUI 侧栏一键加速卡与远程面板共享同一套核心：
-- `boost_monitor_snapshot`：读取监控快照
-- `boost_run`：执行一键加速
-- `boost_last_result`：读取最近结果
-- `boost_plan`：读取加速计划
-- `web_panel_status` / `web_panel_set_enabled` / `web_panel_rotate_token`：管理远程面板
+GUI 侧栏一键加速卡与远程面板共享同一套核心与响应结构，本地插件/桌面端可通过 `invoke` 调用：
+- `boost_monitor_snapshot`：读取监控快照，字段与 `GET /api/v1/monitor/snapshot` 一致（CPU、内存容量、C 盘容量、网速上下行）。
+- `boost_run`：执行一键加速，返回 `BoostRunResponse`（`BoostOutcome` 全部字段 + `monitor` 使用情况快照），字段与 `POST /api/v1/boost/run` 一致。
+- `boost_last_result`：读取最近一次 `BoostRunResponse`，尚未执行过返回 `null`。
+- `boost_plan`：读取加速计划。
+- `web_panel_status` / `web_panel_set_enabled` / `web_panel_rotate_token`：管理远程面板。
 
 GUI 与远程 WebUI 均展示 CPU/内存/C盘三个等级指标、一键加速小飞机图标、高级进程清理确认、释放 MB/结束进程数/耗时结果，并以 2 秒周期刷新监控快照。

@@ -7,7 +7,16 @@ export interface BoostMonitorSnapshot {
   observedAtMs: number;
   cpuPercent: number | null;
   memoryPercent: number | null;
+  memoryTotalBytes: number | null;
+  memoryUsedBytes: number | null;
+  memoryFreeBytes: number | null;
   systemDiskPercent: number | null;
+  systemDiskTotalBytes: number | null;
+  systemDiskUsedBytes: number | null;
+  systemDiskAvailableBytes: number | null;
+  networkReceivedBytesPerSecond: number | null;
+  networkTransmittedBytesPerSecond: number | null;
+  networkInterfaceName: string | null;
   cpuLevel: BoostLevel;
   memoryLevel: BoostLevel;
   systemDiskLevel: BoostLevel;
@@ -29,6 +38,7 @@ export interface BoostOutcome {
   totalObservedReductionBytes: number | null;
   memory: unknown | null;
   durationMs: number;
+  monitor: BoostMonitorSnapshot | null;
 }
 
 export interface BoostOptions {

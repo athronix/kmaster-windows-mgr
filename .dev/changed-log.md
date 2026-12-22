@@ -158,3 +158,13 @@
 - 产物：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe`，18,640,998 字节，SHA-256 `742D1CBB3101ED3E7BB2E4E98D81339ACFE0BC71627401E18E1D0562F03E467D`；同步复制为 `dist-installer/kmaster-windows-manager.exe`。
 - 构建说明：基于 `74cc3fa` 重新构建，跳过重复测试步骤、使用现有 release 特权 helper 与占位 Explorer 签名命令完成未签名 NSIS 构建；更新器签名密钥未配置。
 - 发布：推送 `main` 并更新 GitHub Release `v1.0.0` 安装包与说明。
+
+## CL-015：一键加速监控与结果 API 扩展
+
+- 日期：2026-12-22
+- 类型：feat / api
+- 状态：已完成
+- 变更：扩展 `BoostMonitorSnapshot`，增加内存总量/已用/空闲、系统盘总量/已用/可用、网速上下行与网卡名；新增 `BoostRunResponse`（`BoostOutcome` 字段 + `monitor` 快照）；Web `GET /api/v1/monitor/snapshot`、`POST /api/v1/boost/run`、`GET /api/v1/boost/last` 与本地 `boost_monitor_snapshot`、`boost_run`、`boost_last_result` 共用同一投影并返回一致结构；更新前端类型、GUI/Web 即时读数刷新与 `docs/web-api.md` 第三方调用文档。
+- 文件：`src-tauri/crates/mangodisk-core/src/boost/models.rs`、`src-tauri/src/commands/boost.rs`、`src-tauri/src/web_panel/mod.rs`、`src-tauri/src/web_panel/panel.html`、`src/lib/services/boost/boost-service.ts`、`src/components/boost/md-boost-strip.vue`、`docs/web-api.md`、`docs/changes/CL-015-boost-metrics-api/`、`.dev/` 索引。
+- 验证：`cargo test --release -p mangodisk-core --lib boost` 12 passed；`cargo test --release -p mangodisk --lib commands::boost` 1 passed；`cargo test --release -p mangodisk --lib web_panel` 1 passed；`pnpm build:frontend`、`pnpm check:i18n`、`pnpm check:identity`、`pnpm check:rule-sources` 通过。
+- 说明：补充既有 debug-only feedback 测试的 `cfg(debug_assertions)` 门控以支持 release 测试编译；未重新打包安装包。

@@ -28,6 +28,7 @@
 | CL-012 | `docs/changes/CL-012-web-boost-service/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-013 | `docs/changes/CL-013-web-panel-api/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-014 | `docs/changes/CL-014-interactions/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
+| CL-015 | `docs/changes/CL-015-boost-metrics-api/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 
 ## 更新记录
 
@@ -38,3 +39,4 @@
 | 2026-12-18 | CL-011 安装器旧版本检测与原地升级 | 完成旧版本目录检测、原地升级脚本与构建验证 | agent |
 | 2026-12-21 | `docs/changes/CL-013-web-panel-api/`、`docs/web-api.md` | 完成 Web 访问 URL 内嵌令牌、无令牌输入面板、远程 API 说明与验证索引 | agent |
 | 2026-12-22 | `docs/changes/CL-014-interactions/` | 完成 GUI W 图标直达打开面板与飞机发射动画方案、实现与验证索引 | agent |
+| 2026-12-22 | `docs/changes/CL-015-boost-metrics-api/`、`docs/web-api.md` | 扩展一键加速监控与结果 API（内存/磁盘容量、网速）及第三方调用文档 | agent |

@@ -89,6 +89,7 @@ async function accelerate(): Promise<void> {
   message.value = '';
   try {
     const outcome = await runBoost({ memoryRelease: true, processCleanup: advancedCleanup.value });
+    if (outcome.monitor) snapshot.value = outcome.monitor;
     const cleaned = outcome.steps
       .filter(step => step.kind === 'processCleanup')
       .reduce((sum, step) => sum + (step.processedCount ?? 0), 0);

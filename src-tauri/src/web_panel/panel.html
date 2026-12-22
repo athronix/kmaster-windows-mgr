@@ -331,6 +331,7 @@
           const options = { memoryRelease: true, processCleanup: $('process-cleanup').checked };
           const outcome = await api('/api/v1/boost/run', { method: 'POST', body: JSON.stringify(options) });
           renderOutcome(outcome);
+          if (outcome.monitor) renderSnapshot(outcome.monitor);
           setError('');
           refresh();
           setTimeout(refresh, 1000);

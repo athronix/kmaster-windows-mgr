@@ -37,3 +37,4 @@
 - docs/changes/CL-012-web-boost-service/：CL-012 调研、方案与测试文档。
 - docs/changes/CL-013-web-panel-api/：CL-013 Web 访问 URL 内嵌令牌与 API 优先面板的调研、方案与测试文档。
 - docs/changes/CL-014-interactions/：CL-014 Web 面板直达打开与一键加速发射动画的调研、方案与测试文档。
+- docs/changes/CL-015-boost-metrics-api/：CL-015 一键加速监控与结果 API 扩展的调研、方案与测试文档。

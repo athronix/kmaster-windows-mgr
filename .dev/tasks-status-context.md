@@ -1,7 +1,7 @@
 # Tasks Status Context
 
 - 最后更新：2026-12-22
-- 当前执行节点：T14（已完成）；CL-001 ~ CL-014 全部完成
+- 当前执行节点：T15（已完成）；CL-001 ~ CL-015 全部完成
 
 ## 任务状态
 
@@ -23,6 +23,7 @@
 | T12 | t-012 | completed | CL-012 Web 一键加速 API/面板与 GUI 一致；vue-tsc、cargo check、Vitest、i18n/identity/rule-sources 通过 |
 | T13 | t-013 | completed | CL-013 Web 访问 URL 内嵌 token、面板移除令牌输入仅保留业务界面；真实 LAN 浏览器冒烟与 API 鉴权/加速验证通过；未签名 Windows 安装包已重新构建 |
 | T14 | t-014 | completed | CL-014 点击 W 图标直接打开 Web 面板 URL；GUI/Web 面板飞机按钮增加发射动画；`pnpm build:frontend` 与 i18n/identity/rule-sources 通过 |
+| T15 | t-015 | completed | CL-015 扩展监控快照与加速结果（内存容量、C 盘容量、网速上下行），统一 Web/本地 Tauri API 与文档；core 12、宿主 commands::boost 1、web_panel 1、前端构建与门禁通过 |
 
 ## 检查点
 

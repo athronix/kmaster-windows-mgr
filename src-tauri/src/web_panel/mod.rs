@@ -7,11 +7,9 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tauri::State;
 
+use crate::commands::boost::{last_result_with_monitor, monitor_snapshot, run_with_monitor};
 use crate::resident::runtime::ResidentState;
-use mangodisk_core::{
-    boost_policy, build_boost_plan, last_boost_result, run_boost, BoostMonitorSnapshot,
-    BoostOptions,
-};
+use mangodisk_core::{boost_policy, build_boost_plan, BoostOptions};
 
 static ENABLED: AtomicBool = AtomicBool::new(false);
 static LAN_ENABLED: AtomicBool = AtomicBool::new(false);
@@ -204,33 +202,6 @@ fn error_body(code: &str, message: &str) -> String {
     serde_json::json!({ "error": { "code": code, "message": message } }).to_string()
 }
 
-fn snapshot(resident: &ResidentState) -> Result<BoostMonitorSnapshot, String> {
-    let reading = resident
-        .published_reading
-        .lock()
-        .map(|value| value.clone())
-        .map_err(|_| "monitoring state unavailable".to_string())?;
-    let resources = &reading.resources;
-    let cpu_percent = resources.cpu.value.map(|value| value.used_percent);
-    let memory_percent = resources
-        .memory
-        .value
-        .as_ref()
-        .map(|value| f64::from(value.memory.used_percent));
-    let system_disk_percent = resources.disk.value.as_ref().map(|value| value.used_percent);
-    let policy = boost_policy();
-    Ok(BoostMonitorSnapshot {
-        schema_version: 1,
-        observed_at_ms: resources.observed_at_ms,
-        cpu_percent,
-        memory_percent,
-        system_disk_percent,
-        cpu_level: policy.cpu_level(cpu_percent),
-        memory_level: policy.memory_level(memory_percent),
-        system_disk_level: policy.disk_level(system_disk_percent),
-    })
-}
-
 fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std::io::Result<()> {
     stream.set_read_timeout(Some(Duration::from_secs(3)))?;
     let mut buffer = Vec::new();
@@ -376,7 +347,7 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
             });
             write_json(&mut stream, 200, &payload.to_string())
         }
-        ("GET", "/api/v1/monitor/snapshot") => match snapshot(&resident) {
+        ("GET", "/api/v1/monitor/snapshot") => match monitor_snapshot(&resident) {
             Ok(value) => write_json(&mut stream, 200, &serde_json::to_string(&value).unwrap_or_default()),
             Err(message) => write_json(&mut stream, 500, &error_body("monitor.unavailable", &message)),
         },
@@ -399,11 +370,11 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
                     }
                 }
             };
-            let outcome = run_boost(&options);
-            write_json(&mut stream, 200, &serde_json::to_string(&outcome).unwrap_or_default())
+            let response = run_with_monitor(&resident, &options);
+            write_json(&mut stream, 200, &serde_json::to_string(&response).unwrap_or_default())
         }
-        ("GET", "/api/v1/boost/last") => match last_boost_result() {
-            Some(outcome) => write_json(&mut stream, 200, &serde_json::to_string(&outcome).unwrap_or_default()),
+        ("GET", "/api/v1/boost/last") => match last_result_with_monitor(&resident) {
+            Some(response) => write_json(&mut stream, 200, &serde_json::to_string(&response).unwrap_or_default()),
             None => write_json(&mut stream, 200, "null"),
         },
         (_, "/api/v1/health" | "/api/v1/monitor/snapshot" | "/api/v1/boost/config" | "/api/v1/boost/plan" | "/api/v1/boost/run" | "/api/v1/boost/last") => {

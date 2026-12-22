@@ -143,3 +143,13 @@
 - `children`:
   - T14.1 GUI W 图标直达打开 Web 面板
   - T14.2 GUI/Web 面板飞机发射动画
+
+## T15 CL-015 一键加速监控与结果 API 完善
+
+- `task_uuid`: t-015
+- `task_node_id`: T15
+- `goal`: 扩展监控快照与一键加速结果，返回 CPU、内存容量/使用率、C 盘容量与网速上下行数据，并统一 Web API 与本地 Tauri API 供第三方调用。
+- `status`: completed
+- `children`:
+  - T15.1 统一快照模型与本地/Web API 投影
+  - T15.2 前端类型、文档与验证
