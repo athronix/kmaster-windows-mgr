@@ -148,4 +148,13 @@
 - 状态：已完成
 - 变更：GUI 侧边栏 `W` 图标点击时若面板未启用则启用 LAN 面板，并通过 `LinkService` 直接打开带令牌访问 URL；已启用时直接打开当前 URL。GUI 与 Web 面板小飞机按钮新增发射动画（飞机上冲 + 扩散光圈），支持 `prefers-reduced-motion`。
 - 文件：`src/components/boost/md-boost-strip.vue`、`src-tauri/src/web_panel/panel.html`、`docs/changes/CL-014-interactions/`、`.dev/` 索引。
-- 验证：`pnpm build:frontend` 通过（含 `vue-tsc --build --force`、Vite 构建和产物校验）；`pnpm check:i18n`、`pnpm check:identity`、`pnpm check:rule-sources` 通过。未执行重新打包/安装包发布。
+- 验证：`pnpm build:frontend` 通过（含 `vue-tsc --build --force`、Vite 构建和产物校验）；`pnpm check:i18n`、`pnpm check:identity`、`pnpm check:rule-sources` 通过。
+
+## CL-014 发布：Windows 安装包
+
+- 日期：2026-12-22
+- 类型：release
+- 状态：已完成（未签名构建）
+- 产物：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe`，18,640,998 字节，SHA-256 `742D1CBB3101ED3E7BB2E4E98D81339ACFE0BC71627401E18E1D0562F03E467D`；同步复制为 `dist-installer/kmaster-windows-manager.exe`。
+- 构建说明：基于 `74cc3fa` 重新构建，跳过重复测试步骤、使用现有 release 特权 helper 与占位 Explorer 签名命令完成未签名 NSIS 构建；更新器签名密钥未配置。
+- 发布：推送 `main` 并更新 GitHub Release `v1.0.0` 安装包与说明。
