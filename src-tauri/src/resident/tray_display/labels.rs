@@ -25,6 +25,9 @@ impl Labels {
         }
     }
 
+    pub fn app_name(&self) -> &'static str {
+        self.messages.text("/common/appName")
+    }
     pub fn text(&self, key: &str) -> &str {
         self.messages.text(&format!("/systemStatus/{key}"))
     }

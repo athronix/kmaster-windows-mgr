@@ -390,7 +390,7 @@ mod native {
         let notice_app = app.clone();
         app.dialog()
             .message(labels.text("/webviewRuntime/recoveryFailed"))
-            .title("KMaster")
+            .title(labels.text("/common/appName"))
             .kind(MessageDialogKind::Warning)
             .buttons(MessageDialogButtons::Ok)
             .show(move |_| {

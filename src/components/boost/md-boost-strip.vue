@@ -226,16 +226,16 @@ onBeforeUnmount(() => {
   line-height: 1.2;
 }
 .metric.level-green {
-  border-bottom-color: var(--success);
-  color: var(--success-foreground);
+  border-bottom-color: var(--usage-green);
+  color: var(--usage-green);
 }
 .metric.level-yellow {
-  border-bottom-color: var(--warning);
-  color: var(--warning-foreground);
+  border-bottom-color: var(--usage-yellow);
+  color: var(--usage-yellow);
 }
 .metric.level-red {
-  border-bottom-color: var(--destructive);
-  color: var(--destructive-text);
+  border-bottom-color: var(--usage-critical);
+  color: var(--usage-critical);
 }
 .metric-label {
   color: var(--muted-foreground);
@@ -252,8 +252,8 @@ onBeforeUnmount(() => {
   flex: none;
   border: none;
   border-radius: 50%;
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--control-primary);
+  color: var(--control-primary-foreground);
   cursor: pointer;
   transition:
     transform 0.15s ease,
@@ -297,13 +297,13 @@ onBeforeUnmount(() => {
 }
 @keyframes boost-launch-ring {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 60%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--control-primary) 60%, transparent);
   }
   70% {
-    box-shadow: 0 0 0 10px color-mix(in srgb, var(--primary) 0%, transparent);
+    box-shadow: 0 0 0 10px transparent;
   }
   100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent);
+    box-shadow: 0 0 0 0 transparent;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -316,17 +316,17 @@ onBeforeUnmount(() => {
   width: 26px;
   height: 26px;
   flex: none;
-  border: 1px solid var(--primary);
+  border: 1px solid var(--control-primary);
   border-radius: 6px;
   background: transparent;
-  color: var(--primary-text);
+  color: var(--control-primary);
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
 .web-action.active {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--control-primary);
+  color: var(--control-primary-foreground);
 }
 .boost-advanced {
   display: flex;
@@ -366,9 +366,9 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .boost-confirm-actions button.confirm {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: var(--primary-foreground);
+  border-color: var(--control-primary);
+  background: var(--control-primary);
+  color: var(--control-primary-foreground);
 }
 .boost-message.web {
   word-break: break-all;

@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { APP_ICON_PATH, APP_NAME } from '@/lib/models/shell/application-shell';
+import { useI18n } from 'vue-i18n';
+
+import { APP_ICON_PATH, APP_NAME_KEY } from '@/lib/models/shell/application-shell';
+
+const { t } = useI18n({ useScope: 'global' });
 
 withDefaults(
   defineProps<{
@@ -19,7 +23,7 @@ withDefaults(
     :src="APP_ICON_PATH"
     :width="size"
     :height="size"
-    :alt="decorative ? '' : APP_NAME"
+    :alt="decorative ? '' : t(APP_NAME_KEY)"
     :aria-hidden="decorative"
   />
 </template>

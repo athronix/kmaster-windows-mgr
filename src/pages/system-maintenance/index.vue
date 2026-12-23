@@ -484,14 +484,14 @@ watch(
   width: min(420px, 72%);
   height: 2px;
   border-radius: 999px;
-  background: color-mix(in oklab, var(--primary) 14%, transparent);
+  background: color-mix(in oklab, var(--control-primary) 14%, transparent);
 }
 
 .item-progress-track i {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--primary);
+  background: var(--control-primary);
   transition: width 240ms ease-out;
 }
 
@@ -533,7 +533,13 @@ watch(
 
 .item-execute-button {
   min-width: 72px;
-  border-color: color-mix(in oklab, var(--primary) 28%, var(--border));
-  color: var(--primary-text);
+  border-color: color-mix(in oklab, var(--control-primary) 28%, var(--border));
+  color: var(--control-primary);
+}
+
+.item-execute-button:hover:not(:disabled) {
+  border-color: var(--control-primary);
+  background: transparent;
+  color: var(--control-primary);
 }
 </style>

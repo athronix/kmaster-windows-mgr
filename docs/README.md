@@ -1,8 +1,8 @@
-# KMaster Windows Manager 文档中心
+# 虚拟机管家 文档中心
 
 - 版本：v1.0（CL-016 文档补全）
 - 更新：2026-12-22
-- 产品：KMaster Windows Manager（中文品牌：铠大师 Windows 系统管家）
+- 产品：虚拟机管家（英文：KmasterMgr）
 - 上游基线：MangoDisk 3.0.1（GPL-3.0-only，已按 Sanway 品牌与 Windows 场景改造）
 - 维护者：晟为数科（深圳）科技有限公司 / Sanway Tech Ltd.
 

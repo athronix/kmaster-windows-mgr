@@ -1,4 +1,4 @@
-# KMaster Windows Manager 技术架构文档
+# 虚拟机管家 技术架构文档
 
 - 版本：v1.0
 - 更新：2026-12-22
@@ -34,7 +34,7 @@
 
 | 进程/组件 | 身份 | 职责 | 边界 |
 |-----------|------|------|------|
-| `KMaster.exe` | 当前登录用户 | 主窗口、托盘、常驻采样、Web 面板（用户态）、调用本地 Core/Tauri 命令 | 不加载 SYSTEM 权限；高权限操作经命名管道交给服务 |
+| `KmasterMgr.exe` | 当前登录用户 | 主窗口、托盘、常驻采样、Web 面板（用户态）、调用本地 Core/Tauri 命令 | 不加载 SYSTEM 权限；高权限操作经命名管道交给服务 |
 | `KMasterPrivileged.exe` | LocalSystem（Windows 服务） | 本地命名管道 IPC、能力白名单、任务调度、受控高权限执行 | 不监听网络、不运行 UI、不接收任意命令/路径 |
 | `KMasterService.exe` | 系统服务（安装器/监控辅助） | 安装/监控相关服务入口（Windows monitoring） | 由安装/服务模块管理 |
 | Web 面板 HTTP 线程 | 用户进程内 | 静态页面与 JSON API；同进程调用 Core/ResidentState | 仅绑定回环或当前私有网段 IP，Bearer token 鉴权 |
@@ -70,16 +70,21 @@
 ### 4.1 一键加速（桌面端）
 1. `md-boost-strip.vue` 点击飞机 → `accelerate()` → Tauri `invoke('boost_run', options)`。
 2. `commands::boost::boost_run` 在 `spawn_blocking` 中调用 `run_with_monitor`：
-   - `run_boost(&options)` 执行 Core 计划与步骤；
+   - Windows 优先调用 `services::privileged_boost`：通过命名管道向常驻 `KMasterPrivileged` 服务提交 `boost` 任务并轮询结果；需要进程清理时先以只读 preview 任务取得候选 PID；
+   - 服务不可用、未注册 `boost` 能力或没有可清理候选时回退到 Core `run_boost(&options)`；
    - `monitor_snapshot(&ResidentState)` 读取最新发布读数；
-   - 返回 `BoostRunResponse`（flatten `BoostOutcome` + `monitor`）。
-3. Core `boost::execute::run` 通过 `EXECUTION` 互斥锁串行执行；按 policy 调用 `release_memory_with` 与可选 `terminate_processes_with`；记录 `LAST_RESULT`。
+   - 返回 `BoostRunResponse`（flatten `BoostOutcome` + `monitor`），并记录宿主最近结果供 `/api/v1/boost/last` 查询。
+3. Core `boost::execute::run`/服务端 Boost handler 各通过互斥锁串行执行；按共享 policy 调用内存整理与可选进程清理。
 4. 前端更新快照、显示结果，并延迟刷新（1.2s）与周期刷新（2s）。
 
 ### 4.2 一键加速（Web API）
 1. 客户端 `POST /api/v1/boost/run`（Bearer token）。
-2. `web_panel::handle_connection` 解析请求体为 `BoostOptions`，调用同一 `commands::boost::run_with_monitor`。
-3. 返回同一 `BoostRunResponse` JSON。`GET /api/v1/monitor/snapshot` 调用 `monitor_snapshot`；`GET /api/v1/boost/last` 调用 `last_result_with_monitor`。
+2. `web_panel::handle_connection` 解析请求体为 `BoostOptions`，调用同一 `commands::boost::run_with_monitor`（含特权服务优先与本地回退）。
+3. 返回同一 `BoostRunResponse` JSON。`GET /api/v1/monitor/snapshot` 调用 `monitor_snapshot`；`GET /api/v1/boost/last` 调用 `last_result_with_monitor`；`GET /api/v1/overview` 调用 `commands::system_overview::overview_snapshot`。
+
+### 4.2.1 概览数据（Web API / 常驻进程）
+- `commands::system_overview::overview_snapshot` 聚合 `ResidentState.published_reading`、平台设备身份/卷信息、最近一次清理扫描摘要和 `HistoryService` 7/30/90 天清理历史，返回 `OverviewSnapshot`（camelCase JSON，缺失值为 `null`）。
+- 该函数由用户会话常驻的 `KmasterMgr.exe` 内嵌 HTTP 服务（`web_panel`）和 Tauri 命令 `overview_get_snapshot` 共用；HTTP 服务监听与鉴权边界保持不变。特权服务不监听网络、不直接承载 HTTP API。
 
 ### 4.3 常驻监控
 - `resident` 协调采样器（`sampling_workers`/`coordinator`）按周期采集 CPU、GPU、内存、网络、磁盘等，写入 `published_reading`。
@@ -121,7 +126,7 @@
 
 - 前端：Vue 3 + Vite 8 + TypeScript 6 + Tailwind 4；`pnpm build:frontend` 运行 `vue-tsc --build --force`、Vite 构建与 `scripts/check-build-output.mjs`（应用与语言包 chunk 预算）。
 - Rust：Cargo workspace（`src-tauri/Cargo.toml` + crates）；Windows helper 由 `scripts/build-privileged.mjs --release` 构建并复制到 `src-tauri/resources/privileged/KMasterPrivileged.exe`。
-- Tauri：`pnpm tauri:build:x64` / `pnpm tauri:build:arm64`（等价 `pnpm tauri build --target <triple> --bundles nsis`）分别生成 `target/<triple>/release/bundle/nsis/KMaster Windows Manager_1.0.0_{x64,arm64}-setup.exe`；默认不带 `--target` 时输出到 `target/release/`。
+- Tauri：`pnpm tauri:build:x64` / `pnpm tauri:build:arm64`（等价 `pnpm tauri build --target <triple> --bundles nsis`）分别生成 `target/<triple>/release/bundle/nsis/KmasterMgr_1.0.0_{x64,arm64}-setup.exe`；默认不带 `--target` 时输出到 `target/release/`。
 - 双架构：`x86_64-pc-windows-msvc` 与 `aarch64-pc-windows-msvc`；特权 helper 按 `TAURI_ENV_TARGET_TRIPLE` 构建并复制到共享资源路径，两个架构需串行构建；Explorer MSIX 的 `MakeAppx.exe` 按目标/主机/可用架构优先级从 Windows SDK 选择；NSIS 安装器按 `${ARCH}` 选择安装目录并在两种注册表视图下检测 WebView2；CI 计划通过 `windows-latest` 与 `windows-11-arm` 覆盖两种 Windows 架构（`windows-11-arm` 工作流变更保留在本地分支 `ci/windows-arm64-matrix`，待具备 `workflow` scope 的凭证推送）。
 - release 约束：`build-privileged.mjs` 和 `windows/explorer/build.rs` 要求有效 Authenticode 签名与签名命令环境变量；当前环境未配置证书，发布流程使用占位命令生成未签名包（见 `docs/deployment-operations.md` 限制说明）。
 - 更新：`tauri-plugin-updater` 配置公钥与按 `arch` 查询的更新端点；未配置 `TAURI_SIGNING_PRIVATE_KEY` 时无法生成签名更新产物（不影响安装包本体构建）。

@@ -74,14 +74,14 @@ pub fn build() {
  xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
  IgnorableNamespaces="uap uap10 rescap com desktop4 desktop5">
  <Identity Name="KMaster.ExplorerIntegration" Publisher="{}" Version="{version}" ProcessorArchitecture="{architecture}"/>
- <Properties><DisplayName>KMaster</DisplayName><PublisherDisplayName>KMaster</PublisherDisplayName><Logo>logo.png</Logo><uap10:AllowExternalContent>true</uap10:AllowExternalContent></Properties>
+ <Properties><DisplayName>KmasterMgr</DisplayName><PublisherDisplayName>KmasterMgr</PublisherDisplayName><Logo>logo.png</Logo><uap10:AllowExternalContent>true</uap10:AllowExternalContent></Properties>
  <Resources><Resource Language="en-us"/></Resources>
  <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0"/></Dependencies>
  <Capabilities><rescap:Capability Name="runFullTrust"/><rescap:Capability Name="unvirtualizedResources"/></Capabilities>
- <Applications><Application Id="ExplorerIntegration" Executable="KMaster.exe" uap10:RuntimeBehavior="win32App" uap10:TrustLevel="mediumIL">
- <uap:VisualElements AppListEntry="none" DisplayName="KMaster" Description="KMaster" BackgroundColor="transparent" Square150x150Logo="logo.png" Square44x44Logo="logo.png"/>
+ <Applications><Application Id="ExplorerIntegration" Executable="KmasterMgr.exe" uap10:RuntimeBehavior="win32App" uap10:TrustLevel="mediumIL">
+ <uap:VisualElements AppListEntry="none" DisplayName="KmasterMgr" Description="KmasterMgr" BackgroundColor="transparent" Square150x150Logo="logo.png" Square44x44Logo="logo.png"/>
  <Extensions>
- <com:Extension Category="windows.comServer"><com:ComServer><com:SurrogateServer DisplayName="KMaster"><com:Class Id="93E49F90-CEBD-4BA0-93BA-733A3C732214" Path="KMasterExplorer.dll" ThreadingModel="STA"/></com:SurrogateServer></com:ComServer></com:Extension>
+ <com:Extension Category="windows.comServer"><com:ComServer><com:SurrogateServer DisplayName="KmasterMgr"><com:Class Id="93E49F90-CEBD-4BA0-93BA-733A3C732214" Path="KMasterExplorer.dll" ThreadingModel="STA"/></com:SurrogateServer></com:ComServer></com:Extension>
  <desktop4:Extension Category="windows.fileExplorerContextMenus"><desktop4:FileExplorerContextMenus>
  <desktop5:ItemType Type="Directory"><desktop5:Verb Id="AnalyzeDirectory" Clsid="93E49F90-CEBD-4BA0-93BA-733A3C732214"/></desktop5:ItemType>
  </desktop4:FileExplorerContextMenus></desktop4:Extension>

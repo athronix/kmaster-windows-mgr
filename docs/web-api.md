@@ -1,8 +1,8 @@
-# KMaster Web API 与远程面板
+# 虚拟机管家 Web API 与远程面板
 
 > 完整 API 文档见 [docs/api/API_DOC.md](api/API_DOC.md)，产品文档总索引见 [docs/README.md](README.md)。
 
-KMaster Windows Manager 可以通过内置远程面板在同一台机器或局域网内提供监控与一键加速能力。默认关闭，仅绑定回环地址 `127.0.0.1:47810`；开启 LAN 模式时只绑定当前主机的私有网段地址。
+虚拟机管家（英文/包名 `KmasterMgr`）可以通过内置远程面板在同一台机器或局域网内提供监控、概览与一键加速能力。默认关闭，仅绑定回环地址 `127.0.0.1:47810`；开启 LAN 模式时只绑定当前主机的私有网段地址。
 
 ## 安全与访问
 
@@ -12,7 +12,7 @@ KMaster Windows Manager 可以通过内置远程面板在同一台机器或局�
 - GUI 展示的访问地址已内嵌 token：`http://{ip}:{port}/?token={token}`。远程面板从 URL 查询参数读取 token 并以 Bearer 方式调用 API，页面不提供手工令牌输入框。
 - 远程面板只在内存中保存 token，不落盘。
 - 使用 HTTP，仅在可信私有网络内开启；不要把端口暴露到公网。
-- 建议仅以当前登录用户运行 KMaster，关闭共享网络。
+- 建议仅以当前登录用户运行虚拟机管家，关闭共享网络。
 
 ## 页面资源
 
@@ -24,12 +24,13 @@ KMaster Windows Manager 可以通过内置远程面板在同一台机器或局�
 
 ## API 端点
 
-### 第三方远程调用（两个核心 API）
+### 第三方远程调用（核心 API）
 
-第三方远程 App 只需调用以下两个接口即可完成监控与一键加速：
+第三方远程 App 可通过以下接口完成概览、监控与一键加速：
 
-1. `GET /api/v1/monitor/snapshot`：获取当前 CPU、内存、C 盘容量和网速使用情况。
-2. `POST /api/v1/boost/run`：执行一键加速，返回清理效用数据、耗时以及操作后的同类使用情况快照。
+1. `GET /api/v1/overview`：获取概览页的设备状态、设备信息、空间清理摘要、磁盘空间与 7/30/90 天清理历史。
+2. `GET /api/v1/monitor/snapshot`：获取当前 CPU、内存、C 盘容量和网速使用情况。
+3. `POST /api/v1/boost/run`：执行一键加速，返回清理效用数据、耗时以及操作后的同类使用情况快照。
 
 请求头均需携带 `Authorization: Bearer <token>`。示例：
 
@@ -57,13 +58,15 @@ curl -X POST \
   "apiVersion": "1",
   "version": "1.0.0",
   "capabilities": {
+    "canOverview": true,
     "canBoost": true,
     "canSample": true,
     "canConfigureBoost": true,
-    "canProcessCleanup": true
+    "elevated": false
   },
   "endpoints": [
     "/api/v1/health",
+    "/api/v1/overview",
     "/api/v1/monitor/snapshot",
     "/api/v1/boost/config",
     "/api/v1/boost/plan",
@@ -72,6 +75,12 @@ curl -X POST \
   ]
 }
 ```
+
+### 概览数据
+
+`GET /api/v1/overview`
+
+一次性返回概览页的结构化数据：`deviceStatus`（CPU/内存/GPU/CPU 温度/网速/磁盘 IO）、`deviceInfo`（设备名/CPU/内存/GPU/系统/运行时间）、`spaceCleanup`（最近一次清理扫描摘要）、`diskSpace`（系统卷与全部卷）、`cleanupHistory`（7/30/90 天按日聚合清理历史）。缺失数据以 `null` 返回，不伪造零值。完整字段示例见 [docs/api/API_DOC.md](api/API_DOC.md)。
 
 ### 监控快照
 
@@ -158,6 +167,8 @@ curl -X POST \
 
 `POST /api/v1/boost/run`
 
+Windows 下会优先通过常驻的 `KMasterPrivileged` 系统服务 `boost` 任务能力执行（进程清理先做只读候选预览）；服务不可用或未注册该能力时回退到用户态 Core 实现。无论哪条路径，响应结构与状态语义保持一致。
+
 请求体为 `BoostOptions`，可省略：
 ```json
 { "memoryRelease": true, "processCleanup": false }
@@ -230,10 +241,12 @@ HTTP 状态码非 2xx 时返回：
 - `not_found`（404）：未知路由
 - `method_not_allowed`（405）：方法不支持
 - `monitor.unavailable`（500）：监控状态不可用
+- `overview.unavailable`（500）：概览快照生成失败
 
 ## Tauri 等价命令（本地 API）
 
 GUI 侧栏一键加速卡与远程面板共享同一套核心与响应结构，本地插件/桌面端可通过 `invoke` 调用：
+- `overview_get_snapshot`：读取概览页数据，字段与 `GET /api/v1/overview` 一致。
 - `boost_monitor_snapshot`：读取监控快照，字段与 `GET /api/v1/monitor/snapshot` 一致（CPU、内存容量、C 盘容量、网速上下行）。
 - `boost_run`：执行一键加速，返回 `BoostRunResponse`（`BoostOutcome` 全部字段 + `monitor` 使用情况快照），字段与 `POST /api/v1/boost/run` 一致。
 - `boost_last_result`：读取最近一次 `BoostRunResponse`，尚未执行过返回 `null`。

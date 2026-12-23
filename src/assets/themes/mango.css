@@ -64,6 +64,10 @@
 
   --brand-primary: var(--brand-mango);
   --brand-primary-foreground: #ffffff;
+  --brand-secondary: #0290ff;
+  --selection-indicator: var(--brand-secondary);
+  --cleanup-icon-surface: var(--brand-secondary);
+  --cleanup-icon-foreground: #ffffff;
   --primary-text: #9db9ff;
   --primary-hover: #6c97ff;
   --destructive-text: oklch(0.8 0.13 25);

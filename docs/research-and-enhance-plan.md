@@ -6,7 +6,7 @@
 | 改造目标 | 品牌重命名、属主替换、产品形态调整、新增「一键加速」、以 Web Service 形式对外提供能力 |
 | 文档状态 | 决策已确认（2026-12-16），可进入实现计划 |
 | 结论速览 | GPL-3.0 允许商用与收费，但**不允许闭源分发衍生物**；已确认走**路径 A：GPL-3.0 合规发行** |
-| 产品名称 | 铠大师 Windows 系统管家（KMaster Windows System Manager） |
+| 产品名称 | 虚拟机管家（KmasterMgr） |
 | 公司主体 | 晟为数科（深圳）科技有限公司（Sanway Tech Ltd.） |
 | 域名 | `sanway.tech` |
 | 应用标识 | `tech.sanway.kmaster` |
@@ -21,7 +21,7 @@
 3. **功能可行性**：一键加速所需的全部底层能力**已经存在**——内存整理（`EmptyWorkingSet`，含会话/属主/前台进程安全检查）、CPU/内存/磁盘采样、启动项管理、临时文件清理、颜色分级。新增工作主要是**组合用例 + 一个紧凑 UI + 一次原子执行与结果解释**，不是从零造轮子。
 4. **Web Service 可行性**：可行，但有一个硬约束——**内存整理只能作用于同会话进程**。如果 Web Service 以 Windows 服务（Session 0）方式运行，将无法整理用户桌面会话的进程。因此必须采用"用户会话常驻 agent + 可选系统服务"的双进程拓扑，或限制在交互式会话内运行。
 5. **已确认路径**：首版做 **GPL 合规的开源衍生物发行**（自有品牌 + 自有更新源 + 自有签名），功能范围收敛为"品牌改造 + 一键加速（桌面 + 局域网 Web 面板）"，Web 端只暴露监控与加速两类 API，不做全功能 131 个命令的 Web 化。
-6. **已确认决策**：GPL 合规发行；产品名「铠大师 Windows 系统管家 / KMaster Windows System Manager」；主体「晟为数科（深圳）科技有限公司 / Sanway Tech Ltd.」；域名 `sanway.tech`；Web 仅局域网访问；品牌 logo 由甲方提供（见 §3.2.1 资产要求）。
+6. **已确认决策**：GPL 合规发行；产品名「虚拟机管家 / KmasterMgr」；主体「晟为数科（深圳）科技有限公司 / Sanway Tech Ltd.」；域名 `sanway.tech`；Web 仅局域网访问；品牌 logo 由甲方提供（见 §3.2.1 资产要求）。
 
 ---
 
@@ -171,9 +171,9 @@
 
 ```json
 {
-  "displayName": "铠大师 Windows 系统管家",
-  "shortName": "铠大师",
-  "displayNameEn": "KMaster Windows System Manager",
+  "displayName": "虚拟机管家",
+  "shortName": "虚拟机管家",
+  "displayNameEn": "KmasterMgr",
   "shortNameEn": "KMaster",
   "legalOwner": "晟为数科（深圳）科技有限公司",
   "legalOwnerEn": "Sanway Tech Ltd.",
@@ -524,8 +524,8 @@ export interface Transport {
 
 | 阶段 | 内容 | 产出 | 工期 | 依赖 |
 | --- | --- | --- | --- | --- |
-| **P0 合规与法务** | 路径 A 落地：商标检索（"铠大师/KMaster" 第 9、42 类）、EULA/隐私政策起草、第三方许可证审计（`cargo deny`/`pnpm licenses`）、PawnIO 条款核实、软著登记咨询 | 合规结论书、许可证清单、EULA/隐私政策、商标检索报告 | 1–2 周（与 P1 并行） | 法务/业务 |
-| **P1 品牌改造** | 品牌清单、派生脚本、身份替换（`tech.sanway.kmaster`）、数据迁移、logo 派生资产、视觉/文案、更新密钥与端点、身份门禁改造、GPL 交付物（NOTICE/COPYRIGHT/源码包） | 可安装的「铠大师」版本，`pnpm check` 全绿 | 2 周 | logo 原图落盘 |
+| **P0 合规与法务** | 路径 A 落地：商标检索（"虚拟机管家/KMaster" 第 9、42 类）、EULA/隐私政策起草、第三方许可证审计（`cargo deny`/`pnpm licenses`）、PawnIO 条款核实、软著登记咨询 | 合规结论书、许可证清单、EULA/隐私政策、商标检索报告 | 1–2 周（与 P1 并行） | 法务/业务 |
+| **P1 品牌改造** | 品牌清单、派生脚本、身份替换（`tech.sanway.kmaster`）、数据迁移、logo 派生资产、视觉/文案、更新密钥与端点、身份门禁改造、GPL 交付物（NOTICE/COPYRIGHT/源码包） | 可安装的「虚拟机管家」版本，`pnpm check` 全绿 | 2 周 | logo 原图落盘 |
 | **P2 Core 一键加速** | `boost` 域（plan/execute/models/thresholds）、复用 release + cleanup、单元测试与安全边界测试 | Core 用例 + CLI 子命令 `kmaster boost`（便于自动化验证） | 2.5 周 | 无（可与 P1 并行） |
 | **P3 桌面 UI** | 首屏加速卡、指标条（CPU/内存/C盘 + 红黄绿）、飞机按钮与结果摘要、设置项（阈值/包含项/远程面板）、无障碍 | 桌面端可用 | 1.5 周 | P2 |
 | **P4 局域网 Web 面板** | `kmaster-server`（内嵌 axum）、配对码/令牌、HTTPS 自签、SSE、`transport` 抽象、`/` 托管 Web 构建、防火墙规则开关 | 局域网内浏览器可用的监控+加速 | 3 周 | P2、P3 |
@@ -636,7 +636,7 @@ export interface Transport {
 | # | 决策 | 结果 |
 | --- | --- | --- |
 | D1 | 发行合规路径 | **路径 A**：GPL-3.0 合规发行（不谈判闭源再许可；后续如需闭源另行评估） |
-| D2 | 产品名称 | 铠大师 Windows 系统管家 / KMaster Windows System Manager；短名「铠大师 / KMaster」 |
+| D2 | 产品名称 | 虚拟机管家 / KmasterMgr；短名「虚拟机管家 / KMaster」 |
 | D3 | 公司主体 | 晟为数科（深圳）科技有限公司 / Sanway Tech Ltd. |
 | D4 | 域名 | `sanway.tech`（官网、更新源、源码获取页均挂在此域） |
 | D5 | Web 访问范围 | 仅局域网，不做公网中继/穿透 |
@@ -646,7 +646,7 @@ export interface Transport {
 ### 仍需补充/确认（不阻塞 P1 启动）
 
 1. **logo 源文件**：请将原始 PNG（≥1024px、透明底）或 SVG 保存到 `brand/logo.png`（或 `brand/logo.svg`）。当前仅对话附件，无法写入仓库二进制；同时建议确认单色托盘版是否接受自动生成。
-2. **商标**：P0 内完成「铠大师」「KMaster」在 9/42 类的近似检索与申请（如未注册，存在被抢注/驳回风险）。
+2. **商标**：P0 内完成「虚拟机管家」「KMaster」在 9/42 类的近似检索与申请（如未注册，存在被抢注/驳回风险）。
 3. **更新服务部署**：`https://sanway.tech/kmaster/updates/latest` 需要实际服务与签名密钥对；若更新服务另有子域（如 `updates.sanway.tech`），修改 `brand/product.json` 即可。
 4. **支持邮箱/法务文本**：暂用 `support@sanway.tech`；EULA 与隐私政策由法务定稿。
 5. **首发平台**：默认仅 Windows（保留 macOS 构建配置但首版不验证、不公证）。

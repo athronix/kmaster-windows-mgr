@@ -295,6 +295,8 @@ pub fn run() {
             commands::applications::cancel_application_leftovers,
             commands::volumes::get_system_disk,
             commands::volumes::list_disks,
+            commands::system_overview::system_overview_info,
+            commands::system_overview::overview_get_snapshot,
             commands::cleanup::scan_cleanup_candidates,
             commands::cleanup::scan_windows_previous_installations_with_privileges,
             commands::cleanup::cancel_cleanup_scan,
@@ -436,7 +438,7 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("KMaster failed to start");
+        .expect("KmasterMgr failed to start");
     app.run(move |_app, _event| {
         if let tauri::RunEvent::ExitRequested { code, .. } = &_event {
             log::info!(

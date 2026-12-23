@@ -85,7 +85,7 @@ async function requestOpenSettings() {
   border: 0;
   padding: 4px 0;
   background: transparent;
-  color: var(--primary-text);
+  color: var(--control-primary);
   font: inherit;
   font-size: 12px;
   cursor: pointer;

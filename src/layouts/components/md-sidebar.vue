@@ -5,7 +5,12 @@ import MdIcon from '@/components/icons/md-icon.vue';
 import MdBoostStrip from '@/components/boost/md-boost-strip.vue';
 import MdTaskCenter from '@/components/tasks/md-task-center.vue';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { APP_NAME, primaryNavGroupsForPlatform, SECONDARY_NAV_ITEMS } from '@/lib/models/shell/application-shell';
+import {
+  APP_NAME_KEY,
+  OVERVIEW_NAV_ITEM,
+  primaryNavGroupsForPlatform,
+  SECONDARY_NAV_ITEMS,
+} from '@/lib/models/shell/application-shell';
 import type { PageId } from '@/lib/models/shell/application-shell';
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
 
@@ -62,7 +67,47 @@ watch(
 
 <template>
   <aside class="sidebar" :class="{ expanded }">
-    <nav class="nav-list" :aria-label="APP_NAME">
+    <nav class="nav-list" :aria-label="t(APP_NAME_KEY)">
+      <div class="nav-group nav-overview">
+        <div class="nav-group-items">
+          <Tooltip
+            :disabled="expanded"
+            :open="!expanded && openTooltipPage === OVERVIEW_NAV_ITEM.id"
+            @update:open="updateTooltip(OVERVIEW_NAV_ITEM.id, $event)"
+          >
+            <TooltipTrigger as-child>
+              <button
+                type="button"
+                :aria-label="t(`navigation.${OVERVIEW_NAV_ITEM.id}`)"
+                :aria-current="currentPage === OVERVIEW_NAV_ITEM.id ? 'page' : undefined"
+                :aria-busy="isBusy(OVERVIEW_NAV_ITEM.id)"
+                class="nav-item"
+                :class="{ active: currentPage === OVERVIEW_NAV_ITEM.id }"
+                @click="navigate(OVERVIEW_NAV_ITEM.id)"
+              >
+                <span class="nav-icon" aria-hidden="true">
+                  <MdIcon :name="OVERVIEW_NAV_ITEM.icon" />
+                  <span
+                    v-if="!expanded && isBusy(OVERVIEW_NAV_ITEM.id)"
+                    class="nav-icon-status md-operational-motion"
+                  />
+                </span>
+                <span class="nav-label" aria-hidden="true">{{ t(`navigation.${OVERVIEW_NAV_ITEM.id}`) }}</span>
+                <span class="nav-accessory">
+                  <span
+                    v-if="expanded && isBusy(OVERVIEW_NAV_ITEM.id)"
+                    class="nav-status md-operational-motion"
+                    aria-hidden="true"
+                  />
+                </span>
+              </button>
+            </TooltipTrigger>
+            <TooltipContent v-if="!expanded" side="right" :side-offset="10">
+              {{ t(`navigation.${OVERVIEW_NAV_ITEM.id}`) }}
+            </TooltipContent>
+          </Tooltip>
+        </div>
+      </div>
       <div
         v-for="group in primaryNavGroups"
         :key="group.id"

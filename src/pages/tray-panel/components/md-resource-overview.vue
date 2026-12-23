@@ -359,13 +359,14 @@ small {
   @apply bg-accent;
 }
 .resource-meta .cleanup-button {
-  @apply bg-primary text-primary-foreground;
+  @apply text-primary-foreground;
+  background-color: var(--control-primary);
   min-height: 26px;
   padding: 3px 8px;
   border-radius: 6px;
 }
 .resource-meta .cleanup-button:hover {
-  background: color-mix(in srgb, var(--primary) 88%, var(--primary-foreground));
+  background: var(--control-primary);
 }
 .resource-meta .cleanup-link:focus-visible {
   outline: 2px solid var(--ring);
@@ -425,7 +426,7 @@ small {
   margin-top: 4px;
 }
 .capacity-track i {
-  background: var(--primary);
+  background: var(--control-primary);
   border-radius: inherit;
   height: 100%;
   display: block;

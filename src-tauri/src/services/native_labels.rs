@@ -62,7 +62,7 @@ impl NativeLabels {
             messages: &values[index],
         }
     }
-    pub fn text(&self, key: &str) -> &str {
+    pub fn text(&self, key: &str) -> &'static str {
         self.messages
             .pointer(key)
             .and_then(Value::as_str)
@@ -126,17 +126,22 @@ mod tests {
         for (locale, open, settings, quit) in [
             (
                 "fr-FR",
-                "Ouvrir KMaster Windows Manager",
+                "Ouvrir KmasterMgr",
                 "Réglages",
                 "Quitter",
             ),
             (
                 "de-DE",
-                "KMaster Windows Manager öffnen",
+                "KmasterMgr öffnen",
                 "Einstellungen",
                 "Beenden",
             ),
-            ("es-ES", "Abrir KMaster Windows Manager", "Ajustes", "Salir"),
+            (
+                "es-ES",
+                "Abrir KmasterMgr",
+                "Ajustes",
+                "Salir",
+            ),
         ] {
             let labels = NativeLabels::for_locale(locale);
             assert_eq!(labels.text("/systemStatus/openMain"), open);

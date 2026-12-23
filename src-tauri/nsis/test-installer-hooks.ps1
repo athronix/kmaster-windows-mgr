@@ -27,7 +27,7 @@ try {
         New-Item -ItemType Directory -Path $directory | Out-Null
     }
     foreach ($directory in @($current, $legacyUrl, $legacyOriginal)) {
-        [System.IO.File]::WriteAllText((Join-Path $directory 'KMaster.exe'), 'fixture')
+        [System.IO.File]::WriteAllText((Join-Path $directory 'KmasterMgr.exe'), 'fixture')
     }
 
     $cases = @(
@@ -47,7 +47,7 @@ try {
 Unicode true
 !include "LogicLib.nsh"
 !define PRODUCTNAME "$productName"
-!define MAINBINARYNAME "KMaster"
+!define MAINBINARYNAME "KmasterMgr"
 !include "$(ConvertTo-NsisString (Resolve-Path $InstallerHooks).Path)"
 Name "$productName"
 OutFile "$(ConvertTo-NsisString (Join-Path $testRoot 'test.exe'))"

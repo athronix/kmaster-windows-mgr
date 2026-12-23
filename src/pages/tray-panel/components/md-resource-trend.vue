@@ -31,7 +31,7 @@ const series = computed(() => {
   // One missed two-second power sample must leave a gap; allow normal sampling jitter.
   const gapLimit = interval.value * (props.metric === 'power' ? 1.5 : 2);
   const channels = !bidirectional.value
-    ? [{ secondary: false, color: 'var(--primary)' }]
+    ? [{ secondary: false, color: 'var(--control-primary)' }]
     : [
         { secondary: false, color: 'var(--status-download)' },
         { secondary: true, color: 'var(--status-upload)' },

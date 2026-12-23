@@ -476,7 +476,7 @@ b {
 .activity-track i {
   display: block;
   height: 100%;
-  background: var(--primary);
+  background: var(--control-primary);
   border-radius: inherit;
 }
 .detail-note {

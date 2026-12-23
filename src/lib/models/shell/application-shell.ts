@@ -1,6 +1,6 @@
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
 
-export const APP_NAME = 'KMaster Windows Manager' as const;
+export const APP_NAME_KEY = 'common.appName' as const;
 export const APP_ICON_PATH = '/kmaster.png' as const;
 export const APP_SHELL_EXPANDED_MIN_WIDTH_PX = 1100;
 
@@ -58,6 +58,7 @@ export const PROJECT_LINKS = {
 } as const;
 
 export const PAGE_IDS = {
+  overview: 'overview',
   systemOptimization: 'system-optimization',
   systemMaintenance: 'system-maintenance',
   cleanup: 'cleanup',
@@ -87,6 +88,11 @@ const LINUX_UNAVAILABLE_PAGES: ReadonlySet<PageId> = new Set([
 export function isPageAvailableOnPlatform(page: PageId, platform: string): boolean {
   return platform !== 'linux' || !LINUX_UNAVAILABLE_PAGES.has(page);
 }
+
+export const OVERVIEW_NAV_ITEM = {
+  id: PAGE_IDS.overview,
+  icon: ICON_NAMES.home,
+} as const;
 
 export const PRIMARY_NAV_GROUPS = [
   {

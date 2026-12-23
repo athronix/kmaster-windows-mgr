@@ -21,6 +21,15 @@ pub fn current() -> SystemIdentity {
     }
 }
 
+/// Read-only device identity for local presentation. Never log the host name.
+pub fn host_name() -> Option<String> {
+    System::host_name()
+}
+
+pub fn uptime_seconds() -> u64 {
+    System::uptime()
+}
+
 /// Product version and kernel/build distinguish systems sharing a WebView release.
 pub fn log_current() {
     let identity = current();

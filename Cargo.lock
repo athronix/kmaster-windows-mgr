@@ -2643,6 +2643,7 @@ dependencies = [
  "blake3",
  "block2",
  "cc",
+ "chrono",
  "embed-resource",
  "gtk",
  "icns",

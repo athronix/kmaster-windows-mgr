@@ -295,7 +295,8 @@ watch(
   min-width: 2%;
   height: 100%;
   border-radius: inherit;
-  @apply bg-primary transition-[width] duration-300 ease-out;
+  background: var(--control-primary);
+  transition: width 300ms ease-out;
 }
 .uninstall-execution-actions {
   display: flex;

@@ -1,4 +1,4 @@
-# KMaster Windows Manager 测试用例
+# 虚拟机管家 测试用例
 
 - 版本：v1.0
 - 更新：2026-12-22
@@ -65,7 +65,7 @@
 
 | ID | 优先级 | 前置 | 步骤 | 预期 |
 |----|--------|------|------|------|
-| TC-OPS-001 | P0 | 完整构建环境 | `pnpm tauri:build:x64` 或 `pnpm tauri:build:arm64` | 分别生成 `KMaster Windows Manager_1.0.0_{x64,arm64}-setup.exe`；记录大小/SHA-256 |
+| TC-OPS-001 | P0 | 完整构建环境 | `pnpm tauri:build:x64` 或 `pnpm tauri:build:arm64` | 分别生成 `KmasterMgr_1.0.0_{x64,arm64}-setup.exe`；记录大小/SHA-256 |
 | TC-OPS-002 | P1 | 已有旧版本安装 | 运行新安装包 | 检测原安装目录、跳过旧卸载页、原地更新 runtime、保留数据（待干净环境手工验证） |
 | TC-OPS-003 | P1 | 全新机器 | 运行安装包 | 默认 `%APPDATA%\kmaster-windows-manager` 安装；管理员权限；服务注册（待手工验证） |
 | TC-OPS-004 | P1 | 安装后 | 启动应用/检查服务/日志 | 主程序可启动；服务存在；日志路径可写；无崩溃 |

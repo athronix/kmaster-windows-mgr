@@ -27,6 +27,7 @@ export const ICON_NAMES = {
   settings: 'settings',
   hardDrive: 'hardDrive',
   cpu: 'cpu',
+  thermometer: 'thermometer',
   memory: 'memory',
   network: 'network',
   grip: 'grip',

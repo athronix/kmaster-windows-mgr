@@ -1,4 +1,4 @@
-# KMaster Windows Manager 部署运维文档
+# 虚拟机管家 部署运维文档
 
 - 版本：v1.0
 - 更新：2026-12-23
@@ -67,20 +67,21 @@ pnpm tauri:build:arm64
    ARM64 主机若仅需发布本机原生包，也可只执行 `pnpm tauri:build:arm64`。
 
 3. 产物：
-   - x64：`target/x86_64-pc-windows-msvc/release/bundle/nsis/KMaster Windows Manager_1.0.0_x64-setup.exe`
-   - ARM64：`target/aarch64-pc-windows-msvc/release/bundle/nsis/KMaster Windows Manager_1.0.0_arm64-setup.exe`
+   - x64：`target/x86_64-pc-windows-msvc/release/bundle/nsis/KmasterMgr_1.0.0_x64-setup.exe`
+   - ARM64：`target/aarch64-pc-windows-msvc/release/bundle/nsis/KmasterMgr_1.0.0_arm64-setup.exe`
 4. 复制到本地产物目录并计算哈希：
 
 ```powershell
-Copy-Item "target/x86_64-pc-windows-msvc/release/bundle/nsis/KMaster Windows Manager_1.0.0_x64-setup.exe" "dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe" -Force
-Copy-Item "target/aarch64-pc-windows-msvc/release/bundle/nsis/KMaster Windows Manager_1.0.0_arm64-setup.exe" "dist-installer/KMaster-Windows-Manager-1.0.0-arm64-setup.exe" -Force
-Copy-Item "dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe" "dist-installer/kmaster-windows-manager.exe" -Force
-Get-FileHash "dist-installer/KMaster-Windows-Manager-1.0.0-*-setup.exe" -Algorithm SHA256
+Copy-Item "target/x86_64-pc-windows-msvc/release/bundle/nsis/KmasterMgr_1.0.0_x64-setup.exe" "dist-installer/KmasterMgr-1.0.0-x64-setup.exe" -Force
+Copy-Item "target/aarch64-pc-windows-msvc/release/bundle/nsis/KmasterMgr_1.0.0_arm64-setup.exe" "dist-installer/KmasterMgr-1.0.0-arm64-setup.exe" -Force
+Copy-Item "dist-installer/KmasterMgr-1.0.0-x64-setup.exe" "dist-installer/kmastermgr.exe" -Force
+Get-FileHash "dist-installer/KmasterMgr-1.0.0-*-setup.exe" -Algorithm SHA256
+```
 ```
 
 5. 发布（需用户明确授权 push/release）：
    - `git push origin main`
-   - `gh release upload v1.0.0 "dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe" "dist-installer/KMaster-Windows-Manager-1.0.0-arm64-setup.exe" --clobber`
+   - `gh release upload v1.0.0 "dist-installer/KmasterMgr-1.0.0-x64-setup.exe" "dist-installer/KmasterMgr-1.0.0-arm64-setup.exe" --clobber`
    - `gh release edit v1.0.0 --notes-file <release-notes.md>`（注明版本、改动、每个架构的 SHA-256、验证结果、已知限制）。
 
 ### 内部未签名构建（仅开发/测试）
@@ -103,7 +104,7 @@ Get-FileHash "dist-installer/KMaster-Windows-Manager-1.0.0-*-setup.exe" -Algorit
 - 架构选择：x64 Windows 使用 x64 安装包；ARM64 Windows 推荐使用原生 ARM64 安装包（x64 安装包可通过模拟运行，但任务栏 XAML 嵌入会安全降级为 free-gap，CPU 温度能力在 ARM64 上不可用）。
 - WebView2 检测：安装器同时检查原生与 `WOW6432Node` 注册表视图（ARM64 Windows 仅注册于 `WOW6432Node` 时不会误触发下载）。
 - 默认安装目录：`%APPDATA%\kmaster-windows-manager`（可在向导修改）。
-- 旧版本升级：自动检测原安装目录（注册表产品键/卸载项 `InstallLocation`，校验 `KMaster.exe`），在 `UpdateMode` 下跳过旧卸载页并覆盖 runtime，保留历史数据与自启配置。
+- 旧版本升级：自动检测原安装目录（注册表产品键/卸载项 `InstallLocation`，校验 `KmasterMgr.exe`），在 `UpdateMode` 下跳过旧卸载页并覆盖 runtime，保留历史数据与自启配置。
 - 安装期调用 helper 注册服务；服务文件位于 `C:\Program Files\KMasterPrivileged\KMasterPrivileged.exe`。
 - 卸载：运行安装目录 `uninstall.exe`；按卸载选项处理用户数据。
 

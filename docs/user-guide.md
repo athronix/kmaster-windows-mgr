@@ -1,4 +1,4 @@
-# KMaster Windows Manager 产品使用说明
+# 虚拟机管家 产品使用说明
 
 - 版本：v1.0
 - 更新：2026-12-22
@@ -6,10 +6,10 @@
 
 ## 1. 安装与启动
 
-1. 运行对应架构安装包：x64 使用 `KMaster-Windows-Manager-1.0.0-x64-setup.exe`，ARM64 使用 `KMaster-Windows-Manager-1.0.0-arm64-setup.exe`。
+1. 运行对应架构安装包：x64 使用 `KmasterMgr-1.0.0-x64-setup.exe`，ARM64 使用 `KmasterMgr-1.0.0-arm64-setup.exe`。
 2. 安装器默认安装到当前用户目录 `%APPDATA%\kmaster-windows-manager`，可修改；需要管理员权限以注册 `KMasterPrivileged` 服务。
 3. 已有旧版本时会检测原安装目录并原地更新，保留历史数据并跳过旧卸载页。
-4. 启动 `KMaster.exe`（安装器可创建快捷方式）。主窗口左侧为功能导航，右侧为当前页面。
+4. 启动 `KmasterMgr.exe`（安装器可创建快捷方式）。主窗口左侧为功能导航，右侧为当前页面。
 
 > 当前版本未做 Authenticode 签名，Windows 可能提示未知发布者；请确认来源可信后继续。
 

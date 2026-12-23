@@ -62,6 +62,7 @@ const dynamicKeyGroups = {
   'boost.result': ['completed', 'partial', 'failed', 'busy', 'unsupported', 'cleaned', 'freed'],
   'taskCenter.state': ['queued', 'running', 'completed', 'partial', 'failed', 'cancelled'],
   navigation: [
+    'overview',
     'system-optimization',
     'system-maintenance',
     'cleanup',

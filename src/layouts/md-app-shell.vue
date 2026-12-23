@@ -14,7 +14,12 @@ import type { ApplicationCloseMode } from '@/lib/models/applications/application
 import type { DirectoryEntryInfo } from '@/lib/models/storage/analysis';
 import type { DuplicateFileEntry, DuplicateScanLocation } from '@/lib/models/storage/duplicate-file';
 import type { LargeFileEntry, LargeFileScanMode } from '@/lib/models/storage/large-file';
-import { CLEANUP_OPERATION_IDS, CLEANUP_SCAN_SCOPE_MODES, type CleanupScanScope } from '@/lib/models/cleanup/cleanup';
+import {
+  CLEANUP_OPERATION_IDS,
+  CLEANUP_SCAN_SCOPE_MODES,
+  STANDARD_CLEANUP_SCAN_SCOPE,
+  type CleanupScanScope,
+} from '@/lib/models/cleanup/cleanup';
 import {
   createSidebarLayoutState,
   isPageAvailableOnPlatform,
@@ -70,6 +75,7 @@ const MdFileDeleteResultDialog = defineAsyncComponent(() => import('./components
 // Cleanup is the startup page. Secondary pages remain separate chunks, while
 // idle preloading and guarded navigation prevent their first render from
 // replacing the current page with an empty async-component placeholder.
+const loadOverviewPage = () => import('@/pages/overview/index.vue');
 const loadAnalysisPage = () => import('@/pages/analysis/index.vue');
 const loadApplicationUninstallPage = () => import('@/pages/application-uninstall/index.vue');
 const loadDuplicateFilesPage = () => import('@/pages/duplicate-files/index.vue');
@@ -81,6 +87,7 @@ const loadStartupPage = () => import('@/pages/startup/index.vue');
 const loadSystemOptimizationPage = () => import('@/pages/system-optimization/index.vue');
 const loadSystemMaintenancePage = () => import('@/pages/system-maintenance/index.vue');
 const pageLoaders: Partial<Record<PageId, () => Promise<unknown>>> = {
+  [PAGE_IDS.overview]: loadOverviewPage,
   [PAGE_IDS.analysis]: loadAnalysisPage,
   [PAGE_IDS.applicationUninstall]: loadApplicationUninstallPage,
   [PAGE_IDS.duplicateFiles]: loadDuplicateFilesPage,
@@ -92,6 +99,7 @@ const pageLoaders: Partial<Record<PageId, () => Promise<unknown>>> = {
   [PAGE_IDS.systemOptimization]: loadSystemOptimizationPage,
   [PAGE_IDS.systemMaintenance]: loadSystemMaintenancePage,
 };
+const OverviewPage = defineAsyncComponent(loadOverviewPage);
 const AnalysisPage = defineAsyncComponent(loadAnalysisPage);
 const ApplicationUninstallPage = defineAsyncComponent(loadApplicationUninstallPage);
 const DuplicateFilesPage = defineAsyncComponent(loadDuplicateFilesPage);
@@ -306,6 +314,10 @@ function initializePageData(page: PageId): Promise<void> {
   if (page === PAGE_IDS.history) {
     historyInitialization ??= historyStore.load();
     return historyInitialization;
+  }
+  if (page === PAGE_IDS.overview) {
+    historyInitialization ??= historyStore.load();
+    return Promise.all([initializeDisks(), historyInitialization]).then(() => undefined);
   }
   if (page === PAGE_IDS.analysis || page === PAGE_IDS.largeFiles || page === PAGE_IDS.duplicateFiles) {
     return initializeDisks();
@@ -633,6 +645,10 @@ async function openDuplicateFileEntry(scanId: number, path: string) {
   await executeFileManagerAction(() => FileManagerService.openDuplicateFileEntry(scanId, path));
 }
 
+function scanOverviewCleanup() {
+  return scanCleanup(STANDARD_CLEANUP_SCAN_SCOPE);
+}
+
 async function scanCleanup(scanScope: CleanupScanScope) {
   cleanupOrchestrating.value = true;
   try {
@@ -743,7 +759,14 @@ async function cancelDeepCleanup() {
     />
     <div class="content-shell">
       <KeepAlive>
-        <SystemOptimizationPage v-if="store.currentPage === PAGE_IDS.systemOptimization" />
+        <OverviewPage
+          v-if="store.currentPage === PAGE_IDS.overview"
+          :disk="store.disk"
+          :disks="store.disks"
+          @navigate="navigate"
+          @scan-cleanup="scanOverviewCleanup"
+        />
+        <SystemOptimizationPage v-else-if="store.currentPage === PAGE_IDS.systemOptimization" />
         <SystemMaintenancePage v-else-if="store.currentPage === PAGE_IDS.systemMaintenance" />
         <CleanupPage
           v-else-if="store.currentPage === PAGE_IDS.cleanup"

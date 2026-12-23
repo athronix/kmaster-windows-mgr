@@ -468,7 +468,7 @@ function downloadUpdate() {
   display: block;
   height: 100%;
   border-radius: inherit;
-  @apply bg-primary;
+  background: var(--control-primary);
 }
 
 .download-track > span.indeterminate {

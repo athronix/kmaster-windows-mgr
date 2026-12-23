@@ -21,9 +21,10 @@ pub fn open(app: &tauri::AppHandle) -> tauri::Result<()> {
         } else {
             (320.0, 300.0)
         };
+        let title = crate::services::native_labels::NativeLabels::load(app).text("/common/appName");
         let window =
             WebviewWindowBuilder::new(app, LABEL, WebviewUrl::App("memory-settings.html".into()))
-                .title("KMaster")
+                .title(title)
                 .inner_size(520.0, height)
                 .min_inner_size(420.0, minimum_height)
                 .center()

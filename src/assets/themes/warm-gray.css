@@ -77,6 +77,10 @@
 
   --brand-primary: var(--brand-mango);
   --brand-primary-foreground: oklch(0.233 0.023 57);
+  --brand-secondary: #0290ff;
+  --selection-indicator: var(--brand-secondary);
+  --cleanup-icon-surface: var(--brand-secondary);
+  --cleanup-icon-foreground: #ffffff;
   --background: oklch(0.225 0.005 75);
   --workspace: oklch(0.25 0.005 75);
   --foreground: oklch(0.94 0.006 75);

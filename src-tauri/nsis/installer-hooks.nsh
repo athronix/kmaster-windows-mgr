@@ -55,24 +55,41 @@
 ; while existing shortcuts still point to the current directory.
 !macro NSIS_HOOK_PREINSTALL
   ${If} $UpdateMode = 1
-  ${AndIfNot} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
-    ReadRegStr $R8 SHCTX "Software\https://github.com/harry0703\${PRODUCTNAME}" ""
-
-    ${If} $R8 == ""
-    ${OrIfNot} ${FileExists} "$R8\${MAINBINARYNAME}.exe"
-      ReadRegStr $R8 SHCTX "Software\harry0703\${PRODUCTNAME}" ""
+    StrCpy $R7 0
+    ${If} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
+      StrCpy $R7 1
+    ${ElseIf} ${FileExists} "$INSTDIR\KMaster.exe"
+      StrCpy $R7 1
     ${EndIf}
+    ${If} $R7 == 0
+      ReadRegStr $R8 SHCTX "Software\https://github.com/harry0703\${PRODUCTNAME}" ""
+      ${If} $R8 != ""
+        ${If} ${FileExists} "$R8\${MAINBINARYNAME}.exe"
+          StrCpy $R7 1
+        ${ElseIf} ${FileExists} "$R8\KMaster.exe"
+          StrCpy $R7 1
+        ${EndIf}
+      ${EndIf}
+      ${If} $R7 == 0
+        ReadRegStr $R8 SHCTX "Software\harry0703\${PRODUCTNAME}" ""
+        ${If} $R8 != ""
+          ${If} ${FileExists} "$R8\${MAINBINARYNAME}.exe"
+            StrCpy $R7 1
+          ${ElseIf} ${FileExists} "$R8\KMaster.exe"
+            StrCpy $R7 1
+          ${EndIf}
+        ${EndIf}
+      ${EndIf}
+      ${If} $R7 == 1
+        DetailPrint "Restoring the existing installation directory: $INSTDIR -> $R8"
+        StrCpy $INSTDIR $R8
 
-    ${If} $R8 != ""
-    ${AndIf} ${FileExists} "$R8\${MAINBINARYNAME}.exe"
-      DetailPrint "Restoring the existing installation directory: $INSTDIR -> $R8"
-      StrCpy $INSTDIR $R8
-
-      ; Tauri selects the output directory before expanding this hook. Reset it
-      ; after changing `$INSTDIR` so every bundled file is copied to the restored
-      ; location rather than the publisher's new default directory.
-      SetOutPath $INSTDIR
-      DetailPrint "Restored the existing KMaster installation directory for publisher migration"
+        ; Tauri selects the output directory before expanding this hook. Reset it
+        ; after changing `$INSTDIR` so every bundled file is copied to the restored
+        ; location rather than the publisher's new default directory.
+        SetOutPath $INSTDIR
+        DetailPrint "Restored the existing KmasterMgr installation directory for publisher migration"
+      ${EndIf}
     ${EndIf}
   ${EndIf}
 !macroend
