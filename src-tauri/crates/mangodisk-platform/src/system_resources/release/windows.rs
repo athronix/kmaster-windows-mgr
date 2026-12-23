@@ -7,7 +7,7 @@ use std::{
 };
 use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System};
 use windows_sys::Win32::{
-    Foundation::{CloseHandle, GetLastError, LocalFree, WAIT_OBJECT_0, HANDLE},
+    Foundation::{CloseHandle, GetLastError, LocalFree, HANDLE, WAIT_OBJECT_0},
     Security::{
         Authorization::ConvertSidToStringSidW, GetTokenInformation, TokenSessionId, TokenUser,
         TOKEN_QUERY, TOKEN_USER,

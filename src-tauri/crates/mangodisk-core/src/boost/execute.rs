@@ -119,8 +119,9 @@ pub fn run_for(options: &BoostOptions, target: Option<&ProcessOwnerTarget>) -> B
             }
             BoostStepKind::ProcessCleanup => {
                 // This step is only planned when the caller explicitly opted in.
-                let (status, processed_count) =
-                    match terminate_processes_with(&process_cleanup_options(target)) {
+                let (status, processed_count) = match terminate_processes_with(
+                    &process_cleanup_options(target),
+                ) {
                     Ok(summary) => {
                         log::info!(
                             "boost_process_cleanup_step matched={} terminated={} failed={} skipped={}",
@@ -161,7 +162,10 @@ pub fn run_for(options: &BoostOptions, target: Option<&ProcessOwnerTarget>) -> B
         }
     }
     let status = aggregate(&steps);
-    let total = if steps.iter().any(|step| step.observed_reduction_bytes.is_some()) {
+    let total = if steps
+        .iter()
+        .any(|step| step.observed_reduction_bytes.is_some())
+    {
         Some(
             steps
                 .iter()

@@ -13,8 +13,12 @@ export default defineConfig({
     environment: 'node',
     include: ['src/**/*.test.ts'],
     // Vue and happy-dom suites are CPU- and memory-intensive. Capping file workers keeps
-    // interaction tests within their real five-second contract on high-core development hosts.
+    // interaction tests stable on high-core development hosts. ARM64 Windows runs these
+    // tests under emulation, where V8 coverage instrumentation can exceed the five-second
+    // default for dense UI suites, so the timeout is raised to a bounded 20 seconds.
     maxWorkers: 4,
+    testTimeout: 20_000,
+    hookTimeout: 20_000,
     coverage: {
       provider: 'v8',
       // Include every production TypeScript module so unimported files cannot

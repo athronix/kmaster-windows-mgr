@@ -199,9 +199,7 @@ mod tests {
     fn stages_in_fixed_user_directory_and_reuses_identical_bytes() {
         let root = tempfile::tempdir().unwrap();
         let bootstrap = prepare_in(root.path(), b"embedded helper").unwrap();
-        let path = root
-            .path()
-            .join("KMaster/privileged/KMasterPrivileged.exe");
+        let path = root.path().join("KMaster/privileged/KMasterPrivileged.exe");
         assert_eq!(bootstrap.path(), path);
         let modified = fs::metadata(&path).unwrap().modified().unwrap();
         drop(bootstrap);

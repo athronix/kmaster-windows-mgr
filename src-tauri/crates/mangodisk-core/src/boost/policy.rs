@@ -67,8 +67,8 @@ pub struct BoostPolicy {
 
 impl BoostPolicy {
     pub fn parse(source: &str) -> Result<Self, String> {
-        let policy: BoostPolicy =
-            toml::from_str(source).map_err(|error| format!("invalid boost policy TOML: {error}"))?;
+        let policy: BoostPolicy = toml::from_str(source)
+            .map_err(|error| format!("invalid boost policy TOML: {error}"))?;
         policy.validate()?;
         Ok(policy)
     }
@@ -80,11 +80,7 @@ impl BoostPolicy {
                 self.schema_version
             ));
         }
-        validate_threshold(
-            "cpu",
-            self.thresholds.cpu_yellow,
-            self.thresholds.cpu_red,
-        )?;
+        validate_threshold("cpu", self.thresholds.cpu_yellow, self.thresholds.cpu_red)?;
         validate_threshold(
             "memory",
             self.thresholds.memory_yellow,
@@ -109,12 +105,7 @@ impl BoostPolicy {
             1,
             1024,
         )?;
-        validate_bounds(
-            "memory.timeout_seconds",
-            self.memory.timeout_seconds,
-            1,
-            60,
-        )?;
+        validate_bounds("memory.timeout_seconds", self.memory.timeout_seconds, 1, 60)?;
 
         validate_name_list(
             "process_cleanup.never_kill",
@@ -141,14 +132,24 @@ impl BoostPolicy {
         )?;
 
         for required in ["lsass.exe", "svchost.exe", "explorer.exe", "winlogon.exe"] {
-            if !self.process_cleanup.never_kill.iter().any(|name| name == required) {
+            if !self
+                .process_cleanup
+                .never_kill
+                .iter()
+                .any(|name| name == required)
+            {
                 return Err(format!(
                     "process_cleanup.never_kill must include protected process {required}"
                 ));
             }
         }
         for required in &self.memory.kernel_excluded {
-            if !self.process_cleanup.never_kill.iter().any(|name| name == required) {
+            if !self
+                .process_cleanup
+                .never_kill
+                .iter()
+                .any(|name| name == required)
+            {
                 return Err(format!(
                     "process_cleanup.never_kill must include kernel process {required}"
                 ));
@@ -158,11 +159,7 @@ impl BoostPolicy {
     }
 
     pub fn cpu_level(&self, percent: Option<f64>) -> super::thresholds::BoostThresholdLevel {
-        level_for(
-            percent,
-            self.thresholds.cpu_yellow,
-            self.thresholds.cpu_red,
-        )
+        level_for(percent, self.thresholds.cpu_yellow, self.thresholds.cpu_red)
     }
 
     pub fn memory_level(&self, percent: Option<f64>) -> super::thresholds::BoostThresholdLevel {
@@ -209,7 +206,10 @@ fn validate_name_list(label: &str, names: &[String], required: bool) -> Result<(
     }
     let mut seen = HashSet::new();
     for name in names {
-        if name.is_empty() || name.len() > 128 || name != name.trim() || *name != name.to_lowercase()
+        if name.is_empty()
+            || name.len() > 128
+            || name != name.trim()
+            || *name != name.to_lowercase()
         {
             return Err(format!(
                 "{label} contains an invalid process name: '{name}' (must be non-empty lowercase)"
@@ -224,7 +224,7 @@ fn validate_name_list(label: &str, names: &[String], required: bool) -> Result<(
 
 pub fn policy() -> &'static BoostPolicy {
     static POLICY: OnceLock<BoostPolicy> = OnceLock::new();
-    POLICY.get_or_init(|| BuildPolicy::load())
+    POLICY.get_or_init(BuildPolicy::load)
 }
 
 struct BuildPolicy;
@@ -249,7 +249,10 @@ mod tests {
         assert_eq!(policy.thresholds.cpu_red, 85.0);
         assert_eq!(policy.memory.whitelist.len(), 5);
         assert!(policy.memory.whitelist.contains(&"lsass.exe".to_string()));
-        assert!(policy.memory.excluded_names().contains(&"system".to_string()));
+        assert!(policy
+            .memory
+            .excluded_names()
+            .contains(&"system".to_string()));
         assert_eq!(policy.memory.min_working_set_mb, 20);
         assert_eq!(policy.memory.max_processes, 200);
         assert!(!policy.memory.skip_foreground);

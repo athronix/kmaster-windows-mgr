@@ -34,17 +34,35 @@ mod tests {
 
     #[test]
     fn classifies_boundaries() {
-        assert_eq!(level_for(Some(59.9), 60.0, 85.0), BoostThresholdLevel::Green);
-        assert_eq!(level_for(Some(60.0), 60.0, 85.0), BoostThresholdLevel::Yellow);
-        assert_eq!(level_for(Some(84.9), 60.0, 85.0), BoostThresholdLevel::Yellow);
+        assert_eq!(
+            level_for(Some(59.9), 60.0, 85.0),
+            BoostThresholdLevel::Green
+        );
+        assert_eq!(
+            level_for(Some(60.0), 60.0, 85.0),
+            BoostThresholdLevel::Yellow
+        );
+        assert_eq!(
+            level_for(Some(84.9), 60.0, 85.0),
+            BoostThresholdLevel::Yellow
+        );
         assert_eq!(level_for(Some(85.0), 60.0, 85.0), BoostThresholdLevel::Red);
     }
 
     #[test]
     fn unknown_or_invalid_values_are_not_green() {
         assert_eq!(level_for(None, 60.0, 85.0), BoostThresholdLevel::Unknown);
-        assert_eq!(level_for(Some(-1.0), 60.0, 85.0), BoostThresholdLevel::Unknown);
-        assert_eq!(level_for(Some(101.0), 60.0, 85.0), BoostThresholdLevel::Unknown);
-        assert_eq!(level_for(Some(f64::NAN), 60.0, 85.0), BoostThresholdLevel::Unknown);
+        assert_eq!(
+            level_for(Some(-1.0), 60.0, 85.0),
+            BoostThresholdLevel::Unknown
+        );
+        assert_eq!(
+            level_for(Some(101.0), 60.0, 85.0),
+            BoostThresholdLevel::Unknown
+        );
+        assert_eq!(
+            level_for(Some(f64::NAN), 60.0, 85.0),
+            BoostThresholdLevel::Unknown
+        );
     }
 }

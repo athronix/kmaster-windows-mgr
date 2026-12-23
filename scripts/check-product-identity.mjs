@@ -62,7 +62,7 @@ assertEqual(tauriConfig.app?.windows?.[0]?.title, 'KMaster Windows Manager', 'ma
 assertContains(tauriManifest, 'name = "mangodisk"', 'Tauri package manifest');
 assertContains(tauriManifest, 'name = "mangodisk_lib"', 'Tauri library manifest');
 assertContains(cliManifest, 'name = "mangodisk-cli"', 'CLI package manifest');
-assertContains(cliManifest, 'name = \"kmaster\"', 'CLI binary manifest');
+assertContains(cliManifest, 'name = "kmaster"', 'CLI binary manifest');
 
 assertExists('public/kmaster.png');
 assertExists('src/components/icons/md-icon-kmaster.vue');

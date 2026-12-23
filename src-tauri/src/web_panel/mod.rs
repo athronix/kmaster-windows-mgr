@@ -28,7 +28,9 @@ fn generate_token() -> String {
     let mut state = (nanos as u64) ^ (u64::from(std::process::id()) << 32);
     let mut out = String::with_capacity(32);
     for _ in 0..32 {
-        state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        state = state
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
         let nibble = ((state >> 60) & 0xf) as u8;
         out.push(char::from_digit(u32::from(nibble), 16).unwrap_or('0'));
     }
@@ -36,7 +38,10 @@ fn generate_token() -> String {
 }
 
 fn current_token() -> String {
-    token_slot().lock().map(|value| value.clone()).unwrap_or_default()
+    token_slot()
+        .lock()
+        .map(|value| value.clone())
+        .unwrap_or_default()
 }
 
 fn primary_private_ip() -> Option<IpAddr> {
@@ -72,7 +77,11 @@ fn status_value() -> WebPanelStatus {
     let lan = LAN_ENABLED.load(Ordering::Relaxed);
     let port = PORT.load(Ordering::Relaxed);
     let bind = if enabled {
-        if lan { primary_private_ip().map(|ip| ip.to_string()) } else { Some("127.0.0.1".to_string()) }
+        if lan {
+            primary_private_ip().map(|ip| ip.to_string())
+        } else {
+            Some("127.0.0.1".to_string())
+        }
     } else {
         None
     };
@@ -81,7 +90,9 @@ fn status_value() -> WebPanelStatus {
         enabled,
         lan_enabled: lan,
         port,
-        access_url: bind.as_ref().map(|address| access_url(address, port, &token)),
+        access_url: bind
+            .as_ref()
+            .map(|address| access_url(address, port, &token)),
         bind_address: bind,
         token,
     }
@@ -134,7 +145,9 @@ pub fn web_panel_set_enabled(
         };
         let listener = TcpListener::bind(SocketAddr::new(bind_ip, requested_port))
             .map_err(|error| format!("failed to bind web panel: {error}"))?;
-        listener.set_nonblocking(true).map_err(|error| error.to_string())?;
+        listener
+            .set_nonblocking(true)
+            .map_err(|error| error.to_string())?;
         PORT.store(requested_port, Ordering::Relaxed);
         LAN_ENABLED.store(lan, Ordering::Relaxed);
         ENABLED.store(true, Ordering::Relaxed);
@@ -185,11 +198,7 @@ fn write_json(stream: &mut TcpStream, status: u16, body: &str) -> std::io::Resul
     stream.write_all(response.as_bytes())
 }
 
-fn write_asset(
-    stream: &mut TcpStream,
-    content_type: &str,
-    body: &[u8],
-) -> std::io::Result<()> {
+fn write_asset(stream: &mut TcpStream, content_type: &str, body: &[u8]) -> std::io::Result<()> {
     let header = format!(
         "HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\nCache-Control: public, max-age=3600\r\n\r\n",
         body.len()
@@ -215,7 +224,11 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
         }
         buffer.extend_from_slice(&chunk[..read]);
         if buffer.len() > 65536 {
-            return write_json(&mut stream, 400, &error_body("request_too_large", "request too large"));
+            return write_json(
+                &mut stream,
+                400,
+                &error_body("request_too_large", "request too large"),
+            );
         }
         if header_end.is_none() {
             header_end = buffer.windows(4).position(|window| window == b"\r\n\r\n");
@@ -240,10 +253,15 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
         if buffer.is_empty() {
             return Ok(());
         }
-        return write_json(&mut stream, 400, &error_body("bad_request", "malformed HTTP request"));
+        return write_json(
+            &mut stream,
+            400,
+            &error_body("bad_request", "malformed HTTP request"),
+        );
     };
     let header_text = String::from_utf8_lossy(&buffer[..end]);
-    let body = String::from_utf8_lossy(&buffer[end + 4..(end + 4 + content_length).min(buffer.len())]);
+    let body =
+        String::from_utf8_lossy(&buffer[end + 4..(end + 4 + content_length).min(buffer.len())]);
     let mut lines = header_text.lines();
     let first = lines.next().unwrap_or_default();
     let mut parts = first.split_whitespace();
@@ -280,7 +298,11 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
     }
     let expected = format!("Bearer {}", current_token());
     if authorization != expected {
-        return write_json(&mut stream, 401, &error_body("unauthorized", "missing or invalid token"));
+        return write_json(
+            &mut stream,
+            401,
+            &error_body("unauthorized", "missing or invalid token"),
+        );
     }
 
     match (method, path) {
@@ -348,12 +370,24 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
             write_json(&mut stream, 200, &payload.to_string())
         }
         ("GET", "/api/v1/monitor/snapshot") => match monitor_snapshot(&resident) {
-            Ok(value) => write_json(&mut stream, 200, &serde_json::to_string(&value).unwrap_or_default()),
-            Err(message) => write_json(&mut stream, 500, &error_body("monitor.unavailable", &message)),
+            Ok(value) => write_json(
+                &mut stream,
+                200,
+                &serde_json::to_string(&value).unwrap_or_default(),
+            ),
+            Err(message) => write_json(
+                &mut stream,
+                500,
+                &error_body("monitor.unavailable", &message),
+            ),
         },
         ("GET", "/api/v1/boost/plan") => {
             let plan = build_boost_plan(&BoostOptions::default());
-            write_json(&mut stream, 200, &serde_json::to_string(&plan).unwrap_or_default())
+            write_json(
+                &mut stream,
+                200,
+                &serde_json::to_string(&plan).unwrap_or_default(),
+            )
         }
         ("POST", "/api/v1/boost/run") => {
             let options = if body.trim().is_empty() {
@@ -371,15 +405,33 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
                 }
             };
             let response = run_with_monitor(&resident, &options);
-            write_json(&mut stream, 200, &serde_json::to_string(&response).unwrap_or_default())
+            write_json(
+                &mut stream,
+                200,
+                &serde_json::to_string(&response).unwrap_or_default(),
+            )
         }
         ("GET", "/api/v1/boost/last") => match last_result_with_monitor(&resident) {
-            Some(response) => write_json(&mut stream, 200, &serde_json::to_string(&response).unwrap_or_default()),
+            Some(response) => write_json(
+                &mut stream,
+                200,
+                &serde_json::to_string(&response).unwrap_or_default(),
+            ),
             None => write_json(&mut stream, 200, "null"),
         },
-        (_, "/api/v1/health" | "/api/v1/monitor/snapshot" | "/api/v1/boost/config" | "/api/v1/boost/plan" | "/api/v1/boost/run" | "/api/v1/boost/last") => {
-            write_json(&mut stream, 405, &error_body("method_not_allowed", "method not allowed"))
-        }
+        (
+            _,
+            "/api/v1/health"
+            | "/api/v1/monitor/snapshot"
+            | "/api/v1/boost/config"
+            | "/api/v1/boost/plan"
+            | "/api/v1/boost/run"
+            | "/api/v1/boost/last",
+        ) => write_json(
+            &mut stream,
+            405,
+            &error_body("method_not_allowed", "method not allowed"),
+        ),
         _ => write_json(&mut stream, 404, &error_body("not_found", "unknown route")),
     }
 }

@@ -110,8 +110,7 @@ impl Owner {
             while *raw_sid.add(len) != 0 {
                 len += 1;
             }
-            let sid =
-                String::from_utf16_lossy(std::slice::from_raw_parts(raw_sid, len));
+            let sid = String::from_utf16_lossy(std::slice::from_raw_parts(raw_sid, len));
             LocalFree(raw_sid.cast());
             let mut session = 0u32;
             if GetTokenInformation(
@@ -357,8 +356,7 @@ fn collect_candidates(
         if working_set < min_bytes {
             continue;
         }
-        let handle =
-            unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid_value) };
+        let handle = unsafe { OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid_value) };
         if handle.is_null() {
             continue;
         }
@@ -427,10 +425,7 @@ fn terminate_background(
     );
     let min_bytes = policy.min_working_set_mb.saturating_mul(1024 * 1024);
     let current_pid = std::process::id();
-    let selected = selected_pids
-        .iter()
-        .copied()
-        .collect::<HashSet<u32>>();
+    let selected = selected_pids.iter().copied().collect::<HashSet<u32>>();
     let mut stats = ProcessCleanupStats::default();
     for pid in sorted_pids(&system) {
         if started.elapsed() > timeout {
@@ -558,7 +553,9 @@ pub(crate) fn run(request: &BoostRequest, target: &RequesterIdentity) -> BoostRu
                 std::thread::sleep(Duration::from_millis(300));
             }
             Err(error) => {
-                super::diagnostics::info(format!("boost_memory_release success=false error={error}"));
+                super::diagnostics::info(format!(
+                    "boost_memory_release success=false error={error}"
+                ));
                 message = Some(error);
                 statuses.push(false);
             }
@@ -576,10 +573,12 @@ pub(crate) fn run(request: &BoostRequest, target: &RequesterIdentity) -> BoostRu
                     stats.matched, stats.terminated
                 ));
                 if stats.matched == 0 {
-                    message = Some("process cleanup skipped: no matching background processes".into());
+                    message =
+                        Some("process cleanup skipped: no matching background processes".into());
                     statuses.push(true);
                 } else if stats.terminated == 0 {
-                    message = Some("process cleanup failed: no selected process was terminated".into());
+                    message =
+                        Some("process cleanup failed: no selected process was terminated".into());
                     statuses.push(false);
                 } else {
                     statuses.push(true);
@@ -644,7 +643,10 @@ mod tests {
     fn embedded_policy_matches_critical_protections() {
         let policy = policy();
         assert!(policy.memory.whitelist.contains(&"lsass.exe".to_string()));
-        assert!(policy.process_cleanup.never_kill.contains(&"winlogon.exe".to_string()));
+        assert!(policy
+            .process_cleanup
+            .never_kill
+            .contains(&"winlogon.exe".to_string()));
         assert_eq!(policy.memory.min_working_set_mb, 20);
         assert_eq!(policy.process_cleanup.max_processes, 40);
     }
@@ -699,7 +701,12 @@ mod tests {
             (100, "demo.exe", min_bytes - 1, 0),
             (100, "demo.exe", min_bytes, 40),
         ] {
-            let foreground = if pid == 100 && accepted == 0 && working_set == min_bytes && name == "demo.exe" { Some(100) } else { Some(99) };
+            let foreground =
+                if pid == 100 && accepted == 0 && working_set == min_bytes && name == "demo.exe" {
+                    Some(100)
+                } else {
+                    Some(99)
+                };
             assert!(!candidate_is_eligible(
                 pid,
                 name,

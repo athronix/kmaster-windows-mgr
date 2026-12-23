@@ -1,13 +1,13 @@
 //! Adapter commands for the one-click acceleration surface shared with the web panel.
-use std::sync::Arc;
 use serde::Serialize;
+use std::sync::Arc;
 use tauri::State;
 
 use crate::resident::runtime::ResidentState;
 use mangodisk_core::{
-    boost_policy, build_boost_plan, last_boost_result, run_boost, BoostMonitorSnapshot,
-    BoostOptions, BoostOutcome, BoostPlan,
-    system_resources::readings::ResourceReadings,
+    boost_policy, build_boost_plan, last_boost_result, run_boost,
+    system_resources::readings::ResourceReadings, BoostMonitorSnapshot, BoostOptions, BoostOutcome,
+    BoostPlan,
 };
 
 #[derive(Debug, Clone, Serialize)]
@@ -40,8 +40,7 @@ pub(crate) fn monitor_snapshot_from_resources(
         system_disk_total_bytes: disk.map(|value| value.total_bytes),
         system_disk_used_bytes: disk.map(|value| value.used_bytes),
         system_disk_available_bytes: disk.map(|value| value.available_bytes),
-        network_received_bytes_per_second: network
-            .map(|value| value.received_bytes_per_second),
+        network_received_bytes_per_second: network.map(|value| value.received_bytes_per_second),
         network_transmitted_bytes_per_second: network
             .map(|value| value.transmitted_bytes_per_second),
         network_interface_name: network.map(|value| value.interface.name.clone()),
@@ -51,9 +50,7 @@ pub(crate) fn monitor_snapshot_from_resources(
     }
 }
 
-pub(crate) fn monitor_snapshot(
-    resident: &ResidentState,
-) -> Result<BoostMonitorSnapshot, String> {
+pub(crate) fn monitor_snapshot(resident: &ResidentState) -> Result<BoostMonitorSnapshot, String> {
     let reading = resident
         .published_reading
         .lock()
@@ -73,9 +70,7 @@ pub(crate) fn run_with_monitor(
     }
 }
 
-pub(crate) fn last_result_with_monitor(
-    resident: &ResidentState,
-) -> Option<BoostRunResponse> {
+pub(crate) fn last_result_with_monitor(resident: &ResidentState) -> Option<BoostRunResponse> {
     last_boost_result().map(|outcome| BoostRunResponse {
         outcome,
         monitor: monitor_snapshot(resident).ok(),
@@ -100,9 +95,7 @@ pub async fn boost_run(
 }
 
 #[tauri::command]
-pub fn boost_last_result(
-    state: State<'_, Arc<ResidentState>>,
-) -> Option<BoostRunResponse> {
+pub fn boost_last_result(state: State<'_, Arc<ResidentState>>) -> Option<BoostRunResponse> {
     last_result_with_monitor(&state)
 }
 
@@ -129,66 +122,68 @@ mod tests {
 
     #[test]
     fn monitor_snapshot_exposes_resource_details_and_network_rates() {
-        let mut resources = ResourceReadings::default();
-        resources.observed_at_ms = 42;
-        resources.cpu = MetricReading::ready(CpuUsage { used_percent: 12.5 }, 42);
-        resources.memory = MetricReading::ready(
-            SystemResourceSnapshot {
-                schema_version: 1,
-                sampled_at_ms: 42,
-                memory: MemoryOverview {
-                    total_bytes: 1000,
-                    used_bytes: 600,
-                    free_bytes: 400,
-                    swap_used_bytes: 0,
-                    used_percent: 60,
-                    pressure: MemoryPressure::Normal,
+        let resources = ResourceReadings {
+            observed_at_ms: 42,
+            cpu: MetricReading::ready(CpuUsage { used_percent: 12.5 }, 42),
+            memory: MetricReading::ready(
+                SystemResourceSnapshot {
+                    schema_version: 1,
+                    sampled_at_ms: 42,
+                    memory: MemoryOverview {
+                        total_bytes: 1000,
+                        used_bytes: 600,
+                        free_bytes: 400,
+                        swap_used_bytes: 0,
+                        used_percent: 60,
+                        pressure: MemoryPressure::Normal,
+                    },
+                    processes: None,
                 },
-                processes: None,
-            },
-            42,
-        );
-        resources.disk = MetricReading::ready(
-            DiskUsage {
-                volume: ResourceVolume {
-                    id: "c".into(),
-                    name: "C:".into(),
-                    system: true,
-                    file_system: None,
-                    mount_points: Vec::new(),
-                    devices: Vec::new(),
-                    mount_point: "C:\\".into(),
+                42,
+            ),
+            disk: MetricReading::ready(
+                DiskUsage {
+                    volume: ResourceVolume {
+                        id: "c".into(),
+                        name: "C:".into(),
+                        system: true,
+                        file_system: None,
+                        mount_points: Vec::new(),
+                        devices: Vec::new(),
+                        mount_point: "C:\\".into(),
+                    },
+                    total_bytes: 2000,
+                    available_bytes: 500,
+                    used_bytes: 1500,
+                    used_percent: 75.0,
                 },
-                total_bytes: 2000,
-                available_bytes: 500,
-                used_bytes: 1500,
-                used_percent: 75.0,
-            },
-            42,
-        );
-        resources.network = MetricReading::ready(
-            NetworkRate {
-                cumulative: None,
-                interface: NetworkInterface {
-                    id: "if".into(),
-                    name: "Wi-Fi".into(),
-                    kind: mangodisk_platform::system_resources::network::InterfaceKind::Wifi,
-                    connected: true,
-                    physical: true,
-                    default_route_metric: Some(1),
-                    details: None,
+                42,
+            ),
+            network: MetricReading::ready(
+                NetworkRate {
+                    cumulative: None,
+                    interface: NetworkInterface {
+                        id: "if".into(),
+                        name: "Wi-Fi".into(),
+                        kind: mangodisk_platform::system_resources::network::InterfaceKind::Wifi,
+                        connected: true,
+                        physical: true,
+                        default_route_metric: Some(1),
+                        details: None,
+                    },
+                    received_bytes_per_second: 25.0,
+                    transmitted_bytes_per_second: 5.0,
+                    received_bytes_since_start: 0,
+                    transmitted_bytes_since_start: 0,
+                    receive_link_bps: None,
+                    transmit_link_bps: None,
+                    selection_reason:
+                        mangodisk_core::system_resources::network::NetworkSelectionReason::DefaultRoute,
                 },
-                received_bytes_per_second: 25.0,
-                transmitted_bytes_per_second: 5.0,
-                received_bytes_since_start: 0,
-                transmitted_bytes_since_start: 0,
-                receive_link_bps: None,
-                transmit_link_bps: None,
-                selection_reason:
-                    mangodisk_core::system_resources::network::NetworkSelectionReason::DefaultRoute,
-            },
-            42,
-        );
+                42,
+            ),
+            ..Default::default()
+        };
         let snapshot = monitor_snapshot_from_resources(&resources);
         assert_eq!(snapshot.cpu_percent, Some(12.5));
         assert_eq!(snapshot.memory_percent, Some(60.0));
@@ -205,4 +200,3 @@ mod tests {
         assert_eq!(snapshot.cpu_level, BoostThresholdLevel::Green);
     }
 }
-

@@ -6,6 +6,7 @@ import type { BoostLevel, BoostMonitorSnapshot } from '@/lib/services/boost/boos
 import { LinkService } from '@/lib/services/shell/link-service';
 import { readWebPanelStatus, setWebPanelEnabled } from '@/lib/services/web-panel/web-panel-service';
 import type { WebPanelStatus } from '@/lib/services/web-panel/web-panel-service';
+import MdTooltip from '@/components/custom/md-tooltip.vue';
 
 const { t } = useI18n({ useScope: 'global' });
 const snapshot = ref<BoostMonitorSnapshot | null>(null);
@@ -133,59 +134,55 @@ onBeforeUnmount(() => {
 <template>
   <section class="boost-strip" :aria-label="t('boost.title')">
     <div class="boost-metrics">
-      <div
-        class="metric"
-        :class="`level-${snapshot?.cpuLevel ?? 'unknown'}`"
-        :title="levelText(snapshot?.cpuLevel ?? 'unknown')"
-      >
-        <span class="metric-label">{{ t('boost.cpu') }}</span>
-        <span class="metric-value">{{ formatPercent(snapshot?.cpuPercent ?? null) }}</span>
-      </div>
-      <div
-        class="metric"
-        :class="`level-${snapshot?.memoryLevel ?? 'unknown'}`"
-        :title="levelText(snapshot?.memoryLevel ?? 'unknown')"
-      >
-        <span class="metric-label">{{ t('boost.memory') }}</span>
-        <span class="metric-value">{{ formatPercent(snapshot?.memoryPercent ?? null) }}</span>
-      </div>
-      <div
-        class="metric"
-        :class="`level-${snapshot?.systemDiskLevel ?? 'unknown'}`"
-        :title="levelText(snapshot?.systemDiskLevel ?? 'unknown')"
-      >
-        <span class="metric-label">{{ t('boost.disk') }}</span>
-        <span class="metric-value">{{ formatPercent(snapshot?.systemDiskPercent ?? null) }}</span>
-      </div>
+      <MdTooltip :text="levelText(snapshot?.cpuLevel ?? 'unknown')">
+        <div class="metric" :class="`level-${snapshot?.cpuLevel ?? 'unknown'}`">
+          <span class="metric-label">{{ t('boost.cpu') }}</span>
+          <span class="metric-value">{{ formatPercent(snapshot?.cpuPercent ?? null) }}</span>
+        </div>
+      </MdTooltip>
+      <MdTooltip :text="levelText(snapshot?.memoryLevel ?? 'unknown')">
+        <div class="metric" :class="`level-${snapshot?.memoryLevel ?? 'unknown'}`">
+          <span class="metric-label">{{ t('boost.memory') }}</span>
+          <span class="metric-value">{{ formatPercent(snapshot?.memoryPercent ?? null) }}</span>
+        </div>
+      </MdTooltip>
+      <MdTooltip :text="levelText(snapshot?.systemDiskLevel ?? 'unknown')">
+        <div class="metric" :class="`level-${snapshot?.systemDiskLevel ?? 'unknown'}`">
+          <span class="metric-label">{{ t('boost.disk') }}</span>
+          <span class="metric-value">{{ formatPercent(snapshot?.systemDiskPercent ?? null) }}</span>
+        </div>
+      </MdTooltip>
     </div>
-    <button
-      type="button"
-      class="boost-action"
-      :class="{ launching }"
-      :disabled="running || confirmingCleanup"
-      :aria-busy="running"
-      :title="t('boost.action')"
-      :aria-label="t('boost.action')"
-      @click="accelerate"
-    >
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2A1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1l3.5 1v-1.5L13 19v-5.5z"
-        />
-      </svg>
-    </button>
-    <button
-      type="button"
-      class="web-action"
-      :class="{ active: webPanel?.enabled }"
-      :disabled="webBusy"
-      :title="t('boost.web')"
-      :aria-label="t('boost.web')"
-      @click="openWebPanel"
-    >
-      W
-    </button>
+    <MdTooltip :text="t('boost.action')">
+      <button
+        type="button"
+        class="boost-action"
+        :class="{ launching }"
+        :disabled="running || confirmingCleanup"
+        :aria-busy="running"
+        :aria-label="t('boost.action')"
+        @click="accelerate"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2A1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1l3.5 1v-1.5L13 19v-5.5z"
+          />
+        </svg>
+      </button>
+    </MdTooltip>
+    <MdTooltip :text="t('boost.web')">
+      <button
+        type="button"
+        class="web-action"
+        :class="{ active: webPanel?.enabled }"
+        :disabled="webBusy"
+        :aria-label="t('boost.web')"
+        @click="openWebPanel"
+      >
+        W
+      </button>
+    </MdTooltip>
   </section>
   <label class="boost-advanced">
     <input v-model="advancedCleanup" type="checkbox" :disabled="running" @change="toggleAdvancedCleanup" />
@@ -209,7 +206,7 @@ onBeforeUnmount(() => {
   gap: 8px;
   padding: 8px;
   border-radius: 8px;
-  background: var(--sidebar-accent, #e6eeff);
+  background: var(--sidebar-accent);
 }
 .boost-metrics {
   display: flex;
@@ -223,25 +220,25 @@ onBeforeUnmount(() => {
   align-items: center;
   padding: 4px 2px;
   border-radius: 6px;
-  border-bottom: 3px solid var(--muted-foreground, #999);
-  background: var(--background, #fff);
+  border-bottom: 3px solid var(--muted-foreground);
+  background: var(--background);
   font-size: 11px;
   line-height: 1.2;
 }
 .metric.level-green {
-  border-bottom-color: #22a06b;
-  color: #16794f;
+  border-bottom-color: var(--success);
+  color: var(--success-foreground);
 }
 .metric.level-yellow {
-  border-bottom-color: #e2a400;
-  color: #9a6b00;
+  border-bottom-color: var(--warning);
+  color: var(--warning-foreground);
 }
 .metric.level-red {
-  border-bottom-color: #d93025;
-  color: #b3261e;
+  border-bottom-color: var(--destructive);
+  color: var(--destructive-text);
 }
 .metric-label {
-  color: var(--muted-foreground, #777);
+  color: var(--muted-foreground);
 }
 .metric-value {
   font-weight: 600;
@@ -255,8 +252,8 @@ onBeforeUnmount(() => {
   flex: none;
   border: none;
   border-radius: 50%;
-  background: var(--primary, #3871ff);
-  color: #fff;
+  background: var(--primary);
+  color: var(--primary-foreground);
   cursor: pointer;
   transition:
     transform 0.15s ease,
@@ -300,13 +297,13 @@ onBeforeUnmount(() => {
 }
 @keyframes boost-launch-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(56, 113, 255, 0.6);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 60%, transparent);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(56, 113, 255, 0);
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--primary) 0%, transparent);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(56, 113, 255, 0);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -319,17 +316,17 @@ onBeforeUnmount(() => {
   width: 26px;
   height: 26px;
   flex: none;
-  border: 1px solid var(--primary, #3871ff);
+  border: 1px solid var(--primary);
   border-radius: 6px;
   background: transparent;
-  color: var(--primary, #3871ff);
+  color: var(--primary-text);
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
 .web-action.active {
-  background: var(--primary, #3871ff);
-  color: #fff;
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 .boost-advanced {
   display: flex;
@@ -338,7 +335,7 @@ onBeforeUnmount(() => {
   margin: 4px 4px 0;
   font-size: 11px;
   line-height: 1.4;
-  color: var(--muted-foreground, #777);
+  color: var(--muted-foreground);
   cursor: pointer;
 }
 .boost-advanced input {
@@ -349,10 +346,10 @@ onBeforeUnmount(() => {
   margin: 4px 4px 0;
   padding: 6px;
   border-radius: 6px;
-  background: var(--background, #fff);
+  background: var(--background);
   font-size: 11px;
   line-height: 1.4;
-  color: var(--foreground, #333);
+  color: var(--foreground);
 }
 .boost-confirm-actions {
   display: flex;
@@ -360,7 +357,7 @@ onBeforeUnmount(() => {
   margin-top: 6px;
 }
 .boost-confirm-actions button {
-  border: 1px solid var(--border, #dcdfe6);
+  border: 1px solid var(--border);
   border-radius: 4px;
   background: transparent;
   color: inherit;
@@ -369,9 +366,9 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 .boost-confirm-actions button.confirm {
-  border-color: var(--primary, #3871ff);
-  background: var(--primary, #3871ff);
-  color: #fff;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 .boost-message.web {
   word-break: break-all;
@@ -380,6 +377,6 @@ onBeforeUnmount(() => {
 .boost-message {
   margin: 4px 8px 0;
   font-size: 11px;
-  color: var(--muted-foreground, #777);
+  color: var(--muted-foreground);
 }
 </style>

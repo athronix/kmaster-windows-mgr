@@ -1,6 +1,6 @@
 pub mod ai;
-pub mod boost;
 mod applications;
+pub mod boost;
 mod cleanup;
 mod filesystem;
 mod history;
@@ -18,14 +18,6 @@ mod system_settings;
 
 pub const APPLICATION_IDENTIFIER: &str = "tech.sanway.kmaster";
 
-pub use boost::{
-    build_plan as build_boost_plan, last_result as last_boost_result, level_for as boost_level_for,
-    policy as boost_policy, run as run_boost, run_for as run_boost_for, BoostMonitorSnapshot,
-    BoostOptions, BoostOutcome,
-    BoostOutcomeStatus, BoostPlan, BoostPolicy, BoostStep, BoostStepKind, BoostStepResult,
-    BoostStepStatus, BoostThresholdLevel, BoostThresholds, MemoryReclaimPolicy,
-    ProcessCleanupPolicy,
-};
 pub use applications::force_quit::{
     execute as force_quit_running_application, ApplicationForceQuitResult,
     ApplicationForceQuitStatus,
@@ -58,6 +50,13 @@ pub use applications::uninstall::{
     ApplicationUninstallService,
 };
 pub use applications::usage::{ApplicationUsagePersistence, ApplicationUsageService};
+pub use boost::{
+    build_plan as build_boost_plan, last_result as last_boost_result, level_for as boost_level_for,
+    policy as boost_policy, run as run_boost, run_for as run_boost_for, BoostMonitorSnapshot,
+    BoostOptions, BoostOutcome, BoostOutcomeStatus, BoostPlan, BoostPolicy, BoostStep,
+    BoostStepKind, BoostStepResult, BoostStepStatus, BoostThresholdLevel, BoostThresholds,
+    MemoryReclaimPolicy, ProcessCleanupPolicy,
+};
 pub use cleanup::{
     CleanupActionKind, CleanupActionReason, CleanupActionResult, CleanupActionStatus,
     CleanupApplicationCloseIdentity, CleanupApplicationCloseRequest, CleanupApplicationIcon,

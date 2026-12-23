@@ -1,3 +1,4 @@
+use crate::runtime::RequesterIdentity;
 use std::{
     io,
     mem::size_of,
@@ -5,7 +6,6 @@ use std::{
     path::{Path, PathBuf},
     ptr,
 };
-use crate::runtime::RequesterIdentity;
 use windows_sys::Win32::{
     Foundation::{CloseHandle, LocalFree, HANDLE},
     Security::{
@@ -82,7 +82,9 @@ fn process_identity(pid: u32) -> io::Result<RequesterIdentity> {
     }
     let sid = unsafe { (*(user.as_ptr().cast::<TOKEN_USER>())).User.Sid };
     let mut raw_sid = ptr::null_mut();
-    if sid.is_null() || unsafe { ConvertSidToStringSidW(sid, &mut raw_sid) } == 0 || raw_sid.is_null()
+    if sid.is_null()
+        || unsafe { ConvertSidToStringSidW(sid, &mut raw_sid) } == 0
+        || raw_sid.is_null()
     {
         return Err(io::Error::last_os_error());
     }
@@ -92,7 +94,8 @@ fn process_identity(pid: u32) -> io::Result<RequesterIdentity> {
             sid_len += 1;
         }
     }
-    let user_sid = String::from_utf16_lossy(unsafe { std::slice::from_raw_parts(raw_sid, sid_len) });
+    let user_sid =
+        String::from_utf16_lossy(unsafe { std::slice::from_raw_parts(raw_sid, sid_len) });
     unsafe { LocalFree(raw_sid.cast()) };
     let mut session_id = 0u32;
     if unsafe {

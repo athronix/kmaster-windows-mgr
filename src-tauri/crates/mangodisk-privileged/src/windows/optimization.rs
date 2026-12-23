@@ -1,8 +1,8 @@
 //! Service-native declarative registry optimizations with backup, verification,
 //! and restore. Rules are compile-time shared with the core crate.
 use mangodisk_privileged_protocol::{
-    OptimizationAction, OptimizationRequest, OptimizationRuleResult,
-    OptimizationRuleState, OptimizationTaskStatus,
+    OptimizationAction, OptimizationRequest, OptimizationRuleResult, OptimizationRuleState,
+    OptimizationTaskStatus,
 };
 use serde::{Deserialize, Serialize};
 use std::{
@@ -17,15 +17,11 @@ use winreg::{
     RegKey, RegValue,
 };
 
-const RULES_SOURCE: &str =
-    include_str!("../../../mangodisk-core/rules/optimization/rules.toml");
+const RULES_SOURCE: &str = include_str!("../../../mangodisk-core/rules/optimization/rules.toml");
 const MAX_RULES: usize = 32;
 const MAX_RULE_ID_LEN: usize = 64;
 const BACKUP_SCHEMA_VERSION: u32 = 1;
-const ALLOWED_ROOTS: [&str; 2] = [
-    r"SOFTWARE\Microsoft",
-    r"SYSTEM\CurrentControlSet\Control",
-];
+const ALLOWED_ROOTS: [&str; 2] = [r"SOFTWARE\Microsoft", r"SYSTEM\CurrentControlSet\Control"];
 
 #[derive(Debug, Clone, Deserialize)]
 struct RulesFile {
@@ -48,7 +44,11 @@ struct OptimizationRule {
 
 impl OptimizationRule {
     fn target(&self) -> Result<RegistryValue, String> {
-        match (self.value_type.as_str(), &self.string_value, self.dword_value) {
+        match (
+            self.value_type.as_str(),
+            &self.string_value,
+            self.dword_value,
+        ) {
             ("string", Some(value), None) => Ok(RegistryValue::String(value.clone())),
             ("dword", None, Some(value)) => Ok(RegistryValue::Dword(value)),
             _ => Err(format!(
@@ -60,10 +60,7 @@ impl OptimizationRule {
 }
 
 fn validate_rule(rule: &OptimizationRule) -> Result<(), String> {
-    if rule.id.trim().is_empty()
-        || rule.id.len() > MAX_RULE_ID_LEN
-        || rule.id.trim() != rule.id
-    {
+    if rule.id.trim().is_empty() || rule.id.len() > MAX_RULE_ID_LEN || rule.id.trim() != rule.id {
         return Err("optimization rule id is invalid".into());
     }
     if rule.hive != "HKLM" {
@@ -76,13 +73,19 @@ fn validate_rule(rule: &OptimizationRule) -> Result<(), String> {
         || rule.path.contains("..")
         || rule.path.ends_with('\\')
     {
-        return Err(format!("optimization rule {} path is not allowlisted", rule.id));
+        return Err(format!(
+            "optimization rule {} path is not allowlisted",
+            rule.id
+        ));
     }
     if rule.value_name.trim().is_empty()
         || rule.value_name.len() > 120
         || rule.value_name.contains('\\')
     {
-        return Err(format!("optimization rule {} value name is invalid", rule.id));
+        return Err(format!(
+            "optimization rule {} value name is invalid",
+            rule.id
+        ));
     }
     if rule.category.trim().is_empty() || rule.risk != "low" {
         return Err(format!(
@@ -117,9 +120,8 @@ fn rules() -> &'static [OptimizationRule] {
     use std::sync::OnceLock;
     static RULES: OnceLock<Vec<OptimizationRule>> = OnceLock::new();
     RULES.get_or_init(|| {
-        parse_rules(RULES_SOURCE).unwrap_or_else(|error| {
-            panic!("embedded optimization rules must be valid: {error}")
-        })
+        parse_rules(RULES_SOURCE)
+            .unwrap_or_else(|error| panic!("embedded optimization rules must be valid: {error}"))
     })
 }
 
@@ -193,12 +195,14 @@ struct BackupFile {
 }
 
 fn decode_registry_string(bytes: &[u8]) -> Result<String, String> {
-    if bytes.len() % 2 != 0 {
+    if !bytes.len().is_multiple_of(2) {
         return Err("registry string value is not UTF-16".into());
     }
     let mut units = bytes
-        .chunks_exact(2)
-        .map(|chunk| u16::from_le_bytes([chunk[0], chunk[1]]))
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .map(|chunk| u16::from_le_bytes(*chunk))
         .collect::<Vec<_>>();
     while units.last() == Some(&0) {
         units.pop();
@@ -214,9 +218,7 @@ fn read_value(rule: &OptimizationRule) -> Result<Option<RegistryValue>, String> 
         Ok(RegValue { bytes, vtype }) if vtype == REG_SZ || vtype == REG_EXPAND_SZ => {
             Ok(Some(RegistryValue::String(decode_registry_string(&bytes)?)))
         }
-        Ok(RegValue { bytes, vtype })
-            if vtype == REG_DWORD && bytes.len() >= 4 =>
-        {
+        Ok(RegValue { bytes, vtype }) if vtype == REG_DWORD && bytes.len() >= 4 => {
             Ok(Some(RegistryValue::Dword(u32::from_le_bytes([
                 bytes[0], bytes[1], bytes[2], bytes[3],
             ]))))
@@ -267,7 +269,8 @@ fn save_backup(path: &Path, backup: &BackupFile) -> Result<(), String> {
 }
 
 fn load_backup(path: &Path) -> Result<BackupFile, String> {
-    let bytes = fs::read(path).map_err(|error| format!("read optimization backup failed: {error}"))?;
+    let bytes =
+        fs::read(path).map_err(|error| format!("read optimization backup failed: {error}"))?;
     let backup: BackupFile = serde_json::from_slice(&bytes)
         .map_err(|error| format!("parse optimization backup failed: {error}"))?;
     if backup.schema_version != BACKUP_SCHEMA_VERSION
@@ -412,9 +415,7 @@ fn original_display(entry: &BackupEntry) -> Option<String> {
             value_type,
             string_value,
             dword_value,
-        } if value_type == "string" => {
-            string_value.clone().unwrap_or_default()
-        }
+        } if value_type == "string" => string_value.clone().unwrap_or_default(),
         BackupValue {
             value_type,
             dword_value,
@@ -637,13 +638,7 @@ pub(crate) fn run(request: &OptimizationRequest) -> OptimizationRunSummary {
         );
     }
     if backup_entries.is_empty() {
-        return summary(
-            OptimizationTaskStatus::Completed,
-            None,
-            results,
-            true,
-            None,
-        );
+        return summary(OptimizationTaskStatus::Completed, None, results, true, None);
     }
     let backup_id = now_backup_id();
     let backup = BackupFile {
@@ -732,8 +727,10 @@ mod tests {
         for rule in rules {
             assert_eq!(rule.hive, "HKLM");
             assert_eq!(rule.risk, "low");
-            assert!(rule.path.starts_with("SOFTWARE\\Microsoft\\")
-                || rule.path.starts_with("SYSTEM\\CurrentControlSet\\Control"));
+            assert!(
+                rule.path.starts_with("SOFTWARE\\Microsoft\\")
+                    || rule.path.starts_with("SYSTEM\\CurrentControlSet\\Control")
+            );
         }
     }
 
@@ -773,7 +770,10 @@ mod tests {
         let encoded = serde_json::to_vec(&backup).unwrap();
         let decoded: BackupFile = serde_json::from_slice(&encoded).unwrap();
         assert_eq!(decoded, backup);
-        assert_eq!(original_display(&decoded.entries[0]).as_deref(), Some("old"));
+        assert_eq!(
+            original_display(&decoded.entries[0]).as_deref(),
+            Some("old")
+        );
         assert_eq!(original_display(&decoded.entries[1]), None);
     }
 

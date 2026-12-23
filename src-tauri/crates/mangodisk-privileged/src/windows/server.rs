@@ -347,7 +347,7 @@ async fn exchange(
     pipe.read_exact(&mut body).await?;
     let request: Request = serde_json::from_slice(&body).map_err(io::Error::other)?;
     let requester = security::pipe_client_identity(
-        pipe.as_raw_handle() as windows_sys::Win32::Foundation::HANDLE,
+        pipe.as_raw_handle() as windows_sys::Win32::Foundation::HANDLE
     );
     let reply = match (request.validate(), requester) {
         (Err(error), _) => Reply::Rejected {
@@ -393,40 +393,23 @@ fn dispatch(
             }
         }
         (Operation::CpuTemperature, None) => cpu.borrow_mut().read(),
-        (
-            Operation::TaskList,
-            Some(RequestParams::TaskList {
-                offset,
-                limit,
-            }),
-        ) => {
+        (Operation::TaskList, Some(RequestParams::TaskList { offset, limit })) => {
             let (list, total) = tasks.list_tasks_for(*offset, *limit, requester);
-            Reply::TaskList {
-                tasks: list,
-                total,
+            Reply::TaskList { tasks: list, total }
+        }
+        (Operation::TaskStatus, Some(RequestParams::TaskStatus { task_id, since_seq })) => {
+            match tasks.task_status_for(task_id, *since_seq, requester) {
+                Ok((task, events)) => Reply::TaskStatus { task, events },
+                Err(error) => Reply::Rejected { error },
             }
         }
-        (
-            Operation::TaskStatus,
-            Some(RequestParams::TaskStatus {
-                task_id,
-                since_seq,
-            }),
-        ) => match tasks.task_status_for(task_id, *since_seq, requester) {
-            Ok((task, events)) => Reply::TaskStatus { task, events },
-            Err(error) => Reply::Rejected { error },
-        },
-        (
-            Operation::TaskResult,
-            Some(RequestParams::TaskResult { task_id }),
-        ) => match tasks.task_result_for(task_id, requester) {
-            Ok((task, result)) => Reply::TaskResult { task, result },
-            Err(error) => Reply::Rejected { error },
-        },
-        (
-            Operation::TaskCancel,
-            Some(RequestParams::TaskCancel { task_id }),
-        ) => {
+        (Operation::TaskResult, Some(RequestParams::TaskResult { task_id })) => {
+            match tasks.task_result_for(task_id, requester) {
+                Ok((task, result)) => Reply::TaskResult { task, result },
+                Err(error) => Reply::Rejected { error },
+            }
+        }
+        (Operation::TaskCancel, Some(RequestParams::TaskCancel { task_id })) => {
             if let Err(error) = tasks.cancel_for(task_id, now_ms(), requester) {
                 return Reply::Rejected { error };
             }
@@ -437,7 +420,9 @@ fn dispatch(
         }
         (
             Operation::TaskSubmit,
-            Some(RequestParams::TaskSubmit { request: capability }),
+            Some(RequestParams::TaskSubmit {
+                request: capability,
+            }),
         ) => match tasks.submit_for(capability.clone(), now_ms(), requester.clone()) {
             Ok(task) => Reply::TaskAccepted { task },
             Err(error) => Reply::Rejected { error },

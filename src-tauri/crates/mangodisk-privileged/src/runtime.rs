@@ -2,9 +2,8 @@
 //! execute through typed requests; tests use in-memory fake handlers only.
 use mangodisk_privileged_protocol::{
     BoostTaskStatus, Capability, CapabilityRequest, OptimizationTaskStatus, ProtocolError,
-    ProtocolErrorCode, TaskEvent,
-    TaskResult, TaskSnapshot, TaskState, TaskSummary, MAX_EVENTS_PER_PAGE, MAX_EVENTS_PER_TASK,
-    MAX_MESSAGE_LEN, MAX_TASKS, MAX_TASK_PAGE,
+    ProtocolErrorCode, TaskEvent, TaskResult, TaskSnapshot, TaskState, TaskSummary,
+    MAX_EVENTS_PER_PAGE, MAX_EVENTS_PER_TASK, MAX_MESSAGE_LEN, MAX_TASKS, MAX_TASK_PAGE,
 };
 use std::{
     collections::{BTreeMap, VecDeque},
@@ -142,13 +141,9 @@ impl TaskManager {
                 false,
             ));
         }
-        state.handlers.insert(
-            capability,
-            RegisteredCapability {
-                group,
-                handler,
-            },
-        );
+        state
+            .handlers
+            .insert(capability, RegisteredCapability { group, handler });
         Ok(())
     }
 
@@ -386,10 +381,10 @@ impl Default for TaskManager {
     }
 }
 
-fn group_for<'a>(
-    handlers: &'a BTreeMap<Capability, RegisteredCapability>,
+fn group_for(
+    handlers: &BTreeMap<Capability, RegisteredCapability>,
     capability: Capability,
-) -> &'a str {
+) -> &str {
     handlers
         .get(&capability)
         .map(|entry| entry.group)
@@ -850,7 +845,10 @@ mod tests {
         assert_eq!(tasks.len(), MAX_TASK_PAGE as usize);
         assert_eq!(tasks[0].state, TaskState::Completed);
         assert_eq!(
-            manager.task_status(first.as_ref().unwrap(), 0).unwrap_err().code,
+            manager
+                .task_status(first.as_ref().unwrap(), 0)
+                .unwrap_err()
+                .code,
             ProtocolErrorCode::TaskNotFound
         );
         let (page, _) = manager.list_tasks(MAX_TASK_PAGE, MAX_TASK_PAGE);
@@ -873,9 +871,7 @@ mod tests {
         assert!(snapshot.summary.event_seq <= 302);
         let (_, events) = manager.task_status(&summary.task_id, 0).unwrap();
         assert_eq!(events.len(), MAX_EVENTS_PER_PAGE as usize);
-        let (_, tail) = manager
-            .task_status(&summary.task_id, 200)
-            .unwrap();
+        let (_, tail) = manager.task_status(&summary.task_id, 200).unwrap();
         assert!(tail.len() <= MAX_EVENTS_PER_PAGE as usize);
         assert!(tail.iter().all(|event| event.seq > 200));
         assert!(tail.windows(2).all(|pair| pair[0].seq < pair[1].seq));

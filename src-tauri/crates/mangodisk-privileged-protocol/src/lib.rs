@@ -169,7 +169,9 @@ impl TaskSummary {
             return Err(invalid("invalid task progress"));
         }
         if self.state.is_terminal() != self.finished_at_ms.is_some() {
-            return Err(invalid("task terminal state disagrees with finish timestamp"));
+            return Err(invalid(
+                "task terminal state disagrees with finish timestamp",
+            ));
         }
         if matches!(self.state, TaskState::Queued) && self.started_at_ms.is_some() {
             return Err(invalid("queued task has a start timestamp"));
@@ -267,9 +269,7 @@ impl TaskResult {
             {
                 Err(invalid("task result memory load percent exceeds bounds"))
             }
-            Self::BoostPreview { candidates }
-                if candidates.len() > MAX_SELECTED_PIDS =>
-            {
+            Self::BoostPreview { candidates } if candidates.len() > MAX_SELECTED_PIDS => {
                 Err(invalid("boost preview exceeds candidate bounds"))
             }
             Self::BoostPreview { candidates } => {
@@ -325,7 +325,9 @@ impl TaskResult {
                 Ok(())
             }
             Self::Boost { message, .. } | Self::Operation { message, .. }
-                if message.as_ref().is_some_and(|value| value.len() > MAX_MESSAGE_LEN) =>
+                if message
+                    .as_ref()
+                    .is_some_and(|value| value.len() > MAX_MESSAGE_LEN) =>
             {
                 Err(invalid("task result message exceeds bounds"))
             }
@@ -401,31 +403,22 @@ impl Request {
         }
         match (&self.operation, &self.params) {
             (Operation::Health | Operation::CpuTemperature, None) => Ok(()),
-            (
-                Operation::TaskList,
-                Some(RequestParams::TaskList { offset, limit }),
-            ) => {
+            (Operation::TaskList, Some(RequestParams::TaskList { offset, limit })) => {
                 if *offset > MAX_TASK_OFFSET || !(1..=MAX_TASK_PAGE).contains(limit) {
                     return Err(invalid("task list pagination is out of bounds"));
                 }
                 Ok(())
             }
-            (
-                Operation::TaskStatus,
-                Some(RequestParams::TaskStatus { task_id, .. }),
-            ) => validate_task_id(task_id),
-            (
-                Operation::TaskResult,
-                Some(RequestParams::TaskResult { task_id }),
-            )
-            | (
-                Operation::TaskCancel,
-                Some(RequestParams::TaskCancel { task_id }),
-            ) => validate_task_id(task_id),
-            (
-                Operation::TaskSubmit,
-                Some(RequestParams::TaskSubmit { request }),
-            ) => request.validate(),
+            (Operation::TaskStatus, Some(RequestParams::TaskStatus { task_id, .. })) => {
+                validate_task_id(task_id)
+            }
+            (Operation::TaskResult, Some(RequestParams::TaskResult { task_id }))
+            | (Operation::TaskCancel, Some(RequestParams::TaskCancel { task_id })) => {
+                validate_task_id(task_id)
+            }
+            (Operation::TaskSubmit, Some(RequestParams::TaskSubmit { request })) => {
+                request.validate()
+            }
             _ => Err(invalid("operation does not match request parameters")),
         }
     }
@@ -560,7 +553,9 @@ impl BoostRequest {
         let mut seen = std::collections::HashSet::new();
         for pid in &self.selected_pids {
             if *pid == 0 || !seen.insert(*pid) {
-                return Err(invalid("boost selected process list must contain unique non-zero pids"));
+                return Err(invalid(
+                    "boost selected process list must contain unique non-zero pids",
+                ));
             }
         }
         if self.preview {
@@ -570,7 +565,9 @@ impl BoostRequest {
                 ));
             }
         } else if self.process_cleanup && self.selected_pids.is_empty() {
-            return Err(invalid("boost process cleanup requires explicit selected pids"));
+            return Err(invalid(
+                "boost process cleanup requires explicit selected pids",
+            ));
         } else if !self.process_cleanup && !self.selected_pids.is_empty() {
             return Err(invalid("boost selected pids require process cleanup"));
         }
@@ -644,7 +641,9 @@ impl CapabilityRequest {
             Capability::Optimization if self.boost.is_none() && self.optimization.is_some() => {
                 self.optimization.as_ref().expect("checked").validate()
             }
-            _ => Err(invalid("capability request payload does not match capability")),
+            _ => Err(invalid(
+                "capability request payload does not match capability",
+            )),
         }
     }
 }
@@ -687,10 +686,7 @@ pub enum Reply {
     #[serde(rename_all = "camelCase")]
     TaskAccepted { task: TaskSummary },
     #[serde(rename_all = "camelCase")]
-    TaskList {
-        tasks: Vec<TaskSummary>,
-        total: u32,
-    },
+    TaskList { tasks: Vec<TaskSummary>, total: u32 },
     #[serde(rename_all = "camelCase")]
     TaskStatus {
         task: TaskSnapshot,
@@ -763,17 +759,18 @@ impl Response {
                 }
                 Ok(())
             }
-            (
-                Operation::TaskStatus | Operation::TaskCancel,
-                Reply::TaskStatus { task, events },
-            ) => validate_status(task, events),
+            (Operation::TaskStatus | Operation::TaskCancel, Reply::TaskStatus { task, events }) => {
+                validate_status(task, events)
+            }
             (Operation::TaskResult, Reply::TaskResult { task, result }) => {
                 task.validate()?;
                 if let Some(result) = result {
                     result.validate()?;
                 }
-                if matches!(task.summary.state, TaskState::Completed | TaskState::Partial)
-                    && result.is_none()
+                if matches!(
+                    task.summary.state,
+                    TaskState::Completed | TaskState::Partial
+                ) && result.is_none()
                 {
                     return Err(invalid("completed task is missing its result"));
                 }

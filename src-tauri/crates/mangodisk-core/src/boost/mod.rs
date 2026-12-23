@@ -11,7 +11,5 @@ pub use models::{
     BoostStepKind, BoostStepResult, BoostStepStatus,
 };
 pub use plan::build_plan;
-pub use policy::{
-    policy, BoostPolicy, BoostThresholds, MemoryReclaimPolicy, ProcessCleanupPolicy,
-};
+pub use policy::{policy, BoostPolicy, BoostThresholds, MemoryReclaimPolicy, ProcessCleanupPolicy};
 pub use thresholds::{level_for, BoostThresholdLevel};

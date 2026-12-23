@@ -136,12 +136,7 @@ mod tests {
                 "Einstellungen",
                 "Beenden",
             ),
-            (
-                "es-ES",
-                "Abrir KMaster Windows Manager",
-                "Ajustes",
-                "Salir",
-            ),
+            ("es-ES", "Abrir KMaster Windows Manager", "Ajustes", "Salir"),
         ] {
             let labels = NativeLabels::for_locale(locale);
             assert_eq!(labels.text("/systemStatus/openMain"), open);

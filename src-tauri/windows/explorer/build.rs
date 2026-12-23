@@ -175,9 +175,7 @@ fn sdk_tool(name: &str) -> PathBuf {
         })
         .collect();
     versions.sort();
-    let version = versions
-        .pop()
-        .expect("Windows SDK MakeAppx is required");
+    let version = versions.pop().expect("Windows SDK MakeAppx is required");
     ordered
         .iter()
         .map(|architecture| version.join(architecture).join(name))
