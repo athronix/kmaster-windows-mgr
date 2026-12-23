@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261223-093824-0002-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-23T09:38:24+08:00",
+  "input_id": "IN-20261223-093824-0002",
+  "input_ts": "2026-12-23T09:38:24+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-23T09:44:34+08:00",
+  "summary": "与 0001 输入语义重复，已并入 INT-0017"
+}

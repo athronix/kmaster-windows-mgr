@@ -1,7 +1,7 @@
 # 用户意图台账（自动生成，请勿手改；源：intent-ledger.json）
 
-- 生成时间：2026-12-22T16:07:32+08:00
-- 条目统计：总 16 / enable 16 / disable 0
+- 生成时间：2026-12-23T10:27:28+08:00
+- 条目统计：总 18 / enable 18 / disable 0
 
 | ID | 意图名称 | 分类 | 来源 | 状态 | 纳入文档 | 实现 |
 |---|---|---|---|---|---|---|
@@ -21,6 +21,8 @@
 | INT-0014 | 用session-backfill梳理台账并同步文档 | 规范/文档规范 | user | enable | .dev/changed-log.md<br>.dev/docs-index.md<br>docs/handover.md<br>docs/README.md | done |
 | INT-0015 | 提交并推送完整项目仓库快照 | 规范/项目规范 | user | enable | docs/handover.md<br>docs/development-guide.md | done |
 | INT-0016 | 扩展为x64与ARM64双架构发布 | 项目需求/部署需求 | user | enable | docs/product-requirements.md<br>docs/deployment-operations.md<br>docs/user-guide.md | partial |
+| INT-0017 | 补齐工具链并完成ARM64正式发布 | 项目需求/部署需求 | user | enable | docs/deployment-operations.md<br>docs/test-report.md<br>docs/handover.md<br>docs/changes/CL-017-dual-arch-release/TEST-PLAN.md<br>docs/development-guide.md | done |
+| INT-0018 | 开发过程遵从ddd-skill流程 | 规范/开发规范 | user | enable | docs/development-guide.md | done |
 
 ## 明细
 
@@ -139,6 +141,21 @@
 - 时间：2026-12-22T15:58:30+08:00｜分类：项目需求/部署需求｜来源：user｜状态：enable
 - 内容：将项目扩展为支持两种架构发布：Windows x64 与本机架构（经探测为 Windows ARM64），覆盖构建、打包、安装与发布资产。
 - 原文：「将项目扩展成支持两种架构发布的项目（x64  的 Windows和 本虚拟机架构 的windows)」
-- 关联：INT-0003(supplements)、INT-0010(supplements)
+- 关联：INT-0003(supplements)、INT-0010(supplements)、INT-0017(refined_by)
 - 纳入文档：docs/product-requirements.md、docs/deployment-operations.md、docs/user-guide.md
-- 实现：partial — 已完成移交审阅、本机 ARM64 环境探测与双架构适配点梳理（PRG-0011）；代码适配与构建验证待实施。
+- 实现：partial — ARM64 原生未签名安装包已构建发布（PRG-0013，17,286,567 字节，SHA-256 94491AAA...8A5EC99）；x64 原生构建/安装冒烟与正式签名仍待验证。
+
+### INT-0017 补齐工具链并完成ARM64正式发布
+- 时间：2026-12-22T16:09:57+08:00｜分类：项目需求/部署需求｜来源：user｜状态：enable
+- 内容：补齐本机 ARM64 Windows 构建工具链（pnpm、Rust、MSVC/Windows SDK、clang-cl、NSIS），在通过全量检查与测试后完成原生 ARM64 安装包构建、校验、文档索引同步与最终发布。
+- 原文：「补齐必须，完成最终发布arm版」 「继续完成任务」
+- 关联：INT-0016(refines)
+- 纳入文档：docs/deployment-operations.md、docs/test-report.md、docs/handover.md、docs/changes/CL-017-dual-arch-release/TEST-PLAN.md、docs/development-guide.md
+- 实现：done — 已补齐 ARM64 工具链，pnpm check 与 Rust 全量测试通过，完成 ARM64 原生未签名安装包构建、校验、文档索引同步与 GitHub Release 发布（PRG-0013）。
+
+### INT-0018 开发过程遵从ddd-skill流程
+- 时间：2026-12-22T16:47:44+08:00｜分类：规范/开发规范｜来源：user｜状态：enable
+- 内容：项目开发过程必须遵从 ddd-skill 文档驱动开发流程：文档先行、七阶段推进、变更原子化提交、文档逻辑一致性检查与 .dev 索引即时同步，并与 plan-first 协作。
+- 原文：「开发过程记得遵从 ddd-skill」
+- 纳入文档：docs/development-guide.md
+- 实现：done — docs/development-guide.md 已明确遵循 ddd-skill 流程。

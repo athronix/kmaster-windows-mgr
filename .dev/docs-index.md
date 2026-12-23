@@ -1,7 +1,7 @@
 # 文档索引
 
 - 版本：v1.0
-- 最后更新：2026-12-22
+- 最后更新：2026-12-23
 
 ## 项目文档
 
@@ -51,7 +51,7 @@
 | CL-014 | `docs/changes/CL-014-interactions/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-015 | `docs/changes/CL-015-boost-metrics-api/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-016 | `docs/changes/CL-016-documentation-handover/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`docs/README.md` 及全套项目文档、`docs/handover.md` | 已完成 |
-| CL-017 | `docs/changes/CL-017-dual-arch-release/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；双架构文档与 CI/构建/安装器适配 | 已完成（静态验证，未构建/安装冒烟） |
+| CL-017 | `docs/changes/CL-017-dual-arch-release/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；双架构文档与 CI/构建/安装器适配 | 已完成 ARM64 原生构建（未签名；x64 构建/安装冒烟待验证） |
 
 ## 更新记录
 
@@ -66,3 +66,4 @@
 | 2026-12-22 | `docs/README.md` 等全套文档、`docs/handover.md` | 补齐产品/架构/实现/测试/使用/部署/API/接口/开发文档与项目移交书；回填意图/进展台账 | agent |
 | 2026-12-22 | `docs/product-requirements.md`、`docs/deployment-operations.md`、`docs/user-guide.md` | 登记 x64 / ARM64 双架构发布需求与目标架构说明（INT-0016） | agent |
 | 2026-12-22 | `docs/changes/CL-017-dual-arch-release/`、`docs/deployment-operations.md` 等 | 完成 x64 / ARM64 双架构发布适配：MakeAppx 架构选择、NSIS WebView2 检测/安装目录、构建入口、CI 矩阵与全套文档同步 | agent |
+| 2026-12-23 | `docs/changes/CL-017-dual-arch-release/TEST-PLAN.md`、`docs/test-report.md`、`docs/deployment-operations.md`、`docs/handover.md`、`docs/development-guide.md` | 补齐 ARM64 工具链并通过 `pnpm check` 与 Rust 全量测试；完成 ARM64 原生未签名安装包构建与发布记录（17,286,567 字节，SHA-256 `94491AAA...8A5EC99`）；登记未签名、x64 与管理员冒烟限制 | agent |

@@ -1,7 +1,7 @@
 # Tasks Status Context
 
-- 最后更新：2026-12-22
-- 当前执行节点：T17（已完成）；CL-001 ~ CL-017 全部完成
+- 最后更新：2026-12-23
+- 当前执行节点：T18（已完成）；CL-001 ~ CL-017 与 T18 全部完成
 
 ## 任务状态
 
@@ -26,6 +26,7 @@
 | T15 | t-015 | completed | CL-015 扩展监控快照与加速结果（内存容量、C 盘容量、网速上下行），统一 Web/本地 Tauri API 与文档；core 12、宿主 commands::boost 1、web_panel 1、前端构建与门禁通过 |
 | T16 | t-016 | completed | CL-016 全套项目文档与移交书产出；session-backfill 意图/进展台账回填、文档索引同步 |
 | T17 | t-017 | completed | CL-017 x64/ARM64 双架构发布适配：MakeAppx 架构选择、NSIS WebView2/目录分支、构建入口、CI 矩阵与文档；静态验证通过，本机缺工具链未构建/安装冒烟 |
+| T18 | t-018 | completed | 补齐 ARM64 工具链并修复门禁问题；`pnpm check` 全通过（Vitest 253 文件/2777 用例、Rust 全量测试）；ARM64 release helper/KMaster.exe/Explorer DLL/msix 均为 ARM64，NSIS 安装包 17,286,567 字节 SHA-256 `94491AAA...8A5EC99` 已构建发布；未签名，x64 与管理员冒烟待验证 |
 
 ## 检查点
 

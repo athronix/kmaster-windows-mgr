@@ -30,7 +30,7 @@
 
 ## 3. 文档驱动与计划先行（强制）
 
-遵循仓库 `AGENTS.md` 与 DDD/plan-first 约定：
+遵循仓库 `AGENTS.md` 与 `ddd-skill`（七阶段文档驱动开发）及 `plan-first` 约定（来源：INT-0018）：
 
 1. 每个需求先建 `.dev` 任务节点（`plan-action-tree-list.md`、`tasks-status-context.md`）与 `docs/changes/CL-xxx/`（调研/方案/测试计划）。
 2. 结构性移动与行为变更尽量分提交；一次提交只做一件事，提交信息 `feat(CL-xxx): ...` / `fix(...)` / `docs(...)`。
@@ -50,7 +50,7 @@
 ## 5. 测试与门禁
 
 - 前端：`pnpm test`（Vitest 253 文件/2777 用例基线）、`pnpm exec vue-tsc --noEmit`、`pnpm build:frontend`、`pnpm check:frontend`。
-- Rust：`cargo test -p mangodisk-core --lib`（1040 passed 基线）、`mangodisk-privileged-protocol` 13、`mangodisk-privileged` 44/2 ignored、宿主 `cargo test -p mangodisk --lib`（370+/5 ignored）。
+- Rust：`cargo test -p mangodisk-core --lib`（1040 passed/132 ignored 基线）、`mangodisk-privileged-protocol` 13、`mangodisk-privileged` 44/2 ignored、宿主 `cargo test -p mangodisk --lib`（371 passed/5 ignored）。
 - 新增行为：高风险逻辑、协议兼容、持久化迁移、安全边界必须有测试；纯展示变更至少类型/构建/交互检查。
 - 语言包：11 个 locale 同步，运行 `pnpm check:i18n`；新增较大文案时按 `check-build-output.mjs` 实测值调整局部预算。
 - 性能/行为变更：记录测试负载、环境与可观察结果，不提交私有数据/原始机器报告。

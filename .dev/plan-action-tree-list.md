@@ -175,3 +175,14 @@
   - T17.1 `explorer/build.rs` MakeAppx 架构选择与 NSIS 安装器 ARM64 兼容
   - T17.2 双架构构建入口、CI `windows-11-arm` 覆盖与文档同步
   - T17.3 静态检查、测试计划与未构建/未安装冒烟限制登记
+
+## T18 ARM64 工具链补齐、全量验证与原生安装包发布
+
+- `task_uuid`: t-018
+- `task_node_id`: T18
+- `goal`: 补齐本机 ARM64 构建工具链，修复 `pnpm check` 暴露的门禁问题，完成原生 `aarch64-pc-windows-msvc` release 安装包构建、产物校验与发布记录，并如实登记未签名/未管理员安装冒烟等限制。
+- `status`: completed
+- `children`:
+  - T18.1 补齐 pnpm/Rust/MSVC/Windows SDK/clang-cl/NSIS 工具链并修复门禁/格式/Clippy 问题
+  - T18.2 执行前端门禁、Rust workspace 检查与全量测试
+  - T18.3 ARM64 release helper 与 NSIS 安装包构建、架构/哈希校验、文档索引同步与发布

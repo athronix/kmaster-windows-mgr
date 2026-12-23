@@ -1,12 +1,12 @@
 # KMaster Windows Manager 测试报告
 
 - 版本：v1.0
-- 报告日期：2026-12-22
-- 对应代码：`main` 分支（CL-015 提交 `33e01f4` 及之后文档提交）
+- 报告日期：2026-12-23
+- 对应代码：`main` 分支（CL-017 提交 `52718b81` 及之后验证修复/发布提交）
 
 ## 1. 测试环境
 
-- Windows 11 x64，Node.js v24.18.0，pnpm 11.13.1，Rust 1.99（stable），MSVC + Windows SDK。
+- Windows 11 家庭版 ARM64（Build 26200），Node.js v24.18.0，pnpm 11.13.1（corepack 激活），Rust 1.99.0（`aarch64-pc-windows-msvc`，含 rustfmt/clippy），便携 MSVC 14.44.35207 + Windows SDK 10.0.26100.0（msvc-kit），LLVM 23.1.7 `clang-cl`（`aws-lc-sys` 编译需要），NSIS 3.13。
 - 低内存/磁盘约束下使用 `CARGO_BUILD_JOBS=1`；release 测试使用占位 `MANGODISK_EXPLORER_SIGN_COMMAND`（`["node","-e","0","{file}"]`）。
 - 局域网冒烟：本机私有网卡 IP `172.19.0.1:47810`，Chromium/Chrome（agent-browser）。
 
@@ -14,18 +14,20 @@
 
 | 项目 | 结果 | 备注 |
 |------|------|------|
-| `pnpm test` | 253 files / 2777 tests passed | CL-013 发布前基线；CL-014/015 变更未触碰前端测试逻辑 |
+| `pnpm test` / Vitest coverage | 253 files / 2777 tests passed | ARM64 模拟环境下 V8 coverage 较慢，`vitest.config.ts` 将 `testTimeout`/`hookTimeout` 调为 20s |
 | `pnpm build:frontend` | 通过 | `vue-tsc --build --force` + Vite + 70 JS chunk / 11 locale 校验 |
-| `pnpm check:i18n` | 通过 | 11 语言键一致、192 清理规则已翻译、无重复键 |
-| `pnpm check:identity` | 通过 | 产品身份一致 |
 | `pnpm check:rule-sources` | 通过 | 372 个清理规则源文件 |
-| `cargo test -p mangodisk-core --lib` | 核心基线 1040 passed / 132 ignored；`--lib boost` 12 passed | ignored 需真实外部环境/凭据/硬件 |
+| `pnpm check:source-language` / `check:generated-ui` / `check:identity` | 通过 | 产品身份一致（修复 `check-product-identity.mjs` 多余转义） |
+| `pnpm check:source-architecture` / `check:i18n` / `check:style-system` | 通过 | 11 语言键一致、192 清理规则已翻译、无重复键；Vue 样式改用语义 token 与 `MdTooltip` |
+| ESLint / Prettier | 通过 | `eslint --max-warnings 0`、`prettier --check` |
+| `cargo fmt --all -- --check` | 通过 | 全 workspace 格式 |
+| `pnpm rust:clippy`（ARM64） | 通过 | `clippy --workspace --all-targets -- -D warnings`，`CC/CXX=clang-cl` |
+| `pnpm rust:check`（ARM64） | 通过 | `cargo check --workspace --all-targets` |
+| `cargo test -p mangodisk-core --lib` | 1040 passed / 132 ignored（另有 7 个集成测试通过，其余 ignored） | ignored 需真实外部环境/凭据/硬件 |
 | `cargo test -p mangodisk-privileged-protocol --lib` | 13 passed | 协议 v2 |
-| `cargo test -p mangodisk-privileged --lib` | 44 passed / 2 ignored | ignored 需本机签名或 PawnIO 硬件 |
-| `cargo test --release -p mangodisk --lib commands::boost` | 1 passed | `monitor_snapshot_exposes_resource_details_and_network_rates` |
-| `cargo test --release -p mangodisk --lib web_panel` | 1 passed | `access_url_embeds_the_token_as_a_query_parameter` |
+| `cargo test -p mangodisk-privileged --lib` | 44 passed / 2 ignored（main 1、setup_cli 1 通过） | ignored 需本机签名或 PawnIO 硬件 |
+| `cargo test -p mangodisk --lib` | 371 passed / 5 ignored | 宿主 Tauri 适配层与桌面常驻 UI |
 | 面板脚本语法检查 | 通过 | `panel.html` 内嵌脚本 `new Function` 解析通过 |
-| Prettier / ESLint（boost strip） | 通过（写入格式后） | `pnpm exec prettier --write` + `eslint --max-warnings 0` |
 
 ## 3. 真实 LAN 浏览器冒烟（CL-013 发布版）
 
@@ -44,6 +46,13 @@
 - SHA-256：`742D1CBB3101ED3E7BB2E4E98D81339ACFE0BC71627401E18E1D0562F03E467D`
 - GitHub Release：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.0>（资产名 `KMaster-Windows-Manager-1.0.0-x64-setup.exe`，digest 与本地一致）
 
+### CL-017 ARM64 发布包（2026-12-23 原生 ARM64 未签名构建）
+- 文件：`dist-installer/KMaster-Windows-Manager-1.0.0-arm64-setup.exe`
+- 大小：17,286,567 字节
+- SHA-256：`94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99`
+- 架构校验：`KMaster.exe` ARM64（44,190,720 字节）、`KMasterPrivileged.exe` ARM64（5,164,032 字节）、`KMasterExplorer.dll` ARM64（114,688 字节）、`explorer_identity.msix` `ProcessorArchitecture="arm64"`；NSIS 存根为常规 x86 引导程序并内嵌 ARM64 负载。
+- 签名状态：安装包与二进制均 `NotSigned`；无 Tauri 更新签名产物。
+
 ### 历史发布包
 - CL-013 构建：18,641,478 字节，SHA-256 `18A785122A527AD3E876B9DBDDE97A88ACD2D5BC332A97B13C787F93070868C5`
 - CL-012 构建：19,164,055 字节，SHA-256 `A1C9D71AFEE2894093A45DA12B61B0FA8C17F5628D70B3BDB9FA49AD708A236C`
@@ -57,18 +66,22 @@
 4. **语言包 chunk 预算**：CL-012/014 新增文案导致 10 个 locale 略超旧预算，按实测值向上取整到 32 原始 / 16 gzip 字节。
 5. **release 测试编译门控**：`services/feedback.rs` 中仅 debug 存在的 `loopback_feedback_endpoint` 测试缺少 `cfg(debug_assertions)`，已补充。
 6. **构建环境**：未配置 Authenticode 证书与 `TAURI_SIGNING_PRIVATE_KEY`，使用占位签名命令完成内部未签名构建；`pnpm tauri build` 会因缺少更新私钥在生成签名更新产物时报错，但 NSIS 安装包已生成。
+7. **ARM64 工具链验证修复（2026-12-22/23）**：`scripts/check-product-identity.mjs` 移除无意义反斜杠转义；`md-boost-strip.vue`、`md-task-center.vue` 改为语义主题 token 并用 `MdTooltip` 替换原生 `title`；`vitest.config.ts` 适配 ARM64 模拟环境超时；`cargo fmt --all` 对齐格式；修复 `boost/policy.rs`、`privileged/runtime.rs`、`privileged/windows/optimization.rs`、`commands/boost.rs` 的 Clippy 告警。
 
 ## 6. 未验证/遗留缺口
 
-- 未在干净 Windows 环境执行管理员安装/升级/卸载冒烟。
+- 未在干净 Windows 环境执行管理员安装/升级/卸载冒烟（当前会话未提权）。
 - 未验证真实旧版本覆盖安装后的数据保留（脚本逻辑已实现并有构建验证）。
 - 未验证 HKLM 优化规则在真实管理员服务下的 apply/restore。
 - 安装包与二进制未签名，SmartScreen/自动更新未验证。
 - CL-015 新增 API 字段仅经单元/类型/构建验证，未重新打包安装包做真实服务端到端冒烟。
 - 未在 macOS/Linux 环境复跑适用检查。
+- 未执行 x64 目标的原生构建（本机缺 x64 MSVC/SDK 与 x64 Rust target）。
+- 未在真实 ARM64 Explorer 任务栏验证 XAML 预留与 CPU 温度传感器行为。
 
-## 7. CL-017 双架构发布适配（静态验证，未构建）
+## 7. CL-017 双架构发布适配与 ARM64 原生构建验证
 
 - 变更：`explorer/build.rs` 按目标/主机/可用架构选择 SDK MakeAppx；`installer.nsi` WebView2 检测遍历原生与 `WOW6432Node` 视图并按 `${ARCH}` 选择 perMachine 目录；`package.json` 增加 `tauri:build:x64`、`tauri:build:arm64`；CI 矩阵加入 `windows-11-arm`；文档补充双架构构建/产物/验证说明。
-- 本机为 ARM64 Windows 11（Build 26200），缺失 pnpm/Rust/MSVC/Windows SDK/NSIS 且未提权：仅完成静态检查与配置核对，**未执行任何构建/安装/ARM64 运行验证**。
-- 待补齐工具链后执行：`pnpm check`、双目标 `tauri build --no-bundle`、`pnpm tauri:build:x64` / `arm64`、ARM64 安装器 WebView2 检测与服务注册冒烟，并回填产物大小与 SHA-256。
+- 2026-12-23 已补齐本机 ARM64 工具链（pnpm 11.13.1、Rust 1.99.0 `aarch64-pc-windows-msvc`、MSVC 14.44.35207 + Windows SDK 10.0.26100.0、LLVM 23.1.7 `clang-cl`、NSIS 3.13），`pnpm check` 全部门禁与 Rust 测试通过。
+- ARM64 release 构建通过：helper 5,164,032 字节（ARM64）、`KMaster.exe` 44,190,720 字节（ARM64）、`KMasterExplorer.dll` 114,688 字节（ARM64）、`explorer_identity.msix` 为 `arm64`；NSIS 安装包 17,286,567 字节，SHA-256 `94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99`。
+- 限制：内部未签名构建（所有二进制与安装包 `NotSigned`），无更新签名产物；x64 原生构建、管理员安装/升级/卸载、服务注册、WebView2 检测与任务栏 XAML 实机冒烟待验证。

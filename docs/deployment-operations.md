@@ -1,7 +1,7 @@
 # KMaster Windows Manager 部署运维文档
 
 - 版本：v1.0
-- 更新：2026-12-22
+- 更新：2026-12-23
 
 ## 1. 环境要求
 
@@ -10,6 +10,7 @@
 - Rust 1.99（`rust-toolchain.toml`）、MSVC build tools、Windows SDK（含 MakeAppx）。
   - 原生 ARM64 构建：安装 ARM64 MSVC 工具与 ARM64 Windows SDK 工具；Rust 添加 `aarch64-pc-windows-msvc` 目标（ARM64 主机默认已安装）。
   - 需要同时发布 x64 时：追加安装 x64 MSVC/SDK 工具与 `rustup target add x86_64-pc-windows-msvc`。
+  - 原生 ARM64 构建补充：`aws-lc-sys` 需要 LLVM `clang-cl`，设置 `CC=clang-cl`、`CXX=clang-cl` 并将 LLVM `bin` 加入 `PATH`；同时设置 `Platform=arm64`、`VSCMD_ARG_HOST_ARCH=x64`、`VSCMD_ARG_TGT_ARCH=arm64`、`VCINSTALLDIR`/`VCToolsInstallDir`/`VCToolsVersion`/`WindowsSdkDir`/`WindowsSDKVersion`/`WindowsSdkBinPath`、`INCLUDE`/`LIB` 指向 ARM64 MSVC 与 Windows SDK，并把 NSIS `makensis.exe` 所在目录加入 `PATH`。无 Visual Studio Installer 的机器可使用便携 MSVC/SDK（如 msvc-kit）并按上述变量指向其目录；构建前确认 `rustc -Vv` 与 `cargo --version` 使用 `aarch64-pc-windows-msvc` 工具链。
 - WebView2 Runtime ≥ 111（ARM64 Windows 上可能仅注册在 `WOW6432Node`，安装器已同时检查两种注册表视图）。
 - 磁盘预留：开发/测试建议 30GB+ 可用空间（debug+release target 可能 20GB+，双架构 target 需额外预留）；低内存主机设置 `CARGO_BUILD_JOBS=1`。
 
@@ -94,6 +95,7 @@ Get-FileHash "dist-installer/KMaster-Windows-Manager-1.0.0-*-setup.exe" -Algorit
    `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis --config <override.json>`（x64 用 `--target x86_64-pc-windows-msvc`）。
 4. 缺 `TAURI_SIGNING_PRIVATE_KEY` 时 Tauri 会在 bundle 生成后报错退出，但 NSIS 安装包已生成；确认文件存在并记录“未签名、无更新签名产物”。
 5. 此流程不得冒充已签名版本；发布说明必须注明限制。切换架构重新构建前清理/替换 `src-tauri/resources/privileged/KMasterPrivileged.exe`，不要混用两个架构的 helper。
+6. 2026-12-23 实测（ARM64，未签名）：release helper 5,164,032 字节（PE ARM64）→ `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis --config <override.json>` 成功生成 `KMaster.exe`（44,190,720 字节，ARM64）、`KMasterExplorer.dll`（114,688 字节，ARM64）与 NSIS 安装包 `KMaster-Windows-Manager-1.0.0-arm64-setup.exe`（17,286,567 字节，SHA-256 `94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99`）；安装包与二进制均 `NotSigned`。当前会话未提权，未执行管理员安装/服务注册冒烟；x64 目标需另行安装 x64 MSVC/SDK 与 Rust x64 target 后按同一流程构建。
 
 ## 4. 安装与运行
 

@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261223-093211-0001-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-23T09:32:11+08:00",
+  "input_id": "IN-20261223-093211-0001",
+  "input_ts": "2026-12-23T09:32:11+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-23T09:44:33+08:00",
+  "summary": "接受继续完成任务的安排，已并入 INT-0017"
+}

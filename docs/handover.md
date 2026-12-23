@@ -37,21 +37,25 @@
 | CL-014 | W 图标直达打开 URL、飞机发射动画 | 已完成 | 提交 `74cc3fa`、Release 包 SHA `742D...467D` |
 | CL-015 | 监控快照/加速结果扩展（容量、网速） | 已完成 | 提交 `33e01f4`、core 12 + host 2 测试 |
 | CL-016 | 全套文档、移交书、台账回填 | 已完成 | `docs/*`、`docs/handover.md`、`.dev/ledger/` |
-| CL-017 | x64 / ARM64 双架构发布适配 | 已完成（静态验证，未构建） | `explorer/build.rs`、`installer.nsi`、`package.json`、CI 矩阵、`docs/changes/CL-017-dual-arch-release/` |
+| CL-017 | x64 / ARM64 双架构发布适配 | 已完成 ARM64 原生包构建（未签名；x64 原生构建/安装冒烟待验证） | `explorer/build.rs`、`installer.nsi`、`package.json`、CI 矩阵、`docs/changes/CL-017-dual-arch-release/` |
 
 ### 当前发布状态
 - GitHub Release v1.0.0：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.0>
-- 最新 Release 资产（CL-014 构建）：
+- ARM64 资产（2026-12-23 原生 ARM64 未签名构建）：
+  - `KMaster-Windows-Manager-1.0.0-arm64-setup.exe`
+  - 大小 17,286,567 字节；SHA-256 `94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99`
+  - 本地副本：`dist-installer/KMaster-Windows-Manager-1.0.0-arm64-setup.exe`
+  - 架构：`KMaster.exe`、`KMasterPrivileged.exe`、`KMasterExplorer.dll` 均为 ARM64，`explorer_identity.msix` 为 `arm64`
+- x64 资产（CL-014 构建，历史基线）：
   - `KMaster-Windows-Manager-1.0.0-x64-setup.exe`
   - 大小 18,640,998 字节；SHA-256 `742D1CBB3101ED3E7BB2E4E98D81339ACFE0BC71627401E18E1D0562F03E467D`
-  - 本地副本：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe` 与 `dist-installer/kmaster-windows-manager.exe`
-- CL-015/CL-016 尚未重新打包发布；若需要发布，请先按 `docs/deployment-operations.md` 重新构建、冒烟、更新 Release 资产与说明。
-- 双架构（CL-017）：发布目标为 `x86_64-pc-windows-msvc` 与 `aarch64-pc-windows-msvc`。当前 ARM64 Windows 11 VM 缺少 pnpm/Rust/MSVC/Windows SDK/NSIS 且未提权，CL-017 仅完成代码/配置/文档适配与静态核对，尚未生成 ARM64 安装包或执行 ARM64 安装/服务/WebView2 冒烟。
+  - 本地副本：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe` 与 `dist-installer/kmaster-windows-manager.exe`（若本机存在）
+- 双架构（CL-017）：发布目标为 `x86_64-pc-windows-msvc` 与 `aarch64-pc-windows-msvc`。本机已补齐 ARM64 工具链并完成原生 ARM64 构建；x64 目标仍缺 x64 MSVC/SDK 与 Rust x64 target，未执行构建；所有产物未签名且未生成更新签名产物；管理员安装/升级/卸载、服务注册、WebView2 检测与真实 Explorer 任务栏冒烟未执行。
 
 ### 当前验证基线
-- `pnpm build:frontend`、`pnpm check:i18n`、`pnpm check:identity`、`pnpm check:rule-sources` 通过。
-- `cargo test --release -p mangodisk-core --lib boost` 12 passed；`commands::boost` 1 passed；`web_panel` 1 passed。
-- 历史全量：Vitest 253 文件/2777 passed；core 1040 passed/132 ignored；privileged-protocol 13 passed；privileged 44 passed/2 ignored；宿主机 370 (+新测试) passed/5 ignored。
+- 2026-12-23 ARM64 环境 `pnpm check` 全通过：前端门禁（Vitest 253 文件/2777 用例、`build:frontend` 70 JS chunks/11 locale chunks）、`cargo fmt --all -- --check`、ARM64 Clippy、`cargo check --workspace --all-targets`。
+- Rust 全量测试：core lib 1040 passed/132 ignored（另有 7 集成测试通过）、privileged-protocol 13 passed、privileged 44 passed/2 ignored（main 1、setup_cli 1）、宿主 lib 371 passed/5 ignored。
+- ARM64 原生 release 构建与 NSIS 打包通过（未签名）；产物大小与 SHA-256 见 `docs/test-report.md`。
 - 详细记录：`docs/test-report.md`、`docs/changes/CL-*/TEST-PLAN.md`、`.dev/changed-log.md`。
 
 ## 3. 仓库与关键入口
@@ -72,10 +76,10 @@
 ## 4. 后续开发完善计划（建议路线）
 
 1. **发布流程正式化（高优先）**：
-   - 申请/配置 Windows Authenticode 证书与 `MANGODISK_PRIVILEGED_SIGN_COMMAND`、`MANGODISK_EXPLORER_SIGN_COMMAND`；
+   - 申请/配置 Windows Authenticode 证书与 `MANGODISK_PRIVILEGED_SIGN_COMMAND`、`MANGODISK_EXPLORER_SIGN_COMMAND`，重新签名构建当前未签名 ARM64/x64 包；
    - 配置 `TAURI_SIGNING_PRIVATE_KEY` 并生成更新产物（`latest.json`/签名）；
-   - 在干净 Windows VM 完成管理员安装/升级/卸载、服务注册、旧版本覆盖保留数据冒烟；
-   - 将 CL-015/016 重新打包并发布，同步 Release 说明与哈希。
+   - 安装 x64 MSVC/SDK 与 `x86_64-pc-windows-msvc` Rust target，完成 x64 原生构建与双架构 Release 资产/哈希校验；
+   - 在干净 Windows VM 完成管理员安装/升级/卸载、服务注册、旧版本覆盖保留数据冒烟。
 2. **权限能力扩展**：
    - 将清理/启动项/系统设置等修改类操作逐步注册到协议 v2 能力白名单（当前仅 `cpuTemperature`/`boost`/`optimization`）；
    - 复用请求者 SID/会话隔离与任务框架；新增能力先协议校验+测试，再 UI 接线。
@@ -132,6 +136,8 @@
 - 本机（ARM64 Windows 11 家庭版，Build 26200）的 WebView2 159.x 仅注册在 `HKLM\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}`；NSIS 的 `${RunningX64}` 在 ARM64 上为 false，WebView2 检测与 perMachine 目录必须按 `${ARCH}` / 双注册表视图处理。
 - Windows SDK `MakeAppx.exe` 需按目标/主机/可用架构选择（`x64`/`arm64`），不能硬编码 `x64`。
 - `src-tauri/resources/privileged/KMasterPrivileged.exe` 是两种架构共享的资源路径：`pnpm tauri:build:x64` 与 `pnpm tauri:build:arm64` 必须串行执行，且内部未签名构建覆盖 `beforeBuildCommand` 时要先手动放入对应架构 helper。
+- ARM64 构建必须使用 LLVM `clang-cl`（`CC=CXX=clang-cl`）：`aws-lc-sys` 0.45 在 ARM64 上无法用纯 MSVC `cl.exe` 编译；同时需配置便携 MSVC/SDK 的 `Platform`/`VSCMD_ARG_*`/`VCINSTALLDIR`/`VCTools*`/`WindowsSdk*`/`INCLUDE`/`LIB` 与 NSIS `PATH`。`CARGO_BUILD_JOBS=1` 下单 crate 编译可能耗时数十分钟，属正常现象（可观察 `rustc` CPU 时间增长）。
+- ARM64 构建期间 `cargo fmt`/Clippy 校验暴露的问题已修复：`check-product-identity.mjs` 多余转义、Vue 语义 token/`MdTooltip`、`vitest.config.ts` 20s 超时、Clippy `is_multiple_of`/`as_chunks`/冗余闭包/生命周期/结构初始化。
 - ARM64 与 x64 行为差异：原生 ARM64 可与 ARM64 Explorer 匹配任务栏 XAML；x64 包在 ARM64 上运行降级为 free-gap；CPU 温度能力在 ARM64 上安全返回不支持（虚拟机也无法验证真实传感器）。
 - 自动更新端点已带 `arch={{arch}}`，服务端需按架构返回对应安装包与签名。
 

@@ -1,7 +1,7 @@
 # 项目目录与文件索引
 
 - 当前版本：1.0.0
-- 最后更新：2026-12-17
+- 最后更新：2026-12-23
 - 文档版本：v1.0
 
 ## 核心目录
@@ -41,3 +41,5 @@
 - docs/README.md：文档中心；覆盖产品/设计/功能/架构/实现/开发/测试/使用/部署/API/接口/移交书。
 - docs/handover.md：项目移交书（背景、进度、后续计划、经验与避坑）。
 - docs/changes/CL-016-documentation-handover/：CL-016 文档补全与移交调研、方案与测试文档。
+- docs/changes/CL-017-dual-arch-release/：CL-017 x64/ARM64 双架构发布适配调研、技术方案与测试/验证文档。
+- `src-tauri/resources/privileged/KMasterPrivileged.exe`：特权 helper 打包资源（按目标架构构建，ARM64 构建前需确认 PE 架构一致）。

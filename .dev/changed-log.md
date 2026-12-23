@@ -186,3 +186,13 @@
 - 变更：`src-tauri/windows/explorer/build.rs` 的 `sdk_tool()` 按目标架构 → 主机架构 → 其余可用架构选择 Windows SDK `MakeAppx.exe`，不再硬编码 x64；`src-tauri/nsis/installer.nsi` 的 WebView2 检测与 EdgeUpdate 路径在 64 位视图下同时检查 `WOW6432Node` 与原生键，`perMachine` 默认目录按 `${ARCH}` 选择 `$PROGRAMFILES64` / `$PROGRAMFILES`，不再依赖 `${RunningX64}`；`package.json` 新增 `tauri:build:x64`、`tauri:build:arm64`；CI 矩阵加入 `windows-11-arm`；同步需求/设计/架构/开发/部署/测试/使用/移交文档与 `docs/changes/CL-017-dual-arch-release/`。
 - 文件：`src-tauri/windows/explorer/build.rs`、`src-tauri/nsis/installer.nsi`、`src-tauri/windows/explorer/README.md`、`package.json`、`.github/workflows/cross-platform-check.yml`、`docs/changes/CL-017-dual-arch-release/`、`docs/*`、`.dev/` 索引与台账。
 - 验证：`package.json` 与 `src-tauri/tauri.conf.json` JSON 解析通过；CI YAML 含 `windows-11-arm`；NSIS 模板不再使用 `${RunningX64}` 做架构分支；本机 ARM64 Windows 11（Build 26200）缺 pnpm/Rust/MSVC/Windows SDK/NSIS 且未提权，未执行构建与安装冒烟。
+
+## T18 / CL-017 验证与 ARM64 原生安装包发布
+
+- 日期：2026-12-23
+- 类型：fix / build / release / verification
+- 状态：已完成（未签名构建）
+- 变更：补齐 ARM64 工具链（corepack/pnpm 11.13.1、Rust 1.99.0 `aarch64-pc-windows-msvc`、msvc-kit 便携 MSVC 14.44.35207 + Windows SDK 10.0.26100.0、LLVM 23.1.7 `clang-cl`、NSIS 3.13）；修复 `pnpm check` 暴露的 `check-product-identity.mjs` 多余转义、`md-boost-strip.vue`/`md-task-center.vue` 语义 token 与 `MdTooltip`、`vitest.config.ts` 20s 超时、Prettier 与 Clippy 告警（`boost/policy.rs`、`privileged/runtime.rs`、`privileged/windows/optimization.rs`、`commands/boost.rs`），并执行 `cargo fmt --all`；录入台账 INT-0017/INT-0018、PRG-0012/PRG-0013。
+- 产物：`dist-installer/KMaster-Windows-Manager-1.0.0-arm64-setup.exe`，17,286,567 字节，SHA-256 `94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99`；ARM64 构建校验：`KMaster.exe` 44,190,720 字节/ARM64、`KMasterPrivileged.exe` 5,164,032 字节/ARM64、`KMasterExplorer.dll` 114,688 字节/ARM64、`explorer_identity.msix` `ProcessorArchitecture="arm64"`。
+- 验证：`pnpm check` 全部通过（前端门禁 253 文件/2777 用例、70 JS chunks/11 locale chunks、Prettier/ESLint、规则/i18n/样式/身份/架构检查、`cargo fmt --check`、ARM64 Clippy、`cargo check --workspace --all-targets`）；Rust 测试 core lib 1040 passed/132 ignored（另 7 集成测试通过）、privileged-protocol 13、privileged 44/2 ignored（main 1、setup_cli 1）、宿主 lib 371 passed/5 ignored；`cargo build --release -p mangodisk-privileged --target aarch64-pc-windows-msvc` 与 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis` 通过。
+- 限制：未配置 Authenticode 证书与 `TAURI_SIGNING_PRIVATE_KEY`，安装包与二进制均 `NotSigned` 且无更新签名产物；本机缺 x64 MSVC/SDK 与 x64 Rust target，未构建 x64 原生包；会话未提权，未执行管理员安装/升级/卸载、服务注册、WebView2 检测与任务栏 XAML 实机冒烟。
