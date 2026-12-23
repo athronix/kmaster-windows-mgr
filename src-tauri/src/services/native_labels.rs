@@ -124,24 +124,9 @@ mod tests {
     #[test]
     fn new_locales_render_native_menu_actions_without_fallback() {
         for (locale, open, settings, quit) in [
-            (
-                "fr-FR",
-                "Ouvrir KmasterMgr",
-                "Réglages",
-                "Quitter",
-            ),
-            (
-                "de-DE",
-                "KmasterMgr öffnen",
-                "Einstellungen",
-                "Beenden",
-            ),
-            (
-                "es-ES",
-                "Abrir KmasterMgr",
-                "Ajustes",
-                "Salir",
-            ),
+            ("fr-FR", "Ouvrir KmasterMgr", "Réglages", "Quitter"),
+            ("de-DE", "KmasterMgr öffnen", "Einstellungen", "Beenden"),
+            ("es-ES", "Abrir KmasterMgr", "Ajustes", "Salir"),
         ] {
             let labels = NativeLabels::for_locale(locale);
             assert_eq!(labels.text("/systemStatus/openMain"), open);

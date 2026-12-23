@@ -174,7 +174,7 @@ fn now_ms() -> u64 {
         .unwrap_or(0)
 }
 
-fn cached_value<'a, T>(reading: &'a MetricReading<T>, observed_at_ms: u64) -> Option<&'a T> {
+fn cached_value<T>(reading: &MetricReading<T>, observed_at_ms: u64) -> Option<&T> {
     let sampled_at_ms = reading.sampled_at_ms?;
     if !matches!(
         reading.status,
@@ -243,12 +243,11 @@ fn disk_space() -> OverviewDiskSpace {
     let system_volume = platform
         .system_volume()
         .map(VolumeInfo::from)
-        .map_err(|error| {
+        .inspect_err(|error| {
             log::warn!(
                 "overview_system_volume_unavailable error={}",
                 mangodisk_platform::diagnostics::text(&error)
             );
-            error
         })
         .ok();
     let volumes = platform
@@ -448,9 +447,11 @@ mod tests {
 
     #[test]
     fn device_status_uses_cached_readings_and_keeps_missing_values_null() {
-        let mut resources = ResourceReadings::default();
-        resources.observed_at_ms = 42;
-        resources.cpu = MetricReading::ready(CpuUsage { used_percent: 31.0 }, 42);
+        let resources = ResourceReadings {
+            observed_at_ms: 42,
+            cpu: MetricReading::ready(CpuUsage { used_percent: 31.0 }, 42),
+            ..Default::default()
+        };
         let status = device_status(&resources);
         assert_eq!(status.cpu_percent, Some(31.0));
         assert_eq!(status.memory_percent, None);
