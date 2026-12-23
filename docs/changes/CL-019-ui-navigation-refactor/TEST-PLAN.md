@@ -26,6 +26,7 @@
 - 前端：`pnpm check:frontend` 全部通过（Vitest 255 文件 / 2784 用例、`build:frontend` 82 JS chunks / 11 locale chunks）；`pnpm check:rule-sources`（372）、`check:source-language`、`check:generated-ui`、`check:identity`、`check:i18n`、`check:style-system`、`check:source-architecture` 通过。
 - Rust：`cargo fmt --all -- --check`、ARM64 `pnpm rust:clippy`、`pnpm rust:check` 通过；`pnpm rust:test` 通过（core lib 1040 passed / 132 ignored、privileged-protocol 13 passed、privileged 44 passed / 2 ignored、宿主 375 passed / 5 ignored）。
 - 修复：`X-MangoDisk-AI-Feedback`/签名前缀随命名清理改为 `kmastermgr`，并重算 AI 签名 golden 向量；应用卸载测试适配首次自动扫描条件；紧凑文案去掉句末句号。
+- ARM64 打包：`KmasterMgr_1.0.0_arm64-setup.exe` 17,322,161 字节（本地副本 `dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`），SHA-256 `32FC8B81F58276D14F5DF2CC8F36BB7F9743A2D95790EDC7AC30938DA1EF36A8`；`KmasterMgr.exe`/helper/Explorer DLL/msix 均 ARM64；未签名。
 
 ## 5. 未验证限制
 

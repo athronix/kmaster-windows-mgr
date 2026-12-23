@@ -38,6 +38,8 @@
 | CL-015 | 监控快照/加速结果扩展（容量、网速） | 已完成 | 提交 `33e01f4`、core 12 + host 2 测试 |
 | CL-016 | 全套文档、移交书、台账回填 | 已完成 | `docs/*`、`docs/handover.md`、`.dev/ledger/` |
 | CL-017 | x64 / ARM64 双架构发布适配 | 已完成 ARM64 原生包构建（未签名；x64 原生构建/安装冒烟待验证） | `explorer/build.rs`、`installer.nsi`、`package.json`、CI 矩阵、`docs/changes/CL-017-dual-arch-release/` |
+| CL-018 | 合并远端分支 feat/ui-primary-color-004de5 | 已完成 | 概览页/API、特权服务加速路由、虚拟机管家/KmasterMgr 更名、`docs/ui-design/高保真/`、`docs/changes/CL-018-merge-branch-overview-ui/` |
+| CL-019 | UI/导航重构、悬浮加速球、应用卸载缓存、Mangodisk→KmasterMgr 命名清理 | 已完成 | `md-sidebar.vue`、`memory-cleanup`、`boost-ball` 窗口、`application-store` 1 天缓存、crate/包/目录重命名、`docs/changes/CL-019-ui-navigation-refactor/` |
 
 ### 当前发布状态
 - GitHub Release v1.0.0：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.0>
@@ -51,11 +53,12 @@
   - 大小 18,640,998 字节；SHA-256 `742D1CBB3101ED3E7BB2E4E98D81339ACFE0BC71627401E18E1D0562F03E467D`
   - 本地副本：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe` 与 `dist-installer/kmaster-windows-manager.exe`（若本机存在）
 - 双架构（CL-017）：发布目标为 `x86_64-pc-windows-msvc` 与 `aarch64-pc-windows-msvc`。本机已补齐 ARM64 工具链并完成原生 ARM64 构建；x64 目标仍缺 x64 MSVC/SDK 与 Rust x64 target，未执行构建；所有产物未签名且未生成更新签名产物；管理员安装/升级/卸载、服务注册、WebView2 检测与真实 Explorer 任务栏冒烟未执行。后续按新品牌名 `KmasterMgr` 构建的产物使用 `KmasterMgr-1.0.0-<arch>-setup.exe` 命名。
+- CL-019 本地产物（尚未上传 GitHub Release）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，大小 17,322,161 字节，SHA-256 `32FC8B81F58276D14F5DF2CC8F36BB7F9743A2D95790EDC7AC30938DA1EF36A8`；`KmasterMgr.exe`、`KMasterPrivileged.exe`、`KMasterExplorer.dll` 均为 ARM64，`explorer_identity.msix` 为 `arm64`；未签名。
 
 ### 当前验证基线
-- 2026-12-23 ARM64 环境 `pnpm check` 全通过：前端门禁（Vitest 253 文件/2777 用例、`build:frontend` 70 JS chunks/11 locale chunks）、`cargo fmt --all -- --check`、ARM64 Clippy、`cargo check --workspace --all-targets`。
-- Rust 全量测试：core lib 1040 passed/132 ignored（另有 7 集成测试通过）、privileged-protocol 13 passed、privileged 44 passed/2 ignored（main 1、setup_cli 1）、宿主 lib 371 passed/5 ignored。
-- ARM64 原生 release 构建与 NSIS 打包通过（未签名）；产物大小与 SHA-256 见 `docs/test-report.md`。
+- 2026-12-23 ARM64 环境 `pnpm check:frontend` 全通过：Vitest 255 文件/2784 用例、`build:frontend` 82 JS chunks/11 locale chunks、ESLint/Prettier/i18n/样式/架构/身份/规则检查通过；`cargo fmt --all -- --check`、ARM64 Clippy、`cargo check --workspace --all-targets` 通过。
+- Rust 全量测试：core lib 1040 passed/132 ignored（另有 7 集成测试通过）、privileged-protocol 13 passed、privileged 44 passed/2 ignored（main 1、setup_cli 1）、宿主 lib 375 passed/5 ignored。
+- ARM64 原生 release 构建与 NSIS 打包通过（未签名，CL-019 新包）；产物大小与 SHA-256 见 `docs/test-report.md`。
 - 详细记录：`docs/test-report.md`、`docs/changes/CL-*/TEST-PLAN.md`、`.dev/changed-log.md`。
 
 ## 3. 仓库与关键入口

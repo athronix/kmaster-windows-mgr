@@ -92,4 +92,5 @@
 - CL-019：导航/标签页重构、桌面悬浮加速球、应用卸载自动扫描与 1 天缓存、`Mangodisk→KmasterMgr` crate/包/目录/配置/脚本/测试重命名；AI 签名请求头/前缀同步改为 `kmastermgr` 并重算 `tests/fixtures/ai-signature-v1.json`。
 - 前端：`pnpm check:frontend` 全部通过（Vitest 255 文件 / 2784 用例，82 JS chunks / 11 locale chunks，ESLint/Prettier/i18n/样式/架构检查通过）；新增应用卸载缓存测试 3 项通过。
 - Rust：`cargo fmt --all -- --check`、ARM64 `pnpm rust:clippy`、`pnpm rust:check` 通过；`pnpm rust:test` 通过：core lib 1040 passed / 132 ignored（另集成测试通过）、privileged-protocol 13 passed、privileged 44 passed / 2 ignored、宿主 `kmastermgr` 375 passed / 5 ignored。
+- ARM64 未签名安装包（2026-12-23）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，17,322,161 字节，SHA-256 `32FC8B81F58276D14F5DF2CC8F36BB7F9743A2D95790EDC7AC30938DA1EF36A8`；`KmasterMgr.exe` 44,388,864 字节（ARM64）、`KMasterPrivileged.exe` 5,164,032 字节（ARM64）、`KMasterExplorer.dll` 114,688 字节（ARM64）、`explorer_identity.msix` `ProcessorArchitecture="arm64"`；二进制与安装包均 `NotSigned`。
 - 限制：未做真实桌面视觉/交互人工冒烟（悬浮球拖动/透明窗口、AI 与软件管理虚化占位、页面标签切换视觉）；未重新发布 GitHub Release 或执行管理员安装冒烟。

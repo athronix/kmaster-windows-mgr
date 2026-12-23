@@ -97,6 +97,7 @@ Get-FileHash "dist-installer/KmasterMgr-1.0.0-*-setup.exe" -Algorithm SHA256
 4. 缺 `TAURI_SIGNING_PRIVATE_KEY` 时 Tauri 会在 bundle 生成后报错退出，但 NSIS 安装包已生成；确认文件存在并记录“未签名、无更新签名产物”。
 5. 此流程不得冒充已签名版本；发布说明必须注明限制。切换架构重新构建前清理/替换 `src-tauri/resources/privileged/KMasterPrivileged.exe`，不要混用两个架构的 helper。
 6. 2026-12-23 实测（ARM64，未签名）：release helper 5,164,032 字节（PE ARM64）→ `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis --config <override.json>` 成功生成 `KMaster.exe`（44,190,720 字节，ARM64）、`KMasterExplorer.dll`（114,688 字节，ARM64）与 NSIS 安装包 `KMaster-Windows-Manager-1.0.0-arm64-setup.exe`（17,286,567 字节，SHA-256 `94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99`）；安装包与二进制均 `NotSigned`。当前会话未提权，未执行管理员安装/服务注册冒烟；x64 目标需另行安装 x64 MSVC/SDK 与 Rust x64 target 后按同一流程构建。
+7. 2026-12-23 CL-019（虚拟机管家 / KmasterMgr）ARM64 未签名构建：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe` 17,322,161 字节，SHA-256 `32FC8B81F58276D14F5DF2CC8F36BB7F9743A2D95790EDC7AC30938DA1EF36A8`；`KmasterMgr.exe`（44,388,864 字节）、`KMasterPrivileged.exe`（5,164,032 字节）、`KMasterExplorer.dll`（114,688 字节）均为 ARM64，`explorer_identity.msix` 为 `arm64`；安装包与二进制均 `NotSigned`。
 
 ## 4. 安装与运行
 

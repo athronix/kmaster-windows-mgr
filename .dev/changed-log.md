@@ -211,8 +211,9 @@
 
 - 日期：2026-12-23
 - 类型：feat / ui / refactor / rename / test / docs
-- 状态：已完成（自动化验证通过；ARM64 安装包构建中/待登记）
+- 状态：已完成（自动化验证通过；已产出 ARM64 未签名安装包）
 - 变更：侧边栏重构为我的电脑、清理加速、系统工具、AI管家（暂未开放占位）、软件管理、设置中心；清理加速/系统工具标签化并新增内存清理页与软件管理 4 标签（3 个虚化占位+应用卸载）；新增桌面悬浮加速球独立窗口（boost-ball）与设置隐藏开关；应用卸载自动扫描并持久化 1 天缓存（卸载/记录移除/重新扫描更新）；Mangodisk crate/包名/目录/配置/脚本/测试重命名 KmasterMgr（保留 LICENSE 与上游来源），清理旧产品名配置引用，重算 AI 签名向量。
 - 文件：src/layouts/components/md-sidebar.vue、src/components/custom/md-page-tabs.vue、src/pages/memory-cleanup/、src/pages/boost-ball/、src-tauri/src/resident/boost_ball.rs、src/stores/application-store.ts、src-tauri/crates/kmastermgr-*/、docs/changes/CL-019-ui-navigation-refactor/、docs/user-guide.md、docs/product-features.md、.dev/ 索引与台账。
 - 验证：pnpm check:frontend 全通过（Vitest 255 文件/2784 用例、build:frontend 82 JS chunks/11 locale chunks、ESLint/Prettier/i18n/样式/架构）；cargo fmt --check、ARM64 rust:clippy、rust:check、rust:test 全通过（core 1040/132、privileged-protocol 13、privileged 44/2、宿主 375/5）。
+- 产物：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，17,322,161 字节，SHA-256 `32FC8B81F58276D14F5DF2CC8F36BB7F9743A2D95790EDC7AC30938DA1EF36A8`；`KmasterMgr.exe` 44,388,864 字节（ARM64）、`KMasterPrivileged.exe` 5,164,032 字节（ARM64）、`KMasterExplorer.dll` 114,688 字节（ARM64）、`explorer_identity.msix` `ProcessorArchitecture="arm64"`；全部 `NotSigned`。
 - 限制：未做真实桌面视觉/交互人工冒烟；未发布 GitHub Release；x64 原生构建/管理员安装冒烟仍待验证。

@@ -54,7 +54,7 @@
 | CL-015 | `docs/changes/CL-015-boost-metrics-api/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-016 | `docs/changes/CL-016-documentation-handover/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`docs/README.md` 及全套项目文档、`docs/handover.md` | 已完成 |
 | CL-017 | `docs/changes/CL-017-dual-arch-release/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；双架构文档与 CI/构建/安装器适配 | 已完成 ARM64 原生构建（未签名；x64 构建/安装冒烟待验证） |
-| CL-019 | `docs/changes/CL-019-ui-navigation-refactor/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；导航/标签重构、悬浮加速球、应用卸载缓存、产品身份命名清理 | 已完成（前端与 Rust 全量验证通过；ARM64 安装包构建中） |
+| CL-019 | `docs/changes/CL-019-ui-navigation-refactor/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；导航/标签重构、悬浮加速球、应用卸载缓存、产品身份命名清理 | 已完成（前端与 Rust 全量验证通过；ARM64 未签名安装包已构建） |
 | CL-018 | `docs/changes/CL-018-merge-branch-overview-ui/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`docs/ui-design/功能分类导航.md`、`docs/ui-design/高保真/`；远端分支合并与冲突处理 | 合并完成（前端与 Rust 基础验证通过） |
 
 ## 更新记录

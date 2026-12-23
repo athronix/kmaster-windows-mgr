@@ -28,7 +28,7 @@
 | T17 | t-017 | completed | CL-017 x64/ARM64 双架构发布适配：MakeAppx 架构选择、NSIS WebView2/目录分支、构建入口、CI 矩阵与文档；静态验证通过，本机缺工具链未构建/安装冒烟 |
 | T18 | t-018 | completed | 补齐 ARM64 工具链并修复门禁问题；`pnpm check` 全通过（Vitest 253 文件/2777 用例、Rust 全量测试）；ARM64 release helper/KMaster.exe/Explorer DLL/msix 均为 ARM64，NSIS 安装包 17,286,567 字节 SHA-256 `94491AAA...8A5EC99` 已构建发布；未签名，x64 与管理员冒烟待验证 |
 | T19 | t-019 | completed | 合并远端分支 `feat/ui-primary-color-004de5`（UI 配色/概览页/概览 API/特权服务加速路由/产品更名 KmasterMgr）并同步 f94e259d 与高保真设计导出 a6f48769；前端门禁、rustfmt/Clippy/check 通过（`rust:test` 遗留断言已修复并将在 CL-019 全量复验） |
-| T20 | t-020 | completed | CL-019 导航重构/标签页/悬浮加速球/应用卸载缓存/产品命名清理完成；前端 255 文件/2784 用例、Rust 全量测试通过；ARM64 安装包构建中 |
+| T20 | t-020 | completed | CL-019 导航重构/标签页/悬浮加速球/应用卸载缓存/产品命名清理完成；前端 255 文件/2784 用例、Rust 全量测试通过；ARM64 未签名安装包 17,322,161 字节 SHA-256 `32FC8B81...EF36A8` 已构建 |
 
 ## 检查点
 

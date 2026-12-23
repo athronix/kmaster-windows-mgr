@@ -1,6 +1,6 @@
 # 项目任务进展台账（自动生成，请勿手改；源：progress-ledger.json）
 
-- 生成时间：2026-12-23T20:05:50+08:00
+- 生成时间：2026-12-23T20:29:11+08:00
 - 最近审计：2026-12-23T19:18:50+08:00（job=JOB-20261223-191850-0010-P，input=IN-20261223-191850-0010）
 
 ## 任务树
@@ -178,6 +178,6 @@
 
 ### PRG-0016 CL-019 UI导航重构与KmasterMgr命名清理
 - 时间：2026-12-23T19:19:17+08:00｜状态：done｜节点：IMP.5｜意图：INT-0021, INT-0022, INT-0023, INT-0024
-- 描述：完成 CL-019 主体实现：导航/侧栏重构（我的电脑/清理加速/系统工具/AI管家占位/软件管理/设置中心），清理加速与系统工具标签化，内存清理页，软件管理 4 标签（3 个虚化占位+应用卸载），应用卸载自动扫描与 1 天缓存持久化，桌面悬浮加速球独立窗口与设置隐藏开关；将 Mangodisk crate/包名/目录/配置/脚本/测试重命名为 KmasterMgr（保留 LICENSE 与上游来源），清理旧产品名引用。Rust fmt/clippy/check 通过；前端定向用例与构建通过；全量 Vitest 与 Rust 测试进行中。 验证完成：pnpm check:frontend 通过（255 文件/2784 用例、82 JS chunks/11 locale chunks），Rust fmt/clippy/check/test 通过（core 1040/132、privileged-protocol 13、privileged 44/2、宿主 375/5）。
+- 描述：完成 CL-019 主体实现：导航/侧栏重构（我的电脑/清理加速/系统工具/AI管家占位/软件管理/设置中心），清理加速与系统工具标签化，内存清理页，软件管理 4 标签（3 个虚化占位+应用卸载），应用卸载自动扫描与 1 天缓存持久化，桌面悬浮加速球独立窗口与设置隐藏开关；将 Mangodisk crate/包名/目录/配置/脚本/测试重命名为 KmasterMgr（保留 LICENSE 与上游来源），清理旧产品名引用。Rust fmt/clippy/check 通过；前端定向用例与构建通过；全量 Vitest 与 Rust 测试进行中。 验证完成：pnpm check:frontend 通过（255 文件/2784 用例、82 JS chunks/11 locale chunks），Rust fmt/clippy/check/test 通过（core 1040/132、privileged-protocol 13、privileged 44/2、宿主 375/5）。 已构建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（17,322,161 字节，SHA-256 32FC8B81...EF36A8），KmasterMgr.exe/helper/Explorer DLL/msix 均 ARM64。
 - 文件：src/layouts/components/md-sidebar.vue、src/pages/memory-cleanup/index.vue、src/pages/boost-ball/index.vue、src-tauri/src/resident/boost_ball.rs、src/stores/application-store.ts、src-tauri/crates/kmastermgr-core/、src-tauri/crates/kmastermgr-platform/、src-tauri/crates/kmastermgr-privileged/
 - 同步文档：.dev/docs-index.md、.dev/plan-action-tree-list.md、.dev/tasks-status-context.md、docs/changes/CL-019-ui-navigation-refactor/INVESTIGATION.md、docs/changes/CL-019-ui-navigation-refactor/TECHNICAL-SOLUTION.md、docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md

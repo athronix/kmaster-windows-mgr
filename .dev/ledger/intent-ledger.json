@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-23T20:05:48+08:00",
+  "updated_at": "2026-12-23T20:29:10+08:00",
   "meta": {
     "next_intent_seq": 26,
     "processed_input_ids": [
@@ -1019,13 +1019,18 @@
       "supersedes": [],
       "incorporation_docs": [],
       "implementation": {
-        "status": "pending",
-        "note": "等待前端/Rust 全量验证完成后执行 ARM64 helper 与 Tauri NSIS 打包。",
-        "docs": []
+        "status": "done",
+        "note": "已构建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（17,322,161 字节，SHA-256 32FC8B81F58276D14F5DF2CC8F36BB7F9743A2D95790EDC7AC30938DA1EF36A8）；KmasterMgr.exe/helper/Explorer DLL/msix 均 ARM64。",
+        "docs": [
+          "docs/test-report.md",
+          "docs/deployment-operations.md",
+          "docs/handover.md",
+          "docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md"
+        ]
       },
       "source_job_id": "JOB-20261223-191850-0010-I",
       "created_at": "2026-12-23T19:19:17+08:00",
-      "updated_at": "2026-12-23T19:19:17+08:00"
+      "updated_at": "2026-12-23T20:29:10+08:00"
     }
   ]
 }

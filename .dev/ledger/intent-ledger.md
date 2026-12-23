@@ -1,6 +1,6 @@
 # 用户意图台账（自动生成，请勿手改；源：intent-ledger.json）
 
-- 生成时间：2026-12-23T20:05:50+08:00
+- 生成时间：2026-12-23T20:29:11+08:00
 - 条目统计：总 25 / enable 25 / disable 0
 
 | ID | 意图名称 | 分类 | 来源 | 状态 | 纳入文档 | 实现 |
@@ -29,7 +29,7 @@
 | INT-0022 | 新增桌面悬浮加速球与设置隐藏开关 | 项目需求/界面需求 | user | enable | docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md | done |
 | INT-0023 | 应用卸载自动扫描与1天缓存 | 项目需求/功能需求 | user | enable | docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md | done |
 | INT-0024 | 产品名称统一与Mangodisk命名清理 | 规范/实现规范 | user | enable | docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md | done |
-| INT-0025 | 打包 ARM64 安装包 | 项目需求/部署需求 | user | enable | — | pending |
+| INT-0025 | 打包 ARM64 安装包 | 项目需求/部署需求 | user | enable | — | done |
 
 ## 明细
 
@@ -266,4 +266,4 @@
 - 原文：「要打包一个arm64 的安装包出来」
 - 关联：INT-0024(depends_on)
 - 纳入文档：—
-- 实现：pending — 等待前端/Rust 全量验证完成后执行 ARM64 helper 与 Tauri NSIS 打包。
+- 实现：done — 已构建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（17,322,161 字节，SHA-256 32FC8B81F58276D14F5DF2CC8F36BB7F9743A2D95790EDC7AC30938DA1EF36A8）；KmasterMgr.exe/helper/Explorer DLL/msix 均 ARM64。
