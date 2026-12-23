@@ -66,3 +66,9 @@
 - 安装包与二进制未签名，SmartScreen/自动更新未验证。
 - CL-015 新增 API 字段仅经单元/类型/构建验证，未重新打包安装包做真实服务端到端冒烟。
 - 未在 macOS/Linux 环境复跑适用检查。
+
+## 7. CL-017 双架构发布适配（静态验证，未构建）
+
+- 变更：`explorer/build.rs` 按目标/主机/可用架构选择 SDK MakeAppx；`installer.nsi` WebView2 检测遍历原生与 `WOW6432Node` 视图并按 `${ARCH}` 选择 perMachine 目录；`package.json` 增加 `tauri:build:x64`、`tauri:build:arm64`；CI 矩阵加入 `windows-11-arm`；文档补充双架构构建/产物/验证说明。
+- 本机为 ARM64 Windows 11（Build 26200），缺失 pnpm/Rust/MSVC/Windows SDK/NSIS 且未提权：仅完成静态检查与配置核对，**未执行任何构建/安装/ARM64 运行验证**。
+- 待补齐工具链后执行：`pnpm check`、双目标 `tauri build --no-bundle`、`pnpm tauri:build:x64` / `arm64`、ARM64 安装器 WebView2 检测与服务注册冒烟，并回填产物大小与 SHA-256。

@@ -21,11 +21,12 @@
 | 集成/接口 | Web API 鉴权/监控/加速/最近结果、本地 API | 自动化测试 + 手工 curl/浏览器 | 契约一致、401 生效、字段完整 |
 | LAN 冒烟 | 新构建 app 启用 W 面板、真实浏览器访问 | 手工/自动化浏览器 | URL 直达、无输入框、指标与加速反馈正常 |
 | 安装/升级 | NSIS 构建、旧版检测、原地升级、服务注册 | 构建日志 + 干净 Windows 环境手工 | 生成安装包，升级保留数据（待补管理员冒烟） |
+| 双架构构建 | x64 / ARM64 目标编译、MakeAppx 选择、安装器架构分支 | `pnpm tauri build --target <triple> --no-bundle`、CI `windows-11-arm` | 两目标构建通过，产物/清单架构匹配，ARM64 不误判 WebView2 |
 | 发布校验 | 本地产物/资产 SHA-256 一致、Release 说明 | `Get-FileHash`、`gh release view` | 哈希与大小一致 |
 
 ## 3. 测试环境
 
-- **开发/自动化环境**：Windows 11 x64，Node 24+/pnpm 11，Rust 1.99，MSVC + Windows SDK；磁盘需预留至少 20GB（release/debug target 较大）；低内存设置 `CARGO_BUILD_JOBS=1`。
+- **开发/自动化环境**：Windows 11 x64 或 ARM64（双架构发布验证需分别在对应目标环境执行），Node 24+/pnpm 11，Rust 1.99，MSVC + Windows SDK，NSIS 3；磁盘需预留至少 20GB（release/debug target 较大，双架构 target 更大）；低内存设置 `CARGO_BUILD_JOBS=1`。
 - **局域网冒烟**：本机有线/虚拟网卡私有 IP（如 `172.19.0.1`），Chromium/Chrome 浏览器；token 从 GUI UIA 或日志外部变量获取，不写入仓库。
 - **安装测试（待补）**：干净 Windows 10/11 VM，管理员权限，包含旧版本安装目录；验证升级保留数据、服务安装与卸载。
 - **特权服务测试**：真实服务安装后使用管理员/普通用户双会话验证请求者隔离；不使用真实 HKLM 清理测试（单元测试仅解析/模拟）。
@@ -44,6 +45,10 @@ cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core --lib
 cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-privileged-protocol --lib
 cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-privileged --lib
 cargo test --release --manifest-path src-tauri/Cargo.toml -p mangodisk --lib
+
+# 双架构无 bundle 编译
+pnpm tauri build --target x86_64-pc-windows-msvc --no-bundle
+pnpm tauri build --target aarch64-pc-windows-msvc --no-bundle
 
 # 门禁
 pnpm check:i18n

@@ -52,6 +52,7 @@ MangoDisk / KMaster 是一套跨平台磁盘清理与系统分析工具。为满
 4. **系统优化规则（声明式）**：低风险 HKLM 白名单规则，预览/备份/应用/验证/恢复。
 5. **安装器**：检测旧版本安装目录原地升级、保留数据；全新安装默认 `%APPDATA%\kmaster-windows-manager`。
 6. **品牌与交付**：产品身份、图标、安装包与 Release 流程。
+7. **双架构发布**：同时支持 Windows x64 与 Windows ARM64（本机原生 ARM64）的构建、安装包与发布资产。
 
 ## 5. 功能需求摘要
 
@@ -88,7 +89,7 @@ MangoDisk / KMaster 是一套跨平台磁盘清理与系统分析工具。为满
 
 ### 5.4 安装与升级
 
-- 安装包：NSIS（Windows x64），产品名 `KMaster Windows Manager`，版本 `1.0.0`，默认当前用户安装。
+- 安装包：NSIS，同时支持 Windows x64 与 Windows ARM64 双架构发布，产品名 `KMaster Windows Manager`，版本 `1.0.0`，默认当前用户安装。
 - 旧版本检测：读取注册表产品键与卸载项 `InstallLocation`，校验 `KMaster.exe` 存在后采用原目录覆盖更新，跳过旧卸载页，保留历史数据。
 - 全新安装默认目录：`%APPDATA%\kmaster-windows-manager`。
 - 安装期调用 helper 注册基础服务。
@@ -100,7 +101,7 @@ MangoDisk / KMaster 是一套跨平台磁盘清理与系统分析工具。为满
 | 安全 | 清理/加速/优化前预览或确认；受保护路径/进程白名单；特权服务不接收任意命令；Web API 必须鉴权；日志不记录凭据 |
 | 性能 | 扫描/监控采样有界；托盘/服务空闲低占用；前端构建有 chunk 预算门禁 |
 | 可靠性 | 操作失败返回结构化错误；安装升级/服务替换可回滚；监控不可用返回 null 不伪造 0 |
-| 兼容性 | Windows 10/11 x64（WebView2 ≥ 111）；monorepo 同时保留 macOS/Linux 代码路径 |
+| 兼容性 | Windows 10/11 x64 与 ARM64（WebView2 ≥ 111）；ARM64 使用原生构建，CPU 温度能力在 ARM64 安全降级为不支持；monorepo 同时保留 macOS/Linux 代码路径 |
 | 可维护性 | 领域边界清晰（cleanup/storage/applications/filesystem/history/reporting/platform）；规则 TOML 声明式 |
 | 可观测性 | 日志含对象、阶段、错误码、结果；任务/结果可查询；Web `/health` 能力发现 |
 | 国际化 | 11 语言同步；用户文案在 locale 资源中 |
@@ -121,3 +122,4 @@ MangoDisk / KMaster 是一套跨平台磁盘清理与系统分析工具。为满
 4. Web URL 带 `?token=` 直接打开业务页面；无令牌输入框；无令牌 API 返回 401。
 5. 安装器可生成、旧版检测与升级逻辑存在、本地产物与 Release 资产哈希一致（如已发布）。
 6. 文档与 `.dev` 索引/台账同步，移交书可供新 agent 接手。
+7. 双架构（x64 / ARM64）安装包可按文档构建并区分命名，发布资产与目标架构匹配。

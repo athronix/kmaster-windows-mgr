@@ -21,6 +21,8 @@ the current-user menu registration; Windows may retain a loaded DLL until the
 last Explorer reference is released.
 
 Windows builds require the MSVC toolchain and Windows SDK `MakeAppx.exe`.
+The build prefers the SDK tool matching the target architecture, then the host
+architecture, so both x64 and native ARM64 builds work with either SDK layout.
 Release builds additionally require:
 
 - `MANGODISK_EXPLORER_PUBLISHER`: the signing certificate's exact subject;

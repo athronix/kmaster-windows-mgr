@@ -25,7 +25,7 @@
 | API | [API 文档](api/API_DOC.md) | Web HTTP API、Tauri 本地 API、统一数据模型与示例 |
 | 接口 | [接口文档](interfaces.md) | 进程/IPC/命令/资源边界与扩展接口约定 |
 | 交接 | [项目移交书](handover.md) | 开发背景、进度、现状、后续计划、经验与避坑 |
-| 变更 | [变更记录索引](../.dev/changed-log.md) | CL-001 ~ CL-016 原子变更记录 |
+| 变更 | [变更记录索引](../.dev/changed-log.md) | CL-001 ~ CL-017 原子变更记录 |
 
 ## 与上游文档的关系
 

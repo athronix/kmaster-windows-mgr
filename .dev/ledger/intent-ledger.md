@@ -1,7 +1,7 @@
 # 用户意图台账（自动生成，请勿手改；源：intent-ledger.json）
 
-- 生成时间：2026-12-22T14:19:31+08:00
-- 条目统计：总 15 / enable 15 / disable 0
+- 生成时间：2026-12-22T16:07:32+08:00
+- 条目统计：总 16 / enable 16 / disable 0
 
 | ID | 意图名称 | 分类 | 来源 | 状态 | 纳入文档 | 实现 |
 |---|---|---|---|---|---|---|
@@ -20,6 +20,7 @@
 | INT-0013 | 生成项目移交书 | 规范/文档规范 | user | enable | docs/handover.md<br>docs/README.md<br>docs/development-guide.md | done |
 | INT-0014 | 用session-backfill梳理台账并同步文档 | 规范/文档规范 | user | enable | .dev/changed-log.md<br>.dev/docs-index.md<br>docs/handover.md<br>docs/README.md | done |
 | INT-0015 | 提交并推送完整项目仓库快照 | 规范/项目规范 | user | enable | docs/handover.md<br>docs/development-guide.md | done |
+| INT-0016 | 扩展为x64与ARM64双架构发布 | 项目需求/部署需求 | user | enable | docs/product-requirements.md<br>docs/deployment-operations.md<br>docs/user-guide.md | partial |
 
 ## 明细
 
@@ -42,6 +43,7 @@
 - 时间：2026-12-21T11:43:53+08:00｜分类：项目需求/部署需求｜来源：user｜状态：enable
 - 内容：发布最新版 Windows 安装包，同时在本地 `dist-installer/` 留存副本。
 - 原文：「要发布最新版安装包，本地也要留一份」
+- 关联：INT-0016(supplemented_by)
 - 纳入文档：docs/deployment-operations.md、docs/test-report.md、docs/handover.md
 - 实现：done — CL-012 与 CL-014 均已发布并保留本地副本。
 
@@ -93,6 +95,7 @@
 - 时间：2026-12-22T10:52:21+08:00｜分类：项目需求/部署需求｜来源：user｜状态：enable
 - 内容：重新打包或发布包含最新交互改动的 Windows 安装包。
 - 原文：「重新打包或发布 Windows 安装包」
+- 关联：INT-0016(supplemented_by)
 - 纳入文档：docs/deployment-operations.md、docs/test-report.md、docs/handover.md
 - 实现：done — CL-014 安装包已构建并更新 Release v1.0.0 资产。
 
@@ -131,3 +134,11 @@
 - 原文：「提交push一版（所有源目录和文件，包括 开发过程文件，但除去编译过程中间产物和结果）」
 - 纳入文档：docs/handover.md、docs/development-guide.md
 - 实现：done — 准备提交并推送 main。
+
+### INT-0016 扩展为x64与ARM64双架构发布
+- 时间：2026-12-22T15:58:30+08:00｜分类：项目需求/部署需求｜来源：user｜状态：enable
+- 内容：将项目扩展为支持两种架构发布：Windows x64 与本机架构（经探测为 Windows ARM64），覆盖构建、打包、安装与发布资产。
+- 原文：「将项目扩展成支持两种架构发布的项目（x64  的 Windows和 本虚拟机架构 的windows)」
+- 关联：INT-0003(supplements)、INT-0010(supplements)
+- 纳入文档：docs/product-requirements.md、docs/deployment-operations.md、docs/user-guide.md
+- 实现：partial — 已完成移交审阅、本机 ARM64 环境探测与双架构适配点梳理（PRG-0011）；代码适配与构建验证待实施。

@@ -1,7 +1,7 @@
 # Tasks Status Context
 
 - 最后更新：2026-12-22
-- 当前执行节点：T16（已完成）；CL-001 ~ CL-016 全部完成
+- 当前执行节点：T17（已完成）；CL-001 ~ CL-017 全部完成
 
 ## 任务状态
 
@@ -25,6 +25,7 @@
 | T14 | t-014 | completed | CL-014 点击 W 图标直接打开 Web 面板 URL；GUI/Web 面板飞机按钮增加发射动画；`pnpm build:frontend` 与 i18n/identity/rule-sources 通过 |
 | T15 | t-015 | completed | CL-015 扩展监控快照与加速结果（内存容量、C 盘容量、网速上下行），统一 Web/本地 Tauri API 与文档；core 12、宿主 commands::boost 1、web_panel 1、前端构建与门禁通过 |
 | T16 | t-016 | completed | CL-016 全套项目文档与移交书产出；session-backfill 意图/进展台账回填、文档索引同步 |
+| T17 | t-017 | completed | CL-017 x64/ARM64 双架构发布适配：MakeAppx 架构选择、NSIS WebView2/目录分支、构建入口、CI 矩阵与文档；静态验证通过，本机缺工具链未构建/安装冒烟 |
 
 ## 检查点
 

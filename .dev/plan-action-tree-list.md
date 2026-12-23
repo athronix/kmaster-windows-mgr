@@ -164,3 +164,14 @@
   - T16.1 全套项目文档与文档索引
   - T16.2 项目移交书与经验避坑
   - T16.3 session-backfill 意图/进展台账与文档同步
+
+## T17 CL-017 Windows x64 / ARM64 双架构发布适配
+
+- `task_uuid`: t-017
+- `task_node_id`: T17
+- `goal`: 使项目可按 `x86_64-pc-windows-msvc` 与 `aarch64-pc-windows-msvc` 双目标构建与发布，修复 ARM64 打包/安装链路中的架构假设，补充构建入口、CI 覆盖与双架构文档。
+- `status`: completed
+- `children`:
+  - T17.1 `explorer/build.rs` MakeAppx 架构选择与 NSIS 安装器 ARM64 兼容
+  - T17.2 双架构构建入口、CI `windows-11-arm` 覆盖与文档同步
+  - T17.3 静态检查、测试计划与未构建/未安装冒烟限制登记

@@ -65,13 +65,17 @@
 
 | ID | 优先级 | 前置 | 步骤 | 预期 |
 |----|--------|------|------|------|
-| TC-OPS-001 | P0 | 完整构建环境 | `pnpm tauri build --bundles nsis` | 生成 `KMaster Windows Manager_1.0.0_x64-setup.exe`；记录大小/SHA-256 |
+| TC-OPS-001 | P0 | 完整构建环境 | `pnpm tauri:build:x64` 或 `pnpm tauri:build:arm64` | 分别生成 `KMaster Windows Manager_1.0.0_{x64,arm64}-setup.exe`；记录大小/SHA-256 |
 | TC-OPS-002 | P1 | 已有旧版本安装 | 运行新安装包 | 检测原安装目录、跳过旧卸载页、原地更新 runtime、保留数据（待干净环境手工验证） |
 | TC-OPS-003 | P1 | 全新机器 | 运行安装包 | 默认 `%APPDATA%\kmaster-windows-manager` 安装；管理员权限；服务注册（待手工验证） |
 | TC-OPS-004 | P1 | 安装后 | 启动应用/检查服务/日志 | 主程序可启动；服务存在；日志路径可写；无崩溃 |
 | TC-OPS-005 | P0 | 发布 | 本地复制 `dist-installer/`、上传 Release | 本地/远端大小与 SHA-256 一致；Release 说明含最新变更 |
 | TC-OPS-006 | P1 | 未配置证书 | 构建 | 明确记录未签名限制；不得宣称已签名或自动更新可用 |
 | TC-OPS-007 | P1 | 卸载 | 运行卸载程序 | 移除程序/服务/快捷方式；用户数据保留/按选择处理（待手工验证） |
+| TC-OPS-008 | P0 | ARM64 Windows + 工具链 | `pnpm tauri build --target aarch64-pc-windows-msvc --no-bundle` | 原生 ARM64 构建通过；MakeAppx 使用 ARM64/可用 SDK 工具；产物为 ARM64 |
+| TC-OPS-009 | P0 | ARM64 Windows（WebView2 仅注册 WOW6432Node） | 运行 ARM64 安装器 | 不误判 WebView2 缺失、不触发下载；安装与服务注册成功 |
+| TC-OPS-010 | P1 | `perMachine` 安装模式 | x64/ARM64 安装器 | 默认目录均为 `$PROGRAMFILES64`（Program Files），不因 RunningX64=false 落到 x86 目录 |
+| TC-OPS-011 | P1 | ARM64 Windows | 分别运行原生 ARM64 与 x64 安装包 | 原生 ARM64：任务栏 XAML 匹配 ARM64 Explorer；x64：降级 free-gap；CPU 温度均安全返回不支持 |
 
 ## 6. 文档与台账
 

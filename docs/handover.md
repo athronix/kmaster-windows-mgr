@@ -19,7 +19,8 @@
   7. Web URL 内嵌令牌、无令牌输入面板、API 优先（CL-013）；
   8. GUI `W` 直达打开面板 + 飞机发射动画（CL-014）；
   9. 监控/加速 API 扩展（CPU/内存/C盘容量/网速 + 本地/Web 统一，CL-015）；
-  10. 文档补全、移交书与台账回填（CL-016）。
+  10. 文档补全、移交书与台账回填（CL-016）；
+  11. Windows x64 / ARM64 双架构发布适配（CL-017）。
 
 ## 2. 当前开发进度
 
@@ -35,7 +36,8 @@
 | CL-013 | Web URL 内嵌 token、无输入框、API 优先 | 已完成 | 提交 `db89ee3`、LAN 冒烟通过 |
 | CL-014 | W 图标直达打开 URL、飞机发射动画 | 已完成 | 提交 `74cc3fa`、Release 包 SHA `742D...467D` |
 | CL-015 | 监控快照/加速结果扩展（容量、网速） | 已完成 | 提交 `33e01f4`、core 12 + host 2 测试 |
-| CL-016 | 全套文档、移交书、台账回填 | 已完成（本次） | `docs/*`、`docs/handover.md`、`.dev/ledger/` |
+| CL-016 | 全套文档、移交书、台账回填 | 已完成 | `docs/*`、`docs/handover.md`、`.dev/ledger/` |
+| CL-017 | x64 / ARM64 双架构发布适配 | 已完成（静态验证，未构建） | `explorer/build.rs`、`installer.nsi`、`package.json`、CI 矩阵、`docs/changes/CL-017-dual-arch-release/` |
 
 ### 当前发布状态
 - GitHub Release v1.0.0：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.0>
@@ -44,6 +46,7 @@
   - 大小 18,640,998 字节；SHA-256 `742D1CBB3101ED3E7BB2E4E98D81339ACFE0BC71627401E18E1D0562F03E467D`
   - 本地副本：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe` 与 `dist-installer/kmaster-windows-manager.exe`
 - CL-015/CL-016 尚未重新打包发布；若需要发布，请先按 `docs/deployment-operations.md` 重新构建、冒烟、更新 Release 资产与说明。
+- 双架构（CL-017）：发布目标为 `x86_64-pc-windows-msvc` 与 `aarch64-pc-windows-msvc`。当前 ARM64 Windows 11 VM 缺少 pnpm/Rust/MSVC/Windows SDK/NSIS 且未提权，CL-017 仅完成代码/配置/文档适配与静态核对，尚未生成 ARM64 安装包或执行 ARM64 安装/服务/WebView2 冒烟。
 
 ### 当前验证基线
 - `pnpm build:frontend`、`pnpm check:i18n`、`pnpm check:identity`、`pnpm check:rule-sources` 通过。
@@ -53,7 +56,7 @@
 
 ## 3. 仓库与关键入口
 
-- 根目录：`D:\Users\towyq\Documents\Projects\kmaster-windows-mgr`
+- 根目录：`C:\Users\User\Projects\kmaster-windows-mgr`（旧机器曾位于 `D:\Users\towyq\Documents\Projects\kmaster-windows-mgr`）
 - 规则与约束：`AGENTS.md`、`docs/development-guide.md`
 - 文档索引：`docs/README.md`、`.dev/docs-index.md`
 - 任务树/计划：`.dev/plan-action-tree-list.md`、`.dev/tasks-status-context.md`、`.dev/project-dev-status.md`
@@ -124,7 +127,15 @@
 - 默认加速只整理内存工作集，CPU 百分比不一定下降；进程清理为 opt-in 且必须确认。
 - 工具输出中 token 类字符串可能被环境脱敏为占位符；写文档时使用 `<token>` 占位，避免误把示例写死。
 
-### 5.6 台账/文档流程
+### 5.6 ARM64 双架构发布注意事项
+
+- 本机（ARM64 Windows 11 家庭版，Build 26200）的 WebView2 159.x 仅注册在 `HKLM\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}`；NSIS 的 `${RunningX64}` 在 ARM64 上为 false，WebView2 检测与 perMachine 目录必须按 `${ARCH}` / 双注册表视图处理。
+- Windows SDK `MakeAppx.exe` 需按目标/主机/可用架构选择（`x64`/`arm64`），不能硬编码 `x64`。
+- `src-tauri/resources/privileged/KMasterPrivileged.exe` 是两种架构共享的资源路径：`pnpm tauri:build:x64` 与 `pnpm tauri:build:arm64` 必须串行执行，且内部未签名构建覆盖 `beforeBuildCommand` 时要先手动放入对应架构 helper。
+- ARM64 与 x64 行为差异：原生 ARM64 可与 ARM64 Explorer 匹配任务栏 XAML；x64 包在 ARM64 上运行降级为 free-gap；CPU 温度能力在 ARM64 上安全返回不支持（虚拟机也无法验证真实传感器）。
+- 自动更新端点已带 `arch={{arch}}`，服务端需按架构返回对应安装包与签名。
+
+### 5.7 台账/文档流程
 - 本仓库要求严格 DDD/plan-first：每次变更更新 `docs/changes/CL-xxx` 与 `.dev` 六索引；本次已用 `session-backfill` 补录全部历史输入意图与进展台账。
 - 任何提交前检查 `git status --short`，不要误提交 `dist-installer/`、`.dev/ledger/transcripts/`、生成的额外图标、临时构建日志等未跟踪文件（除非明确要求）。
 - 未明确要求不要 `git push`；发布/推送前确认用户授权。

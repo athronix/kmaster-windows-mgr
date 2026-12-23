@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-22T14:19:31+08:00",
+  "updated_at": "2026-12-22T16:02:07+08:00",
   "meta": {
-    "next_progress_seq": 11,
-    "last_audit_job_id": "JOB-20261222-141807-0006-P",
-    "last_audit_input_id": "IN-20261222-141807-0006",
-    "last_audit_until": "2026-12-22T14:18:07+08:00",
+    "next_progress_seq": 12,
+    "last_audit_job_id": "JOB-20261222-155830-0007-P",
+    "last_audit_input_id": "IN-20261222-155830-0007",
+    "last_audit_until": "2026-12-22T15:58:30+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -31,6 +31,14 @@
           "IN-20261222-113052-0004",
           "IN-20261222-121401-0005",
           "IN-20261222-141807-0006"
+        ]
+      },
+      "ses_d6377461dffddEeqdvyEV1lEKK": {
+        "last_audit_until": "2026-12-22T15:58:30+08:00",
+        "last_audit_input_id": "IN-20261222-155830-0007",
+        "last_audit_job_id": "JOB-20261222-155830-0007-P",
+        "processed_input_ids": [
+          "IN-20261222-155830-0007"
         ]
       }
     }
@@ -746,6 +754,35 @@
       "source_job_id": "JOB-20261222-141807-0006-P",
       "created_at": "2026-12-22T14:35:00+08:00",
       "updated_at": "2026-12-22T14:35:00+08:00"
+    },
+    {
+      "id": "PRG-0011",
+      "name": "移交审阅与本机ARM64发布适配调研",
+      "timestamp": "2026-12-22T16:01:59+08:00",
+      "period": {
+        "from": "2026-12-22T14:18:07+08:00",
+        "to": "2026-12-22T15:58:30+08:00"
+      },
+      "description": "审阅 docs/handover.md 及项目/开发过程文档，确认 CL-001 ~ CL-016 完成状态与 v1.0.0 发布基线；探测本机为 Windows 11 家庭版 ARM64（Build 26200，6 核约 10GB，C 盘可用约 44GB，WebView2 159.x 注册在 WOW6432Node），识别缺失工具链（pnpm、Rust 1.99、MSVC、Windows SDK、NSIS）与会话未提权；梳理双架构发布适配点：explorer/build.rs 硬编码 x64\\makeappx.exe、NSIS WebView2 注册表分支、任务栏 XAML 在 x64 模拟下降级、文档/产物命名与更新端点 arch、签名门禁与 ARM64 CPU 温度降级。窗口内未修改仓库文件、未安装工具链、未构建，待补齐工具链后实施双架构适配。",
+      "status": "partial",
+      "related_files": [
+        "docs/handover.md",
+        "docs/deployment-operations.md",
+        "src-tauri/windows/explorer/build.rs",
+        "src-tauri/nsis/installer.nsi",
+        "src-tauri/tauri.conf.json",
+        "scripts/build-privileged.mjs"
+      ],
+      "task_node_code": "TEC.1",
+      "intent_ids": [
+        "INT-0016"
+      ],
+      "synced_docs": [
+        ".dev/project-dev-status.md"
+      ],
+      "source_job_id": "JOB-20261222-155830-0007-P",
+      "created_at": "2026-12-22T16:01:59+08:00",
+      "updated_at": "2026-12-22T16:01:59+08:00"
     }
   ]
 }

@@ -144,16 +144,43 @@ fn sdk_tool(name: &str) -> PathBuf {
             PathBuf::from(env::var_os("ProgramFiles(x86)").expect("Windows SDK location"))
                 .join("Windows Kits/10/bin")
         });
+    // Prefer the SDK tool for the target architecture, then the host tool so it
+    // runs without emulation, then any other supported SDK architecture. ARM64
+    // SDK installations may only ship arm64 tools, while x64 hosts usually ship
+    // both x64 and arm64 tools.
+    let target_arch = match env::var("CARGO_CFG_TARGET_ARCH").as_deref() {
+        Ok("aarch64") => "arm64",
+        Ok("x86_64") => "x64",
+        _ => panic!("Explorer integration supports Windows x64 and ARM64"),
+    };
+    let host_arch = match env::var("HOST").as_deref() {
+        Ok(host) if host.starts_with("aarch64") => "arm64",
+        Ok(host) if host.starts_with("x86_64") => "x64",
+        _ => "x64",
+    };
+    let mut ordered = Vec::new();
+    for architecture in [target_arch, host_arch, "x64", "arm64"] {
+        if !ordered.contains(&architecture) {
+            ordered.push(architecture);
+        }
+    }
     let mut versions: Vec<_> = fs::read_dir(&root)
         .expect("installed Windows SDK")
         .flatten()
         .map(|entry| entry.path())
-        .filter(|path| path.join("x64").join(name).is_file())
+        .filter(|path| {
+            ordered
+                .iter()
+                .any(|architecture| path.join(architecture).join(name).is_file())
+        })
         .collect();
     versions.sort();
-    versions
+    let version = versions
         .pop()
+        .expect("Windows SDK MakeAppx is required");
+    ordered
+        .iter()
+        .map(|architecture| version.join(architecture).join(name))
+        .find(|tool| tool.is_file())
         .expect("Windows SDK MakeAppx is required")
-        .join("x64")
-        .join(name)
 }

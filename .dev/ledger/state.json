@@ -1,8 +1,28 @@
 {
   "active_turn": true,
   "last_event": "UserPromptSubmit",
-  "last_event_at": "2026-12-22T14:18:07+08:00",
-  "last_input_id": "IN-20261222-141807-0006",
+  "last_event_at": "2026-12-22T15:58:30+08:00",
+  "last_input_id": "IN-20261222-155830-0007",
   "seq_date": "20261222",
-  "seq_today": 6
+  "seq_today": 7,
+  "sessions": {
+    "__default__": {
+      "active_turn": true,
+      "last_event": "UserPromptSubmit",
+      "last_event_at": "2026-12-22T14:18:07+08:00",
+      "last_input_id": "IN-20261222-141807-0006"
+    },
+    "ses_d636fee11ffdg8454oQf4fPJst": {
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-22T15:32:46+08:00",
+      "last_input_id": null
+    },
+    "ses_d6377461dffddEeqdvyEV1lEKK": {
+      "active_turn": true,
+      "last_event": "UserPromptSubmit",
+      "last_event_at": "2026-12-22T15:58:30+08:00",
+      "last_input_id": "IN-20261222-155830-0007"
+    }
+  }
 }

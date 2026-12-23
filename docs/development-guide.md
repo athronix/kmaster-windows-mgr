@@ -6,7 +6,7 @@
 
 ## 1. 前置环境
 
-- Windows 10/11 x64（主目标）；WebView2 Runtime ≥ 111。
+- Windows 10/11 x64 或 ARM64（主目标；WebView2 Runtime ≥ 111）。
 - Node.js + pnpm 11.x（`packageManager: pnpm@11.13.1`）。
 - Rust stable 1.99（`rust-toolchain.toml`），MSVC build tools、Windows SDK（MakeAppx/signtool 等）。
 - 可选：Tauri CLI（通过 `pnpm tauri` 使用本地依赖）。
@@ -22,7 +22,7 @@
 | 核心/服务/协议测试 | `pnpm rust:test` / `cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core --lib` |
 | 全量检查 | `pnpm check` |
 | 前端构建+产物校验 | `pnpm build:frontend` |
-| 构建安装包 | `pnpm tauri build --bundles nsis`（release 需签名环境变量，见部署运维文档） |
+| 构建安装包 | `pnpm tauri:build:x64` / `pnpm tauri:build:arm64`（release 需签名环境变量，见部署运维文档） |
 | 格式 | `pnpm rust:fmt`、`pnpm format` |
 | 身份/i18n/规则门禁 | `pnpm check:identity`、`pnpm check:i18n`、`pnpm check:rule-sources` |
 

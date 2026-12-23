@@ -177,3 +177,12 @@
 - 变更：补齐 `docs/` 全套项目文档（文档中心、产品需求、产品设计、功能详细说明、技术架构、技术实现、开发指南、测试方案、测试用例、测试报告、产品测试、使用说明、部署运维、API、接口、项目移交书），并关联上游 Mangodisk 文档边界；按 `session-backfill` 规则补录本会话全部输入的意图/进展台账、同步 `.dev` 索引与文档。
 - 文件：`docs/README.md`、`docs/product-*.md`、`docs/architecture.md`、`docs/technical-implementation.md`、`docs/development-guide.md`、`docs/test-*.md`、`docs/product-testing.md`、`docs/user-guide.md`、`docs/deployment-operations.md`、`docs/api/API_DOC.md`、`docs/interfaces.md`、`docs/handover.md`、`docs/changes/CL-016-documentation-handover/`、`.dev/ledger/`、`.dev/` 索引。
 - 验证：文档存在性与索引一致性检查；`ledger.mjs validate`、`render`、`status`；历史验证基线见 `docs/test-report.md`。
+
+## CL-017：Windows x64 / ARM64 双架构发布适配
+
+- 日期：2026-12-22
+- 类型：feat / build / installer / ci
+- 状态：已完成（静态验证，本机缺工具链未构建/安装冒烟）
+- 变更：`src-tauri/windows/explorer/build.rs` 的 `sdk_tool()` 按目标架构 → 主机架构 → 其余可用架构选择 Windows SDK `MakeAppx.exe`，不再硬编码 x64；`src-tauri/nsis/installer.nsi` 的 WebView2 检测与 EdgeUpdate 路径在 64 位视图下同时检查 `WOW6432Node` 与原生键，`perMachine` 默认目录按 `${ARCH}` 选择 `$PROGRAMFILES64` / `$PROGRAMFILES`，不再依赖 `${RunningX64}`；`package.json` 新增 `tauri:build:x64`、`tauri:build:arm64`；CI 矩阵加入 `windows-11-arm`；同步需求/设计/架构/开发/部署/测试/使用/移交文档与 `docs/changes/CL-017-dual-arch-release/`。
+- 文件：`src-tauri/windows/explorer/build.rs`、`src-tauri/nsis/installer.nsi`、`src-tauri/windows/explorer/README.md`、`package.json`、`.github/workflows/cross-platform-check.yml`、`docs/changes/CL-017-dual-arch-release/`、`docs/*`、`.dev/` 索引与台账。
+- 验证：`package.json` 与 `src-tauri/tauri.conf.json` JSON 解析通过；CI YAML 含 `windows-11-arm`；NSIS 模板不再使用 `${RunningX64}` 做架构分支；本机 ARM64 Windows 11（Build 26200）缺 pnpm/Rust/MSVC/Windows SDK/NSIS 且未提权，未执行构建与安装冒烟。

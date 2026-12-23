@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-22T14:19:31+08:00",
+  "updated_at": "2026-12-22T16:02:07+08:00",
   "meta": {
-    "next_intent_seq": 16,
+    "next_intent_seq": 17,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -22,9 +22,10 @@
       "IN-20261222-112135-0003",
       "IN-20261222-113052-0004",
       "IN-20261222-121401-0005",
-      "IN-20261222-141807-0006"
+      "IN-20261222-141807-0006",
+      "IN-20261222-155830-0007"
     ],
-    "last_processed_at": "2026-12-22T14:19:31+08:00"
+    "last_processed_at": "2026-12-22T16:02:07+08:00"
   },
   "intents": [
     {
@@ -127,7 +128,12 @@
       "source_quotes": [
         "要发布最新版安装包，本地也要留一份"
       ],
-      "related_intents": [],
+      "related_intents": [
+        {
+          "id": "INT-0016",
+          "relation": "supplemented_by"
+        }
+      ],
       "status": "enable",
       "superseded_by": [],
       "supersedes": [],
@@ -147,7 +153,7 @@
       },
       "source_job_id": "JOB-20261221-114353-0005-I",
       "created_at": "2026-12-22T12:45:00+08:00",
-      "updated_at": "2026-12-22T12:45:00+08:00"
+      "updated_at": "2026-12-22T16:01:59+08:00"
     },
     {
       "id": "INT-0004",
@@ -393,7 +399,12 @@
       "source_quotes": [
         "重新打包或发布 Windows 安装包"
       ],
-      "related_intents": [],
+      "related_intents": [
+        {
+          "id": "INT-0016",
+          "relation": "supplemented_by"
+        }
+      ],
       "status": "enable",
       "superseded_by": [],
       "supersedes": [],
@@ -413,7 +424,7 @@
       },
       "source_job_id": "JOB-20261222-105221-0002-I",
       "created_at": "2026-12-22T12:45:00+08:00",
-      "updated_at": "2026-12-22T12:45:00+08:00"
+      "updated_at": "2026-12-22T16:01:59+08:00"
     },
     {
       "id": "INT-0011",
@@ -620,6 +631,50 @@
       "source_job_id": "JOB-20261222-141807-0006-I",
       "created_at": "2026-12-22T14:35:00+08:00",
       "updated_at": "2026-12-22T14:35:00+08:00"
+    },
+    {
+      "id": "INT-0016",
+      "name": "扩展为x64与ARM64双架构发布",
+      "timestamp": "2026-12-22T15:58:30+08:00",
+      "content": "将项目扩展为支持两种架构发布：Windows x64 与本机架构（经探测为 Windows ARM64），覆盖构建、打包、安装与发布资产。",
+      "category": "项目需求/部署需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261222-155830-0007"
+      ],
+      "source_quotes": [
+        "将项目扩展成支持两种架构发布的项目（x64  的 Windows和 本虚拟机架构 的windows)"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0003",
+          "relation": "supplements"
+        },
+        {
+          "id": "INT-0010",
+          "relation": "supplements"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/product-requirements.md",
+        "docs/deployment-operations.md",
+        "docs/user-guide.md"
+      ],
+      "implementation": {
+        "status": "partial",
+        "note": "已完成移交审阅、本机 ARM64 环境探测与双架构适配点梳理（PRG-0011）；代码适配与构建验证待实施。",
+        "docs": [
+          "docs/product-requirements.md",
+          "docs/deployment-operations.md",
+          "docs/user-guide.md"
+        ]
+      },
+      "source_job_id": "JOB-20261222-155830-0007-I",
+      "created_at": "2026-12-22T16:01:59+08:00",
+      "updated_at": "2026-12-22T16:01:59+08:00"
     }
   ]
 }

@@ -51,6 +51,7 @@
 | CL-014 | `docs/changes/CL-014-interactions/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-015 | `docs/changes/CL-015-boost-metrics-api/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-016 | `docs/changes/CL-016-documentation-handover/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`docs/README.md` 及全套项目文档、`docs/handover.md` | 已完成 |
+| CL-017 | `docs/changes/CL-017-dual-arch-release/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；双架构文档与 CI/构建/安装器适配 | 已完成（静态验证，未构建/安装冒烟） |
 
 ## 更新记录
 
@@ -63,3 +64,5 @@
 | 2026-12-22 | `docs/changes/CL-014-interactions/` | 完成 GUI W 图标直达打开面板与飞机发射动画方案、实现与验证索引 | agent |
 | 2026-12-22 | `docs/changes/CL-015-boost-metrics-api/`、`docs/web-api.md` | 扩展一键加速监控与结果 API（内存/磁盘容量、网速）及第三方调用文档 | agent |
 | 2026-12-22 | `docs/README.md` 等全套文档、`docs/handover.md` | 补齐产品/架构/实现/测试/使用/部署/API/接口/开发文档与项目移交书；回填意图/进展台账 | agent |
+| 2026-12-22 | `docs/product-requirements.md`、`docs/deployment-operations.md`、`docs/user-guide.md` | 登记 x64 / ARM64 双架构发布需求与目标架构说明（INT-0016） | agent |
+| 2026-12-22 | `docs/changes/CL-017-dual-arch-release/`、`docs/deployment-operations.md` 等 | 完成 x64 / ARM64 双架构发布适配：MakeAppx 架构选择、NSIS WebView2 检测/安装目录、构建入口、CI 矩阵与全套文档同步 | agent |

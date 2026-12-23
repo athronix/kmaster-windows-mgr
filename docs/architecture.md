@@ -121,9 +121,10 @@
 
 - 前端：Vue 3 + Vite 8 + TypeScript 6 + Tailwind 4；`pnpm build:frontend` 运行 `vue-tsc --build --force`、Vite 构建与 `scripts/check-build-output.mjs`（应用与语言包 chunk 预算）。
 - Rust：Cargo workspace（`src-tauri/Cargo.toml` + crates）；Windows helper 由 `scripts/build-privileged.mjs --release` 构建并复制到 `src-tauri/resources/privileged/KMasterPrivileged.exe`。
-- Tauri：`pnpm tauri build --bundles nsis` 生成 `target/release/bundle/nsis/KMaster Windows Manager_1.0.0_x64-setup.exe`。
+- Tauri：`pnpm tauri:build:x64` / `pnpm tauri:build:arm64`（等价 `pnpm tauri build --target <triple> --bundles nsis`）分别生成 `target/<triple>/release/bundle/nsis/KMaster Windows Manager_1.0.0_{x64,arm64}-setup.exe`；默认不带 `--target` 时输出到 `target/release/`。
+- 双架构：`x86_64-pc-windows-msvc` 与 `aarch64-pc-windows-msvc`；特权 helper 按 `TAURI_ENV_TARGET_TRIPLE` 构建并复制到共享资源路径，两个架构需串行构建；Explorer MSIX 的 `MakeAppx.exe` 按目标/主机/可用架构优先级从 Windows SDK 选择；NSIS 安装器按 `${ARCH}` 选择安装目录并在两种注册表视图下检测 WebView2；CI 通过 `windows-latest` 与 `windows-11-arm` 覆盖两种 Windows 架构。
 - release 约束：`build-privileged.mjs` 和 `windows/explorer/build.rs` 要求有效 Authenticode 签名与签名命令环境变量；当前环境未配置证书，发布流程使用占位命令生成未签名包（见 `docs/deployment-operations.md` 限制说明）。
-- 更新：`tauri-plugin-updater` 配置公钥；未配置 `TAURI_SIGNING_PRIVATE_KEY` 时无法生成签名更新产物（不影响安装包本体构建）。
+- 更新：`tauri-plugin-updater` 配置公钥与按 `arch` 查询的更新端点；未配置 `TAURI_SIGNING_PRIVATE_KEY` 时无法生成签名更新产物（不影响安装包本体构建）。
 
 ## 8. 相关文档
 

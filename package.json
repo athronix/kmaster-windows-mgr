@@ -39,6 +39,8 @@
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
+    "tauri:build:x64": "tauri build --target x86_64-pc-windows-msvc --bundles nsis",
+    "tauri:build:arm64": "tauri build --target aarch64-pc-windows-msvc --bundles nsis",
     "tauri:build:check": "tauri build --no-bundle",
     "tauri:build:linux": "bash scripts/build-linux-bundles.sh",
     "cli:build": "cargo build --release -p mangodisk-cli",

@@ -1,7 +1,7 @@
 # 项目任务进展台账（自动生成，请勿手改；源：progress-ledger.json）
 
-- 生成时间：2026-12-22T14:19:31+08:00
-- 最近审计：2026-12-22T14:18:07+08:00（job=JOB-20261222-141807-0006-P，input=IN-20261222-141807-0006）
+- 生成时间：2026-12-22T16:07:32+08:00
+- 最近审计：2026-12-22T15:58:30+08:00（job=JOB-20261222-155830-0007-P，input=IN-20261222-155830-0007）
 
 ## 任务树
 - **ROOT** 项目根
@@ -78,6 +78,7 @@
 | PRG-0008 | CL-015测试验证与条件编译修复 | done | IMP.6 | INT-0011 | docs/test-report.md<br>.dev/changed-log.md |
 | PRG-0009 | CL-016全套文档移交书与台账回填 | done | STD.2 | INT-0012,INT-0013,INT-0014 | docs/README.md<br>docs/product-requirements.md<br>docs/product-design.md<br>docs/product-features.md<br>docs/architecture.md<br>docs/technical-implementation.md<br>docs/development-guide.md<br>docs/test-plan.md<br>docs/test-cases.md<br>docs/test-report.md<br>docs/product-testing.md<br>docs/user-guide.md<br>docs/deployment-operations.md<br>docs/api/API_DOC.md<br>docs/interfaces.md<br>docs/handover.md<br>.dev/changed-log.md<br>.dev/docs-index.md |
 | PRG-0010 | 提交并推送完整仓库快照 | done | STD.2 | INT-0015 | docs/handover.md<br>docs/development-guide.md<br>.dev/changed-log.md<br>.dev/docs-index.md |
+| PRG-0011 | 移交审阅与本机ARM64发布适配调研 | partial | TEC.1 | INT-0016 | .dev/project-dev-status.md |
 
 ## 进展明细
 
@@ -140,3 +141,9 @@
 - 描述：提交 CL-016 全套项目文档与移交书（5657f1f），整理 .dev/ledger 台账与 .gitignore（排除 target/dist/dist-installer/生成日志/额外生成图标），并将包含所有源目录与开发过程文件的 main 快照推送至 origin。
 - 文件：docs/README.md、docs/handover.md、.dev/ledger/、.gitignore
 - 同步文档：docs/handover.md、docs/development-guide.md、.dev/changed-log.md、.dev/docs-index.md
+
+### PRG-0011 移交审阅与本机ARM64发布适配调研
+- 时间：2026-12-22T16:01:59+08:00｜状态：partial｜节点：TEC.1｜意图：INT-0016
+- 描述：审阅 docs/handover.md 及项目/开发过程文档，确认 CL-001 ~ CL-016 完成状态与 v1.0.0 发布基线；探测本机为 Windows 11 家庭版 ARM64（Build 26200，6 核约 10GB，C 盘可用约 44GB，WebView2 159.x 注册在 WOW6432Node），识别缺失工具链（pnpm、Rust 1.99、MSVC、Windows SDK、NSIS）与会话未提权；梳理双架构发布适配点：explorer/build.rs 硬编码 x64\makeappx.exe、NSIS WebView2 注册表分支、任务栏 XAML 在 x64 模拟下降级、文档/产物命名与更新端点 arch、签名门禁与 ARM64 CPU 温度降级。窗口内未修改仓库文件、未安装工具链、未构建，待补齐工具链后实施双架构适配。
+- 文件：docs/handover.md、docs/deployment-operations.md、src-tauri/windows/explorer/build.rs、src-tauri/nsis/installer.nsi、src-tauri/tauri.conf.json、scripts/build-privileged.mjs
+- 同步文档：.dev/project-dev-status.md
