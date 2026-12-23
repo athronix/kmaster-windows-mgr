@@ -1,0 +1,21 @@
+{
+  "job_id": "JOB-20261223-151527-0005-P",
+  "task": "progress",
+  "status": "done",
+  "created_at": "2026-12-23T15:15:27+08:00",
+  "updated_at": "2026-12-23T15:15:27+08:00",
+  "input_id": "IN-20261223-151527-0005",
+  "input_ts": "2026-12-23T15:15:27+08:00",
+  "kind_hint": "normal",
+  "since": "2026-12-23T15:09:25+08:00",
+  "until": "2026-12-23T15:15:27+08:00",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "transcript_paths": [
+    "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl"
+  ],
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-23T15:20:05+08:00",
+  "summary": "窗口内无新增独立可记账进展（合并准备进行中）。"
+}

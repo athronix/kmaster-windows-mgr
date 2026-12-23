@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261223-151751-0006-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-23T15:17:51+08:00",
+  "input_id": "IN-20261223-151751-0006",
+  "input_ts": "2026-12-23T15:17:51+08:00",
+  "kind_hint": "interjection_or_approval",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-23T15:20:05+08:00",
+  "summary": "更新 INT-0019：同步并合并远端分支最新提交 f94e259d。"
+}
