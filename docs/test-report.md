@@ -2,7 +2,7 @@
 
 - 版本：v1.0
 - 报告日期：2026-12-23
-- 对应代码：`main` 分支（CL-017 提交 `52718b81` 及之后验证修复/发布提交）
+- 对应代码：`main` 分支（CL-017 提交 `01bf9cd5` 及之后验证修复/发布收尾提交）
 
 ## 1. 测试环境
 
@@ -81,7 +81,7 @@
 
 ## 7. CL-017 双架构发布适配与 ARM64 原生构建验证
 
-- 变更：`explorer/build.rs` 按目标/主机/可用架构选择 SDK MakeAppx；`installer.nsi` WebView2 检测遍历原生与 `WOW6432Node` 视图并按 `${ARCH}` 选择 perMachine 目录；`package.json` 增加 `tauri:build:x64`、`tauri:build:arm64`；CI 矩阵加入 `windows-11-arm`；文档补充双架构构建/产物/验证说明。
+- 变更：`explorer/build.rs` 按目标/主机/可用架构选择 SDK MakeAppx；`installer.nsi` WebView2 检测遍历原生与 `WOW6432Node` 视图并按 `${ARCH}` 选择 perMachine 目录；`package.json` 增加 `tauri:build:x64`、`tauri:build:arm64`；文档补充双架构构建/产物/验证说明。CI 工作流矩阵变更（新增 `windows-11-arm`）保留在本地分支 `ci/windows-arm64-matrix`（提交 `61b31962`），因当前 GitHub OAuth 令牌缺少 `workflow` scope 尚未推送。
 - 2026-12-23 已补齐本机 ARM64 工具链（pnpm 11.13.1、Rust 1.99.0 `aarch64-pc-windows-msvc`、MSVC 14.44.35207 + Windows SDK 10.0.26100.0、LLVM 23.1.7 `clang-cl`、NSIS 3.13），`pnpm check` 全部门禁与 Rust 测试通过。
 - ARM64 release 构建通过：helper 5,164,032 字节（ARM64）、`KMaster.exe` 44,190,720 字节（ARM64）、`KMasterExplorer.dll` 114,688 字节（ARM64）、`explorer_identity.msix` 为 `arm64`；NSIS 安装包 17,286,567 字节，SHA-256 `94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99`。
 - 限制：内部未签名构建（所有二进制与安装包 `NotSigned`），无更新签名产物；x64 原生构建、管理员安装/升级/卸载、服务注册、WebView2 检测与任务栏 XAML 实机冒烟待验证。

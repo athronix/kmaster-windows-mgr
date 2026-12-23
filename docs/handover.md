@@ -140,6 +140,7 @@
 - ARM64 构建期间 `cargo fmt`/Clippy 校验暴露的问题已修复：`check-product-identity.mjs` 多余转义、Vue 语义 token/`MdTooltip`、`vitest.config.ts` 20s 超时、Clippy `is_multiple_of`/`as_chunks`/冗余闭包/生命周期/结构初始化。
 - ARM64 与 x64 行为差异：原生 ARM64 可与 ARM64 Explorer 匹配任务栏 XAML；x64 包在 ARM64 上运行降级为 free-gap；CPU 温度能力在 ARM64 上安全返回不支持（虚拟机也无法验证真实传感器）。
 - 自动更新端点已带 `arch={{arch}}`，服务端需按架构返回对应安装包与签名。
+- GitHub OAuth 令牌当前仅有 `gist`/`read:org`/`repo` scope；`.github/workflows/cross-platform-check.yml` 的 `windows-11-arm` 矩阵变更保留在本地分支 `ci/windows-arm64-matrix`（`61b31962`），推送前需执行 `gh auth refresh -h github.com -s workflow`。
 
 ### 5.7 台账/文档流程
 - 本仓库要求严格 DDD/plan-first：每次变更更新 `docs/changes/CL-xxx` 与 `.dev` 六索引；本次已用 `session-backfill` 补录全部历史输入意图与进展台账。

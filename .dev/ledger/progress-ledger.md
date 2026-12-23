@@ -1,6 +1,6 @@
 # 项目任务进展台账（自动生成，请勿手改；源：progress-ledger.json）
 
-- 生成时间：2026-12-23T10:27:28+08:00
+- 生成时间：2026-12-23T10:30:46+08:00
 - 最近审计：2026-12-23T09:38:24+08:00（job=JOB-20261222-160957-0008-P，input=IN-20261223-093824-0002）
 
 ## 任务树
@@ -80,7 +80,7 @@
 | PRG-0010 | 提交并推送完整仓库快照 | done | STD.2 | INT-0015 | docs/handover.md<br>docs/development-guide.md<br>.dev/changed-log.md<br>.dev/docs-index.md |
 | PRG-0011 | 移交审阅与本机ARM64发布适配调研 | partial | TEC.1 | INT-0016 | .dev/project-dev-status.md |
 | PRG-0012 | CL-017双架构适配与文档提交 | done | TEC.2 | INT-0016 | — |
-| PRG-0013 | ARM64工具链补齐、全量验证与原生包发布 | done | OPS.6 | INT-0016,INT-0017 | .dev/changed-log.md<br>docs/changes/CL-017-dual-arch-release/TEST-PLAN.md<br>docs/test-report.md<br>docs/deployment-operations.md<br>docs/handover.md<br>docs/development-guide.md |
+| PRG-0013 | ARM64工具链补齐、全量验证与原生包发布 | done | OPS.6 | INT-0016,INT-0017 | .dev/changed-log.md<br>docs/changes/CL-017-dual-arch-release/TEST-PLAN.md<br>docs/test-report.md<br>docs/deployment-operations.md<br>docs/handover.md<br>docs/development-guide.md<br>docs/architecture.md<br>docs/test-plan.md |
 
 ## 进展明细
 
@@ -152,11 +152,11 @@
 
 ### PRG-0012 CL-017双架构适配与文档提交
 - 时间：2026-12-23T09:44:26+08:00｜状态：done｜节点：TEC.2｜意图：INT-0016
-- 描述：完成 CL-017 双架构发布适配并提交 52718b81：explorer/build.rs 按目标/主机/可用架构选择 MakeAppx；NSIS 双注册表视图检测 WebView2 与按 ARCH 选择安装目录；package.json 新增 x64/ARM64 打包入口；CI 矩阵加入 windows-11-arm；同步需求/架构/开发/部署/测试/移交文档与 CL-017 三文档。证据：提交 52718b81、docs/changes/CL-017-dual-arch-release/。
+- 描述：完成 CL-017 双架构发布适配并提交 01bf9cd5：explorer/build.rs 按目标/主机/可用架构选择 MakeAppx；NSIS 双注册表视图检测 WebView2 与按 ARCH 选择安装目录；package.json 新增 x64/ARM64 打包入口；CI 矩阵 windows-11-arm 变更保留在本地分支 ci/windows-arm64-matrix（61b31962，缺少 workflow scope 未推送）；同步需求/架构/开发/部署/测试/移交文档与 CL-017 三文档。证据：提交 01bf9cd5、docs/changes/CL-017-dual-arch-release/。
 - 文件：src-tauri/windows/explorer/build.rs、src-tauri/nsis/installer.nsi、package.json、.github/workflows/cross-platform-check.yml、docs/changes/CL-017-dual-arch-release/TECHNICAL-SOLUTION.md
 
 ### PRG-0013 ARM64工具链补齐、全量验证与原生包发布
 - 时间：2026-12-23T09:44:26+08:00｜状态：done｜节点：OPS.6｜意图：INT-0016, INT-0017
-- 描述：补齐 ARM64 工具链（corepack/pnpm 11.13.1、Rust 1.99.0 aarch64-pc-windows-msvc、MSVC 14.44.35207 + Windows SDK 10.0.26100.0、LLVM clang-cl、NSIS 3.13），修复 pnpm check 暴露的 ESLint/样式 token/Prettier/Vitest 超时/Clippy 问题；pnpm check 全通过（Vitest 253 文件 2777 用例、前端构建），Rust core 1040 passed/132 ignored、privileged-protocol 13、privileged 44/2 ignored、宿主 371/5 ignored；cargo build --release -p mangodisk-privileged 与 tauri build --target aarch64-pc-windows-msvc --bundles nsis 通过；产物 KMaster.exe/helper/Explorer DLL/msix 均为 ARM64，安装包 17,286,567 字节 SHA-256 94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99；未签名、无更新签名产物，x64 与管理员冒烟未验证。
+- 描述：补齐 ARM64 工具链（corepack/pnpm 11.13.1、Rust 1.99.0 aarch64-pc-windows-msvc、MSVC 14.44.35207 + Windows SDK 10.0.26100.0、LLVM clang-cl、NSIS 3.13），修复 pnpm check 暴露的 ESLint/样式 token/Prettier/Vitest 超时/Clippy 问题；pnpm check 全通过（Vitest 253 文件 2777 用例、前端构建），Rust core 1040 passed/132 ignored、privileged-protocol 13、privileged 44/2 ignored、宿主 371/5 ignored；cargo build --release -p mangodisk-privileged 与 tauri build --target aarch64-pc-windows-msvc --bundles nsis 通过；产物 KMaster.exe/helper/Explorer DLL/msix 均为 ARM64，安装包 17,286,567 字节 SHA-256 94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99；未签名、无更新签名产物，x64 与管理员冒烟未验证。 GitHub Release v1.0.0 已上传 ARM64 安装包并更新未签名限制说明；main 已推送（fb5047d5）。
 - 文件：vitest.config.ts、src/components/boost/md-boost-strip.vue、src/components/tasks/md-task-center.vue、scripts/check-product-identity.mjs、src-tauri/crates/mangodisk-privileged/src/windows/optimization.rs、src-tauri/crates/mangodisk-privileged/src/runtime.rs、src-tauri/src/commands/boost.rs、docs/changes/CL-017-dual-arch-release/TEST-PLAN.md
-- 同步文档：.dev/changed-log.md、docs/changes/CL-017-dual-arch-release/TEST-PLAN.md、docs/test-report.md、docs/deployment-operations.md、docs/handover.md、docs/development-guide.md
+- 同步文档：.dev/changed-log.md、docs/changes/CL-017-dual-arch-release/TEST-PLAN.md、docs/test-report.md、docs/deployment-operations.md、docs/handover.md、docs/development-guide.md、docs/architecture.md、docs/test-plan.md

@@ -21,7 +21,7 @@
 | 集成/接口 | Web API 鉴权/监控/加速/最近结果、本地 API | 自动化测试 + 手工 curl/浏览器 | 契约一致、401 生效、字段完整 |
 | LAN 冒烟 | 新构建 app 启用 W 面板、真实浏览器访问 | 手工/自动化浏览器 | URL 直达、无输入框、指标与加速反馈正常 |
 | 安装/升级 | NSIS 构建、旧版检测、原地升级、服务注册 | 构建日志 + 干净 Windows 环境手工 | 生成安装包，升级保留数据（待补管理员冒烟） |
-| 双架构构建 | x64 / ARM64 目标编译、MakeAppx 选择、安装器架构分支 | `pnpm tauri build --target <triple> --no-bundle`、CI `windows-11-arm` | 两目标构建通过，产物/清单架构匹配，ARM64 不误判 WebView2 |
+| 双架构构建 | x64 / ARM64 目标编译、MakeAppx 选择、安装器架构分支 | `pnpm tauri build --target <triple> --no-bundle`、CI `windows-11-arm`（工作流变更待推送） | 两目标构建通过，产物/清单架构匹配，ARM64 不误判 WebView2 |
 | 发布校验 | 本地产物/资产 SHA-256 一致、Release 说明 | `Get-FileHash`、`gh release view` | 哈希与大小一致 |
 
 ## 3. 测试环境

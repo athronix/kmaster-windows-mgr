@@ -42,6 +42,7 @@
 
 - `.github/workflows/cross-platform-check.yml` 的 Windows 矩阵增加 `windows-11-arm`，在原生 ARM64 runner 上执行 `pnpm check`、workspace Rust 测试和 `pnpm tauri:build:check`，覆盖 ARM64 MakeAppx 选择、C++ 扩展/任务栏桥接编译与原生链接。
 - x64 专用 NSIS 钩子夹具步骤限定 `runner.arch == 'X64'`，避免在 ARM64 runner 上依赖 x64 NSIS 安装布局。
+- 上述工作流变更已提交到本地分支 `ci/windows-arm64-matrix`（`61b31962`）；当前 GitHub OAuth 令牌缺少 `workflow` scope，推送被拒，因此暂未进入 `main`。
 
 ## 4. 文档同步
 

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-23T10:27:27+08:00",
+  "updated_at": "2026-12-23T10:30:45+08:00",
   "meta": {
     "next_progress_seq": 14,
     "last_audit_job_id": "JOB-20261222-160957-0008-P",
@@ -798,7 +798,7 @@
         "from": "2026-12-22T15:58:30+08:00",
         "to": "2026-12-23T09:38:24+08:00"
       },
-      "description": "完成 CL-017 双架构发布适配并提交 52718b81：explorer/build.rs 按目标/主机/可用架构选择 MakeAppx；NSIS 双注册表视图检测 WebView2 与按 ARCH 选择安装目录；package.json 新增 x64/ARM64 打包入口；CI 矩阵加入 windows-11-arm；同步需求/架构/开发/部署/测试/移交文档与 CL-017 三文档。证据：提交 52718b81、docs/changes/CL-017-dual-arch-release/。",
+      "description": "完成 CL-017 双架构发布适配并提交 01bf9cd5：explorer/build.rs 按目标/主机/可用架构选择 MakeAppx；NSIS 双注册表视图检测 WebView2 与按 ARCH 选择安装目录；package.json 新增 x64/ARM64 打包入口；CI 矩阵 windows-11-arm 变更保留在本地分支 ci/windows-arm64-matrix（61b31962，缺少 workflow scope 未推送）；同步需求/架构/开发/部署/测试/移交文档与 CL-017 三文档。证据：提交 01bf9cd5、docs/changes/CL-017-dual-arch-release/。",
       "status": "done",
       "related_files": [
         "src-tauri/windows/explorer/build.rs",
@@ -814,7 +814,7 @@
       "synced_docs": [],
       "source_job_id": "JOB-20261222-160957-0008-P",
       "created_at": "2026-12-23T09:44:26+08:00",
-      "updated_at": "2026-12-23T09:44:26+08:00"
+      "updated_at": "2026-12-23T10:30:45+08:00"
     },
     {
       "id": "PRG-0013",
@@ -824,7 +824,7 @@
         "from": "2026-12-22T15:58:30+08:00",
         "to": "2026-12-23T09:38:24+08:00"
       },
-      "description": "补齐 ARM64 工具链（corepack/pnpm 11.13.1、Rust 1.99.0 aarch64-pc-windows-msvc、MSVC 14.44.35207 + Windows SDK 10.0.26100.0、LLVM clang-cl、NSIS 3.13），修复 pnpm check 暴露的 ESLint/样式 token/Prettier/Vitest 超时/Clippy 问题；pnpm check 全通过（Vitest 253 文件 2777 用例、前端构建），Rust core 1040 passed/132 ignored、privileged-protocol 13、privileged 44/2 ignored、宿主 371/5 ignored；cargo build --release -p mangodisk-privileged 与 tauri build --target aarch64-pc-windows-msvc --bundles nsis 通过；产物 KMaster.exe/helper/Explorer DLL/msix 均为 ARM64，安装包 17,286,567 字节 SHA-256 94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99；未签名、无更新签名产物，x64 与管理员冒烟未验证。",
+      "description": "补齐 ARM64 工具链（corepack/pnpm 11.13.1、Rust 1.99.0 aarch64-pc-windows-msvc、MSVC 14.44.35207 + Windows SDK 10.0.26100.0、LLVM clang-cl、NSIS 3.13），修复 pnpm check 暴露的 ESLint/样式 token/Prettier/Vitest 超时/Clippy 问题；pnpm check 全通过（Vitest 253 文件 2777 用例、前端构建），Rust core 1040 passed/132 ignored、privileged-protocol 13、privileged 44/2 ignored、宿主 371/5 ignored；cargo build --release -p mangodisk-privileged 与 tauri build --target aarch64-pc-windows-msvc --bundles nsis 通过；产物 KMaster.exe/helper/Explorer DLL/msix 均为 ARM64，安装包 17,286,567 字节 SHA-256 94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99；未签名、无更新签名产物，x64 与管理员冒烟未验证。 GitHub Release v1.0.0 已上传 ARM64 安装包并更新未签名限制说明；main 已推送（fb5047d5）。",
       "status": "done",
       "related_files": [
         "vitest.config.ts",
@@ -847,11 +847,13 @@
         "docs/test-report.md",
         "docs/deployment-operations.md",
         "docs/handover.md",
-        "docs/development-guide.md"
+        "docs/development-guide.md",
+        "docs/architecture.md",
+        "docs/test-plan.md"
       ],
       "source_job_id": "JOB-20261222-160957-0008-P",
       "created_at": "2026-12-23T09:44:26+08:00",
-      "updated_at": "2026-12-23T10:27:27+08:00"
+      "updated_at": "2026-12-23T10:30:45+08:00"
     }
   ]
 }
