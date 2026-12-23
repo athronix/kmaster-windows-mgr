@@ -1,6 +1,7 @@
 mod application_icons;
 pub mod autostart;
 mod battery_sampling;
+pub mod boost_ball;
 mod color_rules;
 pub(crate) mod diagnostics;
 mod disk_health_sampling;
@@ -47,6 +48,7 @@ pub fn install(app: &tauri::AppHandle) -> tauri::Result<()> {
     taskbar_display::install(app);
     #[cfg(any(windows, target_os = "macos", target_os = "linux"))]
     floating_monitor::install(app);
+    boost_ball::install(app);
     tray_display::install(app)?;
     memory_preferences::install(app);
     let preferences = preferences::load(app);

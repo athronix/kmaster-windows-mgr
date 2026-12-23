@@ -1,7 +1,7 @@
 # 用户意图台账（自动生成，请勿手改；源：intent-ledger.json）
 
-- 生成时间：2026-12-23T15:20:06+08:00
-- 条目统计：总 19 / enable 19 / disable 0
+- 生成时间：2026-12-23T20:05:50+08:00
+- 条目统计：总 25 / enable 25 / disable 0
 
 | ID | 意图名称 | 分类 | 来源 | 状态 | 纳入文档 | 实现 |
 |---|---|---|---|---|---|---|
@@ -23,7 +23,13 @@
 | INT-0016 | 扩展为x64与ARM64双架构发布 | 项目需求/部署需求 | user | enable | docs/product-requirements.md<br>docs/deployment-operations.md<br>docs/user-guide.md | partial |
 | INT-0017 | 补齐工具链并完成ARM64正式发布 | 项目需求/部署需求 | user | enable | docs/deployment-operations.md<br>docs/test-report.md<br>docs/handover.md<br>docs/changes/CL-017-dual-arch-release/TEST-PLAN.md<br>docs/development-guide.md | done |
 | INT-0018 | 开发过程遵从ddd-skill流程 | 规范/开发规范 | user | enable | docs/development-guide.md | done |
-| INT-0019 | 合并另一项目组分支（UI更新与新增API） | 项目需求/功能需求 | user | enable | — | partial |
+| INT-0019 | 合并另一项目组分支（UI更新与新增API） | 项目需求/功能需求 | user | enable | — | done |
+| INT-0020 | 合并远端分支 docs/ui-design/高保真 到 main | 项目需求/界面需求 | user | enable | docs/README.md<br>.dev/docs-index.md | done |
+| INT-0021 | 按设计稿重构UI导航与页面结构 | 项目需求/界面需求 | user | enable | docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md | done |
+| INT-0022 | 新增桌面悬浮加速球与设置隐藏开关 | 项目需求/界面需求 | user | enable | docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md | done |
+| INT-0023 | 应用卸载自动扫描与1天缓存 | 项目需求/功能需求 | user | enable | docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md | done |
+| INT-0024 | 产品名称统一与Mangodisk命名清理 | 规范/实现规范 | user | enable | docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md | done |
+| INT-0025 | 打包 ARM64 安装包 | 项目需求/部署需求 | user | enable | — | pending |
 
 ## 明细
 
@@ -165,5 +171,99 @@
 - 时间：2026-12-23T15:09:25+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
 - 内容：将另一项目组在 GitHub 分支 `feat/ui-primary-color-004de5` 上的工作合并到当前仓库，并同步该分支后续更新；该分支包含 UI 主题色/概览页面更新、新增概览 Web API 与加速经特权服务路由，以及产品更名为“虚拟机管家 / KmasterMgr”等改动。
 - 原文：「另一个项目组新开了一个分支（已提交github）你能将分支工作合并过来吗？」 「这个分支主要更新了ui和多提供了一个api接口」 「再看看，分支已经在 github里了」 「远端github 分支又更新了， 你再同步一下」
+- 关联：INT-0020(supplemented_by)
 - 纳入文档：—
-- 实现：partial — 已定位远端分支 feat/ui-primary-color-004de5，正在完成合并、同步最新提交与验证。
+- 实现：done — 分支 feat/ui-primary-color-004de5 已合并（22e4eba1/35b01a6e）并同步高保真设计导出 a6f48769（392e935a）；前端/Rust 验证通过。
+
+### INT-0020 合并远端分支 docs/ui-design/高保真 到 main
+- 时间：2026-12-23T18:20:41+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
+- 内容：将远端分支 `feat/ui-primary-color-004de5` 新增的 `docs/ui-design/高保真/` 高保真设计导出（Figma 离线解析数据、HTML 页面集、截图、specs、metadata 与 `.fig` 源文件）合并到 `main`，并同步文档索引。
+- 原文：「合并 分支上的 do'cs/ui-design/高保真 到main」
+- 关联：INT-0019(supplements)
+- 纳入文档：docs/README.md、.dev/docs-index.md
+- 实现：done — 已合并 a6f48769 到 main（merge commit 392e935a），共 401 个高保真设计文件并登记文档索引。
+
+### INT-0021 按设计稿重构UI导航与页面结构
+- 时间：2026-12-23T18:27:45+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
+- 内容：按照 docs/ui-design/高保真 与功能分类导航调整导航/标签/页面布局、字号间隔图标色调与卡片命名：一级导航为我的电脑、清理加速（内存清理/深度清理/大文件/重复文件/空间分析/隐私数据清理/启动项清理）、系统工具（待应用更改配置项/系统修复/网络维护/搜索与界面/性能响应/效率体验/隐私与干扰/存储维护/游戏体验/外观偏好配置）、AI管家（暂未开放虚化占位）、软件管理（应用市场/应用分类/应用更新虚化占位，应用卸载为第4标签）、设置中心；移除侧栏一键加速模块；未设计交互与执行/扫描流程、托盘弹窗、AI解读/Tooltip/风险标签保持或仅做必要风格适配；功能不削减。
+- 原文：「主要是UI要完善一下（参见ui设计， docs/ui-design/高保真 （figma设计，高效使用figma设计参考figma-design skill)， 主要是参考，功能导航和布局，页面设计、UI风格、图标、 色调，但设计并不完整，仅ui和交互设计示意参考，并非要照搬，没有设计到的部分，暂时不用改动或自行完善，除非需要更新适配。 ）：
+- 功能分类与导航有所调整...
+- 原先左栏中的“一键加速” ui模块 去掉， 变身为 桌面 “悬浮加速球”...
+- 各个页面的字号、间隔、 图标、 色调、layout 和设计样例尽可能保持一致
+- 当前ui设计里没有设计到的 ui及交互 设计 仍保留原样...
+- 功能没有削减，仅仅是路径、展现和交互有所调整...
+- 托盘弹窗设计基本保持不变...
+- 设置 变为设置中心...
+- 左栏多出"AI管家"导航（虚化，暂时不实现）
+- "应用管理"/{应用市场，应用分类，应用更新} 标签页暂时虚化不实现...
+- 打开应用卸载页面如果没有缓存数据就自动扫描...
+- 产品名称改为“虚拟机管家”...
+- 代码、包名、文件、文件名中的"Mangodisk"...都改为 "KmasterMgr"」
+- 纳入文档：docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md
+- 实现：done — 已完成实现与验证（PRG-0016，Vitest 255 文件/2784 用例、Rust 全量测试通过）。
+
+### INT-0022 新增桌面悬浮加速球与设置隐藏开关
+- 时间：2026-12-23T18:27:45+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
+- 内容：将原左侧一键加速模块改为桌面悬浮加速球（默认显示、可拖动、可执行内存加速并打开主界面），在设置中心增加“隐藏桌面悬浮加速球”开关并持久化。
+- 原文：「主要是UI要完善一下（参见ui设计， docs/ui-design/高保真 （figma设计，高效使用figma设计参考figma-design skill)， 主要是参考，功能导航和布局，页面设计、UI风格、图标、 色调，但设计并不完整，仅ui和交互设计示意参考，并非要照搬，没有设计到的部分，暂时不用改动或自行完善，除非需要更新适配。 ）：
+- 功能分类与导航有所调整...
+- 原先左栏中的“一键加速” ui模块 去掉， 变身为 桌面 “悬浮加速球”...
+- 各个页面的字号、间隔、 图标、 色调、layout 和设计样例尽可能保持一致
+- 当前ui设计里没有设计到的 ui及交互 设计 仍保留原样...
+- 功能没有削减，仅仅是路径、展现和交互有所调整...
+- 托盘弹窗设计基本保持不变...
+- 设置 变为设置中心...
+- 左栏多出"AI管家"导航（虚化，暂时不实现）
+- "应用管理"/{应用市场，应用分类，应用更新} 标签页暂时虚化不实现...
+- 打开应用卸载页面如果没有缓存数据就自动扫描...
+- 产品名称改为“虚拟机管家”...
+- 代码、包名、文件、文件名中的"Mangodisk"...都改为 "KmasterMgr"」
+- 纳入文档：docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md
+- 实现：done — 已完成实现与验证（PRG-0016，Vitest 255 文件/2784 用例、Rust 全量测试通过）。
+
+### INT-0023 应用卸载自动扫描与1天缓存
+- 时间：2026-12-23T18:27:45+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：软件管理的应用卸载标签页在无有效缓存时自动扫描，无需用户点击；扫描结果缓存有效期 1 天；卸载、重新扫描、记录移除等行为更新缓存。
+- 原文：「主要是UI要完善一下（参见ui设计， docs/ui-design/高保真 （figma设计，高效使用figma设计参考figma-design skill)， 主要是参考，功能导航和布局，页面设计、UI风格、图标、 色调，但设计并不完整，仅ui和交互设计示意参考，并非要照搬，没有设计到的部分，暂时不用改动或自行完善，除非需要更新适配。 ）：
+- 功能分类与导航有所调整...
+- 原先左栏中的“一键加速” ui模块 去掉， 变身为 桌面 “悬浮加速球”...
+- 各个页面的字号、间隔、 图标、 色调、layout 和设计样例尽可能保持一致
+- 当前ui设计里没有设计到的 ui及交互 设计 仍保留原样...
+- 功能没有削减，仅仅是路径、展现和交互有所调整...
+- 托盘弹窗设计基本保持不变...
+- 设置 变为设置中心...
+- 左栏多出"AI管家"导航（虚化，暂时不实现）
+- "应用管理"/{应用市场，应用分类，应用更新} 标签页暂时虚化不实现...
+- 打开应用卸载页面如果没有缓存数据就自动扫描...
+- 产品名称改为“虚拟机管家”...
+- 代码、包名、文件、文件名中的"Mangodisk"...都改为 "KmasterMgr"」
+- 纳入文档：docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md
+- 实现：done — 已完成实现与验证（PRG-0016，Vitest 255 文件/2784 用例、Rust 全量测试通过）。
+
+### INT-0024 产品名称统一与Mangodisk命名清理
+- 时间：2026-12-23T18:27:45+08:00｜分类：规范/实现规范｜来源：user｜状态：enable
+- 内容：页面产品标题统一中文“虚拟机管家”，英文名“KmasterMgr”；代码或配置中的 KMaster Windows Manager（忽略大小写）改为 KmasterMgr；代码、包名、文件、文件名中的 Mangodisk（忽略大小写）改为 KmasterMgr/KmasterMgr 标识（Rust crate 使用 kmastermgr），但保留 GPL/上游来源与许可证声明（MangoDisk 3.0.1、LICENSE、上游 URL）。
+- 原文：「主要是UI要完善一下（参见ui设计， docs/ui-design/高保真 （figma设计，高效使用figma设计参考figma-design skill)， 主要是参考，功能导航和布局，页面设计、UI风格、图标、 色调，但设计并不完整，仅ui和交互设计示意参考，并非要照搬，没有设计到的部分，暂时不用改动或自行完善，除非需要更新适配。 ）：
+- 功能分类与导航有所调整...
+- 原先左栏中的“一键加速” ui模块 去掉， 变身为 桌面 “悬浮加速球”...
+- 各个页面的字号、间隔、 图标、 色调、layout 和设计样例尽可能保持一致
+- 当前ui设计里没有设计到的 ui及交互 设计 仍保留原样...
+- 功能没有削减，仅仅是路径、展现和交互有所调整...
+- 托盘弹窗设计基本保持不变...
+- 设置 变为设置中心...
+- 左栏多出"AI管家"导航（虚化，暂时不实现）
+- "应用管理"/{应用市场，应用分类，应用更新} 标签页暂时虚化不实现...
+- 打开应用卸载页面如果没有缓存数据就自动扫描...
+- 产品名称改为“虚拟机管家”...
+- 代码、包名、文件、文件名中的"Mangodisk"...都改为 "KmasterMgr"」
+- 关联：INT-0025(depended_on_by)
+- 纳入文档：docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md
+- 实现：done — 已完成实现与验证（PRG-0016，Vitest 255 文件/2784 用例、Rust 全量测试通过）。
+
+### INT-0025 打包 ARM64 安装包
+- 时间：2026-12-23T19:18:50+08:00｜分类：项目需求/部署需求｜来源：user｜状态：enable
+- 内容：在 CL-019 UI/导航重构与命名清理完成后，重新构建并打包原生 Windows ARM64 安装包（内部未签名构建，发布说明需标注未签名限制）。
+- 原文：「要打包一个arm64 的安装包出来」
+- 关联：INT-0024(depends_on)
+- 纳入文档：—
+- 实现：pending — 等待前端/Rust 全量验证完成后执行 ARM64 helper 与 Tauri NSIS 打包。

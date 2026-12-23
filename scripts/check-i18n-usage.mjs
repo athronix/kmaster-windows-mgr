@@ -9,7 +9,7 @@ import { duplicateJsonKeys } from './duplicate-json-keys.mjs';
 
 const projectRoot = resolve(import.meta.dirname, '..');
 const sourceRoot = join(projectRoot, 'src');
-const coreRoot = join(projectRoot, 'src-tauri', 'crates', 'mangodisk-core');
+const coreRoot = join(projectRoot, 'src-tauri', 'crates', 'kmastermgr-core');
 const localePaths = [
   'src/locales/zh-CN.json',
   'src/locales/zh-TW.json',

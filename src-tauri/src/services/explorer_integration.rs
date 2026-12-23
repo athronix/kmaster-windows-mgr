@@ -6,8 +6,8 @@ pub struct Status {
 }
 
 #[cfg(windows)]
-fn embedded_payload() -> mangodisk_platform::explorer_integration::Payload<'static> {
-    mangodisk_platform::explorer_integration::Payload {
+fn embedded_payload() -> kmastermgr_platform::explorer_integration::Payload<'static> {
+    kmastermgr_platform::explorer_integration::Payload {
         dll: include_bytes!(concat!(env!("OUT_DIR"), "/KMasterExplorer.dll")),
         identity: include_bytes!(concat!(env!("OUT_DIR"), "/explorer_identity.msix")),
         logo: include_bytes!(concat!(env!("OUT_DIR"), "/logo.png")),
@@ -17,7 +17,7 @@ fn embedded_payload() -> mangodisk_platform::explorer_integration::Payload<'stat
 pub fn status() -> std::io::Result<Status> {
     #[cfg(windows)]
     {
-        mangodisk_platform::explorer_integration::status().map(|value| Status {
+        kmastermgr_platform::explorer_integration::status().map(|value| Status {
             enabled: value.enabled,
         })
     }
@@ -30,7 +30,7 @@ pub fn status() -> std::io::Result<Status> {
 pub fn set_enabled(enabled: bool, title: &str) -> std::io::Result<Status> {
     #[cfg(windows)]
     {
-        mangodisk_platform::explorer_integration::set_enabled(enabled, title, embedded_payload())
+        kmastermgr_platform::explorer_integration::set_enabled(enabled, title, embedded_payload())
             .map(|value| Status {
                 enabled: value.enabled,
             })
@@ -52,7 +52,7 @@ pub fn refresh(app: &tauri::AppHandle) {
         let result = (|| {
             if status()?.enabled {
                 let labels = super::native_labels::NativeLabels::load(&app);
-                mangodisk_platform::explorer_integration::refresh_if_enabled(
+                kmastermgr_platform::explorer_integration::refresh_if_enabled(
                     labels.text("/settings/explorerIntegration/command"),
                     embedded_payload(),
                 )?;
@@ -62,7 +62,7 @@ pub fn refresh(app: &tauri::AppHandle) {
         if let Err(error) = result {
             log::warn!(
                 "explorer_integration_refresh_failed error={}",
-                mangodisk_platform::diagnostics::text(&error)
+                kmastermgr_platform::diagnostics::text(&error)
             );
         }
     });

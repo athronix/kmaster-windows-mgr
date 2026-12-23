@@ -10,6 +10,8 @@
 | `docs/README.md` | 文档中心与导航 | v1.0 | 当前 |
 | `docs/product-requirements.md` | 产品需求文档（PRD） | v1.0 | 当前 |
 | `docs/product-design.md` | 产品设计文档 | v1.0 | 当前 |
+| `docs/ui-design/功能分类导航.md` | 概览/清理加速/系统工具/软件管理 UI 功能分类导航设计笔记 | v1.0 | 当前 |
+| `docs/ui-design/高保真/` | Figma 高保真设计导出（README、截图、specs、parsed、html、.fig 源文件） | v1.0 | 当前 |
 | `docs/product-features.md` | 产品功能详细说明 | v1.0 | 当前 |
 | `docs/architecture.md` | 技术架构文档 | v1.0 | 当前 |
 | `docs/technical-implementation.md` | 技术实现文档 | v1.0 | 当前 |
@@ -52,6 +54,8 @@
 | CL-015 | `docs/changes/CL-015-boost-metrics-api/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md` | 已完成 |
 | CL-016 | `docs/changes/CL-016-documentation-handover/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`docs/README.md` 及全套项目文档、`docs/handover.md` | 已完成 |
 | CL-017 | `docs/changes/CL-017-dual-arch-release/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；双架构文档与 CI/构建/安装器适配 | 已完成 ARM64 原生构建（未签名；x64 构建/安装冒烟待验证） |
+| CL-019 | `docs/changes/CL-019-ui-navigation-refactor/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；导航/标签重构、悬浮加速球、应用卸载缓存、产品身份命名清理 | 已完成（前端与 Rust 全量验证通过；ARM64 安装包构建中） |
+| CL-018 | `docs/changes/CL-018-merge-branch-overview-ui/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`docs/ui-design/功能分类导航.md`、`docs/ui-design/高保真/`；远端分支合并与冲突处理 | 合并完成（前端与 Rust 基础验证通过） |
 
 ## 更新记录
 
@@ -67,3 +71,5 @@
 | 2026-12-22 | `docs/product-requirements.md`、`docs/deployment-operations.md`、`docs/user-guide.md` | 登记 x64 / ARM64 双架构发布需求与目标架构说明（INT-0016） | agent |
 | 2026-12-22 | `docs/changes/CL-017-dual-arch-release/`、`docs/deployment-operations.md` 等 | 完成 x64 / ARM64 双架构发布适配：MakeAppx 架构选择、NSIS WebView2 检测/安装目录、构建入口、CI 矩阵与全套文档同步 | agent |
 | 2026-12-23 | `docs/changes/CL-017-dual-arch-release/TEST-PLAN.md`、`docs/test-report.md`、`docs/deployment-operations.md`、`docs/handover.md`、`docs/development-guide.md` | 补齐 ARM64 工具链并通过 `pnpm check` 与 Rust 全量测试；完成 ARM64 原生未签名安装包构建与发布记录（17,286,567 字节，SHA-256 `94491AAA...8A5EC99`）；登记未签名、x64 与管理员冒烟限制 | agent |
+| 2026-12-23 | `docs/ui-design/功能分类导航.md`、`docs/ui-design/高保真/` 及远端分支合并涉及的 `docs/*`、`src/*`、`src-tauri/*` | 合并 `feat/ui-primary-color-004de5`：UI 主题色/概览页面、概览 Web API、加速经特权服务路由、产品更名虚拟机管家/KmasterMgr、设计笔记与 Figma 高保真资产同步 | agent |
+| 2026-12-23 | `docs/changes/CL-019-ui-navigation-refactor/`、`docs/*`、`.dev/*` | CL-019 导航与页面标签重构、桌面悬浮加速球、应用卸载 1 天缓存与 Mangodisk→KmasterMgr 命名清理 | agent |

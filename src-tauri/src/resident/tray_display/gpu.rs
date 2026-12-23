@@ -4,7 +4,7 @@ use super::{
     labels::Labels,
 };
 use crate::resident::preference_schema::GpuDisplaySelection;
-use mangodisk_core::system_resources::{
+use kmastermgr_core::system_resources::{
     metrics::{MetricId, MetricStatus},
     readings::{GpuDeviceReading, ResourceReadings},
 };
@@ -77,12 +77,12 @@ pub(super) fn entries(
             let device = GpuDeviceReading {
                 adapter_id: id.clone(),
                 adapter_name: labels.text("savedDisconnected").into(),
-                usage: mangodisk_core::system_resources::metrics::MetricReading {
+                usage: kmastermgr_core::system_resources::metrics::MetricReading {
                     status: MetricStatus::Disconnected,
                     value: None,
                     sampled_at_ms: None,
                 },
-                temperature: mangodisk_core::system_resources::metrics::MetricReading {
+                temperature: kmastermgr_core::system_resources::metrics::MetricReading {
                     status: MetricStatus::Disconnected,
                     value: None,
                     sampled_at_ms: None,
@@ -136,7 +136,7 @@ fn entry(
         usage.map(|value| &value.adapter_name)
     };
     let lifetime = if temperature {
-        mangodisk_platform::system_resources::gpu::temperature::GPU_TEMPERATURE_FRESHNESS_MS
+        kmastermgr_platform::system_resources::gpu::temperature::GPU_TEMPERATURE_FRESHNESS_MS
     } else {
         MetricId::Gpu.freshness_ms()
     };
@@ -198,7 +198,7 @@ fn entry(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mangodisk_platform::system_resources::gpu::GpuAdapter;
+    use kmastermgr_platform::system_resources::gpu::GpuAdapter;
 
     #[test]
     fn display_labels_follow_device_count_and_catalogue_positions() {

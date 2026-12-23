@@ -17,7 +17,7 @@ check_appimage_libraries = runpy.run_path(str(SCRIPTS_DIR / "check-linux-bundle.
 
 class AppImageLibraryTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.temp = tempfile.TemporaryDirectory(prefix="mangodisk bundle ")
+        self.temp = tempfile.TemporaryDirectory(prefix="kmastermgr bundle ")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
         self.modules = self.root / "usr/lib/gio/modules"

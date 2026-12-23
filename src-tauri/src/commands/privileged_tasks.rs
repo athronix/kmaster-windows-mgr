@@ -45,8 +45,8 @@ pub fn privileged_task_submit(
 #[cfg(windows)]
 mod imp {
     use super::Value;
-    use mangodisk_privileged::windows::client;
-    use mangodisk_privileged_protocol::{
+    use kmastermgr_privileged::windows::client;
+    use kmastermgr_privileged_protocol::{
         CapabilityRequest, OptimizationAction, Response, DEFAULT_TASK_PAGE,
     };
 

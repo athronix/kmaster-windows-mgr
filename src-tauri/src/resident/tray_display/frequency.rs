@@ -4,11 +4,11 @@ use super::{
     labels::Labels,
 };
 use crate::resident::preference_schema::DisplayMetricId;
-use mangodisk_core::system_resources::{
+use kmastermgr_core::system_resources::{
     metrics::{MetricId, MetricStatus},
     readings::ResourceReadings,
 };
-use mangodisk_platform::system_resources::cpu::details::CpuFrequencyClass;
+use kmastermgr_platform::system_resources::cpu::details::CpuFrequencyClass;
 
 pub(super) fn entry(
     id: DisplayMetricId,
@@ -161,8 +161,8 @@ pub(super) fn entry(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mangodisk_core::system_resources::metrics::MetricReading;
-    use mangodisk_platform::system_resources::cpu::details::{
+    use kmastermgr_core::system_resources::metrics::MetricReading;
+    use kmastermgr_platform::system_resources::cpu::details::{
         CpuFrequency, CpuFrequencySource, CpuIdentity,
     };
 
@@ -193,7 +193,7 @@ mod tests {
     }
     #[test]
     fn confirmed_idle_and_failed_sampling_never_share_a_display_value() {
-        use mangodisk_platform::system_resources::cpu::details::CpuFrequencyActivity;
+        use kmastermgr_platform::system_resources::cpu::details::CpuFrequencyActivity;
         for locale in [
             "en-US", "zh-CN", "zh-TW", "ja-JP", "ko-KR", "de-DE", "es-ES", "fr-FR", "pt-BR",
             "ru-RU", "tr-TR",

@@ -186,3 +186,27 @@
   - T18.1 补齐 pnpm/Rust/MSVC/Windows SDK/clang-cl/NSIS 工具链并修复门禁/格式/Clippy 问题
   - T18.2 执行前端门禁、Rust workspace 检查与全量测试
   - T18.3 ARM64 release helper 与 NSIS 安装包构建、架构/哈希校验、文档索引同步与发布
+
+## T19 合并远端分支 feat/ui-primary-color-004de5
+
+- `task_uuid`: t-019
+- `task_node_id`: T19
+- `goal`: 将远端分支 `feat/ui-primary-color-004de5`（UI 主题色/概览页/概览 API/特权服务加速路由/产品更名 KmasterMgr 与设计笔记）同步并合并到 `main`，解决与 CL-017 双架构及既有文档的冲突并完成验证。
+- `status`: completed
+- `children`:
+  - T19.1 解决代码与文档合并冲突，保留双架构能力与分支新功能
+  - T19.2 同步远端分支最新提交 f94e259d 与 UI 设计笔记，保持项目台账与索引一致
+  - T19.3 运行 pnpm check 与 Rust 验证并提交合并结果
+  - T19.4 合并 docs/ui-design/高保真 高保真设计导出（a6f48769）并登记文档索引
+
+## T20 CL-019 UI / 导航重构与产品身份命名清理
+
+- `task_uuid`: t-020
+- `task_node_id`: T20
+- `goal`: 按 UI 设计稿与功能分类导航重构侧边栏/页面标签（我的电脑、清理加速、系统工具、AI管家占位、软件管理、设置中心），新增桌面悬浮加速球与设置开关、应用卸载自动扫描与 1 天缓存，并完成产品身份/包名/文件命名清理。
+- `status`: completed
+- `children`:
+  - T20.1 导航模型、侧边栏、页面标签栏与内存清理/软件管理页面重构
+  - T20.2 桌面悬浮加速球窗口、设置开关与样式适配
+  - T20.3 应用卸载自动扫描与 1 天缓存持久化
+  - T20.4 产品身份与 Mangodisk 命名清理（crate/包/文件/配置）及测试验证

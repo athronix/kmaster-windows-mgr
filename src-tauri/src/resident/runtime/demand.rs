@@ -2,7 +2,7 @@
 use super::ResidentState;
 use crate::resident::panel_page::PanelPage;
 use crate::resident::{preference_schema::DisplayMetricId, sampling_schedule::Demand};
-use mangodisk_core::system_resources::metrics::MetricId;
+use kmastermgr_core::system_resources::metrics::MetricId;
 use std::sync::atomic::Ordering;
 
 impl ResidentState {

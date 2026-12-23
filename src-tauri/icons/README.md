@@ -1,6 +1,6 @@
 # System-surface icons
 
-`public/mangodisk.svg` is the approved vector source. Regenerate the compact
+`public/kmastermgr.svg` is the approved vector source. Regenerate the compact
 variants from the repository root with:
 
 ```sh

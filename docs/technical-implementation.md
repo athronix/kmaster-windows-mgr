@@ -23,11 +23,11 @@
 │  │  ├─ web_panel/panel.html   嵌入式 Web 面板（HTML/CSS/JS）
 │  │  └─ lib.rs                 Tauri 应用入口、插件与命令注册
 │  ├─ crates/
-│  │  ├─ mangodisk-core/        领域核心与内嵌规则
-│  │  ├─ mangodisk-platform/    OS 原生能力实现
-│  │  ├─ mangodisk-privileged-protocol/ 协议 v2 类型与校验
-│  │  ├─ mangodisk-privileged/  特权服务
-│  │  └─ mangodisk-cli/         CLI
+│  │  ├─ kmastermgr-core/        领域核心与内嵌规则
+│  │  ├─ kmastermgr-platform/    OS 原生能力实现
+│  │  ├─ kmastermgr-privileged-protocol/ 协议 v2 类型与校验
+│  │  ├─ kmastermgr-privileged/  特权服务
+│  │  └─ kmastermgr-cli/         CLI
 │  ├─ nsis/                     installer.nsi / installer-hooks.nsh
 │  ├─ resources/privileged/     打包用 KMasterPrivileged.exe（构建产物）
 │  └─ capabilities/default.json Tauri 权限
@@ -40,7 +40,7 @@
 ## 2. 一键加速实现
 
 ### 2.1 Core
-- `mangodisk-core/src/boost/models.rs`：
+- `kmastermgr-core/src/boost/models.rs`：
   - `BoostOptions { memory_release: bool (默认 true), process_cleanup: bool (默认 false) }`；
   - `BoostPlan`、`BoostStep`、`BoostStepKind`、`BoostOutcome`、`BoostStepResult`、`BoostMonitorSnapshot`（含内存/磁盘容量、网速、等级）。
 - `boost/policy.rs`：`include_str!("../../rules/boost/policy.toml")` 解析并校验阈值/进程名单/边界。
@@ -102,8 +102,8 @@
 
 ## 4. 特权服务实现要点
 
-- `mangodisk-privileged-protocol/src/lib.rs`：schemaVersion=2；`MAX_TASKS=64`、`MAX_EVENTS_PER_TASK=256`、`MAX_SELECTED_PIDS=40`、`MAX_OPTIMIZATION_RULES=32`；`validate()` 完整校验请求/响应/结果。
-- `mangodisk-privileged/src/runtime.rs`：`CapabilityRegistry`/`TaskManager`/事件序列/并发组/取消/有界缓存。
+- `kmastermgr-privileged-protocol/src/lib.rs`：schemaVersion=2；`MAX_TASKS=64`、`MAX_EVENTS_PER_TASK=256`、`MAX_SELECTED_PIDS=40`、`MAX_OPTIMIZATION_RULES=32`；`validate()` 完整校验请求/响应/结果。
+- `kmastermgr-privileged/src/runtime.rs`：`CapabilityRegistry`/`TaskManager`/事件序列/并发组/取消/有界缓存。
 - `windows/boost.rs`：从请求者 SID/会话生成 `ProcessOwnerTarget`，调用 `run_boost_for`；支持 `BoostPreview` 候选与选定 PID 清理；结果映射到协议 `TaskResult::Boost`。
 - `windows/optimization.rs`：读取规则 TOML、白名单校验、备份与恢复文件；不支持/失败返回结构化状态。
 - 宿主侧客户端：`services/privileged/*`、`commands/privileged_tasks.rs`；前端 `privileged-task-service.ts` 与任务中心展示。
@@ -117,14 +117,14 @@
 - `src-tauri/tauri.conf.json`：productName `虚拟机管家`、version `1.0.0`、identifier `tech.sanway.kmaster`、NSIS 配置、bundle resources `resources/privileged/KMasterPrivileged.exe`。
 - 构建脚本：
   - `scripts/build-privileged.mjs`：Cargo 构建 helper、复制资源、release 时执行签名命令与 PowerShell Authenticode 校验；
-  - `src-tauri/windows/explorer/build.rs`：构建 `KMasterExplorer.dll` 与 MSIX 身份包，release 要求 `MANGODISK_EXPLORER_SIGN_COMMAND`；
+  - `src-tauri/windows/explorer/build.rs`：构建 `KMasterExplorer.dll` 与 MSIX 身份包，release 要求 `KMASTERMGR_EXPLORER_SIGN_COMMAND`；
   - `scripts/check-build-output.mjs`：校验 70 个 JS chunk、11 个 locale chunk 及大小/压缩预算。
 
 ## 6. 关键陷阱与实现注意
 
 - 品牌改名后测试夹具/断言易残留（已修复：AI 签名向量、反馈响应头、User-Agent、原生菜单文案、语言包预算）。
 - `cfg(debug_assertions)` 仅在 debug 编译的代码，其测试必须同样加 cfg，否则 release 测试编译失败（`services/feedback.rs` 已修复）。
-- release 构建必须给 `MANGODISK_EXPLORER_SIGN_COMMAND`；当前无证书环境用占位命令仅用于内部未签名构建，不能替代正式签名。
+- release 构建必须给 `KMASTERMGR_EXPLORER_SIGN_COMMAND`；当前无证书环境用占位命令仅用于内部未签名构建，不能替代正式签名。
 - `KMasterPrivileged.exe` 资源文件由构建脚本生成并复制，提交/打包前需确认其存在且为最新 release 构建。
 - 磁盘空间：调试 target 可达 20+GB；低内存环境设置 `CARGO_BUILD_JOBS=1`、`RUSTFLAGS='-C debuginfo=0'` 并在测试后清理 `target/debug` 以释放空间。
 - 语言包预算调整遵循实测值取整规则，不能随意放宽全局预算。

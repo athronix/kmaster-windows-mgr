@@ -54,7 +54,7 @@
 | ID | 优先级 | 用例 |
 |----|--------|------|
 | TC-CORE-001 | P0 | `pnpm test` 全部 Vitest 通过（含清理/分析/应用/隐私/系统设置/监控服务测试） |
-| TC-CORE-002 | P0 | `cargo test -p mangodisk-core --lib` 通过（清理规则/重复文件/空间分析/boost/AI 等） |
+| TC-CORE-002 | P0 | `cargo test -p kmastermgr-core --lib` 通过（清理规则/重复文件/空间分析/boost/AI 等） |
 | TC-CORE-003 | P0 | `pnpm check:identity` 产品身份一致 |
 | TC-CORE-004 | P0 | `pnpm check:i18n` 11 locale 键一致且无重复键 |
 | TC-CORE-005 | P0 | `pnpm check:rule-sources` 通过（当前 372 个规则源文件） |

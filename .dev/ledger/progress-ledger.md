@@ -1,7 +1,7 @@
 # 项目任务进展台账（自动生成，请勿手改；源：progress-ledger.json）
 
-- 生成时间：2026-12-23T15:20:06+08:00
-- 最近审计：2026-12-23T15:15:27+08:00（job=JOB-20261223-151527-0005-P，input=IN-20261223-151527-0005）
+- 生成时间：2026-12-23T20:05:50+08:00
+- 最近审计：2026-12-23T19:18:50+08:00（job=JOB-20261223-191850-0010-P，input=IN-20261223-191850-0010）
 
 ## 任务树
 - **ROOT** 项目根
@@ -81,6 +81,9 @@
 | PRG-0011 | 移交审阅与本机ARM64发布适配调研 | partial | TEC.1 | INT-0016 | .dev/project-dev-status.md |
 | PRG-0012 | CL-017双架构适配与文档提交 | done | TEC.2 | INT-0016 | — |
 | PRG-0013 | ARM64工具链补齐、全量验证与原生包发布 | done | OPS.6 | INT-0016,INT-0017 | .dev/changed-log.md<br>docs/changes/CL-017-dual-arch-release/TEST-PLAN.md<br>docs/test-report.md<br>docs/deployment-operations.md<br>docs/handover.md<br>docs/development-guide.md<br>docs/architecture.md<br>docs/test-plan.md |
+| PRG-0014 | 合并远端分支 feat/ui-primary-color-004de5 | done | IMP.5 | INT-0019 | .dev/docs-index.md<br>docs/README.md<br>.dev/plan-action-tree-list.md<br>.dev/tasks-status-context.md<br>docs/changes/CL-018-merge-branch-overview-ui/INVESTIGATION.md<br>docs/changes/CL-018-merge-branch-overview-ui/TECHNICAL-SOLUTION.md |
+| PRG-0015 | 合并 docs/ui-design/高保真 高保真设计导出 | done | DES.5 | INT-0020 | docs/README.md<br>.dev/docs-index.md<br>.dev/plan-action-tree-list.md |
+| PRG-0016 | CL-019 UI导航重构与KmasterMgr命名清理 | done | IMP.5 | INT-0021,INT-0022,INT-0023,INT-0024 | .dev/docs-index.md<br>.dev/plan-action-tree-list.md<br>.dev/tasks-status-context.md<br>docs/changes/CL-019-ui-navigation-refactor/INVESTIGATION.md<br>docs/changes/CL-019-ui-navigation-refactor/TECHNICAL-SOLUTION.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md |
 
 ## 进展明细
 
@@ -160,3 +163,21 @@
 - 描述：补齐 ARM64 工具链（corepack/pnpm 11.13.1、Rust 1.99.0 aarch64-pc-windows-msvc、MSVC 14.44.35207 + Windows SDK 10.0.26100.0、LLVM clang-cl、NSIS 3.13），修复 pnpm check 暴露的 ESLint/样式 token/Prettier/Vitest 超时/Clippy 问题；pnpm check 全通过（Vitest 253 文件 2777 用例、前端构建），Rust core 1040 passed/132 ignored、privileged-protocol 13、privileged 44/2 ignored、宿主 371/5 ignored；cargo build --release -p mangodisk-privileged 与 tauri build --target aarch64-pc-windows-msvc --bundles nsis 通过；产物 KMaster.exe/helper/Explorer DLL/msix 均为 ARM64，安装包 17,286,567 字节 SHA-256 94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99；未签名、无更新签名产物，x64 与管理员冒烟未验证。 GitHub Release v1.0.0 已上传 ARM64 安装包并更新未签名限制说明；main 已推送（fb5047d5）。
 - 文件：vitest.config.ts、src/components/boost/md-boost-strip.vue、src/components/tasks/md-task-center.vue、scripts/check-product-identity.mjs、src-tauri/crates/mangodisk-privileged/src/windows/optimization.rs、src-tauri/crates/mangodisk-privileged/src/runtime.rs、src-tauri/src/commands/boost.rs、docs/changes/CL-017-dual-arch-release/TEST-PLAN.md
 - 同步文档：.dev/changed-log.md、docs/changes/CL-017-dual-arch-release/TEST-PLAN.md、docs/test-report.md、docs/deployment-operations.md、docs/handover.md、docs/development-guide.md、docs/architecture.md、docs/test-plan.md
+
+### PRG-0014 合并远端分支 feat/ui-primary-color-004de5
+- 时间：2026-12-23T17:52:52+08:00｜状态：done｜节点：IMP.5｜意图：INT-0019
+- 描述：合并远端分支 feat/ui-primary-color-004de5 至 main：包含 UI #004DE5/#0290FF 主题色、概览页面与清理历史、概览聚合 Web API /api/v1/overview、一键加速优先经特权服务路由、产品更名虚拟机管家/KmasterMgr，以及设计笔记 docs/ui-design/功能分类导航.md；同步分支最新提交 f94e259d 并解决与 CL-017 双架构、文档、品牌命名的冲突。前端门禁通过（Vitest 254 文件/2781 用例、74 JS chunk/11 locale chunk），rustfmt/Clippy/rust:check 通过；修复 f7b02d26 后清理损坏缓存重跑 rust:test，验证进行中。
+- 文件：src/pages/overview/index.vue、src/pages/overview/overview-history.ts、src-tauri/src/commands/system_overview.rs、src-tauri/src/services/privileged_boost.rs、src-tauri/src/web_panel/mod.rs、src-tauri/src/commands/boost.rs、brand/product.json、docs/ui-design/功能分类导航.md、docs/changes/CL-018-merge-branch-overview-ui/
+- 同步文档：.dev/docs-index.md、docs/README.md、.dev/plan-action-tree-list.md、.dev/tasks-status-context.md、docs/changes/CL-018-merge-branch-overview-ui/INVESTIGATION.md、docs/changes/CL-018-merge-branch-overview-ui/TECHNICAL-SOLUTION.md
+
+### PRG-0015 合并 docs/ui-design/高保真 高保真设计导出
+- 时间：2026-12-23T18:21:30+08:00｜状态：done｜节点：DES.5｜意图：INT-0020
+- 描述：合并远端分支提交 a6f48769 到 main（merge commit 392e935a），纳入 docs/ui-design/高保真/ 401 个文件：Figma 高保真导出截图/specs/metadata、fig2design 解析数据 parsed/、离线 HTML 页面集 html/ 与 .fig 源文件；同步 docs/README.md 与 .dev/docs-index.md 索引。
+- 文件：docs/ui-design/高保真/README.md、docs/ui-design/高保真/design-summary.md、docs/README.md、.dev/docs-index.md
+- 同步文档：docs/README.md、.dev/docs-index.md、.dev/plan-action-tree-list.md
+
+### PRG-0016 CL-019 UI导航重构与KmasterMgr命名清理
+- 时间：2026-12-23T19:19:17+08:00｜状态：done｜节点：IMP.5｜意图：INT-0021, INT-0022, INT-0023, INT-0024
+- 描述：完成 CL-019 主体实现：导航/侧栏重构（我的电脑/清理加速/系统工具/AI管家占位/软件管理/设置中心），清理加速与系统工具标签化，内存清理页，软件管理 4 标签（3 个虚化占位+应用卸载），应用卸载自动扫描与 1 天缓存持久化，桌面悬浮加速球独立窗口与设置隐藏开关；将 Mangodisk crate/包名/目录/配置/脚本/测试重命名为 KmasterMgr（保留 LICENSE 与上游来源），清理旧产品名引用。Rust fmt/clippy/check 通过；前端定向用例与构建通过；全量 Vitest 与 Rust 测试进行中。 验证完成：pnpm check:frontend 通过（255 文件/2784 用例、82 JS chunks/11 locale chunks），Rust fmt/clippy/check/test 通过（core 1040/132、privileged-protocol 13、privileged 44/2、宿主 375/5）。
+- 文件：src/layouts/components/md-sidebar.vue、src/pages/memory-cleanup/index.vue、src/pages/boost-ball/index.vue、src-tauri/src/resident/boost_ball.rs、src/stores/application-store.ts、src-tauri/crates/kmastermgr-core/、src-tauri/crates/kmastermgr-platform/、src-tauri/crates/kmastermgr-privileged/
+- 同步文档：.dev/docs-index.md、.dev/plan-action-tree-list.md、.dev/tasks-status-context.md、docs/changes/CL-019-ui-navigation-refactor/INVESTIGATION.md、docs/changes/CL-019-ui-navigation-refactor/TECHNICAL-SOLUTION.md、docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md

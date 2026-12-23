@@ -1,4 +1,4 @@
-import pawnIoLicense from '../../../../src-tauri/crates/mangodisk-privileged/vendors/pawnio/modules/0.2.11/COPYING?raw';
+import pawnIoLicense from '../../../../src-tauri/crates/kmastermgr-privileged/vendors/pawnio/modules/0.2.11/COPYING?raw';
 
 export interface ThirdPartyDocument {
   readonly id: string;

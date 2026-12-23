@@ -1,5 +1,5 @@
 //! Per-observation acquisition times, independent of later reads in the same worker.
-use mangodisk_platform::{PlatformError, PlatformErrorCode, PlatformResult};
+use kmastermgr_platform::{PlatformError, PlatformErrorCode, PlatformResult};
 use std::time::Instant;
 
 pub struct Observed<T> {

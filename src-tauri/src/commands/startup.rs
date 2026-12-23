@@ -1,4 +1,4 @@
-use mangodisk_core::{
+use kmastermgr_core::{
     StartupCatalog, StartupChangePlan, StartupChangeResult, StartupChangeSelection, StartupService,
 };
 

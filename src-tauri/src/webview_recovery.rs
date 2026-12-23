@@ -186,10 +186,10 @@ mod native {
                 })()
             };
             if let Err(error) = result {
-                log::warn!("webview_process_monitor_failed label={} native_code={} error={}", label, error.code().0, mangodisk_platform::diagnostics::text(&error.to_string()));
+                log::warn!("webview_process_monitor_failed label={} native_code={} error={}", label, error.code().0, kmastermgr_platform::diagnostics::text(&error.to_string()));
             }
         }) {
-            log::warn!("webview_process_monitor_dispatch_failed label={} error={}", install_label, mangodisk_platform::diagnostics::text(&error.to_string()));
+            log::warn!("webview_process_monitor_dispatch_failed label={} error={}", install_label, kmastermgr_platform::diagnostics::text(&error.to_string()));
         }
     }
 
@@ -343,10 +343,15 @@ mod native {
                         crate::resident::memory_window::open(app)?;
                     }
                 }
+                crate::resident::boost_ball::LABEL => {
+                    if visible {
+                        crate::resident::boost_ball::set_visible(app, true)?;
+                    }
+                }
                 _ => {
                     log::warn!(
                         "webview_recovery_window_skipped label={} reason=unknown_window",
-                        mangodisk_platform::diagnostics::text(&label)
+                        kmastermgr_platform::diagnostics::text(&label)
                     );
                     continue;
                 }
@@ -371,7 +376,7 @@ mod native {
             "webview_recovery_failed label={} stage={} error={}",
             label,
             stage,
-            mangodisk_platform::diagnostics::text(&error.to_string())
+            kmastermgr_platform::diagnostics::text(&error.to_string())
         );
         // A shared fault can affect several controllers. Keep every diagnostic,
         // but show one native notice until the user dismisses it.

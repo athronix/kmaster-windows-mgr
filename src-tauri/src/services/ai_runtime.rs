@@ -1,4 +1,4 @@
-use mangodisk_core::ai::{AiError, AiPreferences};
+use kmastermgr_core::ai::{AiError, AiPreferences};
 use std::{
     collections::HashMap,
     sync::{Arc, Mutex},

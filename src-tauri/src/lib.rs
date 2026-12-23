@@ -12,8 +12,8 @@ mod web_panel;
 mod webview_recovery;
 mod webview_runtime;
 
+use kmastermgr_core::{configure_application_paths, ApplicationPaths};
 use log::LevelFilter;
-use mangodisk_core::{configure_application_paths, ApplicationPaths};
 use services::application_uninstall_catalog::ApplicationUninstallCatalogCache;
 use services::feedback::FeedbackDraftStore;
 use tauri::{LogicalSize, Manager};
@@ -194,7 +194,7 @@ pub fn run() {
         .plugin(
             tauri_plugin_updater::Builder::new()
                 // The plugin carries these headers into both checks and downloads.
-                .headers(mangodisk_core::http_client::default_headers())
+                .headers(kmastermgr_core::http_client::default_headers())
                 .build(),
         )
         .plugin(
@@ -241,6 +241,8 @@ pub fn run() {
             commands::resident::resident_floating_menu,
             commands::resident::resident_floating_drag,
             commands::resident::resident_floating_page,
+            commands::resident::boost_ball_set_visible,
+            commands::resident::boost_ball_open_main,
             commands::windows_monitoring::windows_monitoring_observe,
             commands::windows_monitoring::windows_monitoring_install,
             commands::windows_monitoring::windows_monitoring_uninstall,
@@ -357,7 +359,7 @@ pub fn run() {
         ])
         .setup(move |app| {
             runtime_diagnostics::install_panic_logging();
-            mangodisk_platform::system_identity::log_current();
+            kmastermgr_platform::system_identity::log_current();
             log::info!(
                 "application_started version={} distribution={} process_id={} build_profile={} architecture={} executable={}",
                 app.package_info().version,
@@ -365,7 +367,7 @@ pub fn run() {
                 std::process::id(),
                 if cfg!(debug_assertions) { "debug" } else { "release" },
                 std::env::consts::ARCH,
-                mangodisk_platform::diagnostics::text(&std::env::current_exe().map(|path| path.display().to_string()).unwrap_or_else(|error| format!("unavailable: {error}")))
+                kmastermgr_platform::diagnostics::text(&std::env::current_exe().map(|path| path.display().to_string()).unwrap_or_else(|error| format!("unavailable: {error}")))
             );
             // Tauri reports the available WebView2 runtime on Windows and the
             // system WebKit bundle build on macOS, not the Safari app version.
@@ -386,7 +388,7 @@ pub fn run() {
                     "webview_runtime_version_failed platform={} engine={} error={}",
                     std::env::consts::OS,
                     webview_engine,
-                    mangodisk_platform::diagnostics::text(&error)
+                    kmastermgr_platform::diagnostics::text(&error)
                 ),
             }
             #[cfg(target_os = "windows")]

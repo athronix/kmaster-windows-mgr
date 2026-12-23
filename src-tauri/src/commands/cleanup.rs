@@ -1,8 +1,8 @@
-use mangodisk_core::{
+use kmastermgr_core::{
     ApplicationCloseBatchResult, CleanupApplicationCloseRequest, CleanupRequest, CleanupResult,
     CleanupScanResult, CleanupScanService, CleanupService, CustomCleanupRule, ScanRuleResult,
 };
-use mangodisk_core::{ScanExclusionOptions, ScanNameExclusion};
+use kmastermgr_core::{ScanExclusionOptions, ScanNameExclusion};
 use serde::Deserialize;
 
 use crate::events;
@@ -67,7 +67,7 @@ pub async fn scan_cleanup_candidates(
             ),
         }?;
         super::system_overview::record_cleanup_scan(&result);
-        Ok::<_, mangodisk_core::CoreError>(result)
+        Ok::<_, kmastermgr_core::CoreError>(result)
     })
     .await
 }

@@ -3,10 +3,11 @@ import { FormatService } from '@/lib/services/presentation/format-service';
 import MdAiWorkspace from '@/layouts/components/md-ai-workspace.vue';
 import { useAiStore } from '@/stores/ai-store';
 import { applicationUninstallAiContext } from './application-uninstall-ai-context';
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { computed, nextTick, onActivated, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { toast } from 'vue-sonner';
 
+import MdPageTabs, { type PageTabItem } from '@/components/custom/md-page-tabs.vue';
 import MdCategoryFilter from '@/components/custom/md-category-filter.vue';
 import MdEmptyState from '@/components/custom/md-empty-state.vue';
 import MdOperationProgress from '@/components/custom/md-operation-progress.vue';
@@ -53,6 +54,7 @@ import { LoggerService } from '@/lib/services/diagnostics/logger-service';
 import { ByteSizeService } from '@/lib/services/settings/byte-size-service';
 import { OperatingSystemService } from '@/lib/services/settings/operating-system-service';
 import { parseCommandError } from '@/lib/utils/diagnostics/error';
+import { useApplicationStore } from '@/stores/application-store';
 
 import {
   displayedApplications,
@@ -87,6 +89,27 @@ import MdApplicationUninstallPlanDialog from './components/md-application-uninst
 
 const { t, locale } = useI18n({ useScope: 'global' });
 const aiStore = useAiStore();
+const applicationStore = useApplicationStore();
+const softwareTabs = computed<PageTabItem[]>(() => [
+  { id: 'market', label: t('softwareManagement.tabs.market'), disabled: true },
+  { id: 'category', label: t('softwareManagement.tabs.category'), disabled: true },
+  { id: 'updates', label: t('softwareManagement.tabs.updates'), disabled: true },
+  { id: 'uninstall', label: t('softwareManagement.tabs.uninstall') },
+]);
+async function ensureUninstallCatalog() {
+  const fresh = await applicationStore.ensureUninstallCatalog();
+  if (fresh || props.scanning) return;
+  // An externally supplied catalog prop (for example component previews/tests) is
+  // already available; auto scanning only applies when the store has no catalog.
+  if (props.catalog && applicationStore.uninstallCatalog === null) return;
+  emit('scan');
+}
+onMounted(() => {
+  void ensureUninstallCatalog();
+});
+onActivated(() => {
+  void ensureUninstallCatalog();
+});
 const props = defineProps<{
   catalog: ApplicationUninstallScanResult | null;
   scanning: boolean;
@@ -597,11 +620,12 @@ function confirmCancelExecution() {
 </script>
 
 <template>
-  <MdPageShell
-    class="@container/application-uninstall"
-    content-mode="workspace"
-    :title="t('applicationUninstall.title')"
-  >
+  <MdPageShell class="@container/application-uninstall" content-mode="workspace" :title="t('softwareManagement.title')">
+    <template #tabs>
+      <MdPageTabs :items="softwareTabs" active-id="uninstall" :label="t('softwareManagement.title')">
+        <template #note>{{ t('softwareManagement.comingSoonNote') }}</template>
+      </MdPageTabs>
+    </template>
     <template #overlay><MdAiWorkspace module="applicationUninstall" /></template>
     <template v-if="catalog" #actions>
       <Button variant="outline" type="button" :disabled="busy" @click="emit('scan')">

@@ -1,6 +1,6 @@
 use std::{fmt::Display, path::Path};
 
-use mangodisk_core::{diagnostic_path, AnalysisService, DuplicateFileService, LargeFileService};
+use kmastermgr_core::{diagnostic_path, AnalysisService, DuplicateFileService, LargeFileService};
 use tauri::{AppHandle, Manager};
 use tauri_plugin_opener::OpenerExt;
 
@@ -123,17 +123,17 @@ pub fn open_application_log_directory(app: AppHandle) -> CommandResult<()> {
 }
 
 fn opener_error_diagnostic(error: &tauri_plugin_opener::Error) -> String {
-    let diagnostic = mangodisk_platform::diagnostics::text(error);
+    let diagnostic = kmastermgr_platform::diagnostics::text(error);
     format!("opener_reveal_failed error={diagnostic}")
 }
 
 fn open_error_diagnostic(error: &tauri_plugin_opener::Error) -> String {
-    let diagnostic = mangodisk_platform::diagnostics::text(error);
+    let diagnostic = kmastermgr_platform::diagnostics::text(error);
     format!("opener_open_failed error={diagnostic}")
 }
 
 fn log_directory_error_diagnostic(error: &dyn Display) -> String {
-    let diagnostic = mangodisk_platform::diagnostics::text(error);
+    let diagnostic = kmastermgr_platform::diagnostics::text(error);
     format!("application_log_directory_open_failed error={diagnostic}")
 }
 
@@ -172,7 +172,7 @@ mod tests {
     #[test]
     fn default_open_rejects_a_missing_target_before_dispatch() {
         let missing_path = std::env::temp_dir().join(format!(
-            "mangodisk-missing-open-target-{}",
+            "kmastermgr-missing-open-target-{}",
             std::process::id()
         ));
         assert!(!missing_path.exists(), "the test target must remain absent");

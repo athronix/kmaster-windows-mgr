@@ -1,5 +1,5 @@
 //! On-demand public egress discovery and memory-only cache.
-use mangodisk_core::system_resources::network_addresses::{
+use kmastermgr_core::system_resources::network_addresses::{
     self, AddressError, AddressFamily, NetworkAddress,
 };
 use serde::{Deserialize, Serialize};
@@ -218,7 +218,7 @@ impl PublicNetwork {
                     if !cache.snapshot.context_failed {
                         log::warn!(
                             "public_network_context_failed error={}",
-                            mangodisk_platform::diagnostics::text(&format!("{error:?}"))
+                            kmastermgr_platform::diagnostics::text(&format!("{error:?}"))
                         );
                     }
                     cache.snapshot.context_failed = true;

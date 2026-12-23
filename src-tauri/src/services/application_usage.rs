@@ -6,7 +6,7 @@ use std::{
 };
 
 use block2::RcBlock;
-use mangodisk_core::{ApplicationUsagePersistence, ApplicationUsageService};
+use kmastermgr_core::{ApplicationUsagePersistence, ApplicationUsageService};
 use objc2::{
     rc::Retained,
     runtime::{AnyObject, ProtocolObject},
@@ -46,7 +46,7 @@ pub(crate) fn install() {
         let persistence = match ApplicationUsageService::start_persistence() {
             Ok(persistence) => persistence,
             Err(error) => {
-                log::warn!("application_usage_observer_failed stage=start_writer native_error={} outcome=system_sources_only", mangodisk_platform::diagnostics::text(&error));
+                log::warn!("application_usage_observer_failed stage=start_writer native_error={} outcome=system_sources_only", kmastermgr_platform::diagnostics::text(&error));
                 return;
             }
         };

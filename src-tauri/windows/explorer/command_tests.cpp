@@ -12,7 +12,7 @@ int wmain(int count, wchar_t** arguments) {
         L"\\\\server\\share\\folder", L"C:\\quote\"and\\\"end\\", L""
     }) {
         int count = 0;
-        auto arguments = CommandLineToArgvW((quote(L"C:\\Mango Disk\\MangoDisk.exe") + L" " + quote(value)).c_str(), &count);
+        auto arguments = CommandLineToArgvW((quote(L"C:\\KmasterMgr\\KmasterMgr.exe") + L" " + quote(value)).c_str(), &count);
         assert(arguments != nullptr && count == 2);
         assert(arguments[1] == value);
         LocalFree(arguments);
@@ -35,6 +35,6 @@ int wmain(int count, wchar_t** arguments) {
     DWORD code = 1;
     assert(GetExitCodeProcess(process.hProcess, &code) && code == 0);
     CloseHandle(process.hThread); CloseHandle(process.hProcess);
-    auto missing = quote(L"Z:\\nonexistent-mangodisk-validation\\MangoDisk.exe");
-    assert(FAILED(launch_application(L"Z:\\nonexistent-mangodisk-validation\\MangoDisk.exe", missing, &process)));
+    auto missing = quote(L"Z:\\nonexistent-kmastermgr-validation\\KmasterMgr.exe");
+    assert(FAILED(launch_application(L"Z:\\nonexistent-kmastermgr-validation\\KmasterMgr.exe", missing, &process)));
 }

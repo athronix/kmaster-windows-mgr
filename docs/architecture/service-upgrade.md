@@ -121,8 +121,8 @@ Session 0 / LocalSystem
 | CL | 内容 | 验证 |
 |----|------|------|
 | CL-001 | 调研、设计文档、`.dev` 索引、plan-first 任务树 | 文档审查、索引检查 |
-| CL-002 | 协议 v2：任务/能力类型、校验、编解码测试 | `cargo test -p mangodisk-privileged-protocol` |
-| CL-003 | 服务端 TaskManager/CapabilityRegistry 与 fake 模块单测 | `cargo test -p mangodisk-privileged --lib` |
+| CL-002 | 协议 v2：任务/能力类型、校验、编解码测试 | `cargo test -p kmastermgr-privileged-protocol` |
+| CL-003 | 服务端 TaskManager/CapabilityRegistry 与 fake 模块单测 | `cargo test -p kmastermgr-privileged --lib` |
 | CL-004 | 服务端/客户端接入协议 v2 操作与任务恢复 | 协议/服务/宿主增量检查 |
 | CL-005 | UI typed task client 与结果/任务状态接入 | `vue-tsc`、前端测试 |
 | CL-006 | 安装器注册系统服务、迁移旧服务、打包验证 | NSIS 构建/安装冒烟（环境允许时） |

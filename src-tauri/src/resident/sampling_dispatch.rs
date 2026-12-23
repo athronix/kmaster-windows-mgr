@@ -4,7 +4,7 @@ use super::{
     sampling_schedule::{Demand, SamplingSlot},
     sampling_workers::{self, Completion, Request, SamplingEvent},
 };
-use mangodisk_core::system_resources::readings::ResourceCache;
+use kmastermgr_core::system_resources::readings::ResourceCache;
 use std::{
     sync::mpsc::{SyncSender, TrySendError},
     time::Instant,

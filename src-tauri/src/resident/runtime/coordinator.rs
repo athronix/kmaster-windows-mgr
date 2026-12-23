@@ -11,7 +11,7 @@ use crate::resident::{
     sampling_workers::{self, SamplingEvent},
     tray_display,
 };
-use mangodisk_core::system_resources::{
+use kmastermgr_core::system_resources::{
     metrics::{MetricId, MetricStatus},
     readings::ResourceCache,
 };
@@ -260,9 +260,9 @@ pub(super) fn run(
                     if previous.is_none_or(|previous| previous.adapter_id != gpu.adapter_id) {
                         log::info!(
                             "resident_gpu_selected previous={} adapter={} name={} automatic={} usage_history_points={} temperature_history_points={}",
-                            mangodisk_platform::diagnostics::text(previous.map_or("none", |value| value.adapter_id.as_str())),
-                            mangodisk_platform::diagnostics::text(&gpu.adapter_id),
-                            mangodisk_platform::diagnostics::text(&gpu.adapter_name),
+                            kmastermgr_platform::diagnostics::text(previous.map_or("none", |value| value.adapter_id.as_str())),
+                            kmastermgr_platform::diagnostics::text(&gpu.adapter_id),
+                            kmastermgr_platform::diagnostics::text(&gpu.adapter_name),
                             jobs.slot(Query::Gpu).demand.selection.is_none(),
                             resources.gpu_detail_history.len(),
                             resources.gpu_temperature_history.len()

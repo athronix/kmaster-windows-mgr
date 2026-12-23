@@ -58,7 +58,7 @@ pub fn show_update_prompt(app: &tauri::AppHandle) {
                 if let Err(error) = app.opener().open_url(DOWNLOAD_URL, None::<&str>) {
                     log::warn!(
                         "webview_runtime_update_link_failed error={}",
-                        mangodisk_platform::diagnostics::text(&error)
+                        kmastermgr_platform::diagnostics::text(&error)
                     );
                     app.dialog()
                         .message(

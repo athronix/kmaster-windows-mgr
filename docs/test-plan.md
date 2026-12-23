@@ -15,9 +15,9 @@
 | 静态门禁 | 规则源、源码语言/架构、生成 UI 边界、产品身份、i18n、样式系统 | `pnpm check:rule-sources`、`check:source-language`、`check:generated-ui`、`check:identity`、`check:i18n`、`check:style-system`、`check:source-architecture` | 全部退出 0 |
 | 前端类型/构建 | Vue/TS 类型、Vite 生产构建、chunk 预算 | `pnpm exec vue-tsc --noEmit`、`pnpm build:frontend` | 类型无错；产出 chunk 在预算内 |
 | 前端单元测试 | 组件/服务/工具函数 | `pnpm test`（Vitest） | 全部通过（基线 253 文件/2777 用例） |
-| Core 单测 | 清理/存储/重复/应用/文件系统/监控/boost/AI 等 | `cargo test -p mangodisk-core --lib` | 全部通过；忽略项限于需真实环境/凭据的用例 |
-| 特权服务/协议 | 任务运行时、能力、身份、协议编解码/校验 | `cargo test -p mangodisk-privileged-protocol --lib`、`cargo test -p mangodisk-privileged --lib` | 通过；2 个 ignored 需本机签名/PawnIO |
-| 宿主单测 | Tauri 命令、监控投影、Web 面板、服务桥 | `cargo test -p mangodisk --lib` | 通过；忽略项需指定真实外部夹具 |
+| Core 单测 | 清理/存储/重复/应用/文件系统/监控/boost/AI 等 | `cargo test -p kmastermgr-core --lib` | 全部通过；忽略项限于需真实环境/凭据的用例 |
+| 特权服务/协议 | 任务运行时、能力、身份、协议编解码/校验 | `cargo test -p kmastermgr-privileged-protocol --lib`、`cargo test -p kmastermgr-privileged --lib` | 通过；2 个 ignored 需本机签名/PawnIO |
+| 宿主单测 | Tauri 命令、监控投影、Web 面板、服务桥 | `cargo test -p kmastermgr --lib` | 通过；忽略项需指定真实外部夹具 |
 | 集成/接口 | Web API 鉴权/监控/加速/最近结果、本地 API | 自动化测试 + 手工 curl/浏览器 | 契约一致、401 生效、字段完整 |
 | LAN 冒烟 | 新构建 app 启用 W 面板、真实浏览器访问 | 手工/自动化浏览器 | URL 直达、无输入框、指标与加速反馈正常 |
 | 安装/升级 | NSIS 构建、旧版检测、原地升级、服务注册 | 构建日志 + 干净 Windows 环境手工 | 生成安装包，升级保留数据（待补管理员冒烟） |
@@ -41,10 +41,10 @@ pnpm build:frontend
 pnpm test -- --run src/lib/services/boost   # 定向（若新增测试）
 
 # Rust
-cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core --lib
-cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-privileged-protocol --lib
-cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-privileged --lib
-cargo test --release --manifest-path src-tauri/Cargo.toml -p mangodisk --lib
+cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core --lib
+cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-privileged-protocol --lib
+cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-privileged --lib
+cargo test --release --manifest-path src-tauri/Cargo.toml -p kmastermgr --lib
 
 # 双架构无 bundle 编译
 pnpm tauri build --target x86_64-pc-windows-msvc --no-bundle

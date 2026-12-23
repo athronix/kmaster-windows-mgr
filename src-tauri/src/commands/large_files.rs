@@ -1,5 +1,5 @@
-use mangodisk_core::{LargeFileScanMode, LargeFileService, LargeFilesResult};
-use mangodisk_core::{ScanExclusionOptions, ScanNameExclusion};
+use kmastermgr_core::{LargeFileScanMode, LargeFileService, LargeFilesResult};
+use kmastermgr_core::{ScanExclusionOptions, ScanNameExclusion};
 
 use crate::events;
 

@@ -1,4 +1,4 @@
-use mangodisk_core::{DirectorySelectionOutcome, DirectorySelectionService};
+use kmastermgr_core::{DirectorySelectionOutcome, DirectorySelectionService};
 
 use super::error::{run_blocking_value, CommandError, CommandResult};
 

@@ -109,15 +109,20 @@
     "system-optimization": "Optimisation",
     "system-maintenance": "Maintenance",
     "cleanup": "Nettoyage",
-    "analysis": "Analyse du disque",
+    "analysis": "Analyse d’espace",
     "large-files": "Fichiers volumineux",
     "duplicate-files": "Fichiers en double",
     "application-uninstall": "Désinstallation",
-    "privacy": "Traces d’activité",
-    "startup": "Démarrage",
+    "privacy": "Nettoyage confidentialité",
+    "startup": "Nettoyage démarrage",
     "history": "Historique",
-    "settings": "Réglages",
-    "overview": "Aperçu"
+    "settings": "Centre de réglages",
+    "overview": "Mon PC",
+    "cleanupHub": "Nettoyer et accélérer",
+    "systemTools": "Outils système",
+    "aiManager": "Gestionnaire IA",
+    "softwareManagement": "Gestion des logiciels",
+    "memoryCleanup": "Nettoyage mémoire"
   },
   "fullDiskAccessGuidance": {
     "summary": "Vérifier l'accès au disque",
@@ -127,7 +132,6 @@
     "openSettings": "Ouvrir les paramètres d'accès complet au disque"
   },
   "privacy": {
-    "title": "Traces d’activité",
     "idleTitle": "Rechercher les traces d’activité",
     "idleDescription": "Analyser l’activité des navigateurs, des apps et du système",
     "scan": "Scannez maintenant",
@@ -294,13 +298,7 @@
       "noRemainingSelection": "Les navigateurs en cours d'exécution ont été ignorés et aucun élément sélectionné ne reste"
     }
   },
-  "navigationGroups": {
-    "storage": "Stockage",
-    "privacy": "Confidentialité et sécurité",
-    "system": "Outils système"
-  },
   "systemMaintenance": {
-    "title": "Maintenance du système",
     "scanning": "Vérification des tâches de maintenance",
     "scanningDescription": "Le contrôle lit l'état des composants sans modifier le système",
     "scanFailedTitle": "Le contrôle de maintenance n'a pas pu se terminer",
@@ -348,7 +346,7 @@
       "recommended": "Suggéré",
       "systemRepair": "Réparation du système",
       "searchAndInterface": "Recherche et interface",
-      "network": "Réseau"
+      "network": "Maintenance réseau"
     },
     "statuses": {
       "healthy": "Sain",
@@ -492,7 +490,6 @@
     }
   },
   "systemOptimization": {
-    "title": "Optimisation du système",
     "scanning": "Vérification des Réglages Système",
     "scanningDescription": "L'analyse lit uniquement les paramètres pris en charge et ne modifie jamais le système",
     "scanFailedTitle": "L'optimisation du système n'a pas pu être vérifiée",
@@ -510,7 +507,7 @@
       "description": "Choisissez un préréglage ou ajustez les commutateurs pour collecter les modifications ici"
     },
     "categories": {
-      "pending": "En attente",
+      "pending": "Modifications en attente",
       "all": "Tous",
       "performance": "Performances",
       "productivity": "Productivité",
@@ -1689,7 +1686,8 @@
     "limitedResults": "Seuls les résultats les plus volumineux sont affichés ; certaines correspondances sont masquées",
     "fileCount": "{count} fichier | {count} fichiers",
     "itemCount": "{count} élément | {count} éléments",
-    "locationCount": "{count} emplacement | {count} emplacements"
+    "locationCount": "{count} emplacement | {count} emplacements",
+    "comingSoon": "Bientôt disponible"
   },
   "errors": {
     "operationBusy": "Pour éviter de ralentir votre disque, attendez la fin de la tâche en cours ou annulez-la et réessayez",
@@ -1804,11 +1802,9 @@
     "system": "Système",
     "uptime": "Temps de fonctionnement",
     "uptimeFormat": "{days}j {hours}h {minutes}min",
-    "spaceCleanup": "Nettoyage de l'espace",
     "recommendedCleanup": "Nettoyage recommandé",
     "checkedAt": "Vérifié le {time}",
     "notScanned": "Pas encore analysé",
-    "reviewAndClean": "Vérifier et nettoyer",
     "diskSpace": "Espace disque",
     "availableSpace": "Espace disponible",
     "totalSpace": "{size} au total",
@@ -1821,10 +1817,11 @@
     "days30": "30 jours",
     "days90": "90 jours",
     "emptyRecords": "Aucun historique de nettoyage",
-    "cpuTemperature": "Temp. CPU"
+    "cpuTemperature": "Temp. CPU",
+    "boostTitle": "Accélérer le PC",
+    "boostAction": "Accélérer"
   },
   "cleanup": {
-    "title": "Nettoyage approfondi",
     "diskUsageSummary": "{available} disponible",
     "diskUsageDetails": "{name} : {used} utilisés, {available} disponibles, {total} au total",
     "diskUsageUsedLabel": "Utilisé",
@@ -2050,7 +2047,6 @@
     "recoveryRequired": "Tailles non vérifiées · Analysez à nouveau avant de supprimer",
     "shareOfCurrentFolder": "Du dossier actuel",
     "shareOfParentFolder": "Du dossier parent",
-    "title": "Analyse du disque",
     "pathLabel": "Emplacement actuel",
     "switchSiblingFolder": "Ouvrir un dossier du même niveau : {name}",
     "collapseFileList": "Réduire la liste des fichiers",
@@ -2157,7 +2153,6 @@
     "cleanupNamesResultHint": "Les exclusions de noms sont actives. Les nettoyants non pris en charge et les restes d'applications ont été ignorés"
   },
   "largeFiles": {
-    "title": "Fichiers volumineux",
     "start": "Lancer l’analyse",
     "rescan": "Relancer l’analyse",
     "emptyTitle": "Rechercher des fichiers volumineux",
@@ -2205,7 +2200,6 @@
     "other": "Autres"
   },
   "duplicateFiles": {
-    "title": "Fichiers en double",
     "start": "Lancer l’analyse",
     "rescan": "Relancer l’analyse",
     "emptyTitle": "Rechercher les fichiers en double",
@@ -2281,7 +2275,6 @@
     "showSystemItems": "Afficher les éléments du système",
     "systemApplication": "Application système",
     "sharedComponent": "Composant partagé",
-    "title": "Désinstallation",
     "startScan": "Lancer l’analyse",
     "rescan": "Relancer l’analyse",
     "scanning": "Analyse des applications installées…",
@@ -2584,7 +2577,7 @@
     "noFilesDeleted": "Aucun fichier supprimé"
   },
   "settings": {
-    "title": "Réglages",
+    "title": "Centre de réglages",
     "generalSection": "Général",
     "scanAnalysisSection": "Analyse du stockage",
     "scanExclusionsTitle": "Exclusions d’analyse",
@@ -2700,7 +2693,9 @@
       "failed": "Impossible de mettre à jour le menu contextuel. Consultez le journal de l’application et réessayez",
       "retry": "Réessayer",
       "queued": "Le dossier sera analysé à la fin de l’opération en cours"
-    }
+    },
+    "hideFloatingBoostBallTitle": "Masquer la boule d’accélération du bureau",
+    "hideFloatingBoostBallDescription": "Vous pouvez la réafficher dans le Centre de réglages. Elle est affichée par défaut"
   },
   "updates": {
     "noticeAvailable": "Mise à jour disponible",
@@ -4789,5 +4784,36 @@
       "cancelled": "Cancelled"
     },
     "resultLabel": "Result"
+  },
+  "memoryCleanup": {
+    "usageTitle": "Utilisation mémoire {percent}",
+    "smartBadge": "Nettoyage intelligent recommandé",
+    "description": "Le nettoyage intelligent libère uniquement la mémoire, sans risque et réversible. Activez l’option pour fermer aussi les processus gourmands en arrière-plan ; enregistrez d’abord",
+    "metricsLabel": "Indicateurs mémoire",
+    "unknown": "Indisponible",
+    "cpuHint": "Utilisation du processeur",
+    "diskHint": "Utilisation du disque système",
+    "planTitle": "Plan de nettoyage",
+    "planDescription": "Le nettoyage intelligent reste la priorité ; le nettoyage des processus est facultatif et nécessite une confirmation",
+    "confirmHint": "Les processus gourmands en arrière-plan vont être fermés. Confirmez avoir enregistré votre travail",
+    "smartPlan": "Plan actuel : Nettoyage intelligent",
+    "cleaning": "Nettoyage…",
+    "cleanAction": "Nettoyer maintenant"
+  },
+  "softwareManagement": {
+    "title": "Gestion des logiciels",
+    "tabs": {
+      "market": "Boutique d’applications",
+      "category": "Catégories",
+      "updates": "Mises à jour",
+      "uninstall": "Désinstaller des applications"
+    },
+    "comingSoonNote": "Boutique, catégories et mises à jour bientôt disponibles"
+  },
+  "boostBall": {
+    "title": "Boule d’accélération",
+    "dragHint": "Déplacer la boule d’accélération",
+    "openMain": "Ouvrir la fenêtre principale",
+    "boosting": "Accélération…"
   }
 }

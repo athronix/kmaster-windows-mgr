@@ -10,7 +10,7 @@ use std::{
 use base64::{engine::general_purpose::STANDARD, Engine as _};
 use serde::{Deserialize, Serialize};
 
-use mangodisk_platform::configure_background_process;
+use kmastermgr_platform::configure_background_process;
 
 use super::{cache::ApplicationIconCache, ApplicationIcon, ApplicationIconLoadResult};
 
@@ -454,7 +454,7 @@ mod tests {
     #[test]
     fn appx_manifest_background_is_applied_only_to_tile_style_assets() {
         let root = env::temp_dir().join(format!(
-            "mangodisk-appx-icon-{}-{}",
+            "kmastermgr-appx-icon-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -493,7 +493,7 @@ mod tests {
     #[test]
     fn appx_app_list_variant_uses_manifest_background_only_for_plated_assets() {
         let root = env::temp_dir().join(format!(
-            "mangodisk-appx-app-list-icon-{}-{}",
+            "kmastermgr-appx-app-list-icon-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -541,7 +541,7 @@ mod tests {
             .map(|root| format!(r"{root}\System32\notepad.exe"))
             .expect("SystemRoot should be available");
         let cache_root =
-            env::temp_dir().join(format!("mangodisk-icon-validation-{}", std::process::id()));
+            env::temp_dir().join(format!("kmastermgr-icon-validation-{}", std::process::id()));
         let first = super::load(vec![source.clone(); 32], Some(cache_root.clone()));
         assert_eq!(first.icons.len(), 32);
         assert_eq!(first.decoded_icons, 32);
@@ -555,7 +555,7 @@ mod tests {
     #[test]
     fn unicode_icon_paths_are_decoded_in_the_default_test_suite() {
         let root = env::temp_dir().join(format!(
-            "mangodisk-unicode-icon-{}-{}",
+            "kmastermgr-unicode-icon-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

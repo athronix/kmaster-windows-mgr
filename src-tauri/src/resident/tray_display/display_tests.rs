@@ -27,22 +27,24 @@ fn linux_both_mode_keeps_tray_readings_and_floating_only_hides_them() {
 
 #[test]
 fn disk_temperature_formats_fresh_samples_without_usage_or_history() {
-    use mangodisk_core::system_resources::metrics::MetricReading;
-    use mangodisk_platform::system_resources::disk_temperature::{
+    use kmastermgr_core::system_resources::metrics::MetricReading;
+    use kmastermgr_platform::system_resources::disk_temperature::{
         DiskTemperature, DiskTemperatureSource,
     };
     let labels = super::super::labels::Labels::for_locale("en-US");
     let mut readings = ResourceReadings {
         observed_at_ms: 1000,
-        volumes: vec![mangodisk_platform::system_resources::disk::ResourceVolume {
-            devices: Vec::new(),
-            mount_points: Vec::new(),
-            file_system: None,
-            id: "disk".into(),
-            name: "System".into(),
-            system: true,
-            mount_point: String::new(),
-        }]
+        volumes: vec![
+            kmastermgr_platform::system_resources::disk::ResourceVolume {
+                devices: Vec::new(),
+                mount_points: Vec::new(),
+                file_system: None,
+                id: "disk".into(),
+                name: "System".into(),
+                system: true,
+                mount_point: String::new(),
+            },
+        ]
         .into(),
         disk_temperature: MetricReading::ready(
             DiskTemperature {
@@ -129,8 +131,8 @@ fn physical_absence_keeps_selected_battery_placeholders_without_changing_prefere
 }
 #[test]
 fn power_precision_preserves_sub_watt_ranges_and_rounds_once() {
-    use mangodisk_core::system_resources::metrics::MetricReading;
-    use mangodisk_platform::system_resources::battery::{
+    use kmastermgr_core::system_resources::metrics::MetricReading;
+    use kmastermgr_platform::system_resources::battery::{
         BatteryPower, BatteryPowerState, BatterySource, ChargingPower,
     };
     let labels = super::super::labels::Labels::for_locale("en-US");
@@ -152,7 +154,7 @@ fn power_precision_preserves_sub_watt_ranges_and_rounds_once() {
         let values = ResourceReadings {
             observed_at_ms: 1000,
             system_power: MetricReading::ready(
-                mangodisk_platform::system_resources::power::SystemPower { watts },
+                kmastermgr_platform::system_resources::power::SystemPower { watts },
                 1000,
             ),
             charging_power: MetricReading::ready(
@@ -191,8 +193,8 @@ fn power_precision_preserves_sub_watt_ranges_and_rounds_once() {
 
 #[test]
 fn battery_power_preserves_direction_and_clears_it_when_stale() {
-    use mangodisk_core::system_resources::metrics::MetricReading;
-    use mangodisk_platform::system_resources::battery::{
+    use kmastermgr_core::system_resources::metrics::MetricReading;
+    use kmastermgr_platform::system_resources::battery::{
         BatteryPower, BatteryPowerState, BatterySource,
     };
     for (state, watts, heading) in [
@@ -227,8 +229,8 @@ fn battery_power_preserves_direction_and_clears_it_when_stale() {
 
 #[test]
 fn battery_temperature_rounding_matches_the_other_temperature_items() {
-    use mangodisk_core::system_resources::metrics::MetricReading;
-    use mangodisk_platform::system_resources::battery::{BatterySource, BatteryTemperature};
+    use kmastermgr_core::system_resources::metrics::MetricReading;
+    use kmastermgr_platform::system_resources::battery::{BatterySource, BatteryTemperature};
     let values = ResourceReadings {
         observed_at_ms: 1000,
         battery_temperature: MetricReading::ready(
@@ -250,8 +252,8 @@ fn battery_temperature_rounding_matches_the_other_temperature_items() {
 }
 #[test]
 fn charging_color_thresholds_match_the_displayed_integer_and_expire() {
-    use mangodisk_core::system_resources::metrics::MetricReading;
-    use mangodisk_platform::system_resources::battery::{BatterySource, ChargingPower};
+    use kmastermgr_core::system_resources::metrics::MetricReading;
+    use kmastermgr_platform::system_resources::battery::{BatterySource, ChargingPower};
     let mut values = ResourceReadings {
         observed_at_ms: 1000,
         charging_power: MetricReading::ready(
@@ -283,8 +285,8 @@ fn charging_color_thresholds_match_the_displayed_integer_and_expire() {
 
 #[test]
 fn gpu_temperature_preserves_celsius_and_rounded_color_value() {
-    use mangodisk_core::system_resources::metrics::MetricReading;
-    use mangodisk_platform::system_resources::gpu::temperature::{
+    use kmastermgr_core::system_resources::metrics::MetricReading;
+    use kmastermgr_platform::system_resources::gpu::temperature::{
         GpuTemperature, GpuTemperatureKind, GpuTemperatureSource,
     };
     let labels = super::super::labels::Labels::for_locale("en-US");
@@ -329,8 +331,8 @@ fn gpu_temperature_preserves_celsius_and_rounded_color_value() {
 
 #[test]
 fn temperature_rounding_matches_panel_at_half_degree_boundaries() {
-    use mangodisk_core::system_resources::metrics::MetricReading;
-    use mangodisk_platform::system_resources::cpu::temperature::{
+    use kmastermgr_core::system_resources::metrics::MetricReading;
+    use kmastermgr_platform::system_resources::cpu::temperature::{
         CpuTemperature, CpuTemperatureKind, CpuTemperatureSource,
     };
     let labels = super::super::labels::Labels::for_locale("en-US");
@@ -357,8 +359,8 @@ fn temperature_rounding_matches_panel_at_half_degree_boundaries() {
 
 #[test]
 fn temperature_formatting_rejects_expired_invalid_and_future_samples() {
-    use mangodisk_core::system_resources::metrics::MetricReading;
-    use mangodisk_platform::system_resources::cpu::temperature::{
+    use kmastermgr_core::system_resources::metrics::MetricReading;
+    use kmastermgr_platform::system_resources::cpu::temperature::{
         CpuTemperature, CpuTemperatureKind, CpuTemperatureSource,
     };
     let mut readings = ResourceReadings {
@@ -570,8 +572,8 @@ fn all_display_combinations_have_unique_entries_and_paired_network_directions() 
 
 #[test]
 fn disk_tooltips_use_shared_capacity_precision_without_explanatory_text() {
-    use mangodisk_core::system_resources::{disk, metrics::MetricReading};
-    use mangodisk_platform::system_resources::disk::{ResourceVolume, VolumeCapacity};
+    use kmastermgr_core::system_resources::{disk, metrics::MetricReading};
+    use kmastermgr_platform::system_resources::disk::{ResourceVolume, VolumeCapacity};
     let value = disk::usage(
         ResourceVolume {
             devices: Vec::new(),
@@ -652,7 +654,7 @@ fn native_ids_are_stable_and_network_contributes_two_entries() {
 }
 #[test]
 fn invalid_ready_samples_use_the_unavailable_presentation() {
-    use mangodisk_core::system_resources::metrics::{CpuUsage, MetricReading};
+    use kmastermgr_core::system_resources::metrics::{CpuUsage, MetricReading};
     let mut preferences = ResidentPreferences::default();
     for metric in &mut preferences.metrics {
         metric.enabled = metric.id == DisplayMetricId::Cpu;
@@ -678,7 +680,7 @@ fn invalid_ready_samples_use_the_unavailable_presentation() {
 #[test]
 fn displayed_percentages_and_color_thresholds_use_the_same_rounding() {
     use super::super::usage_color::UsageTone;
-    use mangodisk_core::system_resources::metrics::{CpuUsage, MetricReading};
+    use kmastermgr_core::system_resources::metrics::{CpuUsage, MetricReading};
     let preferences = ResidentPreferences::default();
     let labels = super::super::labels::Labels::for_locale("en-US");
     for (value, expected, tone) in [
@@ -780,7 +782,7 @@ fn menu_bar_rate_fields_keep_their_width_across_rounding_and_unit_changes() {
 
 #[test]
 fn all_gpu_displays_keep_device_identity_values_and_unavailable_temperatures_separate() {
-    use mangodisk_core::system_resources::{
+    use kmastermgr_core::system_resources::{
         gpu::GpuUsage, metrics::MetricReading, readings::GpuDeviceReading,
     };
     let mut preferences = ResidentPreferences {
@@ -827,7 +829,7 @@ fn all_gpu_displays_keep_device_identity_values_and_unavailable_temperatures_sep
         .gpu_devices
         .iter()
         .map(
-            |device| mangodisk_platform::system_resources::gpu::GpuAdapter {
+            |device| kmastermgr_platform::system_resources::gpu::GpuAdapter {
                 id: device.adapter_id.clone(),
                 name: device.adapter_name.clone(),
             },
@@ -881,7 +883,7 @@ fn all_gpu_displays_keep_device_identity_values_and_unavailable_temperatures_sep
 #[test]
 fn automatic_gpu_display_is_independent_of_detail_selection_and_missing_fixed_ids() {
     use crate::resident::preference_schema::GpuDisplaySelection;
-    use mangodisk_core::system_resources::{
+    use kmastermgr_core::system_resources::{
         gpu::GpuUsage, metrics::MetricReading, readings::GpuDeviceReading,
     };
     let mut preferences = ResidentPreferences {
@@ -962,8 +964,8 @@ fn unsupported_platform_choices_remain_visible_without_an_icon_fallback() {
 
 #[test]
 fn confirmed_battery_removal_never_reuses_a_fresh_power_value() {
-    use mangodisk_core::system_resources::metrics::MetricReading;
-    use mangodisk_platform::system_resources::battery::{
+    use kmastermgr_core::system_resources::metrics::MetricReading;
+    use kmastermgr_platform::system_resources::battery::{
         BatteryPower, BatteryPowerState, BatterySource,
     };
     let values = ResourceReadings {

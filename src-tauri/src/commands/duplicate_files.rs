@@ -1,8 +1,8 @@
-use mangodisk_core::{
+use kmastermgr_core::{
     DuplicateFileService, DuplicateFilesResult, DuplicateGroupPage, DuplicateScanLocation,
     PermanentDeleteBatchResult, PermanentDeleteCandidate,
 };
-use mangodisk_core::{ScanExclusionOptions, ScanNameExclusion};
+use kmastermgr_core::{ScanExclusionOptions, ScanNameExclusion};
 
 use crate::events;
 

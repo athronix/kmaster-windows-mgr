@@ -48,7 +48,7 @@ describe('scan exclusion settings', () => {
         },
       },
     });
-    const control = wrapper.getComponent(MdSwitch);
+    const control = wrapper.findAllComponents(MdSwitch)[1];
     expect(control.props('modelValue')).toBe(true);
     control.vm.$emit('update:modelValue', false);
     await flushPromises();

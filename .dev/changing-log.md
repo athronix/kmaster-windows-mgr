@@ -1,7 +1,7 @@
 # 进行中变更日志
 
 - 最后更新：2026-12-23
-- 当前无进行中的变更；T18 / CL-017 ARM64 验证与发布已完成（未签名构建），结果已迁移至 `.dev/changed-log.md`。
-- 下一步待办：Authenticode 签名证书与 `TAURI_SIGNING_PRIVATE_KEY`、x64 原生构建、管理员安装/升级/卸载与服务注册/WebView2/任务栏冒烟。
+- 当前进行中：CL-019 / T20 已完成实现与自动化验证，正在构建 ARM64 安装包并收尾发布记录。
+- 已完成：T18 / CL-017 ARM64 构建发布、T19 / CL-018 远端分支合并与高保真设计导出、CL-019 / T20 UI/导航重构/悬浮加速球/应用卸载缓存/KmasterMgr 命名清理；下一步待办仍包含 Authenticode 签名证书与 `TAURI_SIGNING_PRIVATE_KEY`、x64 原生构建、管理员安装/升级/卸载与服务注册/WebView2/任务栏冒烟及桌面 UI 人工冒烟。
 
 已完成变更记录见 .dev/changed-log.md。

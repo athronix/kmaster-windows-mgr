@@ -9,6 +9,7 @@ import { useAppStore } from './stores/app-store';
 import { useAiStore } from './stores/ai-store';
 import { useAnalysisStore } from './stores/analysis-store';
 import { useAnalysisExportPreferencesStore } from './stores/analysis-export-preferences-store';
+import { BoostBallService } from './lib/services/boost/boost-ball-service';
 
 const app = createApp(App);
 const pinia = createPinia();
@@ -23,6 +24,8 @@ async function startApplication() {
     useAnalysisStore(pinia).initializeScanMode(),
     useAnalysisExportPreferencesStore(pinia).initialize(),
   ]);
+  const settings = useAppStore(pinia).settings;
+  void BoostBallService.setVisible(!settings.hideFloatingBoostBall).catch(() => undefined);
   app.mount('#app');
 }
 

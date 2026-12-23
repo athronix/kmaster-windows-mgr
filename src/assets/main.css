@@ -129,8 +129,8 @@
    * drifting back to different header, toolbar, and row rhythms.
    */
   --layout-sidebar-collapsed-width: 68px;
-  --layout-sidebar-expanded-width: 240px;
-  --layout-sidebar-item-height: 40px;
+  --layout-sidebar-expanded-width: 232px;
+  --layout-sidebar-item-height: 36px;
   --layout-page-padding-inline: 20px;
   --layout-page-padding-top: 14px;
   --layout-scrollbar-width: 10px;

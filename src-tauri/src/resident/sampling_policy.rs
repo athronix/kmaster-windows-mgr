@@ -1,6 +1,6 @@
 //! Desktop task identities and demand projections; native caches keep their own cadence.
 use super::sampling_schedule::Demand;
-use mangodisk_core::system_resources::{metrics::MetricId, readings::ResourceCache};
+use kmastermgr_core::system_resources::{metrics::MetricId, readings::ResourceCache};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Task {
@@ -72,7 +72,7 @@ impl Task {
         match self {
             Self::Battery if !demand.battery => 30_000,
             Self::CpuTemperature if !cfg!(windows) => {
-                mangodisk_platform::system_resources::cpu::temperature::TEMPERATURE_INTERVAL_MS
+                kmastermgr_platform::system_resources::cpu::temperature::TEMPERATURE_INTERVAL_MS
             }
             Self::CpuTemperature | Self::Battery | Self::DiskIo => 2_000,
             Self::CpuProcesses if demand.detailed => 2_000,
@@ -149,7 +149,7 @@ impl From<MetricId> for Task {
 }
 fn disk_sensor_demand(
     mut demand: Demand,
-    confirmed: Option<&mangodisk_platform::system_resources::disk::ResourceVolume>,
+    confirmed: Option<&kmastermgr_platform::system_resources::disk::ResourceVolume>,
 ) -> Demand {
     let matches = confirmed.is_some_and(|volume| {
         demand
@@ -166,7 +166,7 @@ fn disk_sensor_demand(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mangodisk_platform::system_resources::disk::ResourceVolume;
+    use kmastermgr_platform::system_resources::disk::ResourceVolume;
 
     #[test]
     fn sensors_wait_for_matching_capacity_without_blocking_independent_temperature() {

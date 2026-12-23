@@ -1,6 +1,6 @@
 //! Shared taskbar text and stable column widths for native rendering.
 use crate::resident::tray_display::display_entry::DisplayId;
-use mangodisk_platform::system_resources::battery::BatteryPowerState;
+use kmastermgr_platform::system_resources::battery::BatteryPowerState;
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
 pub struct Column {
     pub id: DisplayId,

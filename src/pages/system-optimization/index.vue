@@ -16,6 +16,7 @@ import MdOperationWorkspace from '@/components/custom/md-operation-workspace.vue
 import MdAiWorkspace from '@/layouts/components/md-ai-workspace.vue';
 import { useAiStore } from '@/stores/ai-store';
 import MdPageShell from '@/components/custom/md-page-shell.vue';
+import MdSystemToolsTabs from '@/layouts/components/md-system-tools-tabs.vue';
 import MdResultFilterToolbar from '@/components/custom/md-result-filter-toolbar.vue';
 import MdResultWorkspace from '@/components/custom/md-result-workspace.vue';
 import MdStatusBadge from '@/components/custom/md-status-badge.vue';
@@ -43,12 +44,9 @@ const { t, locale } = useI18n({ useScope: 'global' });
 const settingTooltipClass = 'max-w-[min(24rem,var(--reka-tooltip-content-available-width))] text-wrap leading-relaxed';
 const aiStore = useAiStore();
 const store = useSystemSettingsStore();
+const props = defineProps<{ category?: string }>();
 const executionRequested = ref(false);
 type OptimizationCategoryFilter = 'pending' | 'all' | SystemSettingCategory;
-
-const activeCategory = ref<OptimizationCategoryFilter>('all');
-const optimizationScroll = ref<InstanceType<typeof MdCatalogList> | null>(null);
-const riskDialogOpen = ref(false);
 
 const categories: SystemSettingCategory[] = [
   'performance',
@@ -58,6 +56,23 @@ const categories: SystemSettingCategory[] = [
   'gaming',
   'appearance',
 ];
+function optimizationCategoryFilter(value: string | undefined): OptimizationCategoryFilter | null {
+  if (value === 'pending' || value === 'all') return value;
+  return categories.includes(value as SystemSettingCategory) ? (value as SystemSettingCategory) : null;
+}
+const activeCategory = ref<OptimizationCategoryFilter>(optimizationCategoryFilter(props.category) ?? 'pending');
+const optimizationScroll = ref<InstanceType<typeof MdCatalogList> | null>(null);
+const riskDialogOpen = ref(false);
+watch(
+  () => props.category,
+  value => {
+    const next = optimizationCategoryFilter(value);
+    if (next && next !== activeCategory.value) {
+      activeCategory.value = next;
+      optimizationScroll.value?.scrollTo({ top: 0 });
+    }
+  }
+);
 const busy = computed(() => store.scanning || store.preparing || store.executing);
 const desiredOptimized = computed(() => new Set(store.desiredOptimizedIds));
 const availableItems = computed(() => store.catalog?.items.filter(item => item.status !== 'unavailable') ?? []);
@@ -261,7 +276,8 @@ watch(
 </script>
 
 <template>
-  <MdPageShell class="optimization-page" content-mode="workspace" :title="t('systemOptimization.title')">
+  <MdPageShell class="optimization-page" content-mode="workspace" :title="t('navigation.systemTools')">
+    <template #tabs><MdSystemToolsTabs /></template>
     <template #overlay><MdAiWorkspace module="systemOptimization" /></template>
     <template #actions>
       <Button v-if="recoveryAvailable" variant="outline" :disabled="busy" @click="restorePreviousSettings">

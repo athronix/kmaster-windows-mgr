@@ -219,9 +219,9 @@ mod tests {
                     (DisplayId::Upload, "↑ 0.0 B/s", "0.0"),
                     (DisplayId::Upload, "↑ —", "—"),
                 ].into_iter().map(|(id, text, digits)| (id, text, digits, None)).chain([
-                    (DisplayId::BatteryPower, "BAT charging 300W", "300", Some(mangodisk_platform::system_resources::battery::BatteryPowerState::Charging)),
-                    (DisplayId::BatteryPower, "BAT discharging 300W", "300", Some(mangodisk_platform::system_resources::battery::BatteryPowerState::Discharging)),
-                    (DisplayId::BatteryPower, "IDLE 0W", "0", Some(mangodisk_platform::system_resources::battery::BatteryPowerState::Idle)),
+                    (DisplayId::BatteryPower, "BAT charging 300W", "300", Some(kmastermgr_platform::system_resources::battery::BatteryPowerState::Charging)),
+                    (DisplayId::BatteryPower, "BAT discharging 300W", "300", Some(kmastermgr_platform::system_resources::battery::BatteryPowerState::Discharging)),
+                    (DisplayId::BatteryPower, "IDLE 0W", "0", Some(kmastermgr_platform::system_resources::battery::BatteryPowerState::Idle)),
                 ]) {
                     let columns = presentation::columns(
                         &[DisplayEntry {

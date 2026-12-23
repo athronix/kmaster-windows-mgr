@@ -11,11 +11,11 @@ export interface ClientRequestMetadata {
 
 /** Stable desktop metadata shared by update telemetry and official AI signatures. */
 export const CLIENT_REQUEST_HEADERS = {
-  distribution: 'x-mangodisk-distribution',
-  installId: 'x-mangodisk-install-id',
-  locale: 'x-mangodisk-locale',
-  osVersion: 'x-mangodisk-os-version',
-  timezone: 'x-mangodisk-timezone',
-  appVersion: 'x-mangodisk-app-version',
+  distribution: 'x-kmastermgr-distribution',
+  installId: 'x-kmastermgr-install-id',
+  locale: 'x-kmastermgr-locale',
+  osVersion: 'x-kmastermgr-os-version',
+  timezone: 'x-kmastermgr-timezone',
+  appVersion: 'x-kmastermgr-app-version',
   requestId: 'x-request-id',
 } as const;

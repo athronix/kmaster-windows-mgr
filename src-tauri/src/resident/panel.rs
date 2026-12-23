@@ -757,7 +757,7 @@ fn show_window(app: &tauri::AppHandle) -> tauri::Result<()> {
         }
         log::info!(
             "resident_panel_positioned source={} anchor_source={anchor_source} anchor={anchor:?} scale={scale} x={x} y={y} width={width} height={height}",
-            mangodisk_platform::diagnostics::text(&source)
+            kmastermgr_platform::diagnostics::text(&source)
         );
     }
     #[cfg(not(target_os = "macos"))]

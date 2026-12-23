@@ -1,0 +1,21 @@
+{
+  "job_id": "JOB-20261223-191850-0010-P",
+  "task": "progress",
+  "status": "done",
+  "created_at": "2026-12-23T19:18:50+08:00",
+  "updated_at": "2026-12-23T19:18:50+08:00",
+  "input_id": "IN-20261223-191850-0010",
+  "input_ts": "2026-12-23T19:18:50+08:00",
+  "kind_hint": "normal",
+  "since": "2026-12-23T18:27:45+08:00",
+  "until": "2026-12-23T19:18:50+08:00",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "transcript_paths": [
+    "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl"
+  ],
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-23T19:19:27+08:00",
+  "summary": "记录 PRG-0016：CL-019 导航重构/悬浮加速球/应用卸载缓存/KmasterMgr 命名清理主体实现，验证进行中。"
+}

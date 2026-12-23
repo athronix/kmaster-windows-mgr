@@ -7,15 +7,15 @@
 ## 1. 测试环境
 
 - Windows 11 家庭版 ARM64（Build 26200），Node.js v24.18.0，pnpm 11.13.1（corepack 激活），Rust 1.99.0（`aarch64-pc-windows-msvc`，含 rustfmt/clippy），便携 MSVC 14.44.35207 + Windows SDK 10.0.26100.0（msvc-kit），LLVM 23.1.7 `clang-cl`（`aws-lc-sys` 编译需要），NSIS 3.13。
-- 低内存/磁盘约束下使用 `CARGO_BUILD_JOBS=1`；release 测试使用占位 `MANGODISK_EXPLORER_SIGN_COMMAND`（`["node","-e","0","{file}"]`）。
+- 低内存/磁盘约束下使用 `CARGO_BUILD_JOBS=1`；release 测试使用占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND`（`["node","-e","0","{file}"]`）。
 - 局域网冒烟：本机私有网卡 IP `172.19.0.1:47810`，Chromium/Chrome（agent-browser）。
 
 ## 2. 自动化验证结果
 
 | 项目 | 结果 | 备注 |
 |------|------|------|
-| `pnpm test` / Vitest coverage | 253 files / 2777 tests passed | ARM64 模拟环境下 V8 coverage 较慢，`vitest.config.ts` 将 `testTimeout`/`hookTimeout` 调为 20s |
-| `pnpm build:frontend` | 通过 | `vue-tsc --build --force` + Vite + 70 JS chunk / 11 locale 校验 |
+| `pnpm test` / Vitest coverage | 255 files / 2784 tests passed | ARM64 模拟环境下 V8 coverage 较慢，`vitest.config.ts` 将 `testTimeout`/`hookTimeout` 调为 20s |
+| `pnpm build:frontend` | 通过 | `vue-tsc --build --force` + Vite + 82 JS chunk / 11 locale 校验 |
 | `pnpm check:rule-sources` | 通过 | 372 个清理规则源文件 |
 | `pnpm check:source-language` / `check:generated-ui` / `check:identity` | 通过 | 产品身份一致（修复 `check-product-identity.mjs` 多余转义） |
 | `pnpm check:source-architecture` / `check:i18n` / `check:style-system` | 通过 | 11 语言键一致、192 清理规则已翻译、无重复键；Vue 样式改用语义 token 与 `MdTooltip` |
@@ -23,10 +23,10 @@
 | `cargo fmt --all -- --check` | 通过 | 全 workspace 格式 |
 | `pnpm rust:clippy`（ARM64） | 通过 | `clippy --workspace --all-targets -- -D warnings`，`CC/CXX=clang-cl` |
 | `pnpm rust:check`（ARM64） | 通过 | `cargo check --workspace --all-targets` |
-| `cargo test -p mangodisk-core --lib` | 1040 passed / 132 ignored（另有 7 个集成测试通过，其余 ignored） | ignored 需真实外部环境/凭据/硬件 |
-| `cargo test -p mangodisk-privileged-protocol --lib` | 13 passed | 协议 v2 |
-| `cargo test -p mangodisk-privileged --lib` | 44 passed / 2 ignored（main 1、setup_cli 1 通过） | ignored 需本机签名或 PawnIO 硬件 |
-| `cargo test -p mangodisk --lib` | 371 passed / 5 ignored | 宿主 Tauri 适配层与桌面常驻 UI |
+| `cargo test -p kmastermgr-core --lib` | 1040 passed / 132 ignored（另有 7 个集成测试通过，其余 ignored） | ignored 需真实外部环境/凭据/硬件 |
+| `cargo test -p kmastermgr-privileged-protocol --lib` | 13 passed | 协议 v2 |
+| `cargo test -p kmastermgr-privileged --lib` | 44 passed / 2 ignored（main 1、setup_cli 1 通过） | ignored 需本机签名或 PawnIO 硬件 |
+| `cargo test -p kmastermgr --lib` | 375 passed / 5 ignored | 宿主 Tauri 适配层与桌面常驻 UI（含 CL-019 修复后回归） |
 | 面板脚本语法检查 | 通过 | `panel.html` 内嵌脚本 `new Function` 解析通过 |
 
 ## 3. 真实 LAN 浏览器冒烟（CL-013 发布版）
@@ -85,3 +85,11 @@
 - 2026-12-23 已补齐本机 ARM64 工具链（pnpm 11.13.1、Rust 1.99.0 `aarch64-pc-windows-msvc`、MSVC 14.44.35207 + Windows SDK 10.0.26100.0、LLVM 23.1.7 `clang-cl`、NSIS 3.13），`pnpm check` 全部门禁与 Rust 测试通过。
 - ARM64 release 构建通过：helper 5,164,032 字节（ARM64）、`KMaster.exe` 44,190,720 字节（ARM64）、`KMasterExplorer.dll` 114,688 字节（ARM64）、`explorer_identity.msix` 为 `arm64`；NSIS 安装包 17,286,567 字节，SHA-256 `94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99`。
 - 限制：内部未签名构建（所有二进制与安装包 `NotSigned`），无更新签名产物；x64 原生构建、管理员安装/升级/卸载、服务注册、WebView2 检测与任务栏 XAML 实机冒烟待验证。
+
+## 8. CL-018 / CL-019 合并、UI/导航重构与命名清理验证（2026-12-23）
+
+- CL-018：合并远端分支 `feat/ui-primary-color-004de5`（commit `7c9cec35`）并同步 `f94e259d`；修复冲突与 rustfmt/Clippy 告警；桌面端 User-Agent 断言更新为 `KmasterMgr/`（CL-019 后统一为 `kmastermgr/`）。
+- CL-019：导航/标签页重构、桌面悬浮加速球、应用卸载自动扫描与 1 天缓存、`Mangodisk→KmasterMgr` crate/包/目录/配置/脚本/测试重命名；AI 签名请求头/前缀同步改为 `kmastermgr` 并重算 `tests/fixtures/ai-signature-v1.json`。
+- 前端：`pnpm check:frontend` 全部通过（Vitest 255 文件 / 2784 用例，82 JS chunks / 11 locale chunks，ESLint/Prettier/i18n/样式/架构检查通过）；新增应用卸载缓存测试 3 项通过。
+- Rust：`cargo fmt --all -- --check`、ARM64 `pnpm rust:clippy`、`pnpm rust:check` 通过；`pnpm rust:test` 通过：core lib 1040 passed / 132 ignored（另集成测试通过）、privileged-protocol 13 passed、privileged 44 passed / 2 ignored、宿主 `kmastermgr` 375 passed / 5 ignored。
+- 限制：未做真实桌面视觉/交互人工冒烟（悬浮球拖动/透明窗口、AI 与软件管理虚化占位、页面标签切换视觉）；未重新发布 GitHub Release 或执行管理员安装冒烟。

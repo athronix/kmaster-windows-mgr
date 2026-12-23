@@ -19,7 +19,7 @@
 | 前端类型检查 | `pnpm exec vue-tsc --noEmit` |
 | 前端测试 | `pnpm test` |
 | 前端完整门禁 | `pnpm check:frontend` |
-| 核心/服务/协议测试 | `pnpm rust:test` / `cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core --lib` |
+| 核心/服务/协议测试 | `pnpm rust:test` / `cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core --lib` |
 | 全量检查 | `pnpm check` |
 | 前端构建+产物校验 | `pnpm build:frontend` |
 | 构建安装包 | `pnpm tauri:build:x64` / `pnpm tauri:build:arm64`（release 需签名环境变量，见部署运维文档） |
@@ -50,7 +50,7 @@
 ## 5. 测试与门禁
 
 - 前端：`pnpm test`（Vitest 253 文件/2777 用例基线）、`pnpm exec vue-tsc --noEmit`、`pnpm build:frontend`、`pnpm check:frontend`。
-- Rust：`cargo test -p mangodisk-core --lib`（1040 passed/132 ignored 基线）、`mangodisk-privileged-protocol` 13、`mangodisk-privileged` 44/2 ignored、宿主 `cargo test -p mangodisk --lib`（371 passed/5 ignored）。
+- Rust：`cargo test -p kmastermgr-core --lib`（1040 passed/132 ignored 基线）、`kmastermgr-privileged-protocol` 13、`kmastermgr-privileged` 44/2 ignored、宿主 `cargo test -p kmastermgr --lib`（371 passed/5 ignored）。
 - 新增行为：高风险逻辑、协议兼容、持久化迁移、安全边界必须有测试；纯展示变更至少类型/构建/交互检查。
 - 语言包：11 个 locale 同步，运行 `pnpm check:i18n`；新增较大文案时按 `check-build-output.mjs` 实测值调整局部预算。
 - 性能/行为变更：记录测试负载、环境与可观察结果，不提交私有数据/原始机器报告。
@@ -67,8 +67,8 @@
 ## 7. 关键文件速查
 
 - 应用配置：`src-tauri/tauri.conf.json`、`brand/product.json`
-- 规则：`src-tauri/crates/mangodisk-core/rules/boost/policy.toml`、`rules/optimization/rules.toml`
+- 规则：`src-tauri/crates/kmastermgr-core/rules/boost/policy.toml`、`rules/optimization/rules.toml`
 - Web 服务：`src-tauri/src/web_panel/{mod.rs,panel.html}`、`docs/web-api.md`
-- 加速：`src-tauri/crates/mangodisk-core/src/boost/`、`src-tauri/src/commands/boost.rs`、`src/components/boost/md-boost-strip.vue`
+- 加速：`src-tauri/crates/kmastermgr-core/src/boost/`、`src-tauri/src/commands/boost.rs`、`src/components/boost/md-boost-strip.vue`
 - 安装器：`src-tauri/nsis/{installer.nsi,installer-hooks.nsh}`
 - 变更台账：`.dev/ledger/`、`.dev/changed-log.md`

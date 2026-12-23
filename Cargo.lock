@@ -2534,6 +2534,164 @@ dependencies = [
 ]
 
 [[package]]
+name = "kmastermgr"
+version = "1.0.0"
+dependencies = [
+ "base64 0.23.1",
+ "blake3",
+ "block2",
+ "cc",
+ "chrono",
+ "embed-resource",
+ "gtk",
+ "icns",
+ "kmastermgr-core",
+ "kmastermgr-platform",
+ "kmastermgr-privileged",
+ "kmastermgr-privileged-protocol",
+ "log",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "plist",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-autostart",
+ "tauri-plugin-dialog",
+ "tauri-plugin-fs",
+ "tauri-plugin-log",
+ "tauri-plugin-opener",
+ "tauri-plugin-os",
+ "tauri-plugin-prevent-default",
+ "tauri-plugin-process",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-store",
+ "tauri-plugin-updater",
+ "tauri-plugin-window-state",
+ "tempfile",
+ "tokio",
+ "uuid",
+ "webview2-com",
+ "windows",
+ "windows-sys 0.61.2",
+ "zip 8.6.0",
+]
+
+[[package]]
+name = "kmastermgr-cli"
+version = "1.0.0"
+dependencies = [
+ "clap",
+ "ctrlc",
+ "env_logger",
+ "kmastermgr-core",
+ "kmastermgr-platform",
+ "log",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "kmastermgr-core"
+version = "1.0.0"
+dependencies = [
+ "base64 0.23.1",
+ "blake3",
+ "chrono",
+ "encoding_rs",
+ "fs2",
+ "hmac",
+ "kmastermgr-platform",
+ "libc",
+ "log",
+ "plist",
+ "quick-xml 0.41.0",
+ "reqwest",
+ "rusqlite",
+ "serde",
+ "serde-saphyr",
+ "serde_json",
+ "sha2 0.11.0",
+ "tempfile",
+ "tokio",
+ "toml 1.1.7+spec-1.1.0",
+ "uuid",
+ "windows-sys 0.61.2",
+ "winreg",
+]
+
+[[package]]
+name = "kmastermgr-platform"
+version = "1.0.0"
+dependencies = [
+ "base64 0.23.1",
+ "blake3",
+ "core-foundation 0.10.1",
+ "crc32fast",
+ "dirs 7.0.0",
+ "dispatch2",
+ "gdk-pixbuf",
+ "getrandom 0.4.3",
+ "gio",
+ "glib",
+ "gtk",
+ "kmastermgr-privileged",
+ "kmastermgr-privileged-protocol",
+ "libc",
+ "log",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-core-foundation",
+ "objc2-core-services",
+ "objc2-core-wlan",
+ "objc2-foundation",
+ "objc2-uniform-type-identifiers",
+ "plist",
+ "png 0.18.1",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sysinfo",
+ "system-configuration 0.8.0",
+ "tempfile",
+ "walkdir",
+ "windows",
+ "windows-core",
+ "windows-sys 0.61.2",
+ "winreg",
+]
+
+[[package]]
+name = "kmastermgr-privileged"
+version = "1.0.0"
+dependencies = [
+ "embed-resource",
+ "kmastermgr-privileged-protocol",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "sysinfo",
+ "tauri-winres",
+ "tempfile",
+ "tokio",
+ "toml 1.1.7+spec-1.1.0",
+ "windows-service",
+ "windows-sys 0.61.2",
+ "winreg",
+]
+
+[[package]]
+name = "kmastermgr-privileged-protocol"
+version = "1.0.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "libappindicator"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2634,164 +2792,6 @@ name = "lru-slab"
 version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f"
-
-[[package]]
-name = "mangodisk"
-version = "1.0.0"
-dependencies = [
- "base64 0.23.1",
- "blake3",
- "block2",
- "cc",
- "chrono",
- "embed-resource",
- "gtk",
- "icns",
- "log",
- "mangodisk-core",
- "mangodisk-platform",
- "mangodisk-privileged",
- "mangodisk-privileged-protocol",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "plist",
- "reqwest",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-autostart",
- "tauri-plugin-dialog",
- "tauri-plugin-fs",
- "tauri-plugin-log",
- "tauri-plugin-opener",
- "tauri-plugin-os",
- "tauri-plugin-prevent-default",
- "tauri-plugin-process",
- "tauri-plugin-single-instance",
- "tauri-plugin-store",
- "tauri-plugin-updater",
- "tauri-plugin-window-state",
- "tempfile",
- "tokio",
- "uuid",
- "webview2-com",
- "windows",
- "windows-sys 0.61.2",
- "zip 8.6.0",
-]
-
-[[package]]
-name = "mangodisk-cli"
-version = "1.0.0"
-dependencies = [
- "clap",
- "ctrlc",
- "env_logger",
- "log",
- "mangodisk-core",
- "mangodisk-platform",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "mangodisk-core"
-version = "1.0.0"
-dependencies = [
- "base64 0.23.1",
- "blake3",
- "chrono",
- "encoding_rs",
- "fs2",
- "hmac",
- "libc",
- "log",
- "mangodisk-platform",
- "plist",
- "quick-xml 0.41.0",
- "reqwest",
- "rusqlite",
- "serde",
- "serde-saphyr",
- "serde_json",
- "sha2 0.11.0",
- "tempfile",
- "tokio",
- "toml 1.1.7+spec-1.1.0",
- "uuid",
- "windows-sys 0.61.2",
- "winreg",
-]
-
-[[package]]
-name = "mangodisk-platform"
-version = "1.0.0"
-dependencies = [
- "base64 0.23.1",
- "blake3",
- "core-foundation 0.10.1",
- "crc32fast",
- "dirs 7.0.0",
- "dispatch2",
- "gdk-pixbuf",
- "getrandom 0.4.3",
- "gio",
- "glib",
- "gtk",
- "libc",
- "log",
- "mangodisk-privileged",
- "mangodisk-privileged-protocol",
- "objc2",
- "objc2-app-kit",
- "objc2-core-foundation",
- "objc2-core-services",
- "objc2-core-wlan",
- "objc2-foundation",
- "objc2-uniform-type-identifiers",
- "plist",
- "png 0.18.1",
- "rusqlite",
- "serde",
- "serde_json",
- "sysinfo",
- "system-configuration 0.8.0",
- "tempfile",
- "walkdir",
- "windows",
- "windows-core",
- "windows-sys 0.61.2",
- "winreg",
-]
-
-[[package]]
-name = "mangodisk-privileged"
-version = "1.0.0"
-dependencies = [
- "embed-resource",
- "mangodisk-privileged-protocol",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "sysinfo",
- "tauri-winres",
- "tempfile",
- "tokio",
- "toml 1.1.7+spec-1.1.0",
- "windows-service",
- "windows-sys 0.61.2",
- "winreg",
-]
-
-[[package]]
-name = "mangodisk-privileged-protocol"
-version = "1.0.0"
-dependencies = [
- "serde",
- "serde_json",
-]
 
 [[package]]
 name = "markup5ever"
@@ -6493,8 +6493,8 @@ name = "xtask"
 version = "1.0.0"
 dependencies = [
  "blake3",
- "mangodisk-core",
- "mangodisk-platform",
+ "kmastermgr-core",
+ "kmastermgr-platform",
  "serde_json",
 ]
 

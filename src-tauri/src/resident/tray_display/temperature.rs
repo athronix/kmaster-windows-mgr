@@ -3,13 +3,13 @@ use super::{
     display_entry::{DisplayEntry, DisplayId},
     labels,
 };
-use mangodisk_core::system_resources::{metrics::MetricStatus, readings::ResourceReadings};
+use kmastermgr_core::system_resources::{metrics::MetricStatus, readings::ResourceReadings};
 
 pub(super) fn temperature_entry(
     values: &ResourceReadings,
     labels: &labels::Labels,
 ) -> DisplayEntry {
-    use mangodisk_platform::system_resources::cpu::temperature::TEMPERATURE_FRESHNESS_MS;
+    use kmastermgr_platform::system_resources::cpu::temperature::TEMPERATURE_FRESHNESS_MS;
     let reading = &values.cpu_temperature;
     let value = reading.value.as_ref().filter(|value| {
         reading.status == MetricStatus::Ready
@@ -66,7 +66,7 @@ pub(super) fn gpu_temperature_entry(
     labels: &labels::Labels,
     selected: Option<&str>,
 ) -> DisplayEntry {
-    use mangodisk_platform::system_resources::gpu::temperature::GPU_TEMPERATURE_FRESHNESS_MS;
+    use kmastermgr_platform::system_resources::gpu::temperature::GPU_TEMPERATURE_FRESHNESS_MS;
     let reading = &values.gpu_temperature;
     let mismatched = reading
         .value
@@ -128,11 +128,14 @@ pub(super) fn disk_temperature_entry(
     manual: Option<&str>,
     device: Option<&str>,
 ) -> DisplayEntry {
-    use mangodisk_platform::system_resources::disk_temperature::DISK_TEMPERATURE_FRESHNESS_MS;
+    use kmastermgr_platform::system_resources::disk_temperature::DISK_TEMPERATURE_FRESHNESS_MS;
     let reading = &values.disk_temperature;
-    let selected =
-        mangodisk_core::system_resources::disk::temperature_volume(&values.volumes, manual, device)
-            .map(|volume| volume.id.as_str());
+    let selected = kmastermgr_core::system_resources::disk::temperature_volume(
+        &values.volumes,
+        manual,
+        device,
+    )
+    .map(|volume| volume.id.as_str());
     let value = reading.value.as_ref().filter(|value| {
         reading.status == MetricStatus::Ready
             && selected == Some(value.volume_id.as_str())

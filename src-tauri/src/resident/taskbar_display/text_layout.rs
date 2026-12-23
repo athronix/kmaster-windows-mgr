@@ -1,6 +1,6 @@
 //! Fixed text fields shared by opaque drawing and transparent glyph coloring.
 use super::{layout::Bounds, presentation::Column, surface::Surface};
-use mangodisk_platform::system_resources::battery::BatteryPowerState;
+use kmastermgr_platform::system_resources::battery::BatteryPowerState;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Alignment {
@@ -213,7 +213,7 @@ mod tests {
 
     #[test]
     fn battery_power_direction_is_visible_and_missing_values_clear_the_direction() {
-        use mangodisk_platform::system_resources::battery::BatteryPowerState;
+        use kmastermgr_platform::system_resources::battery::BatteryPowerState;
         for (state, digits, heading, arrow) in [
             (
                 Some(BatteryPowerState::Charging),

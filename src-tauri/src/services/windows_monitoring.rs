@@ -65,7 +65,7 @@ pub struct SetupResult {
 
 #[cfg(windows)]
 fn signature_outcome(code: u32) -> SetupOutcome {
-    if code == mangodisk_privileged::signature_verification::CERT_E_UNTRUSTEDROOT {
+    if code == kmastermgr_privileged::signature_verification::CERT_E_UNTRUSTEDROOT {
         SetupOutcome::CertificateUntrusted
     } else {
         SetupOutcome::VerificationFailed
@@ -112,8 +112,8 @@ pub async fn uninstall(app: tauri::AppHandle, remove_driver: bool) -> SetupResul
 #[cfg(windows)]
 mod native {
     use super::*;
-    use mangodisk_privileged::windows::{client, deployment};
-    use mangodisk_privileged_protocol::{CapabilityStatus, Operation, Reply};
+    use kmastermgr_privileged::windows::{client, deployment};
+    use kmastermgr_privileged_protocol::{CapabilityStatus, Operation, Reply};
     use std::sync::atomic::{AtomicBool, Ordering};
 
     static BOOTSTRAP: &[u8] = include_bytes!(concat!(
@@ -162,13 +162,13 @@ mod native {
                 }),
             ),
             Err(error) => {
-                let code = mangodisk_privileged::signature_verification::native_code(&error);
+                let code = kmastermgr_privileged::signature_verification::native_code(&error);
                 (
                     false,
                     Some(DependencyIssue {
                         reason: match code {
                             Some(
-                                mangodisk_privileged::signature_verification::CERT_E_UNTRUSTEDROOT,
+                                kmastermgr_privileged::signature_verification::CERT_E_UNTRUSTEDROOT,
                             ) => DependencyIssueReason::CertificateUntrusted,
                             Some(_) => DependencyIssueReason::VerificationFailed,
                             None => DependencyIssueReason::Unavailable,
@@ -197,7 +197,7 @@ mod native {
                 Err(error) => {
                     log::warn!(
                         "windows_monitoring_status_failed error={}",
-                        mangodisk_platform::diagnostics::text(&error)
+                        kmastermgr_platform::diagnostics::text(&error)
                     );
                     if error.kind() == std::io::ErrorKind::InvalidData {
                         ServiceState::Incompatible
@@ -279,15 +279,17 @@ mod native {
         .await;
         let mut native_code = None;
         let outcome = match result {
-            Ok(Ok(code)) if mangodisk_privileged::signature_verification::is_trust_status(code) => {
+            Ok(Ok(code))
+                if kmastermgr_privileged::signature_verification::is_trust_status(code) =>
+            {
                 native_code = Some(format!("0x{code:08X}"));
                 log::warn!("windows_monitoring_signature_failed native_code=0x{code:08X}");
                 signature_outcome(code)
             }
             Ok(Err(ref error))
-                if mangodisk_privileged::signature_verification::native_code(error).is_some() =>
+                if kmastermgr_privileged::signature_verification::native_code(error).is_some() =>
             {
-                let code = mangodisk_privileged::signature_verification::native_code(error)
+                let code = kmastermgr_privileged::signature_verification::native_code(error)
                     .expect("checked signature status");
                 native_code = Some(format!("0x{code:08X}"));
                 log::warn!("windows_monitoring_signature_failed native_code=0x{code:08X}");
@@ -300,7 +302,7 @@ mod native {
             Ok(Err(error)) if error.kind() == std::io::ErrorKind::InvalidData => {
                 log::warn!(
                     "windows_monitoring_bootstrap_verification_failed error={}",
-                    mangodisk_platform::diagnostics::text(&error)
+                    kmastermgr_platform::diagnostics::text(&error)
                 );
                 SetupOutcome::VerificationFailed
             }
@@ -310,7 +312,7 @@ mod native {
                 log::warn!(
                     "windows_monitoring_install_failed native_code={:?} error={}",
                     error.raw_os_error(),
-                    mangodisk_platform::diagnostics::text(&error)
+                    kmastermgr_platform::diagnostics::text(&error)
                 );
                 SetupOutcome::InstallationFailed
             }
@@ -348,15 +350,17 @@ mod native {
         let observation = observe_async().await;
         let mut native_code = None;
         let outcome = match result {
-            Ok(Ok(code)) if mangodisk_privileged::signature_verification::is_trust_status(code) => {
+            Ok(Ok(code))
+                if kmastermgr_privileged::signature_verification::is_trust_status(code) =>
+            {
                 native_code = Some(format!("0x{code:08X}"));
                 log::warn!("windows_monitoring_signature_failed native_code=0x{code:08X}");
                 signature_outcome(code)
             }
             Ok(Err(ref error))
-                if mangodisk_privileged::signature_verification::native_code(error).is_some() =>
+                if kmastermgr_privileged::signature_verification::native_code(error).is_some() =>
             {
-                let code = mangodisk_privileged::signature_verification::native_code(error)
+                let code = kmastermgr_privileged::signature_verification::native_code(error)
                     .expect("checked signature status");
                 native_code = Some(format!("0x{code:08X}"));
                 log::warn!("windows_monitoring_signature_failed native_code=0x{code:08X}");
@@ -367,7 +371,7 @@ mod native {
             Ok(Err(error)) if error.kind() == std::io::ErrorKind::InvalidData => {
                 log::warn!(
                     "windows_monitoring_bootstrap_verification_failed error={}",
-                    mangodisk_platform::diagnostics::text(&error)
+                    kmastermgr_platform::diagnostics::text(&error)
                 );
                 SetupOutcome::VerificationFailed
             }
@@ -384,7 +388,7 @@ mod native {
                 log::warn!(
                     "windows_monitoring_uninstall_failed remove_driver={remove_driver} native_code={:?} error={}",
                     error.raw_os_error(),
-                    mangodisk_platform::diagnostics::text(&error)
+                    kmastermgr_platform::diagnostics::text(&error)
                 );
                 SetupOutcome::RemovalFailed
             }

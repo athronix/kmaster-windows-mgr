@@ -1,5 +1,5 @@
 //! Current preference models with strict validation and explicit release upgrades.
-use mangodisk_core::system_resources::metrics::MetricId;
+use kmastermgr_core::system_resources::metrics::MetricId;
 use serde::{Deserialize, Serialize};
 
 mod migrations;
@@ -334,8 +334,8 @@ impl Default for ResidentPreferences {
 impl DisplayMetricId {
     pub(super) fn frequency_class(
         self,
-    ) -> Option<mangodisk_platform::system_resources::cpu::details::CpuFrequencyClass> {
-        use mangodisk_platform::system_resources::cpu::details::CpuFrequencyClass;
+    ) -> Option<kmastermgr_platform::system_resources::cpu::details::CpuFrequencyClass> {
+        use kmastermgr_platform::system_resources::cpu::details::CpuFrequencyClass;
         match self {
             Self::CpuFrequency => Some(CpuFrequencyClass::Average),
             Self::CpuEfficiencyFrequency => Some(CpuFrequencyClass::Efficiency),
@@ -441,7 +441,7 @@ impl ResidentPreferences {
             || self
                 .fan_ids
                 .iter()
-                .any(|id| *id >= mangodisk_platform::system_resources::fans::MAX_FANS)
+                .any(|id| *id >= kmastermgr_platform::system_resources::fans::MAX_FANS)
             || (self.fan_ids.len() == 2 && self.fan_ids[0] == self.fan_ids[1])
             || [
                 &self.taskbar_monitor,

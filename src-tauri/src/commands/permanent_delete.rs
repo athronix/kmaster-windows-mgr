@@ -1,6 +1,6 @@
 use std::path::Path;
 
-use mangodisk_core::{
+use kmastermgr_core::{
     diagnostic_path, AnalysisDeleteBatchResult, AnalysisDeleteResult, AnalysisService,
     LargeFileService, PermanentDeleteBatchResult,
 };

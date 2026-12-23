@@ -5,19 +5,19 @@ use super::{
 };
 pub struct Observation {
     pub(super) fan_speed:
-        Option<NativeReading<mangodisk_platform::system_resources::fans::FanSample>>,
+        Option<NativeReading<kmastermgr_platform::system_resources::fans::FanSample>>,
     pub(super) system_power:
-        Option<NativeReading<mangodisk_platform::system_resources::power::SystemPower>>,
+        Option<NativeReading<kmastermgr_platform::system_resources::power::SystemPower>>,
     pub(super) cpu_power: Option<
-        NativeReading<mangodisk_platform::system_resources::component_power::ComponentPower>,
+        NativeReading<kmastermgr_platform::system_resources::component_power::ComponentPower>,
     >,
 }
 
 #[derive(Default)]
 pub struct Reader {
-    cpu_power: mangodisk_platform::system_resources::component_power::ComponentPowerReader,
-    power: mangodisk_platform::system_resources::power::SystemPowerReader,
-    fans: Option<Box<mangodisk_platform::system_resources::fans::FanReader>>,
+    cpu_power: kmastermgr_platform::system_resources::component_power::ComponentPowerReader,
+    power: kmastermgr_platform::system_resources::power::SystemPowerReader,
+    fans: Option<Box<kmastermgr_platform::system_resources::fans::FanReader>>,
 }
 
 impl Reader {

@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use mangodisk_core::{
+use kmastermgr_core::{
     SystemMaintenanceCatalog, SystemMaintenanceExecutionRequest, SystemMaintenanceJob,
     SystemMaintenanceRuntimeState, SystemMaintenanceService,
 };

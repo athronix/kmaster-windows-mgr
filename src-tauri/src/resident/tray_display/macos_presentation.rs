@@ -43,7 +43,7 @@ pub fn rate_layout(compact: bool) -> RateLayout {
 pub struct Column {
     pub id: DisplayId,
     pub tone: super::usage_color::UsageTone,
-    pub power_state: Option<mangodisk_platform::system_resources::battery::BatteryPowerState>,
+    pub power_state: Option<kmastermgr_platform::system_resources::battery::BatteryPowerState>,
     pub fan_tones: Option<[super::usage_color::UsageTone; 2]>,
     pub top: String,
     pub bottom: String,
@@ -162,7 +162,7 @@ pub fn columns(entries: &[DisplayEntry], compact: bool) -> Vec<Column> {
                     } else if entry.id == DisplayId::ChargingPower {
                         "CHG"
                     } else {
-                        use mangodisk_platform::system_resources::battery::BatteryPowerState;
+                        use kmastermgr_platform::system_resources::battery::BatteryPowerState;
                         match entry.power_state {
                             Some(BatteryPowerState::Charging) => "BAT",
                             Some(BatteryPowerState::Discharging) => "BAT",

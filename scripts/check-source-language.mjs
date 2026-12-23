@@ -14,14 +14,14 @@ const sourceRoots = [
   'src',
   'src-tauri/src',
   'src-tauri/xtask/src',
-  'src-tauri/crates/mangodisk-cli/src',
-  'src-tauri/crates/mangodisk-core/src',
-  'src-tauri/crates/mangodisk-core/examples',
-  'src-tauri/crates/mangodisk-platform/src',
-  'src-tauri/crates/mangodisk-platform/examples',
-  'src-tauri/crates/mangodisk-privileged/src',
-  'src-tauri/crates/mangodisk-privileged/examples',
-  'src-tauri/crates/mangodisk-privileged-protocol/src',
+  'src-tauri/crates/kmastermgr-cli/src',
+  'src-tauri/crates/kmastermgr-core/src',
+  'src-tauri/crates/kmastermgr-core/examples',
+  'src-tauri/crates/kmastermgr-platform/src',
+  'src-tauri/crates/kmastermgr-platform/examples',
+  'src-tauri/crates/kmastermgr-privileged/src',
+  'src-tauri/crates/kmastermgr-privileged/examples',
+  'src-tauri/crates/kmastermgr-privileged-protocol/src',
 ];
 const allowedExtensions = new Set(['.rs', '.ts', '.vue']);
 const hanCharacter = /\p{Script=Han}/u;

@@ -56,6 +56,9 @@ const windowDragRegion = isMacOs || hasDesktopWindowControls ? '' : undefined;
       </div>
       <div v-if="$slots.actions" class="md-page-actions"><slot name="actions" /></div>
     </header>
+    <div v-if="$slots.tabs" class="md-page-tabs">
+      <slot name="tabs" />
+    </div>
     <div class="md-page-content-stage" :class="{ 'md-page-content-stage--with-footer': $slots.footer }">
       <div
         class="md-page-content"
@@ -197,6 +200,24 @@ const windowDragRegion = isMacOs || hasDesktopWindowControls ? '' : undefined;
   gap: 8px;
   overflow-x: hidden;
   overscroll-behavior: contain;
+}
+
+.md-page-tabs {
+  display: flex;
+  min-height: 44px;
+  flex: none;
+  align-items: center;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0 14px;
+  background: var(--card);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.md-page-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .md-page-content-stage {

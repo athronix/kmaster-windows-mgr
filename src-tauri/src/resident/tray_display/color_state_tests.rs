@@ -5,8 +5,8 @@ use usage_color::UsageTone;
 #[test]
 fn fan_colors_keep_rows_independent_and_clear_history_for_missing_hidden_or_changed_sources() {
     use crate::resident::preference_schema::{DisplayMetricId, FanDisplayMode};
-    use mangodisk_core::system_resources::{metrics::MetricReading, readings::ResourceReadings};
-    use mangodisk_platform::system_resources::fans::{FanSample, FanSpeed};
+    use kmastermgr_core::system_resources::{metrics::MetricReading, readings::ResourceReadings};
+    use kmastermgr_platform::system_resources::fans::{FanSample, FanSpeed};
     let labels = labels::Labels::for_locale("en-US");
     let mut state = DisplayState::default();
     let mut preferences = ResidentPreferences::default();
@@ -357,8 +357,8 @@ fn multiple_gpu_colors_follow_device_identity_across_reordering_and_removal() {
 #[test]
 fn windows_fans_use_aggregate_values_and_clear_missing_colors() {
     use crate::resident::preference_schema::FanDisplayMode;
-    use mangodisk_core::system_resources::{metrics::MetricReading, readings::ResourceReadings};
-    use mangodisk_platform::system_resources::fans::{FanSample, FanSpeed};
+    use kmastermgr_core::system_resources::{metrics::MetricReading, readings::ResourceReadings};
+    use kmastermgr_platform::system_resources::fans::{FanSample, FanSpeed};
     let labels = labels::Labels::for_locale("en-US");
     let mut preferences = ResidentPreferences {
         fan_display: FanDisplayMode::Selected,
@@ -401,7 +401,7 @@ fn windows_fans_use_aggregate_values_and_clear_missing_colors() {
         assert_eq!(entries[0].marker, "GFAN");
     }
     readings.fan_speed = MetricReading {
-        status: mangodisk_core::system_resources::metrics::MetricStatus::Unsupported,
+        status: kmastermgr_core::system_resources::metrics::MetricStatus::Unsupported,
         ..Default::default()
     };
     let mut entries = vec![fan::entry(&readings, &labels, &preferences)];
@@ -416,8 +416,8 @@ fn windows_fans_use_aggregate_values_and_clear_missing_colors() {
 fn floating_power_does_not_cross_color_threshold_before_its_displayed_value() {
     use crate::resident::color_rules::{ColorRule, DisplayColor};
     use crate::resident::preference_schema::DisplayMetricId;
-    use mangodisk_core::system_resources::{metrics::MetricReading, readings::ResourceReadings};
-    use mangodisk_platform::system_resources::component_power::{
+    use kmastermgr_core::system_resources::{metrics::MetricReading, readings::ResourceReadings};
+    use kmastermgr_platform::system_resources::component_power::{
         ComponentPower, ComponentPowerSource,
     };
     let labels = labels::Labels::for_locale("en-US");
@@ -487,8 +487,8 @@ fn native_component_power_precision_uses_independent_surface_colors() {
         color_rules::{ColorRule, DisplayColor},
         preference_schema::DisplayMetricId,
     };
-    use mangodisk_core::system_resources::{metrics::MetricReading, readings::ResourceReadings};
-    use mangodisk_platform::system_resources::component_power::ComponentPowerReader;
+    use kmastermgr_core::system_resources::{metrics::MetricReading, readings::ResourceReadings};
+    use kmastermgr_platform::system_resources::component_power::ComponentPowerReader;
     let labels = labels::Labels::for_locale("en-US");
     let mut reader = ComponentPowerReader::default();
     assert!(

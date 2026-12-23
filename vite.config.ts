@@ -32,6 +32,7 @@ export default defineConfig({
         'floating-monitor': fileURLToPath(new URL('./floating-monitor.html', import.meta.url)),
         'tray-panel': fileURLToPath(new URL('./tray-panel.html', import.meta.url)),
         'memory-settings': fileURLToPath(new URL('./memory-settings.html', import.meta.url)),
+        'boost-ball': fileURLToPath(new URL('./boost-ball.html', import.meta.url)),
       },
       output: {
         codeSplitting: {

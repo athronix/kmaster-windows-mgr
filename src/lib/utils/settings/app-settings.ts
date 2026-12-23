@@ -19,6 +19,7 @@ export function defaults(
 ): AppSettings {
   return {
     hideCleanupReadFailureAlerts: false,
+    hideFloatingBoostBall: false,
     sidebarExpanded: null,
     language,
     theme: THEME_IDS.system,
@@ -36,7 +37,12 @@ export function parse(value: unknown, unitBase: ByteUnitBase = BYTE_UNIT_BASES.b
     'duplicateFileMinimumBytes',
     'duplicateKeeperRule',
   ] as const;
-  const optionalKeys = ['hideCleanupReadFailureAlerts', 'colorTheme', 'sidebarExpanded'] as const;
+  const optionalKeys = [
+    'hideCleanupReadFailureAlerts',
+    'hideFloatingBoostBall',
+    'colorTheme',
+    'sidebarExpanded',
+  ] as const;
   const savedOptionalKeys = optionalKeys.filter(key => typeof value === 'object' && value !== null && key in value);
   if (!hasExactKeys(value, [...legacyKeys, ...savedOptionalKeys])) {
     throw new Error('Invalid app settings document');
@@ -46,6 +52,7 @@ export function parse(value: unknown, unitBase: ByteUnitBase = BYTE_UNIT_BASES.b
   // retain classic colors until the user explicitly selects another palette.
   const hideCleanupReadFailureAlerts =
     'hideCleanupReadFailureAlerts' in settings ? settings.hideCleanupReadFailureAlerts : false;
+  const hideFloatingBoostBall = 'hideFloatingBoostBall' in settings ? settings.hideFloatingBoostBall : false;
   // An unavailable palette must not discard valid language or scan preferences.
   const colorTheme = isColorThemeId(settings.colorTheme) ? settings.colorTheme : COLOR_THEME_IDS.mango;
   // Missing or invalid shell preferences retain responsive layout without
@@ -63,6 +70,7 @@ export function parse(value: unknown, unitBase: ByteUnitBase = BYTE_UNIT_BASES.b
   );
   if (
     typeof hideCleanupReadFailureAlerts !== 'boolean' ||
+    typeof hideFloatingBoostBall !== 'boolean' ||
     !isLanguageId(settings.language) ||
     !includes(Object.values(THEME_IDS), settings.theme) ||
     largeFileMinimumBytes === null ||
@@ -73,6 +81,7 @@ export function parse(value: unknown, unitBase: ByteUnitBase = BYTE_UNIT_BASES.b
   }
   return {
     hideCleanupReadFailureAlerts,
+    hideFloatingBoostBall,
     sidebarExpanded,
     colorTheme,
     language: settings.language,

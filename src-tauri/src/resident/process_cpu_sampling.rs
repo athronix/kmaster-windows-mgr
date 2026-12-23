@@ -1,11 +1,11 @@
 //! Application counters have their own cadence and cannot delay overview readings.
 use super::sampling_schedule::{Demand, SamplingSlot};
 use super::sampling_workers::{timestamp_ms, SamplingEvent};
-use mangodisk_core::system_resources::{
+use kmastermgr_core::system_resources::{
     metrics::{MetricId, MetricReading, MetricStatus},
     readings::ResourceCache,
 };
-use mangodisk_core::{
+use kmastermgr_core::{
     system_resources::{models::ProcessCpuSummary, process_cpu::ProcessCpuService},
     CoreResult,
 };
@@ -201,7 +201,7 @@ impl ProcessCpuSampling {
                         log::warn!(
                             "resident_process_cpu_failed code={:?} error={}",
                             error.code(),
-                            mangodisk_platform::diagnostics::text(&error)
+                            kmastermgr_platform::diagnostics::text(&error)
                         );
                     }
                     MetricReading {
@@ -278,7 +278,7 @@ fn start_worker(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mangodisk_platform::system_resources::process_cpu::CpuUsageScale;
+    use kmastermgr_platform::system_resources::process_cpu::CpuUsageScale;
 
     fn summary() -> ProcessCpuSummary {
         ProcessCpuSummary {

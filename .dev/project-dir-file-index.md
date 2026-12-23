@@ -10,12 +10,12 @@
 |------|------|----------|
 | `src/` | Vue 3 前端适配层 | `src/lib/services/boost/boost-service.ts`、`src/lib/services/privileged/privileged-task-service.ts`、`src/components/tasks/md-task-center.vue`、`src/layouts/components/md-sidebar.vue` |
 | `src-tauri/src/` | Tauri 宿主与桌面常驻 UI | `src-tauri/src/lib.rs`、`src-tauri/src/commands/boost.rs`、`src-tauri/src/commands/privileged_tasks.rs`、`src-tauri/src/web_panel/mod.rs` |
-| `src-tauri/crates/mangodisk-core/` | 领域核心 | `src-tauri/crates/mangodisk-core/src/boost/`、`rules/boost/policy.toml`、`src-tauri/crates/mangodisk-core/rules/optimization/rules.toml` |
-| `src-tauri/crates/mangodisk-platform/` | OS 契约与实现 | `src-tauri/crates/mangodisk-platform/src/system_resources/release.rs` |
-| `src-tauri/crates/mangodisk-privileged-protocol/` | 特权服务 IPC 协议（schema v2） | `src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs` |
-| `src-tauri/crates/mangodisk-privileged/src/runtime.rs` | 服务任务运行时（任务队列、并发组、取消、有界缓存） | `src-tauri/crates/mangodisk-privileged/src/runtime.rs` |
+| `src-tauri/crates/kmastermgr-core/` | 领域核心 | `src-tauri/crates/kmastermgr-core/src/boost/`、`rules/boost/policy.toml`、`src-tauri/crates/kmastermgr-core/rules/optimization/rules.toml` |
+| `src-tauri/crates/kmastermgr-platform/` | OS 契约与实现 | `src-tauri/crates/kmastermgr-platform/src/system_resources/release.rs` |
+| `src-tauri/crates/kmastermgr-privileged-protocol/` | 特权服务 IPC 协议（schema v2） | `src-tauri/crates/kmastermgr-privileged-protocol/src/lib.rs` |
+| `src-tauri/crates/kmastermgr-privileged/src/runtime.rs` | 服务任务运行时（任务队列、并发组、取消、有界缓存） | `src-tauri/crates/kmastermgr-privileged/src/runtime.rs` |
 | `src/components/tasks/md-task-center.vue` | 任务中心与结果展示 | `src/components/tasks/md-task-center.vue` |
-| `src-tauri/crates/mangodisk-privileged/` | Windows 特权服务与任务运行时 | `src-tauri/crates/mangodisk-privileged/src/runtime.rs`、`src-tauri/crates/mangodisk-privileged/src/windows/{server,client,deployment,boost,optimization,security}.rs` |
+| `src-tauri/crates/kmastermgr-privileged/` | Windows 特权服务与任务运行时 | `src-tauri/crates/kmastermgr-privileged/src/runtime.rs`、`src-tauri/crates/kmastermgr-privileged/src/windows/{server,client,deployment,boost,optimization,security}.rs` |
 | `src-tauri/nsis/` | Windows 安装器脚本 | `src-tauri/nsis/installer.nsi` |
 | `docs/` | 架构与变更文档 | `docs/architecture/service-upgrade.md`、`docs/changes/CL-001-service-upgrade-design/` |
 | `.dev/` | DDD 与 plan-first 索引 | 本目录 |
@@ -26,8 +26,8 @@
 |------|------|------|
 | `brand/product.json` | 品牌与产品身份基线 | v1.0 |
 | `src-tauri/tauri.conf.json` | Tauri 打包、产品名、NSIS 配置 | v1.0.0 |
-| `src-tauri/crates/mangodisk-core/rules/boost/policy.toml` | 一键加速声明式策略 | v1.0 |
-| `src-tauri/crates/mangodisk-privileged/README.md` | 特权服务安全边界说明 | v1.0 |
+| `src-tauri/crates/kmastermgr-core/rules/boost/policy.toml` | 一键加速声明式策略 | v1.0 |
+| `src-tauri/crates/kmastermgr-privileged/README.md` | 特权服务安全边界说明 | v1.0 |
 | `docs/architecture/service-upgrade.md` | 服务执行框架与 UI 展示框架升级设计 | v2.0 |
 
 ## 文档索引
@@ -43,3 +43,9 @@
 - docs/changes/CL-016-documentation-handover/：CL-016 文档补全与移交调研、方案与测试文档。
 - docs/changes/CL-017-dual-arch-release/：CL-017 x64/ARM64 双架构发布适配调研、技术方案与测试/验证文档。
 - `src-tauri/resources/privileged/KMasterPrivileged.exe`：特权 helper 打包资源（按目标架构构建，ARM64 构建前需确认 PE 架构一致）。
+- `docs/changes/CL-018-merge-branch-overview-ui/`：合并远端分支 feat/ui-primary-color-004de5（UI/概览/API/品牌更名）调研、方案与测试文档。
+- `docs/changes/CL-019-ui-navigation-refactor/`：UI/导航重构、悬浮加速球、软件管理合并与产品身份命名清理调研、方案与测试文档。
+- `src/pages/memory-cleanup/index.vue`：清理加速-内存清理页面。
+- `src/pages/boost-ball/index.vue`、`boost-ball.html`、`src/boost-ball.ts`：桌面悬浮加速球窗口前端。
+- `src-tauri/src/resident/boost_ball.rs`、`src-tauri/capabilities/boost-ball.json`：悬浮加速球 Tauri 窗口与权限。
+- `src/components/custom/md-page-tabs.vue`、`src/layouts/components/md-cleanup-tabs.vue`、`src/layouts/components/md-system-tools-tabs.vue`：页面标签栏组件。

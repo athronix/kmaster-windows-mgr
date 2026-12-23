@@ -1,5 +1,5 @@
 use super::error::{run_blocking, CommandResult};
-use mangodisk_core::{ApplicationRestartGuard, CoreError};
+use kmastermgr_core::{ApplicationRestartGuard, CoreError};
 
 /// No executable, path, or command-line input is accepted from the WebView.
 #[tauri::command]
@@ -12,12 +12,12 @@ pub async fn restart_application_as_administrator(
         #[cfg(windows)]
         let launched = match analysis_scan_id {
             Some(scan_id) => {
-                let root = mangodisk_core::AnalysisService::rescan_root(scan_id)?;
-                mangodisk_platform::restart_current_application_elevated_for_analysis(
+                let root = kmastermgr_core::AnalysisService::rescan_root(scan_id)?;
+                kmastermgr_platform::restart_current_application_elevated_for_analysis(
                     std::path::Path::new(&root),
                 )
             }
-            None => mangodisk_platform::restart_current_application_elevated(),
+            None => kmastermgr_platform::restart_current_application_elevated(),
         }
         .map_err(CoreError::from)?;
         #[cfg(not(windows))]

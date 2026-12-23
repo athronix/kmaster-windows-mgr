@@ -97,6 +97,15 @@ describe('AppSettingsUtils', () => {
     }
   );
 
+  it('shows the desktop boost ball by default and accepts the hide choice', () => {
+    const settings = AppSettingsUtils.defaults(LANGUAGE_IDS.zhCN);
+    expect(settings.hideFloatingBoostBall).toBe(false);
+    expect(AppSettingsUtils.parse({ ...settings, hideFloatingBoostBall: true }).hideFloatingBoostBall).toBe(true);
+    expect(() => AppSettingsUtils.parse({ ...settings, hideFloatingBoostBall: 'true' })).toThrow(
+      'Invalid app settings value'
+    );
+  });
+
   it('shows read-failure alerts by default and accepts the hide choice', () => {
     const settings = AppSettingsUtils.defaults(LANGUAGE_IDS.zhCN);
     expect(settings.hideCleanupReadFailureAlerts).toBe(false);
@@ -123,6 +132,7 @@ describe('AppSettingsUtils', () => {
       expect(AppSettingsUtils.parse(legacy, unitBase)).toEqual({
         ...legacy,
         hideCleanupReadFailureAlerts: false,
+        hideFloatingBoostBall: false,
         sidebarExpanded: null,
         colorTheme: COLOR_THEME_IDS.mango,
         largeFileMinimumBytes: largeBytes,

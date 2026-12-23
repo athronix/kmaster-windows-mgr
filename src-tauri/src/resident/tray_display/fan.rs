@@ -4,7 +4,7 @@ use super::{
     labels::Labels,
 };
 use crate::resident::preference_schema::{FanDisplayMode, ResidentPreferences};
-use mangodisk_core::system_resources::{fans, metrics::MetricStatus, readings::ResourceReadings};
+use kmastermgr_core::system_resources::{fans, metrics::MetricStatus, readings::ResourceReadings};
 
 pub(super) fn entry(
     values: &ResourceReadings,
@@ -169,8 +169,8 @@ pub(super) fn entry(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mangodisk_core::system_resources::metrics::MetricReading;
-    use mangodisk_platform::system_resources::fans::{FanSample, FanSpeed};
+    use kmastermgr_core::system_resources::metrics::MetricReading;
+    use kmastermgr_platform::system_resources::fans::{FanSample, FanSpeed};
 
     #[cfg(not(windows))]
     #[test]

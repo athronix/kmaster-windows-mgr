@@ -27,7 +27,7 @@
 | CL | 内容 | 状态 | 关键产物/提交 |
 |----|------|------|---------------|
 | CL-001~006 | 服务升级设计/协议 v2/任务框架/客户端/UI/安装服务 | 已完成 | 协议 13 测试、服务 44 passed/2 ignored、宿主/前端测试 |
-| CL-007 | 服务端 boost + 请求者 SID/会话隔离 | 已完成 | `mangodisk-privileged/src/windows/boost.rs` |
+| CL-007 | 服务端 boost + 请求者 SID/会话隔离 | 已完成 | `kmastermgr-privileged/src/windows/boost.rs` |
 | CL-008 | 结构化 boost 结果与验证 | 已完成 | `BoostOutcome`、UI 结果 |
 | CL-009 | 进程清理候选预览与逐项确认 | 已完成 | 协议 13、privileged 40+ |
 | CL-010 | 可恢复声明式 HKLM 优化规则 | 已完成 | `rules/optimization/rules.toml`、UI 任务中心 |
@@ -67,16 +67,16 @@
 - 变更记录：`.dev/changed-log.md`、`.dev/changing-log.md`
 - 台账：`.dev/ledger/{intent-ledger.json,progress-ledger.json}`（`ledger.mjs validate` 校验）
 - Web 面板：`src-tauri/src/web_panel/{mod.rs,panel.html}`
-- 一键加速 Core：`src-tauri/crates/mangodisk-core/src/boost/` + `rules/boost/policy.toml`
+- 一键加速 Core：`src-tauri/crates/kmastermgr-core/src/boost/` + `rules/boost/policy.toml`
 - 本地 boost 适配：`src-tauri/src/commands/boost.rs`、`src/lib/services/boost/boost-service.ts`、`src/components/boost/md-boost-strip.vue`
-- 特权服务：`src-tauri/crates/mangodisk-privileged/`、`mangodisk-privileged-protocol/`
+- 特权服务：`src-tauri/crates/kmastermgr-privileged/`、`kmastermgr-privileged-protocol/`
 - 安装器：`src-tauri/nsis/{installer.nsi,installer-hooks.nsh}`、`scripts/build-privileged.mjs`
 - 发布产物（不提交 Git）：`dist-installer/`、`target/`
 
 ## 4. 后续开发完善计划（建议路线）
 
 1. **发布流程正式化（高优先）**：
-   - 申请/配置 Windows Authenticode 证书与 `MANGODISK_PRIVILEGED_SIGN_COMMAND`、`MANGODISK_EXPLORER_SIGN_COMMAND`，重新签名构建当前未签名 ARM64/x64 包；
+   - 申请/配置 Windows Authenticode 证书与 `KMASTERMGR_PRIVILEGED_SIGN_COMMAND`、`KMASTERMGR_EXPLORER_SIGN_COMMAND`，重新签名构建当前未签名 ARM64/x64 包；
    - 配置 `TAURI_SIGNING_PRIVATE_KEY` 并生成更新产物（`latest.json`/签名）；
    - 安装 x64 MSVC/SDK 与 `x86_64-pc-windows-msvc` Rust target，完成 x64 原生构建与双架构 Release 资产/哈希校验；
    - 在干净 Windows VM 完成管理员安装/升级/卸载、服务注册、旧版本覆盖保留数据冒烟。
@@ -114,7 +114,7 @@
 - 清理/压缩历史输出时避免把巨大截图/二进制 base64 打印进上下文；使用 UIAutomation（PowerShell `UIAutomationClient`）读取 WebView 控件比大段 screenshot 更省上下文。
 
 ### 5.3 签名门禁
-- `scripts/build-privileged.mjs --release` 要求 `MANGODISK_PRIVILEGED_SIGN_COMMAND` 且 PowerShell 验证 Authenticode `Valid`；`src-tauri/windows/explorer/build.rs` 在 release 下要求 `MANGODISK_EXPLORER_SIGN_COMMAND`。
+- `scripts/build-privileged.mjs --release` 要求 `KMASTERMGR_PRIVILEGED_SIGN_COMMAND` 且 PowerShell 验证 Authenticode `Valid`；`src-tauri/windows/explorer/build.rs` 在 release 下要求 `KMASTERMGR_EXPLORER_SIGN_COMMAND`。
 - 无证书环境内部构建可以占位命令生成未签名安装包，但绝不能在发布说明中称为已签名；正式发布必须替换为真实证书签名。
 - `TAURI_SIGNING_PRIVATE_KEY` 与 Authenticode 是两回事：前者用于 Tauri 更新产物签名；缺失时 `tauri build` 在 bundle 生成后报错，但 NSIS 安装包通常已生成。
 

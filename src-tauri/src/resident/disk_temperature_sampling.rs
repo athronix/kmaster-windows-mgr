@@ -1,5 +1,5 @@
 //! Preserve each active temperature source's cadence without retaining native handles.
-use mangodisk_platform::{
+use kmastermgr_platform::{
     system_resources::{
         disk::ResourceVolume, disk_health::DiskHealth, disk_temperature::DiskTemperature,
     },
@@ -37,7 +37,7 @@ impl TemperatureSampler {
                     })
                 });
             let result = reused.map(Ok).unwrap_or_else(|| {
-                mangodisk_platform::system_resources::disk_temperature::read(volume)
+                kmastermgr_platform::system_resources::disk_temperature::read(volume)
             });
             let outcome = match &result {
                 Ok(value) => format!("{:?}", value.source),
@@ -48,15 +48,15 @@ impl TemperatureSampler {
                 match &result {
                     Ok(value) => log::info!(
                         "disk_temperature_state volume={} outcome=ready source={:?} celsius={:.1}",
-                        mangodisk_platform::diagnostics::text(&volume.name),
+                        kmastermgr_platform::diagnostics::text(&volume.name),
                         value.source,
                         value.celsius
                     ),
                     Err(error) => log::info!(
                         "disk_temperature_state volume={} outcome=unavailable code={:?} error={}",
-                        mangodisk_platform::diagnostics::text(&volume.name),
+                        kmastermgr_platform::diagnostics::text(&volume.name),
                         error.code(),
-                        mangodisk_platform::diagnostics::text(error)
+                        kmastermgr_platform::diagnostics::text(error)
                     ),
                 }
                 *state = Some(identity);
@@ -114,7 +114,7 @@ impl TemperatureSampler {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mangodisk_platform::{PlatformError, PlatformErrorCode};
+    use kmastermgr_platform::{PlatformError, PlatformErrorCode};
 
     fn volume() -> ResourceVolume {
         ResourceVolume {
@@ -168,7 +168,7 @@ mod tests {
                         volume_id: disk.id.clone(),
                         volume_name: disk.name.clone(),
                         celsius: 34.0 + f64::from(calls.get()),
-                        source: mangodisk_platform::system_resources::disk_temperature::DiskTemperatureSource::NvmeSmart,
+                        source: kmastermgr_platform::system_resources::disk_temperature::DiskTemperatureSource::NvmeSmart,
                     }),
                 )
             });
@@ -228,7 +228,7 @@ mod tests {
     }
     #[test]
     fn volumes_on_the_same_physical_disk_reuse_success_without_relabelling_missing_data() {
-        use mangodisk_platform::system_resources::{
+        use kmastermgr_platform::system_resources::{
             disk::ResourceDisk, disk_temperature::DiskTemperatureSource,
         };
         let mut first = volume();

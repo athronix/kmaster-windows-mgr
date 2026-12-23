@@ -1,11 +1,11 @@
 //! Bounded native workers: a slow disk cannot delay CPU, network, or window callbacks.
-use mangodisk_core::{
+use kmastermgr_core::{
     system_resources::{
         memory_sampling::MemorySamplingService, metrics::MetricId, models::SystemResourceSnapshot,
     },
     CoreResult,
 };
-use mangodisk_platform::system_resources::{
+use kmastermgr_platform::system_resources::{
     cpu::{CpuReader, CpuSample},
     disk::{ResourceVolume, VolumeCapacity},
     gpu::{GpuAdapter, GpuReader, GpuSample},
@@ -24,29 +24,29 @@ use super::{
 
 pub enum Observation {
     DiskIo(
-        mangodisk_platform::PlatformResult<
-            Vec<mangodisk_platform::system_resources::disk_io::DeviceCounters>,
+        kmastermgr_platform::PlatformResult<
+            Vec<kmastermgr_platform::system_resources::disk_io::DeviceCounters>,
         >,
     ),
-    DiskSensors(Box<mangodisk_platform::PlatformResult<super::disk_sensor_sampling::Observation>>),
+    DiskSensors(Box<kmastermgr_platform::PlatformResult<super::disk_sensor_sampling::Observation>>),
     #[cfg(test)]
     Unsupported,
     Cpu {
-        identity: mangodisk_platform::system_resources::cpu::details::CpuIdentity,
-        sample: mangodisk_platform::PlatformResult<CpuSample>,
+        identity: kmastermgr_platform::system_resources::cpu::details::CpuIdentity,
+        sample: kmastermgr_platform::PlatformResult<CpuSample>,
     },
     PowerSensors(Box<super::power_sensor_sampling::Observation>),
-    CpuTemperature(Observed<mangodisk_platform::system_resources::cpu::details::CpuDetails>),
+    CpuTemperature(Observed<kmastermgr_platform::system_resources::cpu::details::CpuDetails>),
     Battery(super::battery_sampling::Observation),
-    CpuFrequency(Observed<mangodisk_platform::system_resources::cpu::details::CpuDetails>),
+    CpuFrequency(Observed<kmastermgr_platform::system_resources::cpu::details::CpuDetails>),
     GpuCatalogue(Vec<GpuAdapter>),
     Gpu {
         power:
-            Option<NativeReading<mangodisk_platform::system_resources::component_power::GpuPower>>,
-        fan_speed: Option<NativeReading<mangodisk_platform::system_resources::fans::FanSample>>,
+            Option<NativeReading<kmastermgr_platform::system_resources::component_power::GpuPower>>,
+        fan_speed: Option<NativeReading<kmastermgr_platform::system_resources::fans::FanSample>>,
         temperature: Option<
             NativeReading<
-                Vec<mangodisk_platform::system_resources::gpu::temperature::GpuTemperatureSample>,
+                Vec<kmastermgr_platform::system_resources::gpu::temperature::GpuTemperatureSample>,
             >,
         >,
         sample: NativeReading<GpuSample>,
@@ -54,14 +54,14 @@ pub enum Observation {
     },
     Memory(SystemResourceSnapshot),
     MemoryProcesses(
-        Observed<CoreResult<mangodisk_core::system_resources::models::ProcessMemorySummary>>,
+        Observed<CoreResult<kmastermgr_core::system_resources::models::ProcessMemorySummary>>,
     ),
     Network(Vec<InterfaceSample>),
     Disk {
         volumes: Vec<ResourceVolume>,
         selected: Option<(
             Box<ResourceVolume>,
-            mangodisk_platform::PlatformResult<VolumeCapacity>,
+            kmastermgr_platform::PlatformResult<VolumeCapacity>,
         )>,
     },
 }
@@ -209,14 +209,14 @@ enum Sensor {
         reader: CpuReader,
     },
     PowerSensors(Box<super::power_sensor_sampling::Reader>),
-    CpuTemperature(Box<mangodisk_platform::system_resources::cpu::details::CpuDetailsReader>),
+    CpuTemperature(Box<kmastermgr_platform::system_resources::cpu::details::CpuDetailsReader>),
     Battery(Box<super::battery_sampling::Reader>),
-    CpuFrequency(Box<mangodisk_platform::system_resources::cpu::details::CpuDetailsReader>),
+    CpuFrequency(Box<kmastermgr_platform::system_resources::cpu::details::CpuDetailsReader>),
     Gpu(Box<GpuReader>),
     Memory(Box<MemorySamplingService>),
-    MemoryProcesses(Box<mangodisk_core::system_resources::process_memory::ProcessMemoryService>),
+    MemoryProcesses(Box<kmastermgr_core::system_resources::process_memory::ProcessMemoryService>),
     Network(NetworkReader),
-    DiskIo(Box<mangodisk_platform::system_resources::disk_io::DiskIoReader>),
+    DiskIo(Box<kmastermgr_platform::system_resources::disk_io::DiskIoReader>),
     Disk {
         capacity_state: Option<String>,
     },
@@ -277,10 +277,10 @@ impl Sensor {
         }
     }
     fn sample(&mut self, demand: &Demand, timestamp_ms: u64) -> CoreResult<Observation> {
-        use mangodisk_platform::system_resources::disk;
+        use kmastermgr_platform::system_resources::disk;
         Ok(match self {
             Self::Cpu { reader } => Observation::Cpu {
-                identity: mangodisk_platform::system_resources::cpu::details::cpu_identity(),
+                identity: kmastermgr_platform::system_resources::cpu::details::cpu_identity(),
                 sample: reader.read(),
             },
             Self::PowerSensors(reader) => Observation::PowerSensors(Box::new(reader.read(demand))),
@@ -323,7 +323,7 @@ impl Sensor {
                                 return None;
                             };
                             let index =
-                                mangodisk_core::system_resources::gpu::select_adapter_index(
+                                kmastermgr_core::system_resources::gpu::select_adapter_index(
                                     adapters, None,
                                 )?;
                             Some(adapters[index].id.as_str())
@@ -350,7 +350,7 @@ impl Sensor {
             }
             Self::Disk { capacity_state } => {
                 let volumes = disk::list()?;
-                let selected = mangodisk_core::system_resources::disk::select(
+                let selected = kmastermgr_core::system_resources::disk::select(
                     &volumes,
                     demand.selection.as_deref(),
                 );
@@ -366,14 +366,14 @@ impl Sensor {
                         if let Err(error) = &capacity {
                             log::info!(
                                 "resident_disk_capacity_unavailable volume={} code={:?} error={}",
-                                mangodisk_platform::diagnostics::text(&volume.name),
+                                kmastermgr_platform::diagnostics::text(&volume.name),
                                 error.code(),
-                                mangodisk_platform::diagnostics::text(&error)
+                                kmastermgr_platform::diagnostics::text(&error)
                             );
                         } else if capacity_state.is_some() {
                             log::info!(
                                 "resident_disk_capacity_recovered volume={}",
-                                mangodisk_platform::diagnostics::text(&volume.name)
+                                kmastermgr_platform::diagnostics::text(&volume.name)
                             );
                         }
                         *capacity_state = Some(identity);

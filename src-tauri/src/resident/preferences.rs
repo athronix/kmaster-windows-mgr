@@ -219,7 +219,7 @@ pub fn apply(
         preferences.color_rules,
         preferences.network_interface.is_some(),
         preferences.disk_volume.is_some(),
-        mangodisk_platform::diagnostics::text(preferences.gpu_adapter.as_deref().unwrap_or("automatic")),
+        kmastermgr_platform::diagnostics::text(preferences.gpu_adapter.as_deref().unwrap_or("automatic")),
         preferences.gpu_display,
         preferences.gpu_temperature_display,
         started.elapsed().as_millis()

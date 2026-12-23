@@ -409,9 +409,9 @@ onBeforeUnmount(() => {
         </dl>
       </section>
 
-      <section class="overview-card overview-cleanup" :aria-label="t('overview.spaceCleanup')">
+      <section class="overview-card overview-cleanup" :aria-label="t('overview.boostTitle')">
         <header class="card-heading">
-          <h2>{{ t('overview.spaceCleanup') }}</h2>
+          <h2>{{ t('overview.boostTitle') }}</h2>
         </header>
         <div class="cleanup-body">
           <div class="cleanup-copy">
@@ -433,8 +433,8 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <div class="card-actions">
-          <button type="button" class="text-action" @click="openPage(PAGE_IDS.cleanup)">
-            {{ t('overview.reviewAndClean') }}
+          <button type="button" class="text-action" @click="openPage(PAGE_IDS.memoryCleanup)">
+            {{ t('overview.boostAction') }}
             <MdIcon :name="ICON_NAMES.chevronRight" :size="15" />
           </button>
           <MdTooltip :text="t('overview.rescan')">
@@ -628,6 +628,10 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 12px;
   padding: 16px 18px;
+}
+
+.overview-cleanup {
+  grid-column: 1 / -1;
 }
 
 .overview-records {

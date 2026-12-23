@@ -157,8 +157,8 @@ pub fn resident_quit(app: tauri::AppHandle) {
 pub async fn monitoring_release_memory(
     app: tauri::AppHandle,
     state: tauri::State<'_, Arc<ResidentState>>,
-) -> CommandResult<mangodisk_core::system_resources::release::MemoryReleaseResult> {
-    use mangodisk_core::system_resources::release::{MemoryReleaseResult, MemoryReleaseStatus};
+) -> CommandResult<kmastermgr_core::system_resources::release::MemoryReleaseResult> {
+    use kmastermgr_core::system_resources::release::{MemoryReleaseResult, MemoryReleaseStatus};
     let result = tauri::async_runtime::spawn_blocking(move || {
         resident::memory_release::execute_configured(&app, false, None)
     })
@@ -172,9 +172,9 @@ pub async fn monitoring_release_memory(
 pub async fn monitoring_quit_application(
     state: tauri::State<'_, Arc<ResidentState>>,
     application_id: String,
-) -> CommandResult<mangodisk_core::ApplicationQuitStatus> {
+) -> CommandResult<kmastermgr_core::ApplicationQuitStatus> {
     let result = super::error::run_blocking("monitoring_quit_application", move || {
-        mangodisk_core::request_running_application_quit(&application_id)
+        kmastermgr_core::request_running_application_quit(&application_id)
     })
     .await;
     state.refresh_application_processes();
@@ -186,14 +186,14 @@ pub async fn monitoring_force_quit_application(
     window: tauri::WebviewWindow,
     state: tauri::State<'_, Arc<ResidentState>>,
     application_id: String,
-) -> CommandResult<mangodisk_core::ApplicationForceQuitResult> {
+) -> CommandResult<kmastermgr_core::ApplicationForceQuitResult> {
     if window.label() != resident::PANEL_LABEL {
         return Err(super::error::CommandError::invalid_input(
             "monitoring_force_quit_application",
         ));
     }
     let result = super::error::run_blocking("monitoring_force_quit_application", move || {
-        mangodisk_core::force_quit_running_application(&application_id)
+        kmastermgr_core::force_quit_running_application(&application_id)
     })
     .await;
     state.refresh_application_processes();
@@ -210,7 +210,7 @@ pub fn resident_get_display_status(
 #[tauri::command]
 pub fn memory_release_preferences(
     app: tauri::AppHandle,
-) -> CommandResult<mangodisk_core::system_resources::release_policy::ReleasePreferences> {
+) -> CommandResult<kmastermgr_core::system_resources::release_policy::ReleasePreferences> {
     into_command_result(
         "memory_release_preferences",
         resident::memory_preferences::get(&app),
@@ -220,8 +220,8 @@ pub fn memory_release_preferences(
 #[tauri::command]
 pub async fn memory_release_save_preferences(
     app: tauri::AppHandle,
-    preferences: mangodisk_core::system_resources::release_policy::ReleasePreferences,
-) -> CommandResult<mangodisk_core::system_resources::release_policy::ReleasePreferences> {
+    preferences: kmastermgr_core::system_resources::release_policy::ReleasePreferences,
+) -> CommandResult<kmastermgr_core::system_resources::release_policy::ReleasePreferences> {
     super::error::run_blocking("memory_release_save_preferences", move || {
         resident::memory_preferences::save(&app, preferences)
     })
@@ -230,10 +230,10 @@ pub async fn memory_release_save_preferences(
 
 #[tauri::command]
 pub async fn memory_release_applications(
-) -> CommandResult<Vec<mangodisk_core::system_resources::release_policy::ExcludedApplication>> {
+) -> CommandResult<Vec<kmastermgr_core::system_resources::release_policy::ExcludedApplication>> {
     super::error::run_blocking(
         "memory_release_applications",
-        mangodisk_core::system_resources::release_policy::running_applications,
+        kmastermgr_core::system_resources::release_policy::running_applications,
     )
     .await
 }
@@ -315,6 +315,22 @@ pub async fn resident_floating_page(
     into_command_result(
         "resident_floating_page",
         resident::floating_monitor::toggle_page(window.app_handle(), page),
+    )
+}
+
+#[tauri::command]
+pub fn boost_ball_set_visible(app: tauri::AppHandle, visible: bool) -> CommandResult<()> {
+    into_command_result(
+        "boost_ball_set_visible",
+        resident::boost_ball::set_visible(&app, visible),
+    )
+}
+
+#[tauri::command]
+pub fn boost_ball_open_main(app: tauri::AppHandle) -> CommandResult<()> {
+    into_command_result(
+        "boost_ball_open_main",
+        resident::boost_ball::open_main(&app),
     )
 }
 

@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261223-182041-0008-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-23T18:20:41+08:00",
+  "input_id": "IN-20261223-182041-0008",
+  "input_ts": "2026-12-23T18:20:41+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-23T18:21:31+08:00",
+  "summary": "记录并完成 INT-0020：合并分支 docs/ui-design/高保真 到 main 并登记文档索引。"
+}

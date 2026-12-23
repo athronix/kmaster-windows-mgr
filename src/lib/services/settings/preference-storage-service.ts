@@ -21,6 +21,7 @@ const SETTINGS_KEYS = {
   /** Read only during one-way migration to scanExclusionPreferences. */
   storageScanPreferences: 'storageScanPreferences',
   largeFilePreferences: 'largeFilePreferences',
+  applicationUninstallCatalog: 'applicationUninstallCatalog',
 } as const;
 
 type SettingsKey = (typeof SETTINGS_KEYS)[keyof typeof SETTINGS_KEYS];
@@ -111,6 +112,14 @@ export class PreferenceStorageService {
 
   static clearSettings(): Promise<void> {
     return this.remove(SETTINGS_KEYS.settings);
+  }
+
+  static loadApplicationUninstallCatalog(): Promise<unknown | null> {
+    return this.read(SETTINGS_KEYS.applicationUninstallCatalog);
+  }
+
+  static saveApplicationUninstallCatalog(value: unknown): Promise<void> {
+    return this.write(SETTINGS_KEYS.applicationUninstallCatalog, value);
   }
 
   static loadStorageScopePreferences(): Promise<unknown | null> {

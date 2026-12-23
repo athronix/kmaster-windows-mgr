@@ -1,7 +1,7 @@
 //! Desktop lifecycle adapter for Core's per-interface traffic history.
 use std::{sync::Arc, time::Duration};
 
-use mangodisk_core::{system_resources::network_traffic::NetworkTraffic, CoreError, CoreResult};
+use kmastermgr_core::{system_resources::network_traffic::NetworkTraffic, CoreError, CoreResult};
 use tauri::Manager;
 
 use super::runtime::{ResidentReading, ResidentState};
@@ -38,7 +38,7 @@ pub fn install(app: &tauri::AppHandle, state: &ResidentState) -> Option<Arc<Netw
                             if !failed {
                                 log::warn!(
                                     "network_traffic_save_failed error={}",
-                                    mangodisk_platform::diagnostics::text(&error)
+                                    kmastermgr_platform::diagnostics::text(&error)
                                 );
                             }
                             failed = true;
@@ -52,7 +52,7 @@ pub fn install(app: &tauri::AppHandle, state: &ResidentState) -> Option<Arc<Netw
         Err(error) => {
             log::warn!(
                 "network_traffic_load_failed outcome=history_preserved error={}",
-                mangodisk_platform::diagnostics::text(&error)
+                kmastermgr_platform::diagnostics::text(&error)
             );
             None
         }
@@ -124,7 +124,7 @@ pub fn close(app: &tauri::AppHandle) {
             Ok(written) => log::info!("network_traffic_closed written={written}"),
             Err(error) => log::warn!(
                 "network_traffic_close_failed error={}",
-                mangodisk_platform::diagnostics::text(&error)
+                kmastermgr_platform::diagnostics::text(&error)
             ),
         }
     }

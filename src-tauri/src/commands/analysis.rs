@@ -1,8 +1,8 @@
-use mangodisk_core::{
+use kmastermgr_core::{
     AnalysisExportFormat, AnalysisExportReceipt, AnalysisExportRequest, AnalysisRemainderPage,
     AnalysisRemainderRequest, AnalysisResult, AnalysisScanMode, AnalysisService,
 };
-use mangodisk_core::{ScanExclusionOptions, ScanNameExclusion};
+use kmastermgr_core::{ScanExclusionOptions, ScanNameExclusion};
 use tauri_plugin_dialog::DialogExt;
 
 use crate::events;

@@ -1,5 +1,5 @@
 [package]
-name = "mangodisk"
+name = "kmastermgr"
 version.workspace = true
 description = "KMaster cross-platform disk space manager"
 authors = ["harry0703"]
@@ -7,7 +7,7 @@ edition.workspace = true
 rust-version.workspace = true
 
 [lib]
-name = "mangodisk_lib"
+name = "kmastermgr_lib"
 crate-type = ["cdylib", "rlib", "staticlib"]
 
 [features]
@@ -25,8 +25,8 @@ base64 = "0.23.1"
 blake3 = "1.8.7"
 chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
 log = "0.4.34"
-mangodisk-core = { path = "crates/mangodisk-core" }
-mangodisk-platform = { path = "crates/mangodisk-platform", features = ["linux-desktop-icons"] }
+kmastermgr-core = { path = "crates/kmastermgr-core" }
+kmastermgr-platform = { path = "crates/kmastermgr-platform", features = ["linux-desktop-icons"] }
 reqwest = { version = "0.13.5", features = ["json", "multipart"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.151"
@@ -73,5 +73,5 @@ version = "0.62.2"
 features = ["Win32_Foundation", "Win32_System_Com", "Win32_UI_Accessibility", "Win32_Graphics_Gdi", "Win32_Graphics_Direct2D", "Win32_Graphics_Direct2D_Common", "Win32_Graphics_DirectWrite", "Win32_Graphics_Dxgi_Common"]
 
 [target.'cfg(windows)'.dependencies]
-mangodisk-privileged = { path = "crates/mangodisk-privileged" }
-mangodisk-privileged-protocol = { path = "crates/mangodisk-privileged-protocol" }
+kmastermgr-privileged = { path = "crates/kmastermgr-privileged" }
+kmastermgr-privileged-protocol = { path = "crates/kmastermgr-privileged-protocol" }

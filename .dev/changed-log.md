@@ -197,3 +197,22 @@
 - 验证：`pnpm check` 全部通过（前端门禁 253 文件/2777 用例、70 JS chunks/11 locale chunks、Prettier/ESLint、规则/i18n/样式/身份/架构检查、`cargo fmt --check`、ARM64 Clippy、`cargo check --workspace --all-targets`）；Rust 测试 core lib 1040 passed/132 ignored（另 7 集成测试通过）、privileged-protocol 13、privileged 44/2 ignored（main 1、setup_cli 1）、宿主 lib 371 passed/5 ignored；`cargo build --release -p mangodisk-privileged --target aarch64-pc-windows-msvc` 与 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis` 通过。
 - 发布：GitHub Release `v1.0.0` 已上传 `KMaster-Windows-Manager-1.0.0-arm64-setup.exe` 并更新发布说明（含未签名与验证限制）；`main` 已推送（`fb5047d5` 及后续文档收尾提交）。`.github/workflows/cross-platform-check.yml` 的 `windows-11-arm` 矩阵变更因当前 OAuth 令牌缺少 `workflow` scope 无法推送，保留在本地分支 `ci/windows-arm64-matrix`（`61b31962`）。
 - 限制：未配置 Authenticode 证书与 `TAURI_SIGNING_PRIVATE_KEY`，安装包与二进制均 `NotSigned` 且无更新签名产物；本机缺 x64 MSVC/SDK 与 x64 Rust target，未构建 x64 原生包；会话未提权，未执行管理员安装/升级/卸载、服务注册、WebView2 检测与任务栏 XAML 实机冒烟。
+
+## CL-018 合并远端分支 feat/ui-primary-color-004de5
+
+- 日期：2026-12-23
+- 类型：merge / feat / ui / api / docs
+- 状态：已完成
+- 变更：合并分支 7c9cec35（UI #004DE5/#0290FF 主题色、概览页面与清理历史、概览聚合 Web API /api/v1/overview、一键加速优先经特权服务路由、产品更名虚拟机管家/KmasterMgr）并同步 f94e259d 与高保真设计导出 a6f48769（docs/ui-design/高保真/，401 个文件）；解决与 CL-017 双架构及文档/品牌冲突；保留本地分支 ci/windows-arm64-matrix 的 CI 矩阵变更。
+- 文件：src/pages/overview/、src-tauri/src/commands/system_overview.rs、src-tauri/src/services/privileged_boost.rs、src/components/boost/md-boost-strip.vue、src/components/tasks/md-task-center.vue、docs/ui-design/高保真/、docs/changes/CL-018-merge-branch-overview-ui/、.dev/ 索引与台账。
+- 验证：pnpm check:frontend 通过（Vitest 254→255 文件、2784 用例）；rustfmt/Clippy/check 通过；Rust 测试通过（core 1040/132、privileged-protocol 13、privileged 44/2、宿主 375/5）；合并过程修复 rustfmt、Clippy 告警、损坏的构建缓存与 User-Agent 断言。
+
+## CL-019 UI/导航重构、悬浮加速球、应用卸载缓存与命名清理
+
+- 日期：2026-12-23
+- 类型：feat / ui / refactor / rename / test / docs
+- 状态：已完成（自动化验证通过；ARM64 安装包构建中/待登记）
+- 变更：侧边栏重构为我的电脑、清理加速、系统工具、AI管家（暂未开放占位）、软件管理、设置中心；清理加速/系统工具标签化并新增内存清理页与软件管理 4 标签（3 个虚化占位+应用卸载）；新增桌面悬浮加速球独立窗口（boost-ball）与设置隐藏开关；应用卸载自动扫描并持久化 1 天缓存（卸载/记录移除/重新扫描更新）；Mangodisk crate/包名/目录/配置/脚本/测试重命名 KmasterMgr（保留 LICENSE 与上游来源），清理旧产品名配置引用，重算 AI 签名向量。
+- 文件：src/layouts/components/md-sidebar.vue、src/components/custom/md-page-tabs.vue、src/pages/memory-cleanup/、src/pages/boost-ball/、src-tauri/src/resident/boost_ball.rs、src/stores/application-store.ts、src-tauri/crates/kmastermgr-*/、docs/changes/CL-019-ui-navigation-refactor/、docs/user-guide.md、docs/product-features.md、.dev/ 索引与台账。
+- 验证：pnpm check:frontend 全通过（Vitest 255 文件/2784 用例、build:frontend 82 JS chunks/11 locale chunks、ESLint/Prettier/i18n/样式/架构）；cargo fmt --check、ARM64 rust:clippy、rust:check、rust:test 全通过（core 1040/132、privileged-protocol 13、privileged 44/2、宿主 375/5）。
+- 限制：未做真实桌面视觉/交互人工冒烟；未发布 GitHub Release；x64 原生构建/管理员安装冒烟仍待验证。

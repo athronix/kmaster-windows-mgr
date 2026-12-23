@@ -3,7 +3,7 @@ use super::{
     disk_health_sampling::HealthSampler, disk_temperature_sampling::TemperatureSampler,
     sampling_schedule::Demand,
 };
-use mangodisk_platform::{
+use kmastermgr_platform::{
     system_resources::{disk_health::DiskHealth, disk_temperature::DiskTemperature},
     PlatformResult,
 };
@@ -35,14 +35,14 @@ impl Reader {
         } = self;
         let volumes = demand.volumes.as_deref().unwrap_or(&[]);
         let selected =
-            mangodisk_core::system_resources::disk::select(volumes, demand.selection.as_deref());
+            kmastermgr_core::system_resources::disk::select(volumes, demand.selection.as_deref());
         let health_reading = selected
             .filter(|_| demand.disk_health || demand.detailed)
             .map(|volume| health.observation(volume, timestamp_ms, demand.detailed));
         if selected.is_none() {
             health.clear();
         }
-        let temperature_volume = mangodisk_core::system_resources::disk::temperature_volume(
+        let temperature_volume = kmastermgr_core::system_resources::disk::temperature_volume(
             volumes,
             demand.selection.as_deref(),
             demand.temperature_device.as_deref(),

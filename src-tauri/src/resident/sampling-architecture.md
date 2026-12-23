@@ -114,7 +114,7 @@ Use pure demand/generation/cache tests for protocol and recovery boundaries;
 opt-in native tests cover real SMC readings, sensor reopening and blocked-source
 isolation. Native measurements describe the tested machine and workload, not
 support for every sensor model. On a machine with a stable active physical network
-link, run `cargo test -p mangodisk-core native_network_fallback -- --ignored --nocapture`
+link, run `cargo test -p kmastermgr-core native_network_fallback -- --ignored --nocapture`
 to verify fallback rates against three real native counter observations without
 changing system interfaces or preferences. Cross-platform changes require the applicable
 checks and real execution on macOS and Windows.

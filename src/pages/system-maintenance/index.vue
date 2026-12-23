@@ -16,6 +16,7 @@ import MdOperationWorkspace from '@/components/custom/md-operation-workspace.vue
 import MdAiWorkspace from '@/layouts/components/md-ai-workspace.vue';
 import { useAiStore } from '@/stores/ai-store';
 import MdPageShell from '@/components/custom/md-page-shell.vue';
+import MdSystemToolsTabs from '@/layouts/components/md-system-tools-tabs.vue';
 import MdResultFilterToolbar from '@/components/custom/md-result-filter-toolbar.vue';
 import MdResultWorkspace from '@/components/custom/md-result-workspace.vue';
 import MdSpinner from '@/components/custom/md-spinner.vue';
@@ -35,16 +36,31 @@ import { useSystemMaintenanceStore } from '@/stores/system-maintenance-store';
 const { t, locale } = useI18n({ useScope: 'global' });
 const aiStore = useAiStore();
 const store = useSystemMaintenanceStore();
+const props = defineProps<{ category?: string }>();
 const appStore = useAppStore();
 type MaintenanceFilter = 'all' | 'recommended' | SystemMaintenanceCategory;
 
-const activeCategory = ref<MaintenanceFilter>('all');
+const categories: SystemMaintenanceCategory[] = ['systemRepair', 'searchAndInterface', 'network'];
+function maintenanceCategoryFilter(value: string | undefined): MaintenanceFilter | null {
+  if (value === 'all' || value === 'recommended') return value;
+  return categories.includes(value as SystemMaintenanceCategory) ? (value as SystemMaintenanceCategory) : null;
+}
+const activeCategory = ref<MaintenanceFilter>(maintenanceCategoryFilter(props.category) ?? 'all');
 const maintenanceScroll = ref<InstanceType<typeof MdCatalogList> | null>(null);
 const confirmationOpen = ref(false);
 const pendingExecutionId = ref<string | null>(null);
 const clockMs = ref(Date.now());
 let clockTimer: ReturnType<typeof setInterval> | undefined;
-const categories: SystemMaintenanceCategory[] = ['systemRepair', 'searchAndInterface', 'network'];
+watch(
+  () => props.category,
+  value => {
+    const next = maintenanceCategoryFilter(value);
+    if (next && next !== activeCategory.value) {
+      activeCategory.value = next;
+      maintenanceScroll.value?.scrollTo({ top: 0 });
+    }
+  }
+);
 
 const busy = computed(() => store.scanning || store.executing);
 const visibleItems = computed(() =>
@@ -266,7 +282,8 @@ watch(
 </script>
 
 <template>
-  <MdPageShell class="maintenance-page" content-mode="workspace" :title="t('systemMaintenance.title')">
+  <MdPageShell class="maintenance-page" content-mode="workspace" :title="t('navigation.systemTools')">
+    <template #tabs><MdSystemToolsTabs /></template>
     <template #overlay><MdAiWorkspace module="systemMaintenance" /></template>
     <template #actions>
       <Button variant="outline" :disabled="busy" @click="store.scan()">

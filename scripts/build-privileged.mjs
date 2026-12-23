@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 if (process.platform === 'win32') {
   const release = process.argv.includes('--release') && process.env.TAURI_ENV_DEBUG !== 'true';
   const target = process.env.TAURI_ENV_TARGET_TRIPLE;
-  const args = ['build', '--locked', '-p', 'mangodisk-privileged'];
+  const args = ['build', '--locked', '-p', 'kmastermgr-privileged'];
   if (release) args.push('--release');
   if (target) args.push('--target', target);
   const result = spawnSync('cargo', args, { stdio: 'inherit' });
@@ -24,14 +24,14 @@ if (process.platform === 'win32') {
   );
   if (release) {
     // Release tooling supplies a trusted argv array; no shell interpolation.
-    const signCommand = process.env.MANGODISK_PRIVILEGED_SIGN_COMMAND;
+    const signCommand = process.env.KMASTERMGR_PRIVILEGED_SIGN_COMMAND;
     if (signCommand) {
       const command = JSON.parse(signCommand);
       if (!Array.isArray(command) || command.length < 2 || !command.every(arg => typeof arg === 'string')) {
-        throw new Error('MANGODISK_PRIVILEGED_SIGN_COMMAND must be a JSON argv array containing {file}');
+        throw new Error('KMASTERMGR_PRIVILEGED_SIGN_COMMAND must be a JSON argv array containing {file}');
       }
       if (!command.slice(1).includes('{file}')) {
-        throw new Error('MANGODISK_PRIVILEGED_SIGN_COMMAND requires a {file} argument');
+        throw new Error('KMASTERMGR_PRIVILEGED_SIGN_COMMAND requires a {file} argument');
       }
       const signed = spawnSync(
         command[0],
@@ -44,7 +44,7 @@ if (process.platform === 'win32') {
     }
     // Windows PowerShell must load its own inbox security module even when the
     // build inherits PowerShell 7's incompatible module search path.
-    const verificationEnvironment = { ...process.env, MANGODISK_PRIVILEGED_VERIFY_PATH: helper };
+    const verificationEnvironment = { ...process.env, KMASTERMGR_PRIVILEGED_VERIFY_PATH: helper };
     delete verificationEnvironment.PSModulePath;
     const verified = spawnSync(
       'powershell.exe',
@@ -52,7 +52,7 @@ if (process.platform === 'win32') {
         '-NoProfile',
         '-NonInteractive',
         '-Command',
-        '$signature = Get-AuthenticodeSignature -LiteralPath $env:MANGODISK_PRIVILEGED_VERIFY_PATH; if ($signature.Status -ne "Valid") { Write-Error "The release privileged helper requires valid Authenticode signing before packaging"; exit 1 }',
+        '$signature = Get-AuthenticodeSignature -LiteralPath $env:KMASTERMGR_PRIVILEGED_VERIFY_PATH; if ($signature.Status -ne "Valid") { Write-Error "The release privileged helper requires valid Authenticode signing before packaging"; exit 1 }',
       ],
       { stdio: 'inherit', env: verificationEnvironment }
     );

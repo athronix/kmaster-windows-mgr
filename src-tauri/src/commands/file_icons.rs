@@ -1,7 +1,7 @@
 use std::time::Instant;
 
 use base64::{engine::general_purpose::STANDARD, Engine as _};
-use mangodisk_platform::{
+use kmastermgr_platform::{
     NativeFileIconItemKind, NativeFileIconMode, NativeFileIconRequest, NativeFileIconService,
 };
 use serde::{Deserialize, Serialize};

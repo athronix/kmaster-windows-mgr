@@ -33,10 +33,10 @@
 | --- | --- | --- |
 | Vue 3 + TS 前端 | `src/` | 纯交互适配器，11 种语言资源（`src/locales/*.json`） |
 | Tauri 宿主 | `src-tauri/src/` | 窗口/托盘/悬浮面板/131 个 `#[tauri::command]` |
-| Core | `src-tauri/crates/mangodisk-core` | 领域用例：`cleanup` `storage` `applications` `startup` `system_maintenance` `system_resources` `system_settings` `privacy` `history` `reporting` |
-| Platform | `src-tauri/crates/mangodisk-platform` | OS 契约与实现（Win32/AppKit/Linux） |
-| CLI | `src-tauri/crates/mangodisk-cli` | 二进制 `mangodisk`，已有 `clean` 子命令与 JSON 输出 |
-| 提权助手 | `src-tauri/crates/mangodisk-privileged{,-protocol}` | 独立特权进程 + 协议 v4 |
+| Core | `src-tauri/crates/kmastermgr-core` | 领域用例：`cleanup` `storage` `applications` `startup` `system_maintenance` `system_resources` `system_settings` `privacy` `history` `reporting` |
+| Platform | `src-tauri/crates/kmastermgr-platform` | OS 契约与实现（Win32/AppKit/Linux） |
+| CLI | `src-tauri/crates/kmastermgr-cli` | 二进制 `mangodisk`，已有 `clean` 子命令与 JSON 输出 |
+| 提权助手 | `src-tauri/crates/kmastermgr-privileged{,-protocol}` | 独立特权进程 + 协议 v4 |
 | 测试/门禁脚本 | `scripts/`, `tests/` | 身份、i18n、架构、样式、源码语言、生成物边界检查 |
 
 关键事实：**GUI、CLI、Tauri 命令都是同一个 Core 用例的兄弟适配器**（见 `AGENTS.md`）。这为新增 Web 适配器提供了现成的架构位置，不需要发明新的分层。
@@ -236,7 +236,7 @@
 | --- | --- | --- | --- |
 | 1 | 新增 `brand/product.json` + `apply-brand.mjs` | 新增 2 文件 | 脚本幂等，重复运行无 diff |
 | 2 | 替换 `package.json` / `Cargo.toml` / `tauri.conf.json` 属主与名称 | 3 文件 | `pnpm type-check` 通过 |
-| 3 | 替换 `APPLICATION_IDENTIFIER` 与 `brand.rs` 常量 | core + 宿主 | `cargo test -p mangodisk-core` 通过 |
+| 3 | 替换 `APPLICATION_IDENTIFIER` 与 `brand.rs` 常量 | core + 宿主 | `cargo test -p kmastermgr-core` 通过 |
 | 4 | 数据目录迁移：启动时检测旧 identifier 目录 → 复制/移动偏好、历史、备份 | `core`/宿主启动路径 | 新增迁移测试：旧目录存在时迁移一次且不覆盖新数据 |
 | 5 | 二进制/服务/资源管理器扩展改名 | `MangoDiskPrivileged`、`MangoDiskExplorer` | 安装/卸载干净，服务名无残留 |
 | 6 | 注册表兼容：读取旧 `MangoDiskStartupRestoreV1` 并迁移到新值 | `core/src/startup` | 升级后可正确恢复被禁用的启动项 |
@@ -339,7 +339,7 @@ pub enum BoostStatus { Completed, Partial, Cancelled, Busy, Unsupported, Failed 
 **目录结构**（遵循 AGENTS.md：不建 `common`/`utils`，按域拆分）：
 
 ```
-src-tauri/crates/mangodisk-core/src/boost/
+src-tauri/crates/kmastermgr-core/src/boost/
   mod.rs            // 用例入口：plan / run
   plan.rs           // 计划构建与预览（纯计算）
   execute.rs        // 串行执行、取消、部分失败
@@ -455,7 +455,7 @@ src-tauri/crates/kmaster-server/
   src/events.rs      // SSE 推送
 ```
 
-- 依赖 `mangodisk-core` + `mangodisk-platform`，**不依赖 tauri**；首版只作为 lib 被 Tauri 宿主内嵌，不单独出二进制（P1 再考虑）。
+- 依赖 `kmastermgr-core` + `kmastermgr-platform`，**不依赖 tauri**；首版只作为 lib 被 Tauri 宿主内嵌，不单独出二进制（P1 再考虑）。
 - Tauri 侧通过 `setup` 调用 `kmaster_server::serve(bind, token, app_state)` 内嵌启动；关闭开关时不监听。
 - Web 前端产物：`pnpm build:web` 复用同一套 Vue 源码，以 `VITE_TRANSPORT=http` 构建为静态资源，由内嵌服务托管（`/` → `index.html`），保证同源、免 CORS。
 - 前端复用：新增 `src/lib/services/transport/`，定义 `invoke()` 与 `subscribe()` 两个抽象；Tauri 实现包装 `@tauri-apps/api`，HTTP 实现走 `fetch`/`EventSource`。**首版只让 boost + monitor 两个服务走抽象层**，其余 129 个命令保持现状，避免大爆炸式改造。
@@ -537,7 +537,7 @@ export interface Transport {
 
 | 里程碑 | 验收标准 |
 | --- | --- |
-| M1 品牌可安装 | 全新安装 + 从上游 3.0.1 升级均成功；用户可见界面/目录/注册表/服务无 `MangoDisk` 残留（源码中上游版权与 `NOTICE` 的引用除外）；`pnpm check` 与 `cargo test -p mangodisk-core` 通过 |
+| M1 品牌可安装 | 全新安装 + 从上游 3.0.1 升级均成功；用户可见界面/目录/注册表/服务无 `MangoDisk` 残留（源码中上游版权与 `NOTICE` 的引用除外）；`pnpm check` 与 `cargo test -p kmastermgr-core` 通过 |
 | M2 加速可用 | 冷启动后点击加速，内存读数可见下降；重复点击返回 Busy；无权限环境返回 Partial 而非崩溃；dry-run 不产生任何副作用（用文件 mtime / 内存读数验证） |
 | M3 Web 可用 | 浏览器完成配对 → 看到实时指标 → 触发加速 → 结果与桌面端一致；未授权请求 401；跨站 POST 被拒 |
 | M4 可发行 | 签名安装包、源码包、NOTICE、许可证清单齐备；升级后历史记录不丢 |
@@ -609,7 +609,7 @@ export interface Transport {
 | 回归 | 从上游 3.0.1 升级、旧数据目录迁移、旧注册表备份值迁移 |
 | 性能 | 加速耗时（目标 < 8s）、采样对 CPU 的影响（目标 < 1%）、SSE 2s 节奏下的内存稳定 |
 
-必跑命令：`pnpm check`、`cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core`；跨平台改动需在 macOS 与 Windows 各跑一遍，不可用时在变更说明中声明未验证范围。
+必跑命令：`pnpm check`、`cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core`；跨平台改动需在 macOS 与 Windows 各跑一遍，不可用时在变更说明中声明未验证范围。
 
 ---
 
@@ -660,12 +660,12 @@ export interface Transport {
 | --- | --- | --- |
 | 品牌清单 | `brand/product.json`（新增）、`scripts/apply-brand.mjs`（新增） | 新增 |
 | 属主 | `package.json`、`Cargo.toml`、`src-tauri/Cargo.toml`、`src-tauri/tauri.conf.json` | 修改 |
-| 标识 | `src-tauri/crates/mangodisk-core/src/lib.rs`、`src-tauri/src/brand.rs`（新增） | 修改/新增 |
+| 标识 | `src-tauri/crates/kmastermgr-core/src/lib.rs`、`src-tauri/src/brand.rs`（新增） | 修改/新增 |
 | 前端品牌 | `src/lib/models/shell/application-shell.ts`、`public/*`、`src/components/icons/md-icon-*.vue`、`src/assets/themes/*` | 修改 |
 | 文案 | `src/locales/*.json`、`src/locales/modules/*.ts` | 修改 |
 | 门禁 | `scripts/check-product-identity.mjs`、`check-source-architecture.mjs`、`check-i18n-usage.mjs` | 修改 |
-| 加速 Core | `src-tauri/crates/mangodisk-core/src/boost/**`（新增）、`lib.rs` 注册 | 新增 |
-| 规则标签 | `src-tauri/crates/mangodisk-core/rules/**/*.toml`（声明式规则库，schema 在 `cleanup/rules/declarative_schema.rs`） | 修改（加 `boost` 分组标签，需通过 `pnpm check:rule-sources`） |
+| 加速 Core | `src-tauri/crates/kmastermgr-core/src/boost/**`（新增）、`lib.rs` 注册 | 新增 |
+| 规则标签 | `src-tauri/crates/kmastermgr-core/rules/**/*.toml`（声明式规则库，schema 在 `cleanup/rules/declarative_schema.rs`） | 修改（加 `boost` 分组标签，需通过 `pnpm check:rule-sources`） |
 | 桌面命令 | `src-tauri/src/commands/boost.rs`（新增）、`commands/mod.rs`、`lib.rs` invoke 注册 | 新增 |
 | 桌面 UI | `src/components/boost/**`、`src/pages/home/**`、`src/lib/services/boost/**`、`src/lib/models/boost/**` | 新增 |
 | Web | `src-tauri/crates/kmaster-server/**`（新增）、根 `Cargo.toml` members | 新增 |

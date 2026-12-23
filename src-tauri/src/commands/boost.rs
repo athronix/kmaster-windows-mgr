@@ -5,7 +5,7 @@ use tauri::State;
 
 use crate::resident::runtime::ResidentState;
 use crate::services::privileged_boost;
-use mangodisk_core::{
+use kmastermgr_core::{
     boost_policy, build_boost_plan, last_boost_result, run_boost,
     system_resources::readings::ResourceReadings, BoostMonitorSnapshot, BoostOptions, BoostOutcome,
     BoostPlan,
@@ -132,14 +132,14 @@ pub fn boost_monitor_snapshot(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mangodisk_core::system_resources::{
+    use kmastermgr_core::system_resources::{
         disk::DiskUsage,
         metrics::{CpuUsage, MetricReading},
         models::{MemoryOverview, SystemResourceSnapshot},
         network::NetworkRate,
     };
-    use mangodisk_core::BoostThresholdLevel;
-    use mangodisk_platform::system_resources::{
+    use kmastermgr_core::BoostThresholdLevel;
+    use kmastermgr_platform::system_resources::{
         disk::ResourceVolume, memory::MemoryPressure, network::NetworkInterface,
     };
 
@@ -188,7 +188,7 @@ mod tests {
                     interface: NetworkInterface {
                         id: "if".into(),
                         name: "Wi-Fi".into(),
-                        kind: mangodisk_platform::system_resources::network::InterfaceKind::Wifi,
+                        kind: kmastermgr_platform::system_resources::network::InterfaceKind::Wifi,
                         connected: true,
                         physical: true,
                         default_route_metric: Some(1),
@@ -201,7 +201,7 @@ mod tests {
                     receive_link_bps: None,
                     transmit_link_bps: None,
                     selection_reason:
-                        mangodisk_core::system_resources::network::NetworkSelectionReason::DefaultRoute,
+                        kmastermgr_core::system_resources::network::NetworkSelectionReason::DefaultRoute,
                 },
                 42,
             ),

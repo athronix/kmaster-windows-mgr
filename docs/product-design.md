@@ -8,7 +8,7 @@
 - **桌面应用**：Tauri 2 + WebView2（Windows），主窗口 + 系统托盘 + 可选桌面悬浮窗/任务栏监控。
 - **后台能力**：桌面常驻采样器（`ResidentState`）提供 CPU/内存/磁盘/网络等读数；`KMasterPrivileged` Windows 服务提供受控高权限任务。
 - **远程形态**：内置 HTTP Web 面板（同机/局域网），可由浏览器或第三方 App 调用 API。
-- **CLI**：`kmaster`（内部 crate `mangodisk-cli`，随仓库保留）。
+- **CLI**：`kmaster`（内部 crate `kmastermgr-cli`，随仓库保留）。
 
 ## 2. 视觉与品牌
 

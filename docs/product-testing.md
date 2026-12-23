@@ -23,10 +23,10 @@
 - [ ] `pnpm check:i18n`
 - [ ] `pnpm exec vue-tsc --noEmit` / `pnpm build:frontend`
 - [ ] `pnpm test`
-- [ ] `cargo test -p mangodisk-core --lib`（含 boost）
-- [ ] `cargo test -p mangodisk-privileged-protocol --lib`
-- [ ] `cargo test -p mangodisk-privileged --lib`
-- [ ] `cargo test --release -p mangodisk --lib`（或记录受限项）
+- [ ] `cargo test -p kmastermgr-core --lib`（含 boost）
+- [ ] `cargo test -p kmastermgr-privileged-protocol --lib`
+- [ ] `cargo test -p kmastermgr-privileged --lib`
+- [ ] `cargo test --release -p kmastermgr --lib`（或记录受限项）
 
 ### 2.2 安装与升级（需干净 Windows 环境）
 - [ ] 全新安装到默认目录成功，安装器完成；应用首启正常；服务 `KMasterPrivileged` 已注册。
@@ -61,7 +61,7 @@
 
 - 每次改动按影响域选择最小测试集（见 `docs/development-guide.md`），发布前跑全量自动化 + 手工冒烟。
 - UI/文案改动至少：`vue-tsc`、`build:frontend`、`check:i18n`、相关组件/服务 Vitest。
-- Rust 领域/协议改动至少：对应 crate 单测；涉及宿主 API 增加 targeted `cargo test --release -p mangodisk --lib`。
+- Rust 领域/协议改动至少：对应 crate 单测；涉及宿主 API 增加 targeted `cargo test --release -p kmastermgr --lib`。
 - 安装/构建脚本改动必须验证 NSIS 产物生成与 SHA-256、旧版检测逻辑。
 
 ## 4. 缺陷分级与处置

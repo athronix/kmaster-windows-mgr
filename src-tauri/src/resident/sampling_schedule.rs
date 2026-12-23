@@ -17,7 +17,7 @@ pub struct Demand {
     pub selection: Option<String>,
     pub temperature_device: Option<String>,
     pub volumes:
-        Option<std::sync::Arc<[mangodisk_platform::system_resources::disk::ResourceVolume]>>,
+        Option<std::sync::Arc<[kmastermgr_platform::system_resources::disk::ResourceVolume]>>,
 }
 
 #[derive(Debug, Default)]

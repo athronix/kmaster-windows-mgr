@@ -1,6 +1,6 @@
 //! Battery preparation and live readings have one independent, bounded native owner.
 use super::{sampling_reading::Observed, sampling_schedule::Demand};
-use mangodisk_platform::system_resources::battery::{
+use kmastermgr_platform::system_resources::battery::{
     BatteryPresenceReader, BatteryReader, BatterySample,
 };
 
@@ -11,7 +11,7 @@ pub struct Reader {
 }
 pub struct Observation {
     pub present: Observed<Option<bool>>,
-    pub sample: Option<Observed<mangodisk_platform::PlatformResult<BatterySample>>>,
+    pub sample: Option<Observed<kmastermgr_platform::PlatformResult<BatterySample>>>,
 }
 impl Reader {
     pub fn read(&mut self, demand: &Demand) -> Observation {

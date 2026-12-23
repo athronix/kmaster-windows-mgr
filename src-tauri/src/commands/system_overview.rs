@@ -5,7 +5,7 @@ use std::{
 };
 
 use chrono::{DateTime, Datelike, Local, Utc};
-use mangodisk_core::{
+use kmastermgr_core::{
     system_resources::{
         metrics::{MetricReading, MetricStatus},
         readings::ResourceReadings,
@@ -13,7 +13,7 @@ use mangodisk_core::{
     CleanupScanResult, HistoryService, OperationCategory, OperationDetails, OperationRecord,
     VolumeInfo,
 };
-use mangodisk_platform::{current_platform, Platform};
+use kmastermgr_platform::{current_platform, Platform};
 use serde::Serialize;
 use tauri::State;
 
@@ -213,7 +213,7 @@ fn device_status(resources: &ResourceReadings) -> OverviewDeviceStatus {
 }
 
 fn device_info(resources: &ResourceReadings) -> OverviewDeviceInfo {
-    let identity = mangodisk_platform::system_identity::current();
+    let identity = kmastermgr_platform::system_identity::current();
     let observed_at_ms = resources.observed_at_ms;
     let cpu_identity = resources.cpu_identity.as_ref();
     let memory = cached_value(&resources.memory, observed_at_ms).map(|value| &value.memory);
@@ -226,7 +226,7 @@ fn device_info(resources: &ResourceReadings) -> OverviewDeviceInfo {
                 .map(|adapter| adapter.name.clone())
         });
     OverviewDeviceInfo {
-        host_name: mangodisk_platform::system_identity::host_name(),
+        host_name: kmastermgr_platform::system_identity::host_name(),
         cpu_model: cpu_identity.and_then(|value| value.model.clone()),
         cpu_nominal_frequency_mhz: cpu_identity.and_then(|value| value.nominal_frequency_mhz),
         memory_total_bytes: memory.map(|value| value.total_bytes),
@@ -234,7 +234,7 @@ fn device_info(resources: &ResourceReadings) -> OverviewDeviceInfo {
         operating_system: identity.operating_system,
         os_version: identity.version,
         architecture: identity.architecture,
-        uptime_seconds: mangodisk_platform::system_identity::uptime_seconds(),
+        uptime_seconds: kmastermgr_platform::system_identity::uptime_seconds(),
     }
 }
 
@@ -246,7 +246,7 @@ fn disk_space() -> OverviewDiskSpace {
         .inspect_err(|error| {
             log::warn!(
                 "overview_system_volume_unavailable error={}",
-                mangodisk_platform::diagnostics::text(&error)
+                kmastermgr_platform::diagnostics::text(&error)
             );
         })
         .ok();
@@ -256,7 +256,7 @@ fn disk_space() -> OverviewDiskSpace {
         .unwrap_or_else(|error| {
             log::warn!(
                 "overview_volumes_unavailable error={}",
-                mangodisk_platform::diagnostics::text(&error)
+                kmastermgr_platform::diagnostics::text(&error)
             );
             Vec::new()
         });
@@ -352,7 +352,7 @@ pub(crate) fn overview_snapshot(resident: &ResidentState) -> OverviewSnapshot {
     let records = HistoryService::list().unwrap_or_else(|error| {
         log::warn!(
             "overview_history_unavailable error={}",
-            mangodisk_platform::diagnostics::text(&error)
+            kmastermgr_platform::diagnostics::text(&error)
         );
         Vec::new()
     });
@@ -371,13 +371,13 @@ pub(crate) fn overview_snapshot(resident: &ResidentState) -> OverviewSnapshot {
 #[tauri::command]
 pub async fn system_overview_info() -> CommandResult<SystemOverviewInfo> {
     run_blocking_value("system_overview_info", || {
-        let identity = mangodisk_platform::system_identity::current();
+        let identity = kmastermgr_platform::system_identity::current();
         SystemOverviewInfo {
-            host_name: mangodisk_platform::system_identity::host_name(),
+            host_name: kmastermgr_platform::system_identity::host_name(),
             operating_system: identity.operating_system,
             version: identity.version,
             architecture: identity.architecture,
-            uptime_seconds: mangodisk_platform::system_identity::uptime_seconds(),
+            uptime_seconds: kmastermgr_platform::system_identity::uptime_seconds(),
         }
     })
     .await
@@ -397,7 +397,7 @@ pub async fn overview_get_snapshot(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mangodisk_core::{
+    use kmastermgr_core::{
         system_resources::metrics::CpuUsage, DeepCleanupOperationDetails, OperationOutcome,
         OPERATION_RECORD_SCHEMA_VERSION,
     };

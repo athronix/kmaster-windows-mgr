@@ -63,7 +63,7 @@ Run the smallest applicable checks during development and the complete checks be
 
 ```sh
 pnpm check
-cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core
+cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core
 ```
 
 `pnpm build` runs frontend and Core tests before producing assets; Tauri packaging uses this gate through `beforeBuildCommand`. `pnpm check` also includes Core tests. `pnpm build:frontend` is the asset-only step used after tests by the validation pipeline; it is not a release validation entry point.

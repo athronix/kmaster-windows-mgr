@@ -1,5 +1,5 @@
 //! Native display models shared by menu-bar, tray, taskbar, and panel adapters.
-use mangodisk_core::system_resources::metrics::MetricId;
+use kmastermgr_core::system_resources::metrics::MetricId;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -137,7 +137,7 @@ pub struct DisplayEntry {
     pub id: DisplayId,
     pub tone: super::usage_color::UsageTone,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub power_state: Option<mangodisk_platform::system_resources::battery::BatteryPowerState>,
+    pub power_state: Option<kmastermgr_platform::system_resources::battery::BatteryPowerState>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fan_rows: Option<[FanRow; 2]>,
     pub color_value: Option<u16>,

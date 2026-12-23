@@ -1,16 +1,16 @@
 use super::*;
 use crate::resident::sampling_schedule::Demand;
-use mangodisk_core::{
+use kmastermgr_core::{
     system_resources::models::{MemoryOverview, SystemResourceSnapshot},
     CoreError,
 };
-use mangodisk_platform::system_resources::{
+use kmastermgr_platform::system_resources::{
     cpu::{details::CpuDetails, CpuSample},
     gpu::GpuSample,
     memory::{MemoryPressure, ProcessMemoryKind},
 };
 
-fn completion(metric: MetricId, result: mangodisk_core::CoreResult<Observation>) -> Completion {
+fn completion(metric: MetricId, result: kmastermgr_core::CoreResult<Observation>) -> Completion {
     Completion {
         task: metric.into(),
         generation: 0,
@@ -193,7 +193,7 @@ fn failed_observations_clear_only_their_catalogue_request_and_preserve_other_dem
 
 #[test]
 fn auxiliary_failures_preserve_fresh_utilization_and_history() {
-    use mangodisk_platform::{PlatformError, PlatformErrorCode};
+    use kmastermgr_platform::{PlatformError, PlatformErrorCode};
     let mut state = ObservationState::new(false);
     let mut cache = ResourceCache::default();
     cache.cpu(
@@ -268,7 +268,7 @@ fn auxiliary_failures_preserve_fresh_utilization_and_history() {
 
 #[test]
 fn sensor_discovery_failure_never_overwrites_confirmed_capacity() {
-    use mangodisk_platform::{
+    use kmastermgr_platform::{
         system_resources::disk::{ResourceVolume, VolumeCapacity},
         PlatformError, PlatformErrorCode,
     };

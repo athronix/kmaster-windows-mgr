@@ -81,8 +81,8 @@ describe('FeedbackService', () => {
 
     expect(invokeMock).toHaveBeenCalledWith('stage_feedback_attachment', bytes.buffer, {
       headers: {
-        'x-mangodisk-file-name': '5oiq5Zu-LnBuZw',
-        'x-mangodisk-mime-type': 'image/png',
+        'x-kmastermgr-file-name': '5oiq5Zu-LnBuZw',
+        'x-kmastermgr-mime-type': 'image/png',
       },
     });
   });

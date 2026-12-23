@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const source = readFileSync(join(root, 'public/mangodisk.svg'), 'utf8');
+const source = readFileSync(join(root, 'public/kmastermgr.svg'), 'utf8');
 const groups = [...source.matchAll(/<g\b[^>]*>[\s\S]*?<\/g>/gu)].map(match => match[0]);
 if (groups.length !== 4 || !groups.some(group => group.includes('url(#cream)'))) {
   throw new Error('The approved logo structure changed; review the compact icon derivation.');
@@ -30,7 +30,7 @@ const silhouette = groups
   .map(group => group.replace(/fill="url\(#[a-z]+\)"/gu, 'fill="black"'))
   .join('\n');
 const template = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="92 46 1112 1112">${silhouette}</svg>`;
-const temporary = mkdtempSync(join(tmpdir(), 'mangodisk-icons-'));
+const temporary = mkdtempSync(join(tmpdir(), 'kmastermgr-icons-'));
 const output = join(root, 'src-tauri/icons');
 const cli = join(root, 'node_modules/@tauri-apps/cli/tauri.js');
 function generate(input, directory, sizes = []) {

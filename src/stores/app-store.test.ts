@@ -47,6 +47,7 @@ describe('app store settings upgrade', () => {
       expect(store.settings).toEqual({
         ...legacy,
         hideCleanupReadFailureAlerts: false,
+        hideFloatingBoostBall: false,
         sidebarExpanded: null,
         colorTheme: COLOR_THEME_IDS.mango,
         largeFileMinimumBytes: 500 * unitBase ** 2,

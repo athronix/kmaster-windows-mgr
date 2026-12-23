@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import MdEmptyState from '@/components/custom/md-empty-state.vue';
 import MdOperationWorkspace from '@/components/custom/md-operation-workspace.vue';
 import MdPageShell from '@/components/custom/md-page-shell.vue';
+import MdCleanupTabs from '@/layouts/components/md-cleanup-tabs.vue';
 import MdAiWorkspace from '@/layouts/components/md-ai-workspace.vue';
 import MdPermissionGuidance from '@/components/custom/md-permission-guidance.vue';
 import MdResultSummary from '@/components/custom/md-result-summary.vue';
@@ -411,7 +412,8 @@ watch(
 </script>
 
 <template>
-  <MdPageShell class="@container/cleanup" content-mode="workspace" :title="t('cleanup.title')">
+  <MdPageShell class="@container/cleanup" content-mode="workspace" :title="t('navigation.cleanupHub')">
+    <template #tabs><MdCleanupTabs /></template>
     <template #overlay><MdAiWorkspace module="cleanup" /></template>
     <template #actions>
       <div class="scan-action">

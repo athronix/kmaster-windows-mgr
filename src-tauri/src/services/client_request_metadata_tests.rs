@@ -64,7 +64,7 @@ pub(crate) fn assert_headers(request: &str, metadata: &OfficialRequestMetadata) 
         );
     }
     if metadata.install_id.is_none() {
-        assert!(!request.contains("x-mangodisk-install-id:"));
+        assert!(!request.contains("x-kmastermgr-install-id:"));
     }
 }
 

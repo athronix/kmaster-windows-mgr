@@ -1,9 +1,10 @@
-use mangodisk_platform::PlatformResult;
+use kmastermgr_platform::PlatformResult;
 
 #[cfg(windows)]
 pub(crate) fn prepare_startup_environment() -> PlatformResult<tauri::Env> {
     let environment = tauri::Env::default();
-    let handoff = mangodisk_platform::prepare_elevated_restart_startup(environment.args_os.clone());
+    let handoff =
+        kmastermgr_platform::prepare_elevated_restart_startup(environment.args_os.clone());
     environment_after_handoff(environment, handoff)
 }
 
@@ -32,7 +33,7 @@ fn environment_after_handoff(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mangodisk_platform::PlatformError;
+    use kmastermgr_platform::PlatformError;
 
     fn environment(arguments: &[&str]) -> tauri::Env {
         let mut environment = tauri::Env::default();
@@ -43,15 +44,15 @@ mod tests {
     #[test]
     fn subsequent_restart_does_not_replay_completed_elevation_handoff() {
         let original = environment(&[
-            "C:\\Mango Disk\\KMaster.exe",
-            "--mangodisk-admin-restart-v1",
+            "C:\\KmasterMgr\\KMaster.exe",
+            "--kmastermgr-admin-restart-v1",
             "7580",
             "1d3814ee1f48c35ca27416c7573a306d",
         ]);
         let ready = environment_after_handoff(original, Some(Ok(()))).unwrap();
         assert_eq!(
             ready.args_os,
-            environment(&["C:\\Mango Disk\\KMaster.exe"]).args_os
+            environment(&["C:\\KmasterMgr\\KMaster.exe"]).args_os
         );
         assert_eq!(ready.args_os.iter().skip(1).count(), 0);
     }

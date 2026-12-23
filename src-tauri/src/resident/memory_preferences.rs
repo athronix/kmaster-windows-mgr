@@ -1,6 +1,6 @@
 //! Persist release preferences independently from monitor appearance and sampling.
 use super::diagnostics::Failure;
-use mangodisk_core::system_resources::release_policy::ReleasePreferences;
+use kmastermgr_core::system_resources::release_policy::ReleasePreferences;
 use std::sync::{
     atomic::{AtomicU64, Ordering},
     Arc, Mutex,
@@ -104,8 +104,8 @@ pub fn save(
         if !current.exclusions.contains(item) {
             log::info!(
                 "memory_release_exclusion_added name={} path={}",
-                mangodisk_platform::diagnostics::text(&item.name),
-                mangodisk_platform::diagnostics::text(&item.path)
+                kmastermgr_platform::diagnostics::text(&item.name),
+                kmastermgr_platform::diagnostics::text(&item.path)
             );
         }
     }
@@ -113,8 +113,8 @@ pub fn save(
         if !preferences.exclusions.contains(item) {
             log::info!(
                 "memory_release_exclusion_removed name={} path={}",
-                mangodisk_platform::diagnostics::text(&item.name),
-                mangodisk_platform::diagnostics::text(&item.path)
+                kmastermgr_platform::diagnostics::text(&item.name),
+                kmastermgr_platform::diagnostics::text(&item.path)
             );
         }
     }

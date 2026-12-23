@@ -3,7 +3,7 @@ use crate::resident::{
     sampling_schedule::SamplingSlot,
     sampling_workers::{Completion, Observation},
 };
-use mangodisk_core::system_resources::{
+use kmastermgr_core::system_resources::{
     cpu::CpuBaselineReason,
     metrics::{MetricId, MetricStatus},
     models::ProcessMemorySummary,
@@ -20,7 +20,7 @@ pub(super) struct ObservationState {
     frequency_generation: Option<u64>,
     gpu_retries: u8,
     memory_process_failed: bool,
-    disk_io_error: Option<mangodisk_platform::PlatformErrorCode>,
+    disk_io_error: Option<kmastermgr_platform::PlatformErrorCode>,
 }
 
 pub(super) struct ObservationContext<'a> {
@@ -45,8 +45,8 @@ impl ObservationState {
     ) {
         use super::super::sampling_policy::Task;
         let error = || {
-            mangodisk_platform::PlatformError::new(
-                mangodisk_platform::PlatformErrorCode::OperationFailed,
+            kmastermgr_platform::PlatformError::new(
+                kmastermgr_platform::PlatformErrorCode::OperationFailed,
                 format!("sampling task={task:?} stage=dispatch reason=worker_closed"),
             )
         };
@@ -67,14 +67,14 @@ impl ObservationState {
             Task::Disk => cache.fail_disk_capacity(MetricStatus::Failed),
             Task::Memory => cache.fail_memory_overview(MetricStatus::Failed),
             Task::MemoryProcesses => {
-                cache.memory_processes(mangodisk_core::system_resources::metrics::MetricReading {
+                cache.memory_processes(kmastermgr_core::system_resources::metrics::MetricReading {
                     status: MetricStatus::Failed,
                     sampled_at_ms: None,
                     value: None,
                 })
             }
             Task::CpuProcesses => {
-                cache.cpu_processes(mangodisk_core::system_resources::metrics::MetricReading {
+                cache.cpu_processes(kmastermgr_core::system_resources::metrics::MetricReading {
                     status: MetricStatus::Failed,
                     sampled_at_ms: None,
                     value: None,
@@ -172,7 +172,7 @@ impl ObservationState {
                 cache.cpu_identity(identity);
                 if let Err(error) = &sample {
                     let status =
-                        if error.code() == mangodisk_platform::PlatformErrorCode::Unsupported {
+                        if error.code() == kmastermgr_platform::PlatformErrorCode::Unsupported {
                             MetricStatus::Unsupported
                         } else {
                             MetricStatus::Failed
@@ -181,7 +181,7 @@ impl ObservationState {
                         log::warn!(
                             "resident_sample_failed metric=Cpu code={:?} error={}",
                             error.code(),
-                            mangodisk_platform::diagnostics::text(error)
+                            kmastermgr_platform::diagnostics::text(error)
                         );
                     }
                     cache.fail(MetricId::Cpu, status);
@@ -244,7 +244,7 @@ impl ObservationState {
                     Ok(sample) => {
                         let baseline = matches!(
                             sample,
-                            mangodisk_platform::system_resources::gpu::GpuSample::Baseline
+                            kmastermgr_platform::system_resources::gpu::GpuSample::Baseline
                         );
                         cache.gpu(sample, slot.demand.selection.as_deref(), sample_at);
                         if baseline && self.gpu_retries < 2 {
@@ -258,7 +258,8 @@ impl ObservationState {
                     Err(error) => {
                         let status = if missing_selection {
                             MetricStatus::Disconnected
-                        } else if error.code() == mangodisk_platform::PlatformErrorCode::Unsupported
+                        } else if error.code()
+                            == kmastermgr_platform::PlatformErrorCode::Unsupported
                         {
                             MetricStatus::Unsupported
                         } else {
@@ -268,7 +269,7 @@ impl ObservationState {
                             log::warn!(
                                 "resident_sample_failed metric=Gpu code={:?} error={}",
                                 error.code(),
-                                mangodisk_platform::diagnostics::text(&error)
+                                kmastermgr_platform::diagnostics::text(&error)
                             );
                         }
                         cache.fail(MetricId::Gpu, status);
@@ -293,12 +294,12 @@ impl ObservationState {
                                 log::warn!(
                                     "resident_disk_io_unavailable code={:?} error={}",
                                     error.code(),
-                                    mangodisk_platform::diagnostics::text(&error)
+                                    kmastermgr_platform::diagnostics::text(&error)
                                 );
                             }
                             self.disk_io_error = Some(error.code());
                             let status = if error.code()
-                                == mangodisk_platform::PlatformErrorCode::Unsupported
+                                == kmastermgr_platform::PlatformErrorCode::Unsupported
                             {
                                 MetricStatus::Unsupported
                             } else {
@@ -311,7 +312,7 @@ impl ObservationState {
             }
             Ok(Observation::Memory(snapshot)) => cache.memory(snapshot),
             Ok(Observation::MemoryProcesses(observed)) => {
-                use mangodisk_core::system_resources::metrics::MetricReading;
+                use kmastermgr_core::system_resources::metrics::MetricReading;
                 let valid =
                     observed.fresh(completion.timestamp_ms, MetricId::Memory.freshness_ms());
                 let at = observed.sampled_at_ms;
@@ -330,7 +331,7 @@ impl ObservationState {
                         if !self.memory_process_failed {
                             let error = match result {
                                 Ok(_) => "observation expired".into(),
-                                Err(error) => mangodisk_platform::diagnostics::text(&error),
+                                Err(error) => kmastermgr_platform::diagnostics::text(&error),
                             };
                             log::warn!("resident_memory_processes_failed sampled_at_ms={at} observed_at_ms={} error={error}", completion.timestamp_ms);
                         }
@@ -376,7 +377,7 @@ impl ObservationState {
                         log::warn!(
                             "resident_disk_sensors_failed code={:?} error={}",
                             error.code(),
-                            mangodisk_platform::diagnostics::text(&error)
+                            kmastermgr_platform::diagnostics::text(&error)
                         );
                         super::super::disk_sensor_sampling::Observation {
                             health: slot
@@ -398,7 +399,7 @@ impl ObservationState {
                     cache.disk_temperature(temperature, sampled_at_ms);
                 } else if slot.demand.temperature {
                     cache.disk_temperature(
-                        Err(mangodisk_platform::PlatformError::item_changed(
+                        Err(kmastermgr_platform::PlatformError::item_changed(
                             "disk_temperature selected volume unavailable",
                         )),
                         completion.timestamp_ms,
@@ -408,7 +409,7 @@ impl ObservationState {
                     cache.disk_detail_temperature(result, sampled_at_ms);
                 } else if slot.demand.detailed {
                     cache.disk_detail_temperature(
-                        Err(mangodisk_platform::PlatformError::item_changed(
+                        Err(kmastermgr_platform::PlatformError::item_changed(
                             "disk_temperature detail volume unavailable",
                         )),
                         completion.timestamp_ms,
@@ -420,7 +421,7 @@ impl ObservationState {
                     cache.disk_health(health, sampled_at_ms);
                 } else if slot.demand.disk_health {
                     cache.disk_health(
-                        Err(mangodisk_platform::PlatformError::item_changed(
+                        Err(kmastermgr_platform::PlatformError::item_changed(
                             "disk_health selected volume unavailable",
                         )),
                         completion.timestamp_ms,
@@ -437,7 +438,7 @@ impl ObservationState {
                         "resident_sample_failed metric={:?} code={:?} error={}",
                         completion.task.metric(),
                         error.code(),
-                        mangodisk_platform::diagnostics::text(&error)
+                        kmastermgr_platform::diagnostics::text(&error)
                     );
                 }
                 if completion.task == super::super::sampling_policy::Task::Memory {
@@ -461,9 +462,9 @@ impl ObservationState {
     }
 }
 
-fn expired_observation() -> mangodisk_platform::PlatformError {
-    mangodisk_platform::PlatformError::new(
-        mangodisk_platform::PlatformErrorCode::OperationFailed,
+fn expired_observation() -> kmastermgr_platform::PlatformError {
+    kmastermgr_platform::PlatformError::new(
+        kmastermgr_platform::PlatformErrorCode::OperationFailed,
         "sampling stage=validate reason=observation_expired",
     )
 }

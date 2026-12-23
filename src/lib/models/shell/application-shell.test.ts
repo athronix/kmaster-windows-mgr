@@ -2,14 +2,15 @@ import { describe, expect, it } from 'vitest';
 
 import {
   APP_SHELL_EXPANDED_MIN_WIDTH_PX,
+  CLEANUP_PAGE_IDS,
   createSidebarLayoutState,
   isAppShellExpanded,
   isPageAvailableOnPlatform,
-  OVERVIEW_NAV_ITEM,
+  NAV_ITEMS,
+  navItemsForPlatform,
   PAGE_IDS,
-  PRIMARY_NAV_GROUPS,
-  primaryNavGroupsForPlatform,
   resizeSidebarLayout,
+  SYSTEM_TOOL_TABS,
   toggleSidebarLayout,
 } from '@/lib/models/shell/application-shell';
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
@@ -62,32 +63,44 @@ describe('application shell layout', () => {
     expect(toggleSidebarLayout(narrow)).toMatchObject({ expanded: true, preferredExpanded: true });
   });
 
-  it('provides a standalone overview destination above grouped tools', () => {
-    expect(OVERVIEW_NAV_ITEM).toEqual({ id: PAGE_IDS.overview, icon: ICON_NAMES.home });
+  it('exposes the redesigned primary navigation including the AI placeholder', () => {
+    expect(NAV_ITEMS.map(item => item.id)).toEqual([
+      'overview',
+      'cleanup-group',
+      'system-tools',
+      'ai-manager',
+      'software-management',
+      'settings',
+    ]);
+    expect(NAV_ITEMS[0]).toMatchObject({ target: PAGE_IDS.overview, icon: ICON_NAMES.home });
+    expect(NAV_ITEMS[3]).toMatchObject({ target: null, disabled: true, comingSoon: true });
     expect(isPageAvailableOnPlatform(PAGE_IDS.overview, 'linux')).toBe(true);
   });
 
-  it('separates storage, privacy, and system tools by user task', () => {
-    expect(PRIMARY_NAV_GROUPS.map(group => group.id)).toEqual(['storage', 'privacy', 'system']);
-    expect(PRIMARY_NAV_GROUPS[0].items.map(item => item.id)).toEqual([
+  it('groups cleanup tools and system tool categories behind tabbed destinations', () => {
+    expect(CLEANUP_PAGE_IDS).toEqual([
+      PAGE_IDS.memoryCleanup,
       PAGE_IDS.cleanup,
       PAGE_IDS.largeFiles,
       PAGE_IDS.duplicateFiles,
       PAGE_IDS.analysis,
-    ]);
-    expect(PRIMARY_NAV_GROUPS[1].items.map(item => item.id)).toEqual([PAGE_IDS.privacy]);
-    expect(PRIMARY_NAV_GROUPS[2].items.map(item => item.id)).toEqual([
-      PAGE_IDS.applicationUninstall,
+      PAGE_IDS.privacy,
       PAGE_IDS.startup,
-      PAGE_IDS.systemOptimization,
-      PAGE_IDS.systemMaintenance,
     ]);
-  });
-
-  it('uses the dedicated acceleration icon for system optimization', () => {
-    const systemItems = PRIMARY_NAV_GROUPS[2].items;
-    expect(systemItems.find(item => item.id === PAGE_IDS.systemOptimization)?.icon).toBe(ICON_NAMES.systemOptimization);
-    expect(systemItems.find(item => item.id === PAGE_IDS.systemMaintenance)?.icon).toBe(ICON_NAMES.systemMaintenance);
+    expect(NAV_ITEMS.find(item => item.id === 'cleanup-group')?.target).toBe(PAGE_IDS.memoryCleanup);
+    expect(NAV_ITEMS.find(item => item.id === 'system-tools')?.target).toBe(PAGE_IDS.systemOptimization);
+    expect(SYSTEM_TOOL_TABS.map(tab => tab.id)).toEqual([
+      'pending',
+      'systemRepair',
+      'network',
+      'searchAndInterface',
+      'performance',
+      'productivity',
+      'privacy',
+      'storage',
+      'gaming',
+      'appearance',
+    ]);
   });
 
   it('hides Linux workspaces whose platform operations are unavailable', () => {
@@ -96,12 +109,14 @@ describe('application shell layout', () => {
     expect(isPageAvailableOnPlatform(PAGE_IDS.systemOptimization, 'linux')).toBe(false);
     expect(isPageAvailableOnPlatform(PAGE_IDS.systemMaintenance, 'linux')).toBe(true);
 
-    expect(primaryNavGroupsForPlatform('linux')[2]?.items.map(item => item.id)).toEqual([PAGE_IDS.systemMaintenance]);
+    const ids = navItemsForPlatform('linux').map(item => item.id);
+    expect(ids).toContain('system-tools');
+    expect(ids).not.toContain('software-management');
   });
 
   it('keeps the complete navigation on supported desktop platforms', () => {
     for (const platform of ['macos', 'windows']) {
-      expect(primaryNavGroupsForPlatform(platform)).toEqual(PRIMARY_NAV_GROUPS);
+      expect(navItemsForPlatform(platform)).toEqual(NAV_ITEMS);
     }
   });
 });

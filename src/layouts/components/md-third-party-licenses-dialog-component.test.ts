@@ -8,7 +8,7 @@ import { i18n } from '@/i18n';
 import { LANGUAGE_IDS } from '@/lib/models/settings/settings';
 import { ClipboardService } from '@/lib/services/shell/clipboard-service';
 import MdThirdPartyLicensesDialog from './md-third-party-licenses-dialog.vue';
-import license from '../../../src-tauri/crates/mangodisk-privileged/vendors/pawnio/modules/0.2.11/COPYING?raw';
+import license from '../../../src-tauri/crates/kmastermgr-privileged/vendors/pawnio/modules/0.2.11/COPYING?raw';
 
 vi.mock('@/lib/models/presentation/third-party-licenses', async importOriginal => {
   const original = await importOriginal<typeof import('@/lib/models/presentation/third-party-licenses')>();

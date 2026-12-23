@@ -2,16 +2,10 @@
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import MdIcon from '@/components/icons/md-icon.vue';
-import MdBoostStrip from '@/components/boost/md-boost-strip.vue';
 import MdTaskCenter from '@/components/tasks/md-task-center.vue';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import {
-  APP_NAME_KEY,
-  OVERVIEW_NAV_ITEM,
-  primaryNavGroupsForPlatform,
-  SECONDARY_NAV_ITEMS,
-} from '@/lib/models/shell/application-shell';
-import type { PageId } from '@/lib/models/shell/application-shell';
+import { APP_NAME_KEY, navItemsForPlatform, SECONDARY_NAV_ITEMS } from '@/lib/models/shell/application-shell';
+import type { NavigationItem, PageId } from '@/lib/models/shell/application-shell';
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
 
 const { t } = useI18n({ useScope: 'global' });
@@ -23,43 +17,55 @@ const props = withDefaults(
     noticePages: PageId[];
     platform: string;
     expanded?: boolean;
+    collapsed?: boolean;
   }>(),
   {
     expanded: false,
+    collapsed: false,
   }
 );
 const emit = defineEmits<{
   navigate: [page: PageId];
   toggle: [];
 }>();
-const primaryNavGroups = computed(() => primaryNavGroupsForPlatform(props.platform));
-const openTooltipPage = ref<PageId | null>(null);
+const navItems = computed(() => (props.collapsed ? [] : navItemsForPlatform(props.platform)));
+const openTooltipKey = ref<string | null>(null);
 
-function updateTooltip(page: PageId, open: boolean) {
+function updateTooltip(key: string, open: boolean) {
   if (props.expanded) {
-    openTooltipPage.value = null;
+    openTooltipKey.value = null;
     return;
   }
   if (open) {
-    openTooltipPage.value = page;
-  } else if (openTooltipPage.value === page) {
-    openTooltipPage.value = null;
+    openTooltipKey.value = key;
+  } else if (openTooltipKey.value === key) {
+    openTooltipKey.value = null;
   }
 }
 
-function navigate(page: PageId) {
-  openTooltipPage.value = null;
-  emit('navigate', page);
+function isActive(item: NavigationItem): boolean {
+  return item.pages.includes(props.currentPage);
 }
 
-function isBusy(page: PageId): boolean {
-  return props.busyPages.includes(page);
+function isBusy(item: NavigationItem): boolean {
+  return item.pages.some(page => props.busyPages.includes(page));
+}
+
+function select(item: NavigationItem) {
+  if (item.disabled || !item.target) return;
+  openTooltipKey.value = null;
+  emit('navigate', item.target);
+}
+
+function navigate(page: PageId) {
+  openTooltipKey.value = null;
+  emit('navigate', page);
 }
 
 watch(
   [() => props.expanded, () => props.currentPage],
   () => {
-    openTooltipPage.value = null;
+    openTooltipKey.value = null;
   },
   { flush: 'sync' }
 );
@@ -68,80 +74,38 @@ watch(
 <template>
   <aside class="sidebar" :class="{ expanded }">
     <nav class="nav-list" :aria-label="t(APP_NAME_KEY)">
-      <div class="nav-group nav-overview">
+      <div v-for="item in navItems" :key="item.id" class="nav-group">
         <div class="nav-group-items">
           <Tooltip
             :disabled="expanded"
-            :open="!expanded && openTooltipPage === OVERVIEW_NAV_ITEM.id"
-            @update:open="updateTooltip(OVERVIEW_NAV_ITEM.id, $event)"
-          >
-            <TooltipTrigger as-child>
-              <button
-                type="button"
-                :aria-label="t(`navigation.${OVERVIEW_NAV_ITEM.id}`)"
-                :aria-current="currentPage === OVERVIEW_NAV_ITEM.id ? 'page' : undefined"
-                :aria-busy="isBusy(OVERVIEW_NAV_ITEM.id)"
-                class="nav-item"
-                :class="{ active: currentPage === OVERVIEW_NAV_ITEM.id }"
-                @click="navigate(OVERVIEW_NAV_ITEM.id)"
-              >
-                <span class="nav-icon" aria-hidden="true">
-                  <MdIcon :name="OVERVIEW_NAV_ITEM.icon" />
-                  <span
-                    v-if="!expanded && isBusy(OVERVIEW_NAV_ITEM.id)"
-                    class="nav-icon-status md-operational-motion"
-                  />
-                </span>
-                <span class="nav-label" aria-hidden="true">{{ t(`navigation.${OVERVIEW_NAV_ITEM.id}`) }}</span>
-                <span class="nav-accessory">
-                  <span
-                    v-if="expanded && isBusy(OVERVIEW_NAV_ITEM.id)"
-                    class="nav-status md-operational-motion"
-                    aria-hidden="true"
-                  />
-                </span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent v-if="!expanded" side="right" :side-offset="10">
-              {{ t(`navigation.${OVERVIEW_NAV_ITEM.id}`) }}
-            </TooltipContent>
-          </Tooltip>
-        </div>
-      </div>
-      <div
-        v-for="group in primaryNavGroups"
-        :key="group.id"
-        class="nav-group"
-        role="group"
-        :aria-label="t(group.titleKey)"
-      >
-        <span class="nav-group-label" aria-hidden="true">{{ t(group.titleKey) }}</span>
-        <div class="nav-group-items">
-          <Tooltip
-            v-for="item in group.items"
-            :key="item.id"
-            :disabled="expanded"
-            :open="!expanded && openTooltipPage === item.id"
+            :open="!expanded && openTooltipKey === item.id"
             @update:open="updateTooltip(item.id, $event)"
           >
             <TooltipTrigger as-child>
               <button
                 type="button"
-                :aria-label="t(`navigation.${item.id}`)"
-                :aria-current="currentPage === item.id ? 'page' : undefined"
-                :aria-busy="isBusy(item.id)"
+                :aria-label="t(item.labelKey)"
+                :aria-current="isActive(item) ? 'page' : undefined"
+                :aria-disabled="item.disabled ? 'true' : undefined"
+                :aria-busy="isBusy(item)"
                 class="nav-item"
-                :class="{ active: currentPage === item.id }"
-                @click="navigate(item.id)"
+                :class="{
+                  active: isActive(item),
+                  'nav-item--placeholder': item.comingSoon,
+                  'nav-item--disabled': item.disabled,
+                }"
+                :disabled="item.disabled"
+                @click="select(item)"
               >
                 <span class="nav-icon" aria-hidden="true">
                   <MdIcon :name="item.icon" />
-                  <span v-if="!expanded && isBusy(item.id)" class="nav-icon-status md-operational-motion" />
+                  <span v-if="!expanded && isBusy(item)" class="nav-icon-status md-operational-motion" />
                 </span>
-                <span class="nav-label" aria-hidden="true">{{ t(`navigation.${item.id}`) }}</span>
+                <span class="nav-label" aria-hidden="true">{{ t(item.labelKey) }}</span>
                 <span class="nav-accessory">
+                  <span v-if="item.comingSoon" class="nav-coming-soon">{{ t('common.comingSoon') }}</span>
                   <span
-                    v-if="expanded && isBusy(item.id)"
+                    v-else-if="expanded && isBusy(item)"
                     class="nav-status md-operational-motion"
                     aria-hidden="true"
                   />
@@ -149,7 +113,7 @@ watch(
               </button>
             </TooltipTrigger>
             <TooltipContent v-if="!expanded" side="right" :side-offset="10">
-              {{ t(`navigation.${item.id}`) }}
+              {{ t(item.labelKey) }}
             </TooltipContent>
           </Tooltip>
         </div>
@@ -157,13 +121,12 @@ watch(
     </nav>
 
     <div class="sidebar-footer">
-      <MdBoostStrip v-if="expanded" />
       <MdTaskCenter v-if="expanded" />
       <Tooltip
         v-for="item in SECONDARY_NAV_ITEMS"
         :key="item.id"
         :disabled="expanded"
-        :open="!expanded && openTooltipPage === item.id"
+        :open="!expanded && openTooltipKey === item.id"
         @update:open="updateTooltip(item.id, $event)"
       >
         <TooltipTrigger as-child>
@@ -171,20 +134,24 @@ watch(
             type="button"
             :aria-label="t(`navigation.${item.id}`)"
             :aria-current="currentPage === item.id ? 'page' : undefined"
-            :aria-busy="isBusy(item.id)"
+            :aria-busy="busyPages.includes(item.id)"
             class="nav-item"
             :class="{ active: currentPage === item.id }"
             @click="navigate(item.id)"
           >
             <span class="nav-icon" aria-hidden="true">
               <MdIcon :name="item.icon" />
-              <span v-if="!expanded && isBusy(item.id)" class="nav-icon-status md-operational-motion" />
+              <span v-if="!expanded && busyPages.includes(item.id)" class="nav-icon-status md-operational-motion" />
             </span>
             <span class="nav-label" aria-hidden="true">{{ t(`navigation.${item.id}`) }}</span>
             <span class="nav-accessory">
-              <span v-if="expanded && isBusy(item.id)" class="nav-status md-operational-motion" aria-hidden="true" />
               <span
-                v-else-if="!isBusy(item.id) && noticePages.includes(item.id)"
+                v-if="expanded && busyPages.includes(item.id)"
+                class="nav-status md-operational-motion"
+                aria-hidden="true"
+              />
+              <span
+                v-else-if="!busyPages.includes(item.id) && noticePages.includes(item.id)"
                 class="nav-notice"
                 :aria-label="t('updates.navigationNotice')"
               />
@@ -457,6 +424,35 @@ watch(
   background: var(--sidebar-accent);
   background: color-mix(in oklab, var(--sidebar-accent) 38%, transparent);
   color: var(--sidebar-foreground);
+}
+.nav-item--placeholder {
+  color: var(--sidebar-muted-foreground);
+  cursor: default;
+}
+.nav-item--placeholder .nav-icon,
+.nav-item--placeholder .nav-label {
+  opacity: 0.48;
+}
+.nav-item--placeholder:hover {
+  background: transparent;
+  color: var(--sidebar-muted-foreground);
+}
+.nav-item--disabled {
+  cursor: default;
+}
+.nav-coming-soon {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  padding: 1px 6px;
+  background: var(--surface-muted-subtle);
+  color: var(--sidebar-muted-foreground);
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.sidebar:not(.expanded) .nav-coming-soon {
+  display: none;
 }
 @keyframes nav-spin {
   to {

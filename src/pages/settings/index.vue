@@ -250,6 +250,20 @@ function updateTheme(value: unknown) {
           </SelectContent>
         </Select>
       </MdSettingsRow>
+      <MdSettingsRow
+        :title="t('settings.hideFloatingBoostBallTitle')"
+        :description="t('settings.hideFloatingBoostBallDescription')"
+        description-id="settings-hide-floating-boost-ball-hint"
+      >
+        <template #icon><MdIcon :name="ICON_NAMES.eyeOff" /></template>
+        <MdSwitch
+          id="settings-hide-floating-boost-ball"
+          v-model="form.hideFloatingBoostBall"
+          :aria-label="t('settings.hideFloatingBoostBallTitle')"
+          aria-describedby="settings-hide-floating-boost-ball-hint"
+          @update:model-value="save"
+        />
+      </MdSettingsRow>
       <MdAutostartSettings />
       <MdExplorerIntegrationSettings v-if="isWindows" />
       <MdStatusDisplaySettings :is-mac-os="isMacOs" :is-linux="isLinux" :open-revision="displaySettingsRevision" />

@@ -78,7 +78,7 @@
   - `BoostPreview { candidates }`；
   - `Optimization { status, backupId, rules[], verified, message }`；
   - `Operation { ... }`。
-- 类型与校验权威文件：`src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs`。
+- 类型与校验权威文件：`src-tauri/crates/kmastermgr-privileged-protocol/src/lib.rs`。
 
 ## 4. 共享数据契约
 
@@ -95,7 +95,7 @@
 
 ## 5. 扩展与兼容约定
 
-1. 新增协议字段/能力必须更新 `mangodisk-privileged-protocol` 校验与测试；保持未知字段拒绝。
+1. 新增协议字段/能力必须更新 `kmastermgr-privileged-protocol` 校验与测试；保持未知字段拒绝。
 2. Web API 字段为只增不改；新增可选字段/空值用 `null`，不伪造默认值；`schemaVersion` 升级时在文档与测试中明示。
 3. 新规则只加 TOML + 校验测试，不在代码中硬编码规则分支。
 4. 日志与错误使用稳定错误码；不要从自由文本推断状态。

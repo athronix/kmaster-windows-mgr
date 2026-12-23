@@ -1,5 +1,5 @@
 //! Prepare one health observation; later panel visits retain the slow cadence.
-use mangodisk_platform::{
+use kmastermgr_platform::{
     system_resources::{
         disk::ResourceVolume,
         disk_health::{self, DiskHealth},
@@ -70,7 +70,7 @@ impl HealthSampler {
         let result = read();
         log::info!(
             "disk_health_read volume={} elapsed_ms={} outcome={}",
-            mangodisk_platform::diagnostics::text(&volume.name),
+            kmastermgr_platform::diagnostics::text(&volume.name),
             started.elapsed().as_millis(),
             if result.is_ok() {
                 "ready"
@@ -82,7 +82,7 @@ impl HealthSampler {
         self.attempted_at = Some(now_ms);
         self.retry_ms = match &result {
             Ok(_) => 300_000,
-            Err(error) if error.code() == mangodisk_platform::PlatformErrorCode::Unsupported => {
+            Err(error) if error.code() == kmastermgr_platform::PlatformErrorCode::Unsupported => {
                 300_000
             }
             Err(_) => 30_000,
@@ -100,7 +100,7 @@ impl HealthSampler {
             match &result {
                 Ok(value) => log::info!(
                     "disk_health_state volume={} outcome=ready source={:?} status={:?} ata_profile={:?} attributes={} decoded={}",
-                    mangodisk_platform::diagnostics::text(&volume.name),
+                    kmastermgr_platform::diagnostics::text(&volume.name),
                     value.source,
                     value.status,
                     value.ata.as_ref().map(|ata| ata.profile),
@@ -109,9 +109,9 @@ impl HealthSampler {
                 ),
                 Err(error) => log::info!(
                     "disk_health_state volume={} outcome=unavailable code={:?} error={}",
-                    mangodisk_platform::diagnostics::text(&volume.name),
+                    kmastermgr_platform::diagnostics::text(&volume.name),
                     error.code(),
-                    mangodisk_platform::diagnostics::text(error)
+                    kmastermgr_platform::diagnostics::text(error)
                 ),
             }
             self.outcome = Some(outcome);
@@ -137,7 +137,7 @@ fn source_identity(volume: &ResourceVolume) -> (String, String, Vec<String>) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mangodisk_platform::{PlatformError, PlatformErrorCode};
+    use kmastermgr_platform::{PlatformError, PlatformErrorCode};
     #[test]
     fn unsupported_reopens_are_throttled_and_changed_devices_or_clocks_retry() {
         let mut reader = HealthSampler::default();
@@ -217,7 +217,7 @@ mod tests {
                 volume_id: volume.id.clone(),
                 volume_name: volume.name.clone(),
                 status: disk_health::DiskHealthStatus::Healthy,
-                source: mangodisk_platform::system_resources::disk_temperature::DiskTemperatureSource::NvmeSmart,
+                source: kmastermgr_platform::system_resources::disk_temperature::DiskTemperatureSource::NvmeSmart,
                 percentage_used: Some(11),
                 total_written_bytes: None,
                 total_read_bytes: None,

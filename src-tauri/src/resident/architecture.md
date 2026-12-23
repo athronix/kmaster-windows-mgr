@@ -317,7 +317,7 @@ retry after five minutes. Native disk selection/generation checks reject stale
 results, and a health read reuses its SMART temperature when both are due.
 Health queries do not enable SMART, run self-tests, install drivers, or elevate.
 NVMe lifetime counters retain their 128-bit decimal representation across JSON;
-ATA attributes retain their IDs, flags, normalized/current/worst values and all seven vendor bytes. Only verified model/firmware profiles decode units and life percentages; unknown profiles keep raw attributes without guessed summaries. See [SMART decoding](../../crates/mangodisk-platform/src/system_resources/disk_health/decoding.md). Windows
+ATA attributes retain their IDs, flags, normalized/current/worst values and all seven vendor bytes. Only verified model/firmware profiles decode units and life percentages; unknown profiles keep raw attributes without guessed summaries. See [SMART decoding](../../crates/kmastermgr-platform/src/system_resources/disk_health/decoding.md). Windows
 management-only status is explicitly distinguished from detailed SMART data.
 Network totals count valid observed intervals for the selected interface. Source
 changes start a new total, while pauses and counter resets prime a new baseline
@@ -983,14 +983,14 @@ sampling. Only theme lookup uses the GTK main loop, with a bounded wait and retr
 backoff. Desktop indexing and positive/negative path resolution are bounded and
 refresh after sixty seconds; theme changes invalidate native resolved paths. Existing
 frontend batching and native PNG caching avoid repeated decoding on panel reopen.
-Run `cargo test -p mangodisk-platform --features linux-desktop-icons --test linux_file_icons -- --ignored --nocapture`
+Run `cargo test -p kmastermgr-platform --features linux-desktop-icons --test linux_file_icons -- --ignored --nocapture`
 with the target desktop's `DISPLAY` for cold/repeated timings and real application
-coverage. Set `MANGODISK_EXPECT_NATIVE_ICONS=1` on the Ubuntu GNOME test desktop to
+coverage. Set `KMASTERMGR_EXPECT_NATIVE_ICONS=1` on the Ubuntu GNOME test desktop to
 assert registered application artwork and daemon fallback. Keep raw output under
 the ignored `.local/` directory.
 
 For repeatable sensor-cost measurements, build `resource_sampling_probe` in
-`mangodisk-platform` with `--release`, then run `overview`, `memory`, `cpu`,
+`kmastermgr-platform` with `--release`, then run `overview`, `memory`, `cpu`,
 `cpu-background`, or `cpu-memory` with a duration in seconds (60 by default).
 `gpu` isolates two-second GPU sampling, and `overview-gpu` adds it to the
 CPU/memory baseline. `gpu_usage_probe <seconds> --lifecycle` prints native

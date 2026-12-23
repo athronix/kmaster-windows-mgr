@@ -2,7 +2,7 @@ import type { CommandErrorReason } from '@/lib/models/diagnostics/command-error'
 import { defineStore } from 'pinia';
 
 import { LOG_DOMAINS, LOG_EVENTS } from '@/lib/models/diagnostics/telemetry';
-import { PAGE_IDS } from '@/lib/models/shell/application-shell';
+import { PAGE_IDS, SYSTEM_TOOL_TABS, type SystemToolTabId } from '@/lib/models/shell/application-shell';
 import type { AppSettings } from '@/lib/models/settings/settings';
 import type { VolumeInfo } from '@/lib/models/storage/volume';
 import type { PageId } from '@/lib/models/shell/application-shell';
@@ -22,6 +22,7 @@ import {
 
 interface AppState {
   currentPage: PageId;
+  systemToolCategory: SystemToolTabId;
   disk: VolumeInfo | null;
   disks: VolumeInfo[];
   diskRevision: number;
@@ -33,7 +34,8 @@ interface AppState {
 
 export const useAppStore = defineStore('app', {
   state: (): AppState => ({
-    currentPage: PAGE_IDS.cleanup,
+    currentPage: PAGE_IDS.overview,
+    systemToolCategory: 'pending',
     disk: null,
     disks: [],
     diskRevision: 0,
@@ -62,6 +64,15 @@ export const useAppStore = defineStore('app', {
       this.currentPage = page;
       this.errorCode = null;
       this.errorReason = null;
+    },
+    setSystemToolCategory(category: SystemToolTabId) {
+      this.systemToolCategory = category;
+    },
+    navigateSystemTool(tabId: SystemToolTabId) {
+      const tab = SYSTEM_TOOL_TABS.find(candidate => candidate.id === tabId);
+      if (!tab) return;
+      this.systemToolCategory = tab.id;
+      this.navigate(tab.page);
     },
     reportOperationBusy(reason: CommandErrorReason | null = null) {
       this.errorCode = 'operationBusy';

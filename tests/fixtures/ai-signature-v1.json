@@ -16,7 +16,7 @@
     "method": "GET",
     "path": "/api/v1/ai/quotas/current",
     "body": "",
-    "signature": "nv2OMbOUM5PFiPKhap-Skj36vhnlsFl4mh6HAB6izqk"
+    "signature": "BqOEB5KrCqrVphyOgjya1F63ae-2uv3_Sl35nFlrEuk"
   },
   {
     "metadata": {
@@ -35,7 +35,7 @@
     "method": "POST",
     "path": "/api/v1/ai/explanations",
     "body": "{\"context\":{\"title\":\"中文 😀\",\"path\":\"C:\\\\Program Files\\\\Fixture\",\"description\":\"a\\r\\nb\"}}",
-    "signature": "8YLwNY1P1jYf9VXB66IIuS9DayB1dLmxOTHoo4nUvyA"
+    "signature": "ZkFagCMX4fKum0O6YTfo4_tQ85dH6I4xz__1C5Om9N4"
   },
   {
     "metadata": {
@@ -54,6 +54,6 @@
     "method": "GET",
     "path": "/api/v1/ai/quotas/current",
     "body": "",
-    "signature": "8zxyqxixrVrzbndAWaQNCGtjt8cF3b5j4ufn9cCjOPM"
+    "signature": "xk1x4W8S6LTwTVTTXyiZ_kidX8KezDKZEaSHBZTu9gY"
   }
 ]

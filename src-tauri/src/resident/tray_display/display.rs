@@ -1,5 +1,5 @@
 //! Shared text for native resident surfaces.
-use mangodisk_core::system_resources::{
+use kmastermgr_core::system_resources::{
     metrics::{MetricId, MetricStatus},
     readings::ResourceReadings,
 };
@@ -375,7 +375,7 @@ pub fn entries(
                         .map(|value| {
                             format!(
                                 " · {}",
-                                mangodisk_platform::diagnostics::text(&value.adapter_name)
+                                kmastermgr_platform::diagnostics::text(&value.adapter_name)
                             )
                         })
                         .unwrap_or_default(),

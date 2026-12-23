@@ -2,7 +2,7 @@ mod coordinator;
 mod demand;
 mod observation;
 
-use mangodisk_core::system_resources::readings::ResourceReadings;
+use kmastermgr_core::system_resources::readings::ResourceReadings;
 use serde::Serialize;
 use std::{
     sync::{
@@ -31,7 +31,7 @@ pub struct ResidentState {
     // Sampling only reads the short-lived committed-preferences lock below.
     pub preference_update: Mutex<()>,
     pub network_traffic:
-        Mutex<Option<Arc<mangodisk_core::system_resources::network_traffic::NetworkTraffic>>>,
+        Mutex<Option<Arc<kmastermgr_core::system_resources::network_traffic::NetworkTraffic>>>,
     pub preferences: Mutex<ResidentPreferences>,
     pub display_initialized: AtomicBool,
     pub panel_open: AtomicBool,

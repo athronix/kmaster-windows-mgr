@@ -4,7 +4,7 @@ use super::{
     labels,
 };
 use crate::resident::preference_schema::DisplayMetricId;
-use mangodisk_core::system_resources::{metrics::MetricStatus, readings::ResourceReadings};
+use kmastermgr_core::system_resources::{metrics::MetricStatus, readings::ResourceReadings};
 
 use super::format::{displayed_power, power_digits};
 
@@ -172,7 +172,7 @@ pub(super) fn system_power_entry(
     values: &ResourceReadings,
     labels: &labels::Labels,
 ) -> DisplayEntry {
-    use mangodisk_platform::system_resources::power::{
+    use kmastermgr_platform::system_resources::power::{
         SYSTEM_POWER_FRESHNESS_MS, SYSTEM_POWER_MAX_WATTS,
     };
     let reading = &values.system_power;
@@ -229,7 +229,7 @@ pub(super) fn battery_entry(
     labels: &labels::Labels,
     id: DisplayMetricId,
 ) -> DisplayEntry {
-    use mangodisk_platform::system_resources::battery::BATTERY_FRESHNESS_MS;
+    use kmastermgr_platform::system_resources::battery::BATTERY_FRESHNESS_MS;
     let temperature = id == DisplayMetricId::BatteryTemperature;
     let battery_power = id == DisplayMetricId::BatteryPower;
     let (status, sampled_at, value) = if temperature {
@@ -297,7 +297,7 @@ pub(super) fn battery_entry(
         .flatten()
         .filter(|_| value.is_some());
     let state_name = power_state.map(|state| {
-        use mangodisk_platform::system_resources::battery::BatteryPowerState;
+        use kmastermgr_platform::system_resources::battery::BatteryPowerState;
         labels.text(match state {
             BatteryPowerState::Charging => "batteryCharging",
             BatteryPowerState::Discharging => "batteryDischarging",
@@ -361,8 +361,8 @@ pub(super) fn battery_entry(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use mangodisk_core::system_resources::metrics::MetricReading;
-    use mangodisk_platform::system_resources::{
+    use kmastermgr_core::system_resources::metrics::MetricReading;
+    use kmastermgr_platform::system_resources::{
         component_power::{ComponentPower, ComponentPowerSource, GpuPower},
         gpu::GpuAdapter,
     };
@@ -384,7 +384,7 @@ mod tests {
             },
         ];
         values.gpu = MetricReading::ready(
-            mangodisk_core::system_resources::gpu::GpuUsage {
+            kmastermgr_core::system_resources::gpu::GpuUsage {
                 adapter_id: "amd".into(),
                 adapter_name: "Radeon Pro".into(),
                 used_percent: 80.0,
@@ -454,7 +454,7 @@ mod tests {
         assert!(floating_power_digits(&[entry], &values).is_empty());
         values.observed_at_ms = 1000;
         values.system_power = MetricReading::ready(
-            mangodisk_platform::system_resources::power::SystemPower { watts: 3000.0 },
+            kmastermgr_platform::system_resources::power::SystemPower { watts: 3000.0 },
             1000,
         );
         let entry = system_power_entry(&values, &labels);
@@ -490,7 +490,7 @@ mod tests {
         assert!(cpu.text.contains("CPU"));
         assert_eq!(
             cpu.id.metric(),
-            Some(mangodisk_core::system_resources::metrics::MetricId::Cpu)
+            Some(kmastermgr_core::system_resources::metrics::MetricId::Cpu)
         );
         assert_eq!(
             component_power_entry(&values, &labels, DisplayMetricId::GpuPower).digits,

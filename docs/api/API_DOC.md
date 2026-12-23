@@ -346,7 +346,7 @@ curl -sS -X POST \
 - 任务状态：`queued`/`running`/`completed`/`partial`/`failed`/`cancelled`。
 - 隔离：服务端由管道客户端 PID 解析 SID/会话；任务/结果按请求者隔离；boost 仅作用于请求者会话与属主进程。
 - 结果：`CpuTemperature`、`Boost`、`BoostPreview`、`Operation`、`Optimization`；`Optimization` 含 `backupId`、`rules[]`、`verified`。
-- 完整 Rust 类型与校验：`src-tauri/crates/mangodisk-privileged-protocol/src/lib.rs`。
+- 完整 Rust 类型与校验：`src-tauri/crates/kmastermgr-privileged-protocol/src/lib.rs`。
 
 ## 5. 版本与兼容策略
 

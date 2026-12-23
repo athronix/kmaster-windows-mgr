@@ -1,4 +1,4 @@
-use mangodisk_core::{
+use kmastermgr_core::{
     SystemSettingsCatalog, SystemSettingsChangePlan, SystemSettingsChangeResult,
     SystemSettingsChangeSelection, SystemSettingsService,
 };
@@ -199,7 +199,7 @@ fn open_settings_uri(_uri: &str) -> Result<(), String> {
 #[cfg(target_os = "windows")]
 fn open_windows_management_console(
     tool: WindowsStartupTool,
-) -> Result<(), mangodisk_core::CoreError> {
+) -> Result<(), kmastermgr_core::CoreError> {
     use std::os::windows::ffi::OsStrExt;
     use windows_sys::Win32::{
         Foundation::GetLastError,
@@ -249,7 +249,7 @@ fn open_windows_management_console(
             "windows_startup_tool_open_failed tool={} stage=com hresult={com}",
             tool.diagnostic_name()
         );
-        return Err(mangodisk_core::CoreError::operation_failed(
+        return Err(kmastermgr_core::CoreError::operation_failed(
             "initialize management console launcher failed",
         ));
     }
@@ -288,22 +288,22 @@ fn open_windows_management_console(
 #[cfg(not(target_os = "windows"))]
 fn open_windows_management_console(
     tool: WindowsStartupTool,
-) -> Result<(), mangodisk_core::CoreError> {
-    Err(mangodisk_core::CoreError::operation_failed(format!(
+) -> Result<(), kmastermgr_core::CoreError> {
+    Err(kmastermgr_core::CoreError::operation_failed(format!(
         "Windows startup tool {} is unavailable on this platform",
         tool.snap_in()
     )))
 }
 
 #[cfg(any(target_os = "windows", test))]
-fn management_console_error(code: u32) -> mangodisk_core::CoreError {
+fn management_console_error(code: u32) -> kmastermgr_core::CoreError {
     match code {
-        1223 => mangodisk_core::CoreError::operation_cancelled(),
-        5 => mangodisk_core::CoreError::new(
-            mangodisk_core::CoreErrorCode::PermissionDenied,
+        1223 => kmastermgr_core::CoreError::operation_cancelled(),
+        5 => kmastermgr_core::CoreError::new(
+            kmastermgr_core::CoreErrorCode::PermissionDenied,
             "management console elevation was denied",
         ),
-        _ => mangodisk_core::CoreError::operation_failed(format!(
+        _ => kmastermgr_core::CoreError::operation_failed(format!(
             "management console launch failed: os_error={code}"
         )),
     }
@@ -315,7 +315,7 @@ mod tests {
 
     #[test]
     fn management_console_errors_distinguish_cancel_permission_and_failure() {
-        use mangodisk_core::CoreErrorCode;
+        use kmastermgr_core::CoreErrorCode;
         assert_eq!(
             management_console_error(1223).code(),
             CoreErrorCode::OperationCancelled

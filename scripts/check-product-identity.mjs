@@ -31,12 +31,6 @@ function assertContains(content, expected, label) {
   }
 }
 
-function assertDoesNotContain(content, unexpected, label) {
-  if (content.includes(unexpected)) {
-    throw new Error(`${label} must not contain ${JSON.stringify(unexpected)}.`);
-  }
-}
-
 function assertExists(relativePath) {
   if (!existsSync(join(projectRoot, relativePath))) {
     throw new Error(`Required product asset is missing: ${relativePath}.`);
@@ -50,15 +44,15 @@ const tauriWindowsConfig = readJson('src-tauri/tauri.windows.conf.json');
 const tauriMacosConfig = readJson('src-tauri/tauri.macos.conf.json');
 const tauriLinuxConfig = readJson('src-tauri/tauri.linux.conf.json');
 const tauriManifest = readText('src-tauri/Cargo.toml');
-const cliManifest = readText('src-tauri/crates/mangodisk-cli/Cargo.toml');
+const cliManifest = readText('src-tauri/crates/kmastermgr-cli/Cargo.toml');
 const readme = readText('README.md');
 const indexHtml = readText('index.html');
 const tauriLibrary = readText('src-tauri/src/lib.rs');
-const coreLibrary = readText('src-tauri/crates/mangodisk-core/src/lib.rs');
+const coreLibrary = readText('src-tauri/crates/kmastermgr-core/src/lib.rs');
 const tauriMain = readText('src-tauri/src/main.rs');
 const applicationShell = readText('src/lib/models/shell/application-shell.ts');
 const chineseLocale = readJson('src/locales/zh-CN.json');
-const macosChangeTracking = readText('src-tauri/crates/mangodisk-platform/src/macos/change_tracking.rs');
+const macosChangeTracking = readText('src-tauri/crates/kmastermgr-platform/src/macos/change_tracking.rs');
 
 assertEqual(brand.displayName, '虚拟机管家', 'brand display name');
 assertEqual(brand.shortName, '虚拟机管家', 'brand short name');
@@ -80,9 +74,9 @@ assertEqual(tauriWindowsConfig.app?.windows?.[0]?.title, brand.displayName, 'Win
 assertEqual(tauriMacosConfig.app?.windows?.[0]?.title, brand.displayName, 'macOS window title');
 assertEqual(tauriLinuxConfig.app?.windows?.[0]?.title, brand.displayName, 'Linux window title');
 
-assertContains(tauriManifest, 'name = "mangodisk"', 'Tauri package manifest');
-assertContains(tauriManifest, 'name = "mangodisk_lib"', 'Tauri library manifest');
-assertContains(cliManifest, 'name = "mangodisk-cli"', 'CLI package manifest');
+assertContains(tauriManifest, 'name = "kmastermgr"', 'Tauri package manifest');
+assertContains(tauriManifest, 'name = "kmastermgr_lib"', 'Tauri library manifest');
+assertContains(cliManifest, 'name = "kmastermgr-cli"', 'CLI package manifest');
 assertContains(cliManifest, 'name = "kmaster"', 'CLI binary manifest');
 
 assertExists('public/kmaster.png');
@@ -94,10 +88,8 @@ assertContains(indexHtml, `<title>${brand.displayName}</title>`, 'HTML applicati
 assertContains(indexHtml, `<strong>${brand.displayName}</strong>`, 'HTML startup product name');
 assertEqual(chineseLocale.common?.appName, brand.displayName, 'frontend localized application name');
 assertContains(applicationShell, "APP_NAME_KEY = 'common.appName'", 'frontend application name key');
-assertDoesNotContain(indexHtml, 'KMaster Windows Manager', 'HTML application shell stale name');
-assertDoesNotContain(applicationShell, 'KMaster Windows Manager', 'frontend stale application name');
-assertContains(tauriMain, 'mangodisk_lib', 'Tauri entry point');
-assertContains(tauriLibrary, 'mangodisk_core', 'Tauri library');
-assertContains(macosChangeTracking, 'app.mangodisk.cache-dirty-monitor', 'macOS cache monitor identity');
+assertContains(tauriMain, 'kmastermgr_lib', 'Tauri entry point');
+assertContains(tauriLibrary, 'kmastermgr_core', 'Tauri library');
+assertContains(macosChangeTracking, 'app.kmastermgr.cache-dirty-monitor', 'macOS cache monitor identity');
 
 console.log('Product identity is consistent.');

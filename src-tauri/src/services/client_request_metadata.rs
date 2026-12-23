@@ -1,5 +1,5 @@
 //! Desktop facts for first-party HTTP requests; missing telemetry never blocks a service.
-use mangodisk_core::http_client::OfficialRequestMetadata;
+use kmastermgr_core::http_client::OfficialRequestMetadata;
 use tauri_plugin_store::StoreExt;
 
 #[cfg(target_os = "windows")]
@@ -31,7 +31,7 @@ pub(crate) fn collect(app: &tauri::AppHandle) -> OfficialRequestMetadata {
 pub(crate) fn log_request(service: &'static str, metadata: &OfficialRequestMetadata) {
     log::info!(
         "official_http_request_started service={service} request_id={} install_id_present={}",
-        mangodisk_platform::diagnostics::text(metadata.request_id.as_deref().unwrap_or("none")),
+        kmastermgr_platform::diagnostics::text(metadata.request_id.as_deref().unwrap_or("none")),
         metadata.install_id.is_some()
     );
 }

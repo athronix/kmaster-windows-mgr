@@ -10,6 +10,7 @@ import MdOperationWorkspace from '@/components/custom/md-operation-workspace.vue
 import MdAiWorkspace from '@/layouts/components/md-ai-workspace.vue';
 import { useAiStore } from '@/stores/ai-store';
 import MdPageShell from '@/components/custom/md-page-shell.vue';
+import MdCleanupTabs from '@/layouts/components/md-cleanup-tabs.vue';
 import MdPermissionGuidance from '@/components/custom/md-permission-guidance.vue';
 import MdResultWorkspace from '@/components/custom/md-result-workspace.vue';
 import MdSelectionActionBar from '@/components/custom/md-selection-action-bar.vue';
@@ -293,7 +294,8 @@ watch(
 </script>
 
 <template>
-  <MdPageShell class="privacy-page" content-mode="workspace" :title="t('privacy.title')">
+  <MdPageShell class="privacy-page" content-mode="workspace" :title="t('navigation.cleanupHub')">
+    <template #tabs><MdCleanupTabs /></template>
     <template #overlay><MdAiWorkspace module="privacy" /></template>
     <template #actions>
       <Select :key="locale" :model-value="store.timeRange" :disabled="busy" @update:model-value="updateTimeRange">

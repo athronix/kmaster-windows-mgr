@@ -1,11 +1,11 @@
 [workspace]
 members = [
   "src-tauri",
-  "src-tauri/crates/mangodisk-core",
-  "src-tauri/crates/mangodisk-cli",
-  "src-tauri/crates/mangodisk-platform",
-  "src-tauri/crates/mangodisk-privileged-protocol",
-  "src-tauri/crates/mangodisk-privileged",
+  "src-tauri/crates/kmastermgr-core",
+  "src-tauri/crates/kmastermgr-cli",
+  "src-tauri/crates/kmastermgr-platform",
+  "src-tauri/crates/kmastermgr-privileged-protocol",
+  "src-tauri/crates/kmastermgr-privileged",
   "src-tauri/xtask",
 ]
 resolver = "2"
@@ -22,10 +22,10 @@ homepage = "https://sanway.tech"
 # Filesystem traversal and content hashing are exercised directly from the desktop development
 # build. Optimizing only these performance-critical packages keeps UI iteration responsive while
 # preserving debug assertions and avoiding release-level compilation for unrelated dependencies.
-[profile.dev.package.mangodisk-core]
+[profile.dev.package.kmastermgr-core]
 opt-level = 2
 
-[profile.dev.package.mangodisk-platform]
+[profile.dev.package.kmastermgr-platform]
 opt-level = 2
 
 [profile.dev.package.blake3]

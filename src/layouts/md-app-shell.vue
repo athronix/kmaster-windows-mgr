@@ -23,6 +23,7 @@ import {
 import {
   createSidebarLayoutState,
   isPageAvailableOnPlatform,
+  isSystemToolsPage,
   PAGE_IDS,
   resizeSidebarLayout,
   toggleSidebarLayout,
@@ -30,6 +31,7 @@ import {
 import type { AppSettings } from '@/lib/models/settings/settings';
 import type { PageId } from '@/lib/models/shell/application-shell';
 import { ApplicationWindowService } from '@/lib/services/shell/application-window-service';
+import { BoostBallService } from '@/lib/services/boost/boost-ball-service';
 import type { ResidentDestination } from '@/lib/models/resident/resident';
 import { ResidentService } from '@/lib/services/resident/resident-service';
 import { BackgroundUpdateService } from '@/lib/services/updates/background-update-service';
@@ -76,6 +78,7 @@ const MdFileDeleteResultDialog = defineAsyncComponent(() => import('./components
 // idle preloading and guarded navigation prevent their first render from
 // replacing the current page with an empty async-component placeholder.
 const loadOverviewPage = () => import('@/pages/overview/index.vue');
+const loadMemoryCleanupPage = () => import('@/pages/memory-cleanup/index.vue');
 const loadAnalysisPage = () => import('@/pages/analysis/index.vue');
 const loadApplicationUninstallPage = () => import('@/pages/application-uninstall/index.vue');
 const loadDuplicateFilesPage = () => import('@/pages/duplicate-files/index.vue');
@@ -88,6 +91,7 @@ const loadSystemOptimizationPage = () => import('@/pages/system-optimization/ind
 const loadSystemMaintenancePage = () => import('@/pages/system-maintenance/index.vue');
 const pageLoaders: Partial<Record<PageId, () => Promise<unknown>>> = {
   [PAGE_IDS.overview]: loadOverviewPage,
+  [PAGE_IDS.memoryCleanup]: loadMemoryCleanupPage,
   [PAGE_IDS.analysis]: loadAnalysisPage,
   [PAGE_IDS.applicationUninstall]: loadApplicationUninstallPage,
   [PAGE_IDS.duplicateFiles]: loadDuplicateFilesPage,
@@ -100,6 +104,7 @@ const pageLoaders: Partial<Record<PageId, () => Promise<unknown>>> = {
   [PAGE_IDS.systemMaintenance]: loadSystemMaintenancePage,
 };
 const OverviewPage = defineAsyncComponent(loadOverviewPage);
+const MemoryCleanupPage = defineAsyncComponent(loadMemoryCleanupPage);
 const AnalysisPage = defineAsyncComponent(loadAnalysisPage);
 const ApplicationUninstallPage = defineAsyncComponent(loadApplicationUninstallPage);
 const DuplicateFilesPage = defineAsyncComponent(loadDuplicateFilesPage);
@@ -425,7 +430,7 @@ async function handleResidentDestination(destination: ResidentDestination) {
       ? PAGE_IDS.applicationUninstall
       : destination === 'settings'
         ? PAGE_IDS.settings
-        : PAGE_IDS.cleanup
+        : PAGE_IDS.memoryCleanup
   );
 }
 
@@ -459,7 +464,10 @@ onBeforeUnmount(() => {
 });
 
 async function navigate(page: PageId) {
-  const destination = isPageAvailableOnPlatform(page, currentPlatform) ? page : PAGE_IDS.cleanup;
+  const destination = isPageAvailableOnPlatform(page, currentPlatform) ? page : PAGE_IDS.overview;
+  if (isSystemToolsPage(destination) && !isSystemToolsPage(store.currentPage)) {
+    store.setSystemToolCategory(destination === PAGE_IDS.systemMaintenance ? 'systemRepair' : 'pending');
+  }
   const request = ++navigationRequest;
   try {
     await Promise.all([pageLoaders[destination]?.(), initializePageData(destination)]);
@@ -496,6 +504,12 @@ async function checkForUpdates() {
 
 function saveSettings(settings: AppSettings) {
   store.saveSettings(settings);
+  void BoostBallService.setVisible(!settings.hideFloatingBoostBall).catch(error => {
+    LoggerService.warn(LOG_DOMAINS.applicationShell, LOG_EVENTS.operationFailed, {
+      operation: 'boost_ball_visibility',
+      error,
+    });
+  });
 }
 
 function scanStartupCatalog() {
@@ -766,8 +780,15 @@ async function cancelDeepCleanup() {
           @navigate="navigate"
           @scan-cleanup="scanOverviewCleanup"
         />
-        <SystemOptimizationPage v-else-if="store.currentPage === PAGE_IDS.systemOptimization" />
-        <SystemMaintenancePage v-else-if="store.currentPage === PAGE_IDS.systemMaintenance" />
+        <MemoryCleanupPage v-else-if="store.currentPage === PAGE_IDS.memoryCleanup" />
+        <SystemOptimizationPage
+          v-else-if="store.currentPage === PAGE_IDS.systemOptimization"
+          :category="store.systemToolCategory"
+        />
+        <SystemMaintenancePage
+          v-else-if="store.currentPage === PAGE_IDS.systemMaintenance"
+          :category="store.systemToolCategory"
+        />
         <CleanupPage
           v-else-if="store.currentPage === PAGE_IDS.cleanup"
           :disk="store.disk"

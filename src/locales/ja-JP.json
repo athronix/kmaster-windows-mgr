@@ -109,15 +109,20 @@
     "system-optimization": "システム最適化",
     "system-maintenance": "システムメンテナンス",
     "cleanup": "ディープクリーン",
-    "analysis": "ディスク容量分析",
+    "analysis": "容量分析",
     "large-files": "大容量ファイル",
     "duplicate-files": "重複ファイル",
     "application-uninstall": "アプリアンインストーラー",
-    "privacy": "プライバシークリーンアップ",
-    "startup": "スタートアップ項目",
+    "privacy": "プライバシーデータ整理",
+    "startup": "スタートアップ整理",
     "history": "操作履歴",
-    "settings": "設定",
-    "overview": "概要"
+    "settings": "設定センター",
+    "overview": "マイ PC",
+    "cleanupHub": "クリーン＆高速化",
+    "systemTools": "システムツール",
+    "aiManager": "AI マネージャー",
+    "softwareManagement": "ソフトウェア管理",
+    "memoryCleanup": "メモリ最適化"
   },
   "fullDiskAccessGuidance": {
     "summary": "アクセス権限を確認",
@@ -127,7 +132,6 @@
     "openSettings": "フルディスクアクセス設定を開く"
   },
   "privacy": {
-    "title": "プライバシークリーンアップ",
     "idleTitle": "プライバシー履歴を検索",
     "idleDescription": "ブラウザ、アプリ、システムの利用履歴をスキャンします",
     "scan": "スキャン開始",
@@ -294,13 +298,7 @@
       "noRemainingSelection": "実行中のブラウザをスキップしたため、選択項目は残っていません"
     }
   },
-  "navigationGroups": {
-    "storage": "ストレージ",
-    "privacy": "プライバシーとセキュリティ",
-    "system": "システムツール"
-  },
   "systemMaintenance": {
-    "title": "システムメンテナンス",
     "scanning": "メンテナンス項目を確認中",
     "scanningDescription": "システムを変更せず、コンポーネントの状態だけを確認します",
     "scanFailedTitle": "メンテナンスの確認を完了できませんでした",
@@ -348,7 +346,7 @@
       "recommended": "推奨",
       "systemRepair": "システム修復",
       "searchAndInterface": "検索と表示",
-      "network": "ネットワーク"
+      "network": "ネットワーク保守"
     },
     "statuses": {
       "healthy": "正常",
@@ -492,7 +490,6 @@
     }
   },
   "systemOptimization": {
-    "title": "システム最適化",
     "scanning": "システム設定を確認中",
     "scanningDescription": "対応する設定を読み取るだけで、スキャン中に変更は行いません",
     "scanFailedTitle": "システム最適化項目を確認できませんでした",
@@ -510,7 +507,7 @@
       "description": "プリセットを選ぶかスイッチを調整すると、変更がここに表示されます"
     },
     "categories": {
-      "pending": "適用待ち",
+      "pending": "未適用の変更項目",
       "all": "すべて",
       "performance": "パフォーマンス",
       "productivity": "操作効率",
@@ -1689,7 +1686,8 @@
     "limitedResults": "容量の大きい項目から表示しています。一部の結果は省略されています",
     "fileCount": "{count} ファイル | {count} ファイル",
     "itemCount": "{count} 項目 | {count} 項目",
-    "locationCount": "{count} 場所 | {count} 場所"
+    "locationCount": "{count} 場所 | {count} 場所",
+    "comingSoon": "準備中"
   },
   "errors": {
     "operationBusy": "ディスクの速度低下を避けるため、現在のタスクが完了するまで待つか、キャンセルして再試行してください",
@@ -1804,11 +1802,9 @@
     "system": "システム",
     "uptime": "稼働時間",
     "uptimeFormat": "{days}日 {hours}時間 {minutes}分",
-    "spaceCleanup": "スペースのクリーンアップ",
     "recommendedCleanup": "推奨クリーンアップ",
     "checkedAt": "確認日時 {time}",
     "notScanned": "未スキャン",
-    "reviewAndClean": "確認してクリーンアップ",
     "diskSpace": "ディスク容量",
     "availableSpace": "空き容量",
     "totalSpace": "合計 {size}",
@@ -1821,10 +1817,11 @@
     "days30": "30 日",
     "days90": "90 日",
     "emptyRecords": "クリーンアップ履歴はまだありません",
-    "cpuTemperature": "CPU 温度"
+    "cpuTemperature": "CPU 温度",
+    "boostTitle": "PC 高速化",
+    "boostAction": "今すぐ高速化"
   },
   "cleanup": {
-    "title": "ディープクリーン",
     "diskUsageSummary": "空き {available}",
     "diskUsageDetails": "{name}：使用済み {used}、空き {available}、合計 {total}",
     "diskUsageUsedLabel": "使用済み",
@@ -2050,7 +2047,6 @@
     "recoveryRequired": "削除前に再解析してください",
     "shareOfCurrentFolder": "現在のフォルダーに占める割合",
     "shareOfParentFolder": "親フォルダーに占める割合",
-    "title": "ディスク容量分析",
     "pathLabel": "現在の場所",
     "switchSiblingFolder": "同じ階層のフォルダーに切り替え：{name}",
     "collapseFileList": "ファイル一覧を折りたたむ",
@@ -2157,7 +2153,6 @@
     "cleanupNamesResultHint": "名前による除外を適用しました。非対応のクリーンアップ項目とアプリの残存データはスキップしました"
   },
   "largeFiles": {
-    "title": "大容量ファイル",
     "start": "スキャン開始",
     "rescan": "再スキャン",
     "emptyTitle": "大容量ファイルを検索",
@@ -2205,7 +2200,6 @@
     "other": "その他"
   },
   "duplicateFiles": {
-    "title": "重複ファイル",
     "start": "スキャン開始",
     "rescan": "再スキャン",
     "emptyTitle": "重複ファイルを検索",
@@ -2281,7 +2275,6 @@
     "showSystemItems": "システム項目を表示",
     "systemApplication": "システムアプリ",
     "sharedComponent": "共有コンポーネント",
-    "title": "アプリアンインストーラー",
     "startScan": "スキャン開始",
     "rescan": "再スキャン",
     "scanning": "インストール済みアプリをスキャン中…",
@@ -2584,7 +2577,7 @@
     "noFilesDeleted": "削除されたファイルはありません"
   },
   "settings": {
-    "title": "設定",
+    "title": "設定センター",
     "generalSection": "一般",
     "scanAnalysisSection": "スキャンと分析",
     "scanExclusionsTitle": "スキャンの除外",
@@ -2700,7 +2693,9 @@
       "failed": "右クリックメニューを更新できませんでした。アプリのログを確認して再試行してください",
       "retry": "再試行",
       "queued": "現在の操作が完了すると、このフォルダーを分析します"
-    }
+    },
+    "hideFloatingBoostBallTitle": "デスクトップの高速化ボールを隠す",
+    "hideFloatingBoostBallDescription": "設定センターから再表示できます。高速化ボールは既定でデスクトップに表示されます"
   },
   "updates": {
     "noticeAvailable": "更新があります",
@@ -4789,5 +4784,36 @@
       "cancelled": "Cancelled"
     },
     "resultLabel": "Result"
+  },
+  "memoryCleanup": {
+    "usageTitle": "メモリ使用率 {percent}",
+    "smartBadge": "スマート整理推奨",
+    "description": "スマート整理はメモリのみを解放し、安全で元に戻せます。下の項目を有効にすると背景の高使用量プロセスも終了します。作業を保存してください",
+    "metricsLabel": "メモリ指標",
+    "unknown": "利用不可",
+    "cpuHint": "CPU 使用率",
+    "diskHint": "システムディスク使用率",
+    "planTitle": "整理プラン",
+    "planDescription": "スマート整理を優先し、プロセス終了は任意で確認が必要です",
+    "confirmHint": "背景の高使用量プロセスを終了します。作業を保存済みか確認してください",
+    "smartPlan": "現在のプラン：スマート整理",
+    "cleaning": "整理中…",
+    "cleanAction": "今すぐ整理"
+  },
+  "softwareManagement": {
+    "title": "ソフトウェア管理",
+    "tabs": {
+      "market": "アプリストア",
+      "category": "カテゴリ",
+      "updates": "アプリ更新",
+      "uninstall": "アプリの削除"
+    },
+    "comingSoonNote": "アプリストア、カテゴリ、更新は準備中です"
+  },
+  "boostBall": {
+    "title": "デスクトップ高速化ボール",
+    "dragHint": "高速化ボールをドラッグ",
+    "openMain": "メイン画面を開く",
+    "boosting": "高速化中…"
   }
 }

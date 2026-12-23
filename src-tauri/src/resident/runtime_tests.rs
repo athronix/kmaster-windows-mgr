@@ -1,5 +1,5 @@
 use super::*;
-use mangodisk_core::system_resources::metrics::MetricId;
+use kmastermgr_core::system_resources::metrics::MetricId;
 use std::time::Duration;
 
 #[test]
@@ -234,7 +234,7 @@ fn stalled_preference_update_does_not_block_sampling_demand() {
                 sampler.demands(false),
                 crate::resident::sampling_policy::Task::DiskIo.demand(
                     &sampler.demands(false),
-                    &mangodisk_core::system_resources::readings::ResourceCache::default(),
+                    &kmastermgr_core::system_resources::readings::ResourceCache::default(),
                 ),
             ))
             .unwrap();
@@ -243,7 +243,7 @@ fn stalled_preference_update_does_not_block_sampling_demand() {
             sampler.demands(false),
             crate::resident::sampling_policy::Task::DiskIo.demand(
                 &sampler.demands(false),
-                &mangodisk_core::system_resources::readings::ResourceCache::default(),
+                &kmastermgr_core::system_resources::readings::ResourceCache::default(),
             ),
         )
     });
@@ -320,7 +320,7 @@ fn process_detail_visibility_never_changes_overview_cadence() {
         crate::resident::sampling_policy::Task::DiskIo
             .demand(
                 &state.demands(false),
-                &mangodisk_core::system_resources::readings::ResourceCache::default()
+                &kmastermgr_core::system_resources::readings::ResourceCache::default()
             )
             .active
     );
@@ -329,7 +329,7 @@ fn process_detail_visibility_never_changes_overview_cadence() {
         !crate::resident::sampling_policy::Task::DiskIo
             .demand(
                 &state.demands(false),
-                &mangodisk_core::system_resources::readings::ResourceCache::default()
+                &kmastermgr_core::system_resources::readings::ResourceCache::default()
             )
             .active
     );

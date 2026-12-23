@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-23T15:20:05+08:00",
+  "updated_at": "2026-12-23T20:05:48+08:00",
   "meta": {
-    "next_progress_seq": 14,
-    "last_audit_job_id": "JOB-20261223-151527-0005-P",
-    "last_audit_input_id": "IN-20261223-151527-0005",
-    "last_audit_until": "2026-12-23T15:15:27+08:00",
+    "next_progress_seq": 17,
+    "last_audit_job_id": "JOB-20261223-191850-0010-P",
+    "last_audit_input_id": "IN-20261223-191850-0010",
+    "last_audit_until": "2026-12-23T19:18:50+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-23T15:15:27+08:00",
-        "last_audit_input_id": "IN-20261223-151527-0005",
-        "last_audit_job_id": "JOB-20261223-151527-0005-P",
+        "last_audit_until": "2026-12-23T19:18:50+08:00",
+        "last_audit_input_id": "IN-20261223-191850-0010",
+        "last_audit_job_id": "JOB-20261223-191850-0010-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -46,7 +46,11 @@
           "IN-20261223-093211-0001",
           "IN-20261223-093824-0002",
           "IN-20261223-150925-0003",
-          "IN-20261223-151527-0005"
+          "IN-20261223-151527-0005",
+          "IN-20261223-174420-0007",
+          "IN-20261223-182041-0008",
+          "IN-20261223-182745-0009",
+          "IN-20261223-191850-0010"
         ]
       }
     }
@@ -856,6 +860,113 @@
       "source_job_id": "JOB-20261222-160957-0008-P",
       "created_at": "2026-12-23T09:44:26+08:00",
       "updated_at": "2026-12-23T10:30:45+08:00"
+    },
+    {
+      "id": "PRG-0014",
+      "name": "合并远端分支 feat/ui-primary-color-004de5",
+      "timestamp": "2026-12-23T17:52:52+08:00",
+      "period": {
+        "from": "2026-12-23T15:15:27+08:00",
+        "to": "2026-12-23T17:44:20+08:00"
+      },
+      "description": "合并远端分支 feat/ui-primary-color-004de5 至 main：包含 UI #004DE5/#0290FF 主题色、概览页面与清理历史、概览聚合 Web API /api/v1/overview、一键加速优先经特权服务路由、产品更名虚拟机管家/KmasterMgr，以及设计笔记 docs/ui-design/功能分类导航.md；同步分支最新提交 f94e259d 并解决与 CL-017 双架构、文档、品牌命名的冲突。前端门禁通过（Vitest 254 文件/2781 用例、74 JS chunk/11 locale chunk），rustfmt/Clippy/rust:check 通过；修复 f7b02d26 后清理损坏缓存重跑 rust:test，验证进行中。",
+      "status": "done",
+      "related_files": [
+        "src/pages/overview/index.vue",
+        "src/pages/overview/overview-history.ts",
+        "src-tauri/src/commands/system_overview.rs",
+        "src-tauri/src/services/privileged_boost.rs",
+        "src-tauri/src/web_panel/mod.rs",
+        "src-tauri/src/commands/boost.rs",
+        "brand/product.json",
+        "docs/ui-design/功能分类导航.md",
+        "docs/changes/CL-018-merge-branch-overview-ui/"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0019"
+      ],
+      "synced_docs": [
+        ".dev/docs-index.md",
+        "docs/README.md",
+        ".dev/plan-action-tree-list.md",
+        ".dev/tasks-status-context.md",
+        "docs/changes/CL-018-merge-branch-overview-ui/INVESTIGATION.md",
+        "docs/changes/CL-018-merge-branch-overview-ui/TECHNICAL-SOLUTION.md"
+      ],
+      "source_job_id": "JOB-20261223-174420-0007-P",
+      "created_at": "2026-12-23T17:52:52+08:00",
+      "updated_at": "2026-12-23T20:05:48+08:00"
+    },
+    {
+      "id": "PRG-0015",
+      "name": "合并 docs/ui-design/高保真 高保真设计导出",
+      "timestamp": "2026-12-23T18:21:30+08:00",
+      "period": {
+        "from": "2026-12-23T17:44:20+08:00",
+        "to": "2026-12-23T18:20:41+08:00"
+      },
+      "description": "合并远端分支提交 a6f48769 到 main（merge commit 392e935a），纳入 docs/ui-design/高保真/ 401 个文件：Figma 高保真导出截图/specs/metadata、fig2design 解析数据 parsed/、离线 HTML 页面集 html/ 与 .fig 源文件；同步 docs/README.md 与 .dev/docs-index.md 索引。",
+      "status": "done",
+      "related_files": [
+        "docs/ui-design/高保真/README.md",
+        "docs/ui-design/高保真/design-summary.md",
+        "docs/README.md",
+        ".dev/docs-index.md"
+      ],
+      "task_node_code": "DES.5",
+      "intent_ids": [
+        "INT-0020"
+      ],
+      "synced_docs": [
+        "docs/README.md",
+        ".dev/docs-index.md",
+        ".dev/plan-action-tree-list.md"
+      ],
+      "source_job_id": "JOB-20261223-182041-0008-P",
+      "created_at": "2026-12-23T18:21:30+08:00",
+      "updated_at": "2026-12-23T20:05:48+08:00"
+    },
+    {
+      "id": "PRG-0016",
+      "name": "CL-019 UI导航重构与KmasterMgr命名清理",
+      "timestamp": "2026-12-23T19:19:17+08:00",
+      "period": {
+        "from": "2026-12-23T18:27:45+08:00",
+        "to": "2026-12-23T19:18:50+08:00"
+      },
+      "description": "完成 CL-019 主体实现：导航/侧栏重构（我的电脑/清理加速/系统工具/AI管家占位/软件管理/设置中心），清理加速与系统工具标签化，内存清理页，软件管理 4 标签（3 个虚化占位+应用卸载），应用卸载自动扫描与 1 天缓存持久化，桌面悬浮加速球独立窗口与设置隐藏开关；将 Mangodisk crate/包名/目录/配置/脚本/测试重命名为 KmasterMgr（保留 LICENSE 与上游来源），清理旧产品名引用。Rust fmt/clippy/check 通过；前端定向用例与构建通过；全量 Vitest 与 Rust 测试进行中。 验证完成：pnpm check:frontend 通过（255 文件/2784 用例、82 JS chunks/11 locale chunks），Rust fmt/clippy/check/test 通过（core 1040/132、privileged-protocol 13、privileged 44/2、宿主 375/5）。",
+      "status": "done",
+      "related_files": [
+        "src/layouts/components/md-sidebar.vue",
+        "src/pages/memory-cleanup/index.vue",
+        "src/pages/boost-ball/index.vue",
+        "src-tauri/src/resident/boost_ball.rs",
+        "src/stores/application-store.ts",
+        "src-tauri/crates/kmastermgr-core/",
+        "src-tauri/crates/kmastermgr-platform/",
+        "src-tauri/crates/kmastermgr-privileged/"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0021",
+        "INT-0022",
+        "INT-0023",
+        "INT-0024"
+      ],
+      "synced_docs": [
+        ".dev/docs-index.md",
+        ".dev/plan-action-tree-list.md",
+        ".dev/tasks-status-context.md",
+        "docs/changes/CL-019-ui-navigation-refactor/INVESTIGATION.md",
+        "docs/changes/CL-019-ui-navigation-refactor/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md",
+        "docs/user-guide.md",
+        "docs/product-features.md"
+      ],
+      "source_job_id": "JOB-20261223-191850-0010-P",
+      "created_at": "2026-12-23T19:19:17+08:00",
+      "updated_at": "2026-12-23T20:05:48+08:00"
     }
   ]
 }

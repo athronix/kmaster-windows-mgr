@@ -1,6 +1,6 @@
 //! Resolve foreground ownership once per window/process change, never per paint.
 use super::super::{layout::Bounds, visibility};
-use mangodisk_platform::diagnostics::text;
+use kmastermgr_platform::diagnostics::text;
 use windows_sys::Win32::{
     Foundation::*,
     System::{SystemInformation::GetWindowsDirectoryW, Threading::*},

@@ -177,7 +177,7 @@ fn image(columns: Vec<Column>, icon: bool, dark: bool, compact: bool) -> Retaine
                     &foreground,
                     false,
                 );
-                use mangodisk_platform::system_resources::battery::BatteryPowerState;
+                use kmastermgr_platform::system_resources::battery::BatteryPowerState;
                 let direction = match column.power_state {
                     Some(BatteryPowerState::Discharging) => Some(("↑", NSColor::systemRedColor())),
                     Some(BatteryPowerState::Charging) => Some(("↓", NSColor::systemBlueColor())),

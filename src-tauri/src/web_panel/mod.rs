@@ -10,7 +10,7 @@ use tauri::State;
 use crate::commands::boost::{last_result_with_monitor, monitor_snapshot, run_with_monitor};
 use crate::commands::system_overview::overview_snapshot;
 use crate::resident::runtime::ResidentState;
-use mangodisk_core::{boost_policy, build_boost_plan, BoostOptions};
+use kmastermgr_core::{boost_policy, build_boost_plan, BoostOptions};
 
 static ENABLED: AtomicBool = AtomicBool::new(false);
 static LAN_ENABLED: AtomicBool = AtomicBool::new(false);

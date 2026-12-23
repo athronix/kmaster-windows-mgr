@@ -1,4 +1,4 @@
-use mangodisk_core::{
+use kmastermgr_core::{
     ApplicationCloseBatchResult, PrivacyBrowserCloseRequest, PrivacyBrowserStatusRequest,
     PrivacyBrowserStatusResult, PrivacyDetailsPage, PrivacyDetailsRequest, PrivacyExecutionPlan,
     PrivacyExecutionRequest, PrivacyExecutionResult, PrivacyExecutionRunRequest,

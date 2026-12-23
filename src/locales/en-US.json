@@ -109,15 +109,20 @@
     "system-optimization": "System Optimization",
     "system-maintenance": "System Maintenance",
     "cleanup": "Deep Cleanup",
-    "analysis": "Disk Space Analysis",
+    "analysis": "Space Analysis",
     "large-files": "Large File Cleanup",
     "duplicate-files": "Duplicate Cleanup",
     "application-uninstall": "App Uninstaller",
     "privacy": "Privacy Cleanup",
-    "startup": "Startup Items",
+    "startup": "Startup Cleanup",
     "history": "Operation History",
-    "settings": "Settings",
-    "overview": "Overview"
+    "settings": "Settings Center",
+    "overview": "My Computer",
+    "cleanupHub": "Clean & Boost",
+    "systemTools": "System Tools",
+    "aiManager": "AI Manager",
+    "softwareManagement": "Software Manager",
+    "memoryCleanup": "Memory Cleanup"
   },
   "fullDiskAccessGuidance": {
     "summary": "Check disk access",
@@ -127,7 +132,6 @@
     "openSettings": "Open Full Disk Access settings"
   },
   "privacy": {
-    "title": "Privacy Cleanup",
     "idleTitle": "Find privacy traces",
     "idleDescription": "Scan browser, app, and system activity",
     "scan": "Scan now",
@@ -294,13 +298,7 @@
       "noRemainingSelection": "Running browsers were skipped and no selected items remain"
     }
   },
-  "navigationGroups": {
-    "storage": "Storage",
-    "privacy": "Privacy & Security",
-    "system": "System Tools"
-  },
   "systemMaintenance": {
-    "title": "System Maintenance",
     "scanning": "Checking maintenance tasks",
     "scanningDescription": "The check reads component status without changing the system",
     "scanFailedTitle": "Maintenance check could not finish",
@@ -348,7 +346,7 @@
       "recommended": "Suggested",
       "systemRepair": "System Repair",
       "searchAndInterface": "Search & Interface",
-      "network": "Network"
+      "network": "Network maintenance"
     },
     "statuses": {
       "healthy": "Healthy",
@@ -492,7 +490,6 @@
     }
   },
   "systemOptimization": {
-    "title": "System Optimization",
     "scanning": "Checking system settings",
     "scanningDescription": "The scan only reads supported settings and never changes the system",
     "scanFailedTitle": "System optimization could not be checked",
@@ -510,7 +507,7 @@
       "description": "Choose a preset or adjust switches to collect changes here"
     },
     "categories": {
-      "pending": "Pending",
+      "pending": "Pending changes",
       "all": "All",
       "performance": "Performance",
       "productivity": "Productivity",
@@ -1689,7 +1686,8 @@
     "limitedResults": "Showing the largest results; some matches are not listed",
     "fileCount": "{count} file | {count} files",
     "itemCount": "{count} item | {count} items",
-    "locationCount": "{count} location | {count} locations"
+    "locationCount": "{count} location | {count} locations",
+    "comingSoon": "Coming soon"
   },
   "errors": {
     "operationBusy": "To avoid slowing down your disk, wait for the current task to finish, or cancel it and try again",
@@ -1804,11 +1802,9 @@
     "system": "System",
     "uptime": "Uptime",
     "uptimeFormat": "{days}d {hours}h {minutes}m",
-    "spaceCleanup": "Space cleanup",
     "recommendedCleanup": "Recommended cleanup",
     "checkedAt": "Checked {time}",
     "notScanned": "Not scanned yet",
-    "reviewAndClean": "Review and Clean",
     "diskSpace": "Disk space",
     "availableSpace": "Available space",
     "totalSpace": "{size} total",
@@ -1821,10 +1817,11 @@
     "days30": "30 days",
     "days90": "90 days",
     "emptyRecords": "No cleanup records yet",
-    "cpuTemperature": "CPU temp"
+    "cpuTemperature": "CPU temp",
+    "boostTitle": "PC Boost",
+    "boostAction": "Boost now"
   },
   "cleanup": {
-    "title": "Deep Cleanup",
     "diskUsageSummary": "{available} available",
     "diskUsageDetails": "{name}: {used} used, {available} available, {total} total",
     "diskUsageUsedLabel": "Used",
@@ -2050,7 +2047,6 @@
     "recoveryRequired": "Unverified sizes · Analyze again before deleting",
     "shareOfCurrentFolder": "Of current folder",
     "shareOfParentFolder": "Of parent folder",
-    "title": "Disk Space Analysis",
     "pathLabel": "Current location",
     "switchSiblingFolder": "Switch sibling folder: {name}",
     "collapseFileList": "Collapse file list",
@@ -2157,7 +2153,6 @@
     "cleanupNamesResultHint": "Name exclusions are active. Unsupported cleaners and application leftovers were skipped"
   },
   "largeFiles": {
-    "title": "Large File Cleanup",
     "start": "Start Scan",
     "rescan": "Scan Again",
     "emptyTitle": "Find large files",
@@ -2205,7 +2200,6 @@
     "other": "Other"
   },
   "duplicateFiles": {
-    "title": "Duplicate File Cleanup",
     "start": "Start Scan",
     "rescan": "Scan Again",
     "emptyTitle": "Find duplicate files",
@@ -2281,7 +2275,6 @@
     "showSystemItems": "Show system items",
     "systemApplication": "System app",
     "sharedComponent": "Shared component",
-    "title": "App Uninstaller",
     "startScan": "Start Scan",
     "rescan": "Scan Again",
     "scanning": "Scanning installed apps…",
@@ -2584,7 +2577,7 @@
     "noFilesDeleted": "No files were deleted"
   },
   "settings": {
-    "title": "Settings",
+    "title": "Settings Center",
     "generalSection": "General",
     "scanAnalysisSection": "Scanning & analysis",
     "scanExclusionsTitle": "Scan exclusions",
@@ -2700,7 +2693,9 @@
       "failed": "Could not update the context menu. Check the application log and try again",
       "retry": "Retry",
       "queued": "The folder will be analyzed after the current operation finishes"
-    }
+    },
+    "hideFloatingBoostBallTitle": "Hide desktop boost ball",
+    "hideFloatingBoostBallDescription": "You can show it again in Settings Center. The boost ball is shown on the desktop by default"
   },
   "updates": {
     "noticeAvailable": "Update available",
@@ -4789,5 +4784,36 @@
       "cancelled": "Cancelled"
     },
     "resultLabel": "Result"
+  },
+  "memoryCleanup": {
+    "usageTitle": "Memory usage {percent}",
+    "smartBadge": "Smart cleanup recommended",
+    "description": "Smart cleanup only trims memory and is safe and reversible. Enable the option below to also end selected high-usage background processes; save your work first",
+    "metricsLabel": "Memory metrics",
+    "unknown": "Unavailable",
+    "cpuHint": "CPU usage",
+    "diskHint": "System disk usage",
+    "planTitle": "Cleanup plan",
+    "planDescription": "Smart cleanup keeps the system responsive; process cleanup is optional and requires confirmation",
+    "confirmHint": "High-usage background processes will be ended. Make sure your work is saved",
+    "smartPlan": "Current plan: Smart cleanup",
+    "cleaning": "Cleaning…",
+    "cleanAction": "Clean now"
+  },
+  "softwareManagement": {
+    "title": "Software Manager",
+    "tabs": {
+      "market": "App Store",
+      "category": "Categories",
+      "updates": "App Updates",
+      "uninstall": "Uninstall Apps"
+    },
+    "comingSoonNote": "App Store, categories, and updates are coming soon"
+  },
+  "boostBall": {
+    "title": "Desktop Boost Ball",
+    "dragHint": "Drag desktop boost ball",
+    "openMain": "Open main window",
+    "boosting": "Boosting…"
   }
 }

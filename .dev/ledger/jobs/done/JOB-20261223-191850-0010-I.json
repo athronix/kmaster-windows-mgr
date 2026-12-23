@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261223-191850-0010-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-23T19:18:50+08:00",
+  "input_id": "IN-20261223-191850-0010",
+  "input_ts": "2026-12-23T19:18:50+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-23T19:19:26+08:00",
+  "summary": "记录打包 ARM64 安装包意图 INT-0025。"
+}

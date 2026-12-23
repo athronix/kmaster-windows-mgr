@@ -13,6 +13,7 @@ import MdEmptyState from '@/components/custom/md-empty-state.vue';
 import MdFileCategoryFilter from '@/components/custom/md-file-category-filter.vue';
 import MdOperationProgress from '@/components/custom/md-operation-progress.vue';
 import MdPageShell from '@/components/custom/md-page-shell.vue';
+import MdCleanupTabs from '@/layouts/components/md-cleanup-tabs.vue';
 import MdResultFilterToolbar from '@/components/custom/md-result-filter-toolbar.vue';
 import MdResultSummary from '@/components/custom/md-result-summary.vue';
 import MdScanExclusionLink from '@/components/custom/md-scan-exclusion-link.vue';
@@ -289,7 +290,8 @@ function confirmDelete() {
 </script>
 
 <template>
-  <MdPageShell class="@container/large-files" content-mode="workspace" :title="t('largeFiles.title')">
+  <MdPageShell class="@container/large-files" content-mode="workspace" :title="t('navigation.cleanupHub')">
+    <template #tabs><MdCleanupTabs /></template>
     <template #overlay><MdAiWorkspace module="largeFiles" /></template>
     <template #actions>
       <div class="header-actions">

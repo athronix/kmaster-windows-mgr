@@ -15,6 +15,7 @@ import MdOperationWorkspace from '@/components/custom/md-operation-workspace.vue
 import MdAiWorkspace from '@/layouts/components/md-ai-workspace.vue';
 import { useAiStore } from '@/stores/ai-store';
 import MdPageShell from '@/components/custom/md-page-shell.vue';
+import MdCleanupTabs from '@/layouts/components/md-cleanup-tabs.vue';
 import MdPermissionGuidance from '@/components/custom/md-permission-guidance.vue';
 import MdResultFilterToolbar from '@/components/custom/md-result-filter-toolbar.vue';
 import MdResultSearch from '@/components/custom/md-result-search.vue';
@@ -520,7 +521,8 @@ watch(
 </script>
 
 <template>
-  <MdPageShell class="@container/startup" content-mode="workspace" :title="t('startup.title')">
+  <MdPageShell class="@container/startup" content-mode="workspace" :title="t('navigation.cleanupHub')">
+    <template #tabs><MdCleanupTabs /></template>
     <template #overlay><MdAiWorkspace module="startup" /></template>
     <template v-if="catalog && !scanning" #actions>
       <Button variant="outline" type="button" :disabled="changeQueueBusy" @click="emit('scan')">

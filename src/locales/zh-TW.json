@@ -109,15 +109,20 @@
     "system-optimization": "系統最佳化",
     "system-maintenance": "系統維護",
     "cleanup": "深度清理",
-    "analysis": "磁碟空間分析",
+    "analysis": "空間分析",
     "large-files": "大型檔案清理",
     "duplicate-files": "重複檔案清理",
     "application-uninstall": "解除安裝應用程式",
-    "privacy": "隱私清理",
-    "startup": "啟動項目管理",
+    "privacy": "隱私資料清理",
+    "startup": "啟動項清理",
     "history": "操作紀錄",
-    "settings": "設定",
-    "overview": "概覽"
+    "settings": "設定中心",
+    "overview": "我的電腦",
+    "cleanupHub": "清理加速",
+    "systemTools": "系統工具",
+    "aiManager": "AI管家",
+    "softwareManagement": "軟體管理",
+    "memoryCleanup": "記憶體清理"
   },
   "fullDiskAccessGuidance": {
     "summary": "檢查磁碟存取權",
@@ -127,7 +132,6 @@
     "openSettings": "開啟完整磁碟存取設定"
   },
   "privacy": {
-    "title": "隱私清理",
     "idleTitle": "尋找隱私痕跡",
     "idleDescription": "掃描瀏覽器、應用程式和系統活動記錄",
     "scan": "開始掃描",
@@ -294,13 +298,7 @@
       "noRemainingSelection": "已略過執行中的瀏覽器，沒有剩餘可清理項目"
     }
   },
-  "navigationGroups": {
-    "storage": "儲存空間",
-    "privacy": "隱私與安全",
-    "system": "系統工具"
-  },
   "systemMaintenance": {
-    "title": "系統維護",
     "scanning": "正在檢查維護項目",
     "scanningDescription": "只會檢查系統元件狀態，檢查期間不會修改系統",
     "scanFailedTitle": "未能完成維護檢查",
@@ -348,7 +346,7 @@
       "recommended": "建議處理",
       "systemRepair": "系統修復",
       "searchAndInterface": "搜尋與介面",
-      "network": "網路連線"
+      "network": "網路維護"
     },
     "statuses": {
       "healthy": "正常",
@@ -492,7 +490,6 @@
     }
   },
   "systemOptimization": {
-    "title": "系統最佳化",
     "scanning": "正在檢查系統設定",
     "scanningDescription": "掃描只會讀取支援的設定，不會修改系統",
     "scanFailedTitle": "未能讀取系統最佳化項目",
@@ -510,7 +507,7 @@
       "description": "選擇建議方案或調整設定開關後，變更會顯示在這裡"
     },
     "categories": {
-      "pending": "待套用",
+      "pending": "待套用變更設定項",
       "all": "全部",
       "performance": "效能回應",
       "productivity": "效率體驗",
@@ -1689,7 +1686,8 @@
     "limitedResults": "目前依容量由大到小顯示，部分結果未列出",
     "fileCount": "{count} 個檔案",
     "itemCount": "{count} 項",
-    "locationCount": "{count} 個位置"
+    "locationCount": "{count} 個位置",
+    "comingSoon": "尚未開放"
   },
   "errors": {
     "operationBusy": "為避免影響磁碟效能，請等待目前任務完成，或取消後重試",
@@ -1804,11 +1802,9 @@
     "system": "系統",
     "uptime": "執行時間",
     "uptimeFormat": "{days}天 {hours}小時 {minutes}分鐘",
-    "spaceCleanup": "空間清理",
     "recommendedCleanup": "建議清理",
     "checkedAt": "檢查於 {time}",
     "notScanned": "尚未掃描",
-    "reviewAndClean": "檢視並清理",
     "diskSpace": "磁碟空間",
     "availableSpace": "可用空間",
     "totalSpace": "共 {size}",
@@ -1821,10 +1817,11 @@
     "days30": "30 天",
     "days90": "90 天",
     "emptyRecords": "暫無清理記錄",
-    "cpuTemperature": "CPU 溫度"
+    "cpuTemperature": "CPU 溫度",
+    "boostTitle": "電腦加速",
+    "boostAction": "一鍵加速"
   },
   "cleanup": {
-    "title": "深度清理",
     "diskUsageSummary": "{available} 可用",
     "diskUsageDetails": "{name}：已用 {used}，可用 {available}，總容量 {total}",
     "diskUsageUsedLabel": "已用",
@@ -2050,7 +2047,6 @@
     "recoveryRequired": "大小尚未校驗，請重新分析後再刪除",
     "shareOfCurrentFolder": "佔目前目錄",
     "shareOfParentFolder": "佔上層目錄",
-    "title": "磁碟空間分析",
     "pathLabel": "目前位置",
     "switchSiblingFolder": "切換同層目錄：{name}",
     "collapseFileList": "收合檔案列表",
@@ -2157,7 +2153,6 @@
     "cleanupNamesResultHint": "已套用名稱排除，不支援的清理項目和應用程式殘留已略過"
   },
   "largeFiles": {
-    "title": "大型檔案清理",
     "start": "開始掃描",
     "rescan": "重新掃描",
     "emptyTitle": "尋找大型檔案",
@@ -2205,7 +2200,6 @@
     "other": "其他"
   },
   "duplicateFiles": {
-    "title": "重複檔案清理",
     "start": "開始掃描",
     "rescan": "重新掃描",
     "emptyTitle": "尋找重複檔案",
@@ -2281,7 +2275,6 @@
     "showSystemItems": "顯示系統項目",
     "systemApplication": "系統應用程式",
     "sharedComponent": "共用元件",
-    "title": "解除安裝應用程式",
     "startScan": "開始掃描",
     "rescan": "重新掃描",
     "scanning": "正在掃描已安裝應用程式…",
@@ -2584,7 +2577,7 @@
     "noFilesDeleted": "沒有已刪除的檔案"
   },
   "settings": {
-    "title": "設定",
+    "title": "設定中心",
     "generalSection": "一般",
     "scanAnalysisSection": "掃描與分析",
     "scanExclusionsTitle": "掃描排除",
@@ -2700,7 +2693,9 @@
       "failed": "無法更新右鍵選單，請查看應用程式記錄後重試",
       "retry": "重試",
       "queued": "將在目前操作完成後分析此資料夾"
-    }
+    },
+    "hideFloatingBoostBallTitle": "隱藏桌面懸浮加速球",
+    "hideFloatingBoostBallDescription": "隱藏後仍可在設定中心重新顯示；懸浮加速球預設顯示於桌面"
   },
   "updates": {
     "noticeAvailable": "有新版本",
@@ -4789,5 +4784,36 @@
       "cancelled": "已取消"
     },
     "resultLabel": "結果"
+  },
+  "memoryCleanup": {
+    "usageTitle": "記憶體佔用 {percent}",
+    "smartBadge": "智慧清理推薦",
+    "description": "智慧清理僅整理記憶體，安全可逆。開啟下方開關可同時結束背景高佔用程序，請先儲存檔案",
+    "metricsLabel": "記憶體指標",
+    "unknown": "不可用",
+    "cpuHint": "處理器佔用",
+    "diskHint": "系統碟佔用",
+    "planTitle": "清理方案",
+    "planDescription": "智慧清理優先確保系統穩定，程序清理為選項且需要二次確認",
+    "confirmHint": "將同時結束背景高佔用程序，請確認已儲存工作",
+    "smartPlan": "目前方案：智慧清理",
+    "cleaning": "正在清理…",
+    "cleanAction": "立即清理"
+  },
+  "softwareManagement": {
+    "title": "軟體管理",
+    "tabs": {
+      "market": "應用程式商店",
+      "category": "應用程式分類",
+      "updates": "應用程式更新",
+      "uninstall": "應用程式解除安裝"
+    },
+    "comingSoonNote": "應用程式商店、分類與更新尚未開放"
+  },
+  "boostBall": {
+    "title": "懸浮加速球",
+    "dragHint": "拖曳懸浮加速球",
+    "openMain": "開啟主介面",
+    "boosting": "加速中…"
   }
 }

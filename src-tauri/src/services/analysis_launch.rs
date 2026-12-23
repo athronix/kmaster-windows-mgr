@@ -28,7 +28,7 @@ pub fn parse(arguments: &[String]) -> Option<String> {
     let path = match arguments {
         [_, argument, path] if argument == ARGUMENT => path,
         [_, restart, _, _, argument, path]
-            if restart == "--mangodisk-admin-restart-v1" && argument == ARGUMENT =>
+            if restart == "--kmastermgr-admin-restart-v1" && argument == ARGUMENT =>
         {
             path
         }
@@ -114,7 +114,7 @@ mod tests {
             .into_owned();
         let args = vec![
             "app".into(),
-            "--mangodisk-admin-restart-v1".into(),
+            "--kmastermgr-admin-restart-v1".into(),
             "123".into(),
             "nonce".into(),
             ARGUMENT.into(),

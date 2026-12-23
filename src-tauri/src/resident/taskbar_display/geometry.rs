@@ -70,8 +70,8 @@ pub fn start(service: Arc<Service>) {
                                 );
                                 if previous_target.as_ref() != Some(&target) {
                                     log::info!("resident_taskbar_monitor requested={} resolved={} shell=0x{:x} bounds={:?} dpi={} fallback={:?}",
-                                        mangodisk_platform::diagnostics::text(requested.as_deref().unwrap_or("primary")),
-                                        mangodisk_platform::diagnostics::text(&geometry.monitor_id), geometry.shell,
+                                        kmastermgr_platform::diagnostics::text(requested.as_deref().unwrap_or("primary")),
+                                        kmastermgr_platform::diagnostics::text(&geometry.monitor_id), geometry.shell,
                                         geometry.monitor_bounds, geometry.dpi, geometry.fallback);
                                     previous_target = Some(target);
                                 }
@@ -91,7 +91,7 @@ pub fn start(service: Arc<Service>) {
                                 if !failed {
                                     log::warn!(
                                         "resident_taskbar_geometry_failed stage=shell_controls requested={} code={}",
-                                        mangodisk_platform::diagnostics::text(requested.as_deref().unwrap_or("primary")), error.code().0
+                                        kmastermgr_platform::diagnostics::text(requested.as_deref().unwrap_or("primary")), error.code().0
                                     );
                                 }
                                 failed = true;

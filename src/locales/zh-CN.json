@@ -109,15 +109,20 @@
     "system-optimization": "系统优化",
     "system-maintenance": "系统维护",
     "cleanup": "深度清理",
-    "analysis": "磁盘空间分析",
+    "analysis": "空间分析",
     "large-files": "大文件清理",
     "duplicate-files": "重复文件清理",
     "application-uninstall": "应用卸载",
-    "privacy": "隐私清理",
-    "startup": "启动项管理",
+    "privacy": "隐私数据清理",
+    "startup": "启动项清理",
     "history": "操作历史",
-    "settings": "设置",
-    "overview": "概览"
+    "settings": "设置中心",
+    "overview": "我的电脑",
+    "cleanupHub": "清理加速",
+    "systemTools": "系统工具",
+    "aiManager": "AI管家",
+    "softwareManagement": "软件管理",
+    "memoryCleanup": "内存清理"
   },
   "fullDiskAccessGuidance": {
     "summary": "检查磁盘访问权限",
@@ -127,7 +132,6 @@
     "openSettings": "打开完全磁盘访问设置"
   },
   "privacy": {
-    "title": "隐私清理",
     "idleTitle": "查找隐私痕迹",
     "idleDescription": "扫描浏览器、应用和系统活动记录",
     "scan": "开始扫描",
@@ -294,13 +298,7 @@
       "noRemainingSelection": "已跳过运行中的浏览器，没有剩余可清理项目"
     }
   },
-  "navigationGroups": {
-    "storage": "存储空间",
-    "privacy": "隐私与安全",
-    "system": "系统工具"
-  },
   "systemMaintenance": {
-    "title": "系统维护",
     "scanning": "正在检查维护项目",
     "scanningDescription": "只检查系统组件状态，不会在检查过程中修改系统",
     "scanFailedTitle": "未能完成维护检查",
@@ -348,7 +346,7 @@
       "recommended": "建议处理",
       "systemRepair": "系统修复",
       "searchAndInterface": "搜索与界面",
-      "network": "网络连接"
+      "network": "网络维护"
     },
     "statuses": {
       "healthy": "正常",
@@ -492,7 +490,6 @@
     }
   },
   "systemOptimization": {
-    "title": "系统优化",
     "scanning": "正在检查系统设置",
     "scanningDescription": "只读取已支持的设置，不会在扫描时修改系统",
     "scanFailedTitle": "未能读取系统优化项目",
@@ -510,7 +507,7 @@
       "description": "选择推荐方案或调整设置开关后，更改会显示在这里"
     },
     "categories": {
-      "pending": "待应用",
+      "pending": "待应用更改配置项",
       "all": "全部",
       "performance": "性能响应",
       "productivity": "效率体验",
@@ -1689,7 +1686,8 @@
     "limitedResults": "结果较多，当前仅显示占用空间最大的部分项目",
     "fileCount": "{count} 个文件",
     "itemCount": "{count} 项",
-    "locationCount": "{count} 个位置"
+    "locationCount": "{count} 个位置",
+    "comingSoon": "暂未开放"
   },
   "errors": {
     "operationBusy": "为避免降低磁盘性能，请等待当前任务完成，或取消后重试",
@@ -1804,11 +1802,9 @@
     "system": "系统",
     "uptime": "运行时间",
     "uptimeFormat": "{days}天 {hours}小时 {minutes}分钟",
-    "spaceCleanup": "空间清理",
     "recommendedCleanup": "推荐清理",
     "checkedAt": "检查于 {time}",
     "notScanned": "尚未扫描",
-    "reviewAndClean": "查看并清理",
     "diskSpace": "磁盘空间",
     "availableSpace": "可用空间",
     "totalSpace": "共 {size}",
@@ -1821,10 +1817,11 @@
     "days30": "30 天",
     "days90": "90 天",
     "emptyRecords": "暂无清理记录",
-    "cpuTemperature": "CPU 温度"
+    "cpuTemperature": "CPU 温度",
+    "boostTitle": "电脑加速",
+    "boostAction": "一键加速"
   },
   "cleanup": {
-    "title": "深度清理",
     "diskUsageSummary": "{available} 可用",
     "diskUsageDetails": "{name}：已用 {used}，可用 {available}，总容量 {total}",
     "diskUsageUsedLabel": "已用",
@@ -2050,7 +2047,6 @@
     "recoveryRequired": "大小尚未校验，请重新分析后再删除",
     "shareOfCurrentFolder": "占当前目录",
     "shareOfParentFolder": "占父目录",
-    "title": "磁盘空间分析",
     "pathLabel": "当前位置",
     "switchSiblingFolder": "切换同级目录：{name}",
     "collapseFileList": "收起文件列表",
@@ -2157,7 +2153,6 @@
     "cleanupNamesResultHint": "已应用名称排除，不支持的清理项和应用残留已跳过"
   },
   "largeFiles": {
-    "title": "大文件清理",
     "start": "开始扫描",
     "rescan": "重新扫描",
     "emptyTitle": "查找大文件",
@@ -2205,7 +2200,6 @@
     "other": "其他"
   },
   "duplicateFiles": {
-    "title": "重复文件清理",
     "start": "开始扫描",
     "rescan": "重新扫描",
     "emptyTitle": "查找重复文件",
@@ -2281,7 +2275,6 @@
     "showSystemItems": "显示系统项",
     "systemApplication": "系统应用",
     "sharedComponent": "共享组件",
-    "title": "应用卸载",
     "startScan": "开始扫描",
     "rescan": "重新扫描",
     "scanning": "正在扫描已安装应用…",
@@ -2584,7 +2577,7 @@
     "noFilesDeleted": "没有已删除的文件"
   },
   "settings": {
-    "title": "设置",
+    "title": "设置中心",
     "generalSection": "常规",
     "scanAnalysisSection": "扫描与分析",
     "scanExclusionsTitle": "扫描排除",
@@ -2700,7 +2693,9 @@
       "failed": "无法更新右键菜单，请查看应用日志后重试",
       "retry": "重试",
       "queued": "将在当前操作完成后分析该文件夹"
-    }
+    },
+    "hideFloatingBoostBallTitle": "隐藏桌面悬浮加速球",
+    "hideFloatingBoostBallDescription": "隐藏后仍可在设置中心重新显示；悬浮加速球默认显示在桌面"
   },
   "updates": {
     "noticeAvailable": "新版本可用",
@@ -4789,5 +4784,36 @@
       "cancelled": "已取消"
     },
     "resultLabel": "结果"
+  },
+  "memoryCleanup": {
+    "usageTitle": "内存占用 {percent}",
+    "smartBadge": "智能清理推荐",
+    "description": "智能清理仅整理内存，安全可逆。开启下方开关可同时结束后台高占用进程，请先保存文件",
+    "metricsLabel": "内存指标",
+    "unknown": "不可用",
+    "cpuHint": "处理器占用",
+    "diskHint": "系统盘占用",
+    "planTitle": "清理方案",
+    "planDescription": "智能清理优先保证系统稳定，进程清理为可选项且需要二次确认",
+    "confirmHint": "将同时结束后台高占用进程，请确认已保存工作",
+    "smartPlan": "当前方案：智能清理",
+    "cleaning": "正在清理…",
+    "cleanAction": "立即清理"
+  },
+  "softwareManagement": {
+    "title": "软件管理",
+    "tabs": {
+      "market": "应用市场",
+      "category": "应用分类",
+      "updates": "应用更新",
+      "uninstall": "应用卸载"
+    },
+    "comingSoonNote": "应用市场、分类和更新暂未开放"
+  },
+  "boostBall": {
+    "title": "悬浮加速球",
+    "dragHint": "拖动悬浮加速球",
+    "openMain": "打开主界面",
+    "boosting": "加速中…"
   }
 }

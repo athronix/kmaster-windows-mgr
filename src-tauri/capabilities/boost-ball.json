@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "boost-ball-capability",
+  "description": "Desktop floating boost ball",
+  "windows": ["boost-ball"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "log:allow-log",
+    "os:allow-platform",
+    "store:default"
+  ]
+}

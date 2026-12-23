@@ -109,15 +109,20 @@
     "system-optimization": "Optimierung",
     "system-maintenance": "Wartung",
     "cleanup": "Bereinigung",
-    "analysis": "Speicheranalyse",
+    "analysis": "Speicherplatzanalyse",
     "large-files": "Große Dateien",
     "duplicate-files": "Duplikate",
     "application-uninstall": "Apps deinstallieren",
-    "privacy": "Aktivitätsspuren",
-    "startup": "Autostart",
+    "privacy": "Datenschutzbereinigung",
+    "startup": "Autostart-Bereinigung",
     "history": "Verlauf",
-    "settings": "Einstellungen",
-    "overview": "Übersicht"
+    "settings": "Einstellungszentrum",
+    "overview": "Mein PC",
+    "cleanupHub": "Reinigen & Beschleunigen",
+    "systemTools": "Systemtools",
+    "aiManager": "KI-Manager",
+    "softwareManagement": "Softwareverwaltung",
+    "memoryCleanup": "Speicherreinigung"
   },
   "fullDiskAccessGuidance": {
     "summary": "Überprüfen Sie den Festplattenzugriff",
@@ -127,7 +132,6 @@
     "openSettings": "Öffnen Sie die Einstellungen für den vollständigen Festplattenzugriff"
   },
   "privacy": {
-    "title": "Aktivitätsspuren",
     "idleTitle": "Aktivitätsspuren finden",
     "idleDescription": "Browser-, App- und Systemaktivitäten scannen",
     "scan": "Jetzt scannen",
@@ -294,13 +298,7 @@
       "noRemainingSelection": "Laufende Browser wurden übersprungen und es bleiben keine ausgewählten Elemente übrig"
     }
   },
-  "navigationGroups": {
-    "storage": "Speicher",
-    "privacy": "Datenschutz und Sicherheit",
-    "system": "Systemtools"
-  },
   "systemMaintenance": {
-    "title": "Systemwartung",
     "scanning": "Überprüfung der Wartungsaufgaben",
     "scanningDescription": "Die Prüfung liest den Komponentenstatus, ohne das System zu ändern",
     "scanFailedTitle": "Die Wartungsprüfung konnte nicht abgeschlossen werden",
@@ -348,7 +346,7 @@
       "recommended": "Empfohlen",
       "systemRepair": "Systemreparatur",
       "searchAndInterface": "Suche und Schnittstelle",
-      "network": "Netzwerk"
+      "network": "Netzwerkwartsung"
     },
     "statuses": {
       "healthy": "Gesund",
@@ -492,7 +490,6 @@
     }
   },
   "systemOptimization": {
-    "title": "Systemoptimierung",
     "scanning": "Systemeinstellungen prüfen",
     "scanningDescription": "Der Scan liest nur unterstützte Einstellungen und verändert nie das System",
     "scanFailedTitle": "Systemoptimierung konnte nicht überprüft werden",
@@ -510,7 +507,7 @@
       "description": "Wählen Sie hier eine Voreinstellung oder passen Sie Schalter an, um Änderungen zu erfassen"
     },
     "categories": {
-      "pending": "Ausstehend",
+      "pending": "Ausstehende Änderungen",
       "all": "Alle",
       "performance": "Leistung",
       "productivity": "Produktivität",
@@ -1689,7 +1686,8 @@
     "limitedResults": "Es werden nur die größten Ergebnisse angezeigt; weitere Treffer sind nicht aufgelistet",
     "fileCount": "{count} Datei | {count} Dateien",
     "itemCount": "{count} Element | {count} Elemente",
-    "locationCount": "{count} Speicherort | {count} Speicherorte"
+    "locationCount": "{count} Speicherort | {count} Speicherorte",
+    "comingSoon": "Demnächst"
   },
   "errors": {
     "operationBusy": "Um eine Verlangsamung Ihrer Festplatte zu vermeiden, warten Sie, bis die aktuelle Aufgabe abgeschlossen ist, oder brechen Sie sie ab und versuchen Sie es erneut",
@@ -1804,11 +1802,9 @@
     "system": "System",
     "uptime": "Laufzeit",
     "uptimeFormat": "{days}T {hours}Std {minutes}Min",
-    "spaceCleanup": "Speicherplatz bereinigen",
     "recommendedCleanup": "Empfohlene Bereinigung",
     "checkedAt": "Geprüft am {time}",
     "notScanned": "Noch nicht geprüft",
-    "reviewAndClean": "Prüfen und bereinigen",
     "diskSpace": "Speicherplatz",
     "availableSpace": "Verfügbarer Speicher",
     "totalSpace": "{size} gesamt",
@@ -1821,10 +1817,11 @@
     "days30": "30 Tage",
     "days90": "90 Tage",
     "emptyRecords": "Noch keine Bereinigungen",
-    "cpuTemperature": "CPU-Temp"
+    "cpuTemperature": "CPU-Temp",
+    "boostTitle": "PC-Beschleunigung",
+    "boostAction": "Jetzt beschleunigen"
   },
   "cleanup": {
-    "title": "Gründliche Bereinigung",
     "diskUsageSummary": "{available} verfügbar",
     "diskUsageDetails": "{name}: {used} belegt, {available} verfügbar, {total} gesamt",
     "diskUsageUsedLabel": "Belegt",
@@ -2050,7 +2047,6 @@
     "recoveryRequired": "Nicht überprüfte Größen · Vor dem Löschen erneut analysieren",
     "shareOfCurrentFolder": "Des aktuellen Ordners",
     "shareOfParentFolder": "Des übergeordneten Ordners",
-    "title": "Speicheranalyse",
     "pathLabel": "Aktueller Speicherort",
     "switchSiblingFolder": "Ordner auf derselben Ebene öffnen: {name}",
     "collapseFileList": "Dateiliste einklappen",
@@ -2157,7 +2153,6 @@
     "cleanupNamesResultHint": "Namensausschlüsse sind aktiv. Nicht unterstützte Reiniger und Anwendungsreste wurden übersprungen"
   },
   "largeFiles": {
-    "title": "Große Dateien",
     "start": "Scan starten",
     "rescan": "Erneut scannen",
     "emptyTitle": "Finden Sie große Dateien",
@@ -2205,7 +2200,6 @@
     "other": "Sonstige"
   },
   "duplicateFiles": {
-    "title": "Doppelte Dateien",
     "start": "Scan starten",
     "rescan": "Erneut scannen",
     "emptyTitle": "Finden Sie doppelte Dateien",
@@ -2281,7 +2275,6 @@
     "showSystemItems": "Systemelemente anzeigen",
     "systemApplication": "System-App",
     "sharedComponent": "Gemeinsam genutzte Komponente",
-    "title": "Apps deinstallieren",
     "startScan": "Scan starten",
     "rescan": "Erneut scannen",
     "scanning": "Installierte Apps werden gescannt…",
@@ -2584,7 +2577,7 @@
     "noFilesDeleted": "Es wurden keine Dateien gelöscht"
   },
   "settings": {
-    "title": "Einstellungen",
+    "title": "Einstellungszentrum",
     "generalSection": "Allgemein",
     "scanAnalysisSection": "Speicheranalyse",
     "scanExclusionsTitle": "Scan-Ausschlüsse",
@@ -2700,7 +2693,9 @@
       "failed": "Das Kontextmenü konnte nicht aktualisiert werden. Prüfen Sie das Anwendungsprotokoll und versuchen Sie es erneut",
       "retry": "Erneut versuchen",
       "queued": "Der Ordner wird nach Abschluss des aktuellen Vorgangs analysiert"
-    }
+    },
+    "hideFloatingBoostBallTitle": "Desktop-Beschleunigungskugel ausblenden",
+    "hideFloatingBoostBallDescription": "Sie können sie im Einstellungszentrum wieder einblenden. Standardmäßig wird die Kugel angezeigt"
   },
   "updates": {
     "noticeAvailable": "Update verfügbar",
@@ -4789,5 +4784,36 @@
       "cancelled": "Cancelled"
     },
     "resultLabel": "Result"
+  },
+  "memoryCleanup": {
+    "usageTitle": "Speicherauslastung {percent}",
+    "smartBadge": "Intelligente Reinigung empfohlen",
+    "description": "Die intelligente Reinigung leert nur den Arbeitsspeicher und ist sicher. Aktivieren Sie die Option unten, um auch ausgewählte Hintergrundprozesse zu beenden. Speichern Sie zuerst",
+    "metricsLabel": "Speicherwerte",
+    "unknown": "Nicht verfügbar",
+    "cpuHint": "CPU-Auslastung",
+    "diskHint": "Systemdatenträger",
+    "planTitle": "Reinigungsplan",
+    "planDescription": "Intelligente Reinigung bleibt standardmäßig; Prozessbereinigung ist optional und wird bestätigt",
+    "confirmHint": "Hintergrundprozesse mit hoher Nutzung werden beendet. Bitte Arbeit gespeichert haben",
+    "smartPlan": "Aktueller Plan: Intelligente Reinigung",
+    "cleaning": "Reinigung läuft…",
+    "cleanAction": "Jetzt reinigen"
+  },
+  "softwareManagement": {
+    "title": "Softwareverwaltung",
+    "tabs": {
+      "market": "App-Store",
+      "category": "Kategorien",
+      "updates": "App-Updates",
+      "uninstall": "Apps deinstallieren"
+    },
+    "comingSoonNote": "App-Store, Kategorien und Updates sind demnächst verfügbar"
+  },
+  "boostBall": {
+    "title": "Desktop-Beschleunigungskugel",
+    "dragHint": "Beschleunigungskugel ziehen",
+    "openMain": "Hauptfenster öffnen",
+    "boosting": "Beschleunige…"
   }
 }

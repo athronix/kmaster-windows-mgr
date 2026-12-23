@@ -32,7 +32,7 @@ Run the full local validation before submitting a change:
 
 ```sh
 pnpm check
-cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core
+cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core
 ```
 
 Cross-platform changes require the applicable checks on macOS and Windows. If a
@@ -47,8 +47,8 @@ permission-denial assertions; do not suppress those failures.
 For native privacy execution validation on a disposable Windows machine, run:
 
 ```powershell
-$env:MANGODISK_PRIVACY_VALIDATION_DIR = Join-Path $PWD 'validation/privacy'
-cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core --test windows_privacy_execution_validation native_privacy_execution_matrix -- --ignored --nocapture
+$env:KMASTERMGR_PRIVACY_VALIDATION_DIR = Join-Path $PWD 'validation/privacy'
+cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core --test windows_privacy_execution_validation native_privacy_execution_matrix -- --ignored --nocapture
 ```
 
 This opt-in test creates unique browser profiles under the current account's native
@@ -65,7 +65,7 @@ or malformed backup versions fail before mutation; successful re-enabling remove
 the backup. Startup helper protocol v4 rejects older requests before execution.
 For service-control changes, run the ignored `windows::startup::service_control`
 tests in a disposable elevated Windows VM. The existing-service test requires an
-explicit `MANGODISK_TEST_SERVICE_NAMES` allowlist (semicolon-separated); choose
+explicit `KMASTERMGR_TEST_SERVICE_NAMES` allowlist (semicolon-separated); choose
 noncritical third-party services and verify that configuration and runtime state
 are restored afterward.
 

@@ -25,8 +25,8 @@ The build prefers the SDK tool matching the target architecture, then the host
 architecture, so both x64 and native ARM64 builds work with either SDK layout.
 Release builds additionally require:
 
-- `MANGODISK_EXPLORER_PUBLISHER`: the signing certificate's exact subject;
-- `MANGODISK_EXPLORER_SIGN_COMMAND`: a JSON argv array whose `{file}` argument is
+- `KMASTERMGR_EXPLORER_PUBLISHER`: the signing certificate's exact subject;
+- `KMASTERMGR_EXPLORER_SIGN_COMMAND`: a JSON argv array whose `{file}` argument is
   replaced with each DLL/package path, following the existing privileged-helper
   signing convention. Supply credentials through the signing service rather
   than committed configuration.

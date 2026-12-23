@@ -260,7 +260,7 @@ impl FeedbackSubmissionService {
         log_directory: &Path,
         app_version: &str,
         request: SubmitFeedbackRequest,
-        metadata: &mangodisk_core::http_client::OfficialRequestMetadata,
+        metadata: &kmastermgr_core::http_client::OfficialRequestMetadata,
     ) -> Result<SubmitFeedbackResult, FeedbackError> {
         validate_submission(&request)?;
         let started_at = Instant::now();
@@ -415,7 +415,7 @@ async fn prepare_feedback_submission(
 }
 
 fn client() -> reqwest::ClientBuilder {
-    mangodisk_core::http_client::builder()
+    kmastermgr_core::http_client::builder()
         .connect_timeout(FEEDBACK_CONNECT_TIMEOUT)
         .timeout(FEEDBACK_REQUEST_TIMEOUT)
         .redirect(reqwest::redirect::Policy::none())
@@ -425,7 +425,7 @@ async fn send(
     client: &reqwest::Client,
     endpoint: &str,
     form: Form,
-    metadata: &mangodisk_core::http_client::OfficialRequestMetadata,
+    metadata: &kmastermgr_core::http_client::OfficialRequestMetadata,
 ) -> Result<reqwest::Response, FeedbackError> {
     super::client_request_metadata::log_request("feedback", metadata);
     client
@@ -545,9 +545,9 @@ fn create_recent_log_archive(
 fn feedback_endpoint() -> String {
     #[cfg(debug_assertions)]
     {
-        let override_url = std::env::var("MANGODISK_FEEDBACK_API_URL")
+        let override_url = std::env::var("KMASTERMGR_FEEDBACK_API_URL")
             .ok()
-            .or_else(|| option_env!("MANGODISK_FEEDBACK_API_URL").map(str::to_string));
+            .or_else(|| option_env!("KMASTERMGR_FEEDBACK_API_URL").map(str::to_string));
         if let Some(value) = override_url.and_then(|value| loopback_feedback_endpoint(&value)) {
             return value;
         }
@@ -615,7 +615,7 @@ mod tests {
     use std::io::Read;
 
     fn test_directory(name: &str) -> PathBuf {
-        std::env::temp_dir().join(format!("mangodisk-feedback-{name}-{}", Uuid::new_v4()))
+        std::env::temp_dir().join(format!("kmastermgr-feedback-{name}-{}", Uuid::new_v4()))
     }
 
     #[tokio::test]

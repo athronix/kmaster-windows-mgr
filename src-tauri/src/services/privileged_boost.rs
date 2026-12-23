@@ -4,7 +4,7 @@
 //! does not advertise the Boost capability. Once a service task is accepted it
 //! is never duplicated locally, even if polling or result collection fails.
 
-use mangodisk_core::{BoostOptions, BoostOutcome};
+use kmastermgr_core::{BoostOptions, BoostOutcome};
 
 pub(crate) fn run(options: &BoostOptions) -> Option<BoostOutcome> {
     #[cfg(windows)]
@@ -22,12 +22,12 @@ pub(crate) fn run(options: &BoostOptions) -> Option<BoostOutcome> {
 mod imp {
     use std::time::{Duration, Instant};
 
-    use mangodisk_core::{
+    use kmastermgr_core::{
         system_resources::release::{MemoryReleaseResult, MemoryReleaseStatus},
         BoostOutcomeStatus, BoostStepKind, BoostStepResult, BoostStepStatus,
     };
-    use mangodisk_privileged::windows::client;
-    use mangodisk_privileged_protocol::{
+    use kmastermgr_privileged::windows::client;
+    use kmastermgr_privileged_protocol::{
         BoostTaskStatus, CapabilityRequest, ProtocolErrorCode, Reply, TaskResult, TaskState,
     };
 

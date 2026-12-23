@@ -18,13 +18,13 @@
                 │ Tauri IPC / 事件               │ 本地命名管道（协议 v2）
 ┌───────────────▼───────────────────────────────▼────────────────────┐
 │ 领域与平台层（Rust 独立 crate）                                    │
-│  mangodisk-core：业务领域与策略                                    │
+│  kmastermgr-core：业务领域与策略                                    │
 │   cleanup / storage / duplicates / applications / filesystem /     │
 │   history / reporting / boost / ai / system_resources / ...        │
-│  mangodisk-platform：OS 契约与原生实现                             │
-│  mangodisk-privileged-protocol：服务 IPC 类型/校验（schema v2）     │
-│  mangodisk-privileged：LocalSystem 特权服务（任务框架+能力）        │
-│  mangodisk-cli：命令行入口                                         │
+│  kmastermgr-platform：OS 契约与原生实现                             │
+│  kmastermgr-privileged-protocol：服务 IPC 类型/校验（schema v2）     │
+│  kmastermgr-privileged：LocalSystem 特权服务（任务框架+能力）        │
+│  kmastermgr-cli：命令行入口                                         │
 └────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -51,7 +51,7 @@
 
 | 域 | 职责 | 位置 |
 |----|------|------|
-| `cleanup` | 清理规则、候选扫描、分类、适用性、执行与验证 | `src-tauri/crates/mangodisk-core/src/cleanup/` |
+| `cleanup` | 清理规则、候选扫描、分类、适用性、执行与验证 | `src-tauri/crates/kmastermgr-core/src/cleanup/` |
 | `storage` | 磁盘遍历、分析索引、大文件、空间快照 | `.../storage/` |
 | `duplicates` | 精确内容重复文件检测与删除计划 | `.../duplicates/` |
 | `applications` | 已安装应用、卸载、残留、强制退出 | `.../applications/` |

@@ -109,15 +109,20 @@
     "system-optimization": "Otimização",
     "system-maintenance": "Manutenção",
     "cleanup": "Limpeza Profunda",
-    "analysis": "Análise de disco",
+    "analysis": "Análise de espaço",
     "large-files": "Arquivos grandes",
     "duplicate-files": "Arquivos duplicados",
     "application-uninstall": "Desinstalar apps",
-    "privacy": "Privacidade",
-    "startup": "Inicialização",
+    "privacy": "Limpeza de privacidade",
+    "startup": "Limpeza de inicialização",
     "history": "Histórico",
-    "settings": "Configurações",
-    "overview": "Visão geral"
+    "settings": "Central de configurações",
+    "overview": "Meu PC",
+    "cleanupHub": "Limpar e acelerar",
+    "systemTools": "Ferramentas do sistema",
+    "aiManager": "Gerenciador de IA",
+    "softwareManagement": "Gerenciamento de software",
+    "memoryCleanup": "Limpeza de memória"
   },
   "fullDiskAccessGuidance": {
     "summary": "Verificar acesso ao disco",
@@ -127,7 +132,6 @@
     "openSettings": "Abrir ajustes de Acesso Total ao Disco"
   },
   "privacy": {
-    "title": "Limpeza de privacidade",
     "idleTitle": "Encontre rastros de atividade",
     "idleDescription": "Verifique a atividade de navegadores, aplicativos e do sistema",
     "scan": "Verificar agora",
@@ -294,13 +298,7 @@
       "noRemainingSelection": "Os navegadores abertos foram ignorados e não restam itens selecionados"
     }
   },
-  "navigationGroups": {
-    "storage": "Armazenamento",
-    "privacy": "Privacidade e segurança",
-    "system": "Ferramentas do Sistema"
-  },
   "systemMaintenance": {
-    "title": "Manutenção do Sistema",
     "scanning": "Verificando tarefas de manutenção",
     "scanningDescription": "A verificação lê o status dos componentes sem alterar o sistema",
     "scanFailedTitle": "A verificação de manutenção não pôde ser concluída",
@@ -348,7 +346,7 @@
       "recommended": "Sugeridos",
       "systemRepair": "Reparo do Sistema",
       "searchAndInterface": "Pesquisa & Interface",
-      "network": "Rede"
+      "network": "Manutenção de rede"
     },
     "statuses": {
       "healthy": "Saudável",
@@ -492,7 +490,6 @@
     }
   },
   "systemOptimization": {
-    "title": "Otimização do sistema",
     "scanning": "Verificando configurações do sistema",
     "scanningDescription": "A verificação apenas lê configurações suportadas e nunca altera o sistema",
     "scanFailedTitle": "Não foi possível verificar a otimização do sistema",
@@ -510,7 +507,7 @@
       "description": "Escolha um preset ou ajuste os interruptores para coletar mudanças aqui"
     },
     "categories": {
-      "pending": "Pendente",
+      "pending": "Alterações pendentes",
       "all": "Todos",
       "performance": "Desempenho",
       "productivity": "Produtividade",
@@ -1689,7 +1686,8 @@
     "limitedResults": "Mostrando os maiores resultados; algumas correspondências não estão listadas",
     "fileCount": "{count} arquivo | {count} arquivos",
     "itemCount": "{count} item | {count} itens",
-    "locationCount": "{count} local | {count} locais"
+    "locationCount": "{count} local | {count} locais",
+    "comingSoon": "Em breve"
   },
   "errors": {
     "operationBusy": "Para evitar deixar seu disco lento, espere a tarefa atual terminar ou cancele e tente novamente",
@@ -1804,11 +1802,9 @@
     "system": "Sistema",
     "uptime": "Tempo de atividade",
     "uptimeFormat": "{days}d {hours}h {minutes}m",
-    "spaceCleanup": "Limpeza de espaço",
     "recommendedCleanup": "Limpeza recomendada",
     "checkedAt": "Verificado em {time}",
     "notScanned": "Ainda não verificado",
-    "reviewAndClean": "Revisar e limpar",
     "diskSpace": "Espaço em disco",
     "availableSpace": "Espaço disponível",
     "totalSpace": "{size} no total",
@@ -1821,10 +1817,11 @@
     "days30": "30 dias",
     "days90": "90 dias",
     "emptyRecords": "Ainda não há registros de limpeza",
-    "cpuTemperature": "Temp. da CPU"
+    "cpuTemperature": "Temp. da CPU",
+    "boostTitle": "Acelerar PC",
+    "boostAction": "Acelerar agora"
   },
   "cleanup": {
-    "title": "Limpeza profunda",
     "diskUsageSummary": "{available} disponível",
     "diskUsageDetails": "{name}: {used} usado, {available} disponível, {total} no total",
     "diskUsageUsedLabel": "Usado",
@@ -2050,7 +2047,6 @@
     "recoveryRequired": "Tamanhos não verificados · Analise novamente antes de excluir",
     "shareOfCurrentFolder": "Da pasta atual",
     "shareOfParentFolder": "Da pasta superior",
-    "title": "Análise de Espaço em Disco",
     "pathLabel": "Localização atual",
     "switchSiblingFolder": "Alternar pasta no mesmo nível: {name}",
     "collapseFileList": "Recolher lista de arquivos",
@@ -2157,7 +2153,6 @@
     "cleanupNamesResultHint": "As exclusões por nome estão ativas. Limpadores incompatíveis e resíduos de aplicativos foram ignorados"
   },
   "largeFiles": {
-    "title": "Limpeza de arquivos grandes",
     "start": "Iniciar verificação",
     "rescan": "Verificar novamente",
     "emptyTitle": "Localizar arquivos grandes",
@@ -2205,7 +2200,6 @@
     "other": "Outros"
   },
   "duplicateFiles": {
-    "title": "Limpeza de Arquivos Duplicados",
     "start": "Iniciar verificação",
     "rescan": "Verificar novamente",
     "emptyTitle": "Encontrar arquivos duplicados",
@@ -2281,7 +2275,6 @@
     "showSystemItems": "Mostrar itens do sistema",
     "systemApplication": "Aplicativo do sistema",
     "sharedComponent": "Componente compartilhado",
-    "title": "Desinstalar aplicativos",
     "startScan": "Iniciar verificação",
     "rescan": "Verificar novamente",
     "scanning": "Verificando apps instalados…",
@@ -2584,7 +2577,7 @@
     "noFilesDeleted": "Nenhum arquivo foi excluído"
   },
   "settings": {
-    "title": "Configurações",
+    "title": "Central de configurações",
     "generalSection": "Geral",
     "scanAnalysisSection": "Verificação e análise",
     "scanExclusionsTitle": "Exclusões da verificação",
@@ -2700,7 +2693,9 @@
       "failed": "Não foi possível atualizar o menu de contexto. Consulte o log do aplicativo e tente novamente",
       "retry": "Tentar novamente",
       "queued": "A pasta será analisada após a conclusão da operação atual"
-    }
+    },
+    "hideFloatingBoostBallTitle": "Ocultar bola de aceleração da área de trabalho",
+    "hideFloatingBoostBallDescription": "Você pode mostrá-la novamente na Central de configurações. A bola aparece por padrão"
   },
   "updates": {
     "noticeAvailable": "Atualização disponível",
@@ -4789,5 +4784,36 @@
       "cancelled": "Cancelled"
     },
     "resultLabel": "Result"
+  },
+  "memoryCleanup": {
+    "usageTitle": "Uso de memória {percent}",
+    "smartBadge": "Limpeza inteligente recomendada",
+    "description": "A limpeza inteligente libera apenas a memória e é segura e reversível. Ative a opção para encerrar processos de alto uso em segundo plano; salve seu trabalho antes",
+    "metricsLabel": "Métricas de memória",
+    "unknown": "Indisponível",
+    "cpuHint": "Uso da CPU",
+    "diskHint": "Uso do disco do sistema",
+    "planTitle": "Plano de limpeza",
+    "planDescription": "A limpeza inteligente é prioritária; a limpeza de processos é opcional e exige confirmação",
+    "confirmHint": "Processos de alto uso serão encerrados. Confirme que o trabalho foi salvo",
+    "smartPlan": "Plano atual: Limpeza inteligente",
+    "cleaning": "Limpando…",
+    "cleanAction": "Limpar agora"
+  },
+  "softwareManagement": {
+    "title": "Gerenciamento de software",
+    "tabs": {
+      "market": "Loja de aplicativos",
+      "category": "Categorias",
+      "updates": "Atualizações",
+      "uninstall": "Desinstalar aplicativos"
+    },
+    "comingSoonNote": "Loja, categorias e atualizações em breve"
+  },
+  "boostBall": {
+    "title": "Bola de aceleração",
+    "dragHint": "Arrastar bola de aceleração",
+    "openMain": "Abrir janela principal",
+    "boosting": "Acelerando…"
   }
 }

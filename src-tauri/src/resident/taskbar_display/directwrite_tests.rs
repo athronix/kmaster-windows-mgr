@@ -132,9 +132,9 @@ fn native_grayscale_preserves_alpha_colors_and_field_fit_across_dpi() {
                     entries.push(entry);
                 }
                 for state in [
-                    mangodisk_platform::system_resources::battery::BatteryPowerState::Charging,
-                    mangodisk_platform::system_resources::battery::BatteryPowerState::Discharging,
-                    mangodisk_platform::system_resources::battery::BatteryPowerState::Idle,
+                    kmastermgr_platform::system_resources::battery::BatteryPowerState::Charging,
+                    kmastermgr_platform::system_resources::battery::BatteryPowerState::Discharging,
+                    kmastermgr_platform::system_resources::battery::BatteryPowerState::Idle,
                 ] {
                     let mut entry = entries
                         .iter()
@@ -216,7 +216,7 @@ fn native_grayscale_preserves_alpha_colors_and_field_fit_across_dpi() {
                             run.bounds.width()
                         );
                     }
-                    if let Ok(directory) = std::env::var("MANGODISK_TEXT_EVIDENCE") {
+                    if let Ok(directory) = std::env::var("KMASTERMGR_TEXT_EVIDENCE") {
                         std::fs::create_dir_all(&directory).unwrap();
                         let bg = if foreground[0] < 128 {
                             [225, 238, 246]

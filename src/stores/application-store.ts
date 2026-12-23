@@ -15,11 +15,21 @@ import type { TraversalProgress } from '@/lib/models/presentation/progress';
 import { ApplicationService } from '@/lib/services/applications/application-service';
 import { LoggerService } from '@/lib/services/diagnostics/logger-service';
 import { MacOsPermissionService } from '@/lib/services/settings/macos-permission-service';
+import { PreferenceStorageService } from '@/lib/services/settings/preference-storage-service';
 import * as ApplicationUninstallResultUtils from '@/lib/utils/applications/application-uninstall-result';
 import { parseCommandError } from '@/lib/utils/diagnostics/error';
 
 import { useAppStore } from './app-store';
 import { useHistoryStore } from './history-store';
+
+export const UNINSTALL_CATALOG_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+const UNINSTALL_CATALOG_CACHE_SCHEMA_VERSION = 1;
+
+interface PersistedUninstallCatalogCache {
+  schemaVersion: number;
+  cachedAtMs: number;
+  catalog: ApplicationUninstallScanResult;
+}
 
 interface ApplicationState {
   leftovers: ApplicationLeftoverScanResult | null;
@@ -27,6 +37,8 @@ interface ApplicationState {
   scanningLeftovers: boolean;
   deletingLeftovers: boolean;
   uninstallCatalog: ApplicationUninstallScanResult | null;
+  uninstallCatalogCachedAtMs: number | null;
+  uninstallCatalogCacheInitialized: boolean;
   scanningUninstallCatalog: boolean;
   cancellingUninstallCatalog: boolean;
   uninstallProgress: TraversalProgress | null;
@@ -50,6 +62,8 @@ export const useApplicationStore = defineStore('applications', {
     scanningLeftovers: false,
     deletingLeftovers: false,
     uninstallCatalog: null,
+    uninstallCatalogCachedAtMs: null,
+    uninstallCatalogCacheInitialized: false,
     scanningUninstallCatalog: false,
     cancellingUninstallCatalog: false,
     uninstallProgress: null,
@@ -66,6 +80,53 @@ export const useApplicationStore = defineStore('applications', {
     uninstallCloseResult: null,
   }),
   actions: {
+    hasFreshUninstallCatalog(): boolean {
+      return Boolean(
+        this.uninstallCatalog &&
+        this.uninstallCatalogCachedAtMs !== null &&
+        Date.now() - this.uninstallCatalogCachedAtMs < UNINSTALL_CATALOG_CACHE_TTL_MS
+      );
+    },
+    async initializeUninstallCatalogCache(): Promise<void> {
+      if (this.uninstallCatalogCacheInitialized) return;
+      this.uninstallCatalogCacheInitialized = true;
+      try {
+        const value = await PreferenceStorageService.loadApplicationUninstallCatalog();
+        if (!value || typeof value !== 'object' || Array.isArray(value)) return;
+        const candidate = value as Partial<PersistedUninstallCatalogCache>;
+        if (
+          candidate.schemaVersion !== UNINSTALL_CATALOG_CACHE_SCHEMA_VERSION ||
+          typeof candidate.cachedAtMs !== 'number' ||
+          !Number.isFinite(candidate.cachedAtMs) ||
+          !candidate.catalog ||
+          typeof candidate.catalog !== 'object' ||
+          Date.now() - candidate.cachedAtMs >= UNINSTALL_CATALOG_CACHE_TTL_MS
+        ) {
+          return;
+        }
+        this.uninstallCatalog = candidate.catalog;
+        this.uninstallCatalogCachedAtMs = candidate.cachedAtMs;
+      } catch (error) {
+        LoggerService.warn('application-uninstall', 'catalog_cache_load_failed', { error });
+      }
+    },
+    async persistUninstallCatalogCache(): Promise<void> {
+      if (!this.uninstallCatalog || this.uninstallCatalogCachedAtMs === null) return;
+      const payload: PersistedUninstallCatalogCache = {
+        schemaVersion: UNINSTALL_CATALOG_CACHE_SCHEMA_VERSION,
+        cachedAtMs: this.uninstallCatalogCachedAtMs,
+        catalog: this.uninstallCatalog,
+      };
+      try {
+        await PreferenceStorageService.saveApplicationUninstallCatalog(payload);
+      } catch (error) {
+        LoggerService.warn('application-uninstall', 'catalog_cache_save_failed', { error });
+      }
+    },
+    async ensureUninstallCatalog(): Promise<boolean> {
+      await this.initializeUninstallCatalogCache();
+      return this.hasFreshUninstallCatalog();
+    },
     clearLeftoverResults() {
       this.leftovers = null;
       this.lastResult = null;
@@ -99,6 +160,8 @@ export const useApplicationStore = defineStore('applications', {
         // selected processes stopped. This avoids an expensive full inventory
         // scan while keeping uninstall preflight and the UI on one revision.
         this.uninstallCatalog = catalog;
+        this.uninstallCatalogCachedAtMs = Date.now();
+        void this.persistUninstallCatalogCache();
         // Publish the result only after the close operation has left the busy
         // state. The dialog may immediately continue into uninstall preflight.
         this.closingUninstallApplications = false;
@@ -115,6 +178,8 @@ export const useApplicationStore = defineStore('applications', {
       const catalog = this.uninstallCatalog;
       if (!catalog) return;
       this.uninstallCatalog = ApplicationUninstallResultUtils.removeApplications(catalog, new Set([applicationId]));
+      this.uninstallCatalogCachedAtMs = Date.now();
+      void this.persistUninstallCatalogCache();
       this.clearPreparedUninstall();
       LoggerService.info(
         'application-uninstall',
@@ -239,6 +304,8 @@ export const useApplicationStore = defineStore('applications', {
        */
       if (this.uninstallCatalog) {
         this.uninstallCatalog = ApplicationUninstallResultUtils.applyVerifiedRemovals(this.uninstallCatalog, result);
+        this.uninstallCatalogCachedAtMs = Date.now();
+        void this.persistUninstallCatalogCache();
       }
       void useHistoryStore().load({ reportError: false });
       this.uninstallLastResult = result;
@@ -283,6 +350,8 @@ export const useApplicationStore = defineStore('applications', {
           this.uninstallProgress = progress;
         });
         this.uninstallCatalog = await ApplicationService.scanUninstallCatalog();
+        this.uninstallCatalogCachedAtMs = Date.now();
+        void this.persistUninstallCatalogCache();
       } catch (error) {
         // Only the typed Core cancellation outcome is intentionally silent.
         // An unrelated failure racing with a cancel click must remain visible.

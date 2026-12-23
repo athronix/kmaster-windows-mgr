@@ -3,8 +3,8 @@ use std::{env, fs, path::PathBuf, process::Command};
 pub fn build() {
     println!("cargo:rerun-if-changed=windows/explorer");
     for name in [
-        "MANGODISK_EXPLORER_PUBLISHER",
-        "MANGODISK_EXPLORER_SIGN_COMMAND",
+        "KMASTERMGR_EXPLORER_PUBLISHER",
+        "KMASTERMGR_EXPLORER_SIGN_COMMAND",
         "WindowsSdkDir",
     ] {
         println!("cargo:rerun-if-env-changed={name}");
@@ -53,7 +53,7 @@ pub fn build() {
         .status()
         .expect("run Explorer extension compiler");
     assert!(result.success(), "Explorer extension compilation failed");
-    let publisher = env::var("MANGODISK_EXPLORER_PUBLISHER")
+    let publisher = env::var("KMASTERMGR_EXPLORER_PUBLISHER")
         .unwrap_or_else(|_| "CN=KMaster Development".into());
     // The signed manifest has a fixed relative DLL name. A content-keyed external
     // directory supplies version isolation without rewriting signed metadata.
@@ -103,7 +103,7 @@ pub fn build() {
         .status()
         .expect("run MakeAppx");
     assert!(packed.success(), "Explorer identity packaging failed");
-    if let Ok(command) = env::var("MANGODISK_EXPLORER_SIGN_COMMAND") {
+    if let Ok(command) = env::var("KMASTERMGR_EXPLORER_SIGN_COMMAND") {
         let arguments: Vec<String> =
             serde_json::from_str(&command).expect("sign command must be a JSON argv array");
         assert!(
@@ -124,7 +124,7 @@ pub fn build() {
             assert!(result.success(), "Explorer signing failed");
         }
     } else {
-        assert!(env::var("PROFILE").as_deref() != Ok("release"), "Release Explorer integration requires MANGODISK_EXPLORER_SIGN_COMMAND and a trusted signing certificate");
+        assert!(env::var("PROFILE").as_deref() != Ok("release"), "Release Explorer integration requires KMASTERMGR_EXPLORER_SIGN_COMMAND and a trusted signing certificate");
     }
 }
 

@@ -22,8 +22,8 @@ pub(crate) fn install_panic_logging() {
             log::error!(
                 "application_panicked process_id={} thread={} location={} payload_logged=false",
                 std::process::id(),
-                mangodisk_platform::diagnostics::text(thread.name().unwrap_or("unnamed")),
-                mangodisk_platform::diagnostics::text(&location)
+                kmastermgr_platform::diagnostics::text(thread.name().unwrap_or("unnamed")),
+                kmastermgr_platform::diagnostics::text(&location)
             );
             previous(info);
         }));

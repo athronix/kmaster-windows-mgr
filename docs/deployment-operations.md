@@ -21,10 +21,10 @@ pnpm install
 $env:CARGO_BUILD_JOBS='1'
 pnpm build:frontend
 pnpm test
-cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core --lib
-cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-privileged-protocol --lib
-cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-privileged --lib
-cargo test --release --manifest-path src-tauri/Cargo.toml -p mangodisk --lib
+cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core --lib
+cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-privileged-protocol --lib
+cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-privileged --lib
+cargo test --release --manifest-path src-tauri/Cargo.toml -p kmastermgr --lib
 ```
 
 低内存/低磁盘注意：测试后可用 `Remove-Item -Recurse -Force target/debug` 释放空间；release 构建会复用 `target/release`。
@@ -53,8 +53,8 @@ pnpm tauri:build:arm64   # tauri build --target aarch64-pc-windows-msvc --bundle
 - 自动更新端点 `https://sanway.tech/api/updates/latest?...&arch={{arch}}` 由服务端按 `arch` 返回对应架构安装包；发布时需确认服务端已提供 ARM64 与 x64 两个资产。
 
 1. 配置代码签名（两种架构均适用）：
-   - `MANGODISK_PRIVILEGED_SIGN_COMMAND`：JSON argv 数组，含 `{file}`，用于签名 `src-tauri/resources/privileged/KMasterPrivileged.exe`（如 `["signtool","sign","/fd","sha256","/tr","<timestamp-url>","/td","sha256","/f","<cert.pfx>","/p","<pwd>","{file}"]`）。
-   - `MANGODISK_EXPLORER_SIGN_COMMAND`：JSON argv 数组，含 `{file}`，用于签名 `KMasterExplorer.dll` 与 `explorer_identity.msix`。
+   - `KMASTERMGR_PRIVILEGED_SIGN_COMMAND`：JSON argv 数组，含 `{file}`，用于签名 `src-tauri/resources/privileged/KMasterPrivileged.exe`（如 `["signtool","sign","/fd","sha256","/tr","<timestamp-url>","/td","sha256","/f","<cert.pfx>","/p","<pwd>","{file}"]`）。
+   - `KMASTERMGR_EXPLORER_SIGN_COMMAND`：JSON argv 数组，含 `{file}`，用于签名 `KMasterExplorer.dll` 与 `explorer_identity.msix`。
    - `TAURI_SIGNING_PRIVATE_KEY` / `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`：Tauri 更新产物签名（可选但自动更新需要）。
    - 如需要 NSIS 安装器/卸载器签名，配置 Tauri `bundle.windows.signCommand` 或 `UNINSTALLER_SIGNCOMMAND` 对应工具。
 2. 执行完整打包（每个目标各执行一次）：
@@ -90,9 +90,9 @@ Get-FileHash "dist-installer/KmasterMgr-1.0.0-*-setup.exe" -Algorithm SHA256
 
 1. 先构建 release privileged helper：
    - `node scripts/build-privileged.mjs --release` 会因签名校验失败，但已在失败前复制 `KMasterPrivileged.exe` 到资源目录；或
-   - 手动 `cargo build --release --locked -p mangodisk-privileged --target aarch64-pc-windows-msvc` 后复制 `target/aarch64-pc-windows-msvc/release/KMasterPrivileged.exe` 到 `src-tauri/resources/privileged/KMasterPrivileged.exe`。
+   - 手动 `cargo build --release --locked -p kmastermgr-privileged --target aarch64-pc-windows-msvc` 后复制 `target/aarch64-pc-windows-msvc/release/KMasterPrivileged.exe` 到 `src-tauri/resources/privileged/KMasterPrivileged.exe`。
 2. 创建临时 Tauri 配置覆盖 `beforeBuildCommand` 为 `pnpm build:frontend`（跳过重复测试/helper 签名校验，同时避免覆盖第 1 步的 helper）。
-3. 设置 `MANGODISK_EXPLORER_SIGN_COMMAND='["node","-e","0","{file}"]'` 作为占位命令，执行：
+3. 设置 `KMASTERMGR_EXPLORER_SIGN_COMMAND='["node","-e","0","{file}"]'` 作为占位命令，执行：
    `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis --config <override.json>`（x64 用 `--target x86_64-pc-windows-msvc`）。
 4. 缺 `TAURI_SIGNING_PRIVATE_KEY` 时 Tauri 会在 bundle 生成后报错退出，但 NSIS 安装包已生成；确认文件存在并记录“未签名、无更新签名产物”。
 5. 此流程不得冒充已签名版本；发布说明必须注明限制。切换架构重新构建前清理/替换 `src-tauri/resources/privileged/KMasterPrivileged.exe`，不要混用两个架构的 helper。
@@ -143,7 +143,7 @@ Get-FileHash "dist-installer/KmasterMgr-1.0.0-*-setup.exe" -Algorithm SHA256
   - `Windows SDK MakeAppx is required`：确认目标架构或主机架构对应的 Windows SDK 工具已安装，或通过 `WindowsSdkDir` 指向正确 SDK；
   - 打包 helper 架构不符：确认每次 `tauri build --target` 前 `src-tauri/resources/privileged/KMasterPrivileged.exe` 为对应目标架构，两个架构不要并行构建；
   - locale chunk 超限：按 `scripts/check-build-output.mjs` 实测值规则调整局部预算；
-  - 测试编译缺环境：release 测试需 `MANGODISK_EXPLORER_SIGN_COMMAND`；
+  - 测试编译缺环境：release 测试需 `KMASTERMGR_EXPLORER_SIGN_COMMAND`；
   - 数据库/锁文件：确认无残留进程占用端口 47810 或应用文件。
 - **安全事件**：若 token 泄露，轮换 token 并关闭面板；检查日志中是否有异常访问来源（当前 HTTP 服务不记录访问日志，必要时关闭 LAN 模式）。
 

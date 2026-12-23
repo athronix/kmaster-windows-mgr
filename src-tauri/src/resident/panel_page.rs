@@ -1,5 +1,5 @@
 //! Panel navigation is independent of native sampling and display metric IDs.
-use mangodisk_core::system_resources::metrics::MetricId;
+use kmastermgr_core::system_resources::metrics::MetricId;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]

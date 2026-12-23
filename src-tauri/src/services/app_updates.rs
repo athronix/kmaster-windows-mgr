@@ -179,7 +179,7 @@ impl AppUpdates {
             .as_secs();
         match &result {
             Ok(update) => log::info!("app_update_check_completed source={source:?} request_id={request_id} available={} version={} changed={changed} next_check_secs={next} elapsed_ms={}", update.is_some(), update.as_ref().map_or("none", |u| u.version.as_str()), started.elapsed().as_millis()),
-            Err(error) => log::warn!("app_update_check_failed source={source:?} request_id={request_id} error={} retained_notice={} failures={} retry_secs={next} elapsed_ms={}", mangodisk_platform::diagnostics::text(error), cache.update.is_some(), cache.schedule.failures, started.elapsed().as_millis()),
+            Err(error) => log::warn!("app_update_check_failed source={source:?} request_id={request_id} error={} retained_notice={} failures={} retry_secs={next} elapsed_ms={}", kmastermgr_platform::diagnostics::text(error), cache.update.is_some(), cache.schedule.failures, started.elapsed().as_millis()),
         }
         result.map(|update| (update, Some(cache.schedule.notice.clone())))
     }
@@ -189,7 +189,7 @@ impl AppUpdates {
             .check_with(source, || async {
                 match tokio::time::timeout(TIMEOUT + Duration::from_secs(5), discover(app)).await {
                     Ok(result) => {
-                        result.map_err(|error| mangodisk_platform::diagnostics::text(&error))
+                        result.map_err(|error| kmastermgr_platform::diagnostics::text(&error))
                     }
                     Err(_) => Err("update_check_timeout".into()),
                 }
@@ -211,7 +211,7 @@ async fn discover(
 
 async fn discover_with(
     builder: tauri_plugin_updater::UpdaterBuilder,
-    metadata: &mangodisk_core::http_client::OfficialRequestMetadata,
+    metadata: &kmastermgr_core::http_client::OfficialRequestMetadata,
 ) -> tauri_plugin_updater::Result<Option<tauri_plugin_updater::Update>> {
     use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -235,7 +235,7 @@ async fn discover_with(
         .await?;
     // Downloads may redirect to a CDN. Keep metadata on API discovery only.
     if let Some(update) = &mut update {
-        update.headers = mangodisk_core::http_client::default_headers();
+        update.headers = kmastermgr_core::http_client::default_headers();
     }
     discovering.store(false, Ordering::Release);
     Ok(update)
@@ -371,7 +371,7 @@ mod tests {
             let update = discover_with(builder, &metadata).await.unwrap().unwrap();
             assert_eq!(
                 update.headers,
-                mangodisk_core::http_client::default_headers()
+                kmastermgr_core::http_client::default_headers()
             );
             assert!(
                 update.download(|_, _| {}, || {}).await.is_err(),
@@ -382,8 +382,8 @@ mod tests {
             for request in [&requests[1], &cdn_server.join().unwrap()[0]] {
                 assert!(request
                     .to_ascii_lowercase()
-                    .contains("user-agent: kmaster/"));
-                assert!(!request.to_ascii_lowercase().contains("x-mangodisk-"));
+                    .contains("user-agent: kmastermgr/"));
+                assert!(!request.to_ascii_lowercase().contains("x-kmastermgr-"));
                 assert!(!request.to_ascii_lowercase().contains("x-request-id:"));
             }
         }

@@ -109,15 +109,20 @@
     "system-optimization": "Sistem iyileştirme",
     "system-maintenance": "Sistem bakımı",
     "cleanup": "Derin Temizlik",
-    "analysis": "Disk analizi",
+    "analysis": "Alan Analizi",
     "large-files": "Büyük dosyalar",
     "duplicate-files": "Yinelenen dosyalar",
     "application-uninstall": "Uygulama kaldırma",
-    "privacy": "Gizlilik temizliği",
-    "startup": "Başlangıç öğeleri",
+    "privacy": "Gizlilik Temizliği",
+    "startup": "Başlangıç Temizliği",
     "history": "İşlem geçmişi",
-    "settings": "Ayarlar",
-    "overview": "Genel Bakış"
+    "settings": "Ayarlar Merkezi",
+    "overview": "Bilgisayarım",
+    "cleanupHub": "Temizle ve Hızlandır",
+    "systemTools": "Sistem Araçları",
+    "aiManager": "AI Yöneticisi",
+    "softwareManagement": "Yazılım Yönetimi",
+    "memoryCleanup": "Bellek Temizliği"
   },
   "fullDiskAccessGuidance": {
     "summary": "Disk erişimini kontrol edin",
@@ -127,7 +132,6 @@
     "openSettings": "Tam Disk Erişimi ayarlarını aç"
   },
   "privacy": {
-    "title": "Gizlilik temizliği",
     "idleTitle": "Etkinlik izlerini bulun",
     "idleDescription": "Tarayıcı, uygulama ve sistem etkinliklerini tarayın",
     "scan": "Şimdi tara",
@@ -294,13 +298,7 @@
       "noRemainingSelection": "Açık tarayıcılar atlandı; seçili başka öğe kalmadı"
     }
   },
-  "navigationGroups": {
-    "storage": "Depolama",
-    "privacy": "Gizlilik ve güvenlik",
-    "system": "Sistem araçları"
-  },
   "systemMaintenance": {
-    "title": "Sistem bakımı",
     "scanning": "Bakım görevleri kontrol ediliyor",
     "scanningDescription": "Kontrol, sistemi değiştirmeden bileşenlerin durumunu okur",
     "scanFailedTitle": "Bakım kontrolü tamamlanamadı",
@@ -348,7 +346,7 @@
       "recommended": "Önerilen",
       "systemRepair": "Sistem onarımı",
       "searchAndInterface": "Arama ve arayüz",
-      "network": "Ağ"
+      "network": "Ağ bakımı"
     },
     "statuses": {
       "healthy": "Sağlıklı",
@@ -492,7 +490,6 @@
     }
   },
   "systemOptimization": {
-    "title": "Sistem iyileştirme",
     "scanning": "Sistem ayarları kontrol ediliyor",
     "scanningDescription": "Tarama yalnızca desteklenen ayarları okur; sistemi hiçbir zaman değiştirmez",
     "scanFailedTitle": "Sistem iyileştirme ayarları kontrol edilemedi",
@@ -510,7 +507,7 @@
       "description": "Değişiklikleri burada toplamak için bir hazır profil seçin veya anahtarları ayarlayın"
     },
     "categories": {
-      "pending": "Bekleyen",
+      "pending": "Bekleyen değişiklikler",
       "all": "Tümü",
       "performance": "Performans",
       "productivity": "Verimlilik",
@@ -1689,7 +1686,8 @@
     "limitedResults": "En büyük sonuçlar gösteriliyor; bazı eşleşmeler listelenmiyor",
     "fileCount": "{count} dosya | {count} dosya",
     "itemCount": "{count} öğe | {count} öğe",
-    "locationCount": "{count} konum | {count} konum"
+    "locationCount": "{count} konum | {count} konum",
+    "comingSoon": "Yakında"
   },
   "errors": {
     "operationBusy": "Diskinizin yavaşlamasını önlemek için mevcut işlemin tamamlanmasını bekleyin veya işlemi iptal edip tekrar deneyin",
@@ -1804,11 +1802,9 @@
     "system": "Sistem",
     "uptime": "Çalışma süresi",
     "uptimeFormat": "{days}g {hours}sa {minutes}dk",
-    "spaceCleanup": "Alan temizliği",
     "recommendedCleanup": "Önerilen temizlik",
     "checkedAt": "Kontrol: {time}",
     "notScanned": "Henüz taranmadı",
-    "reviewAndClean": "İncele ve temizle",
     "diskSpace": "Disk alanı",
     "availableSpace": "Kullanılabilir alan",
     "totalSpace": "Toplam {size}",
@@ -1821,10 +1817,11 @@
     "days30": "30 gün",
     "days90": "90 gün",
     "emptyRecords": "Henüz temizlik kaydı yok",
-    "cpuTemperature": "CPU sıcaklığı"
+    "cpuTemperature": "CPU sıcaklığı",
+    "boostTitle": "PC Hızlandır",
+    "boostAction": "Şimdi hızlandır"
   },
   "cleanup": {
-    "title": "Derin Temizlik",
     "diskUsageSummary": "{available} kullanılabilir",
     "diskUsageDetails": "{name}: {used} kullanılıyor, {available} kullanılabilir, toplam {total}",
     "diskUsageUsedLabel": "Kullanılan",
@@ -2050,7 +2047,6 @@
     "recoveryRequired": "Boyutlar doğrulanmadı · Silmeden önce yeniden analiz edin",
     "shareOfCurrentFolder": "Geçerli klasördeki pay",
     "shareOfParentFolder": "Üst klasördeki pay",
-    "title": "Disk Alanı Analizi",
     "pathLabel": "Geçerli konum",
     "switchSiblingFolder": "Aynı düzeydeki klasöre geç: {name}",
     "collapseFileList": "Dosya listesini daralt",
@@ -2157,7 +2153,6 @@
     "cleanupNamesResultHint": "Ad kuralları etkin. Bu kuralları desteklemeyen temizleyiciler ve uygulama kalıntıları atlandı"
   },
   "largeFiles": {
-    "title": "Büyük Dosya Temizliği",
     "start": "Taramayı Başlat",
     "rescan": "Tekrar Tara",
     "emptyTitle": "Büyük dosyaları bul",
@@ -2205,7 +2200,6 @@
     "other": "Diğer"
   },
   "duplicateFiles": {
-    "title": "Yinelenen Dosya Temizliği",
     "start": "Taramayı Başlat",
     "rescan": "Tekrar Tara",
     "emptyTitle": "Yinelenen dosyaları bul",
@@ -2281,7 +2275,6 @@
     "showSystemItems": "Sistem öğelerini göster",
     "systemApplication": "Sistem uygulaması",
     "sharedComponent": "Paylaşılan bileşen",
-    "title": "Uygulama kaldırma",
     "startScan": "Taramayı Başlat",
     "rescan": "Tekrar Tara",
     "scanning": "Yüklü uygulamalar taranıyor…",
@@ -2584,7 +2577,7 @@
     "noFilesDeleted": "Hiçbir dosya silinmedi"
   },
   "settings": {
-    "title": "Ayarlar",
+    "title": "Ayarlar Merkezi",
     "generalSection": "Genel",
     "scanAnalysisSection": "Tarama ve analiz",
     "scanExclusionsTitle": "Tarama dışında tutulanlar",
@@ -2700,7 +2693,9 @@
       "failed": "Sağ tık menüsü güncellenemedi. Uygulama günlüğünü kontrol edip tekrar deneyin",
       "retry": "Tekrar dene",
       "queued": "Geçerli işlem tamamlandıktan sonra klasör analiz edilecek"
-    }
+    },
+    "hideFloatingBoostBallTitle": "Masaüstü hızlandırma topunu gizle",
+    "hideFloatingBoostBallDescription": "Ayarlar Merkezi’nden yeniden gösterebilirsiniz. Top varsayılan olarak gösterilir"
   },
   "updates": {
     "noticeAvailable": "Güncelleme mevcut",
@@ -4789,5 +4784,36 @@
       "cancelled": "Cancelled"
     },
     "resultLabel": "Result"
+  },
+  "memoryCleanup": {
+    "usageTitle": "Bellek kullanımı {percent}",
+    "smartBadge": "Akıllı temizlik önerilir",
+    "description": "Akıllı temizlik yalnızca belleği boşaltır; güvenli ve geri alınabilirdir. Arka plandaki yüksek kullanımlı süreçleri sonlandırmak için aşağıdaki seçeneği açın; önce çalışmanızı kaydedin",
+    "metricsLabel": "Bellek ölçümleri",
+    "unknown": "Kullanılamıyor",
+    "cpuHint": "CPU kullanımı",
+    "diskHint": "Sistem diski kullanımı",
+    "planTitle": "Temizlik planı",
+    "planDescription": "Akıllı temizlik önceliklidir; süreç temizliği isteğe bağlıdır ve onay gerektirir",
+    "confirmHint": "Arka plandaki yüksek kullanımlı süreçler sonlandırılacak. Çalışmanızın kaydedildiğini onaylayın",
+    "smartPlan": "Geçerli plan: Akıllı temizlik",
+    "cleaning": "Temizleniyor…",
+    "cleanAction": "Şimdi temizle"
+  },
+  "softwareManagement": {
+    "title": "Yazılım Yönetimi",
+    "tabs": {
+      "market": "Uygulama Mağazası",
+      "category": "Kategoriler",
+      "updates": "Uygulama Güncellemeleri",
+      "uninstall": "Uygulamaları Kaldır"
+    },
+    "comingSoonNote": "Mağaza, kategoriler ve güncellemeler yakında"
+  },
+  "boostBall": {
+    "title": "Masaüstü Hızlandırma Topu",
+    "dragHint": "Hızlandırma topunu sürükle",
+    "openMain": "Ana pencereyi aç",
+    "boosting": "Hızlandırılıyor…"
   }
 }

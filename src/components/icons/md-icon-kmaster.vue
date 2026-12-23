@@ -19,7 +19,7 @@ withDefaults(
 
 <template>
   <img
-    class="mangodisk-icon"
+    class="kmastermgr-icon"
     :src="APP_ICON_PATH"
     :width="size"
     :height="size"
@@ -29,7 +29,7 @@ withDefaults(
 </template>
 
 <style scoped>
-.mangodisk-icon {
+.kmastermgr-icon {
   display: block;
   flex: none;
   object-fit: contain;

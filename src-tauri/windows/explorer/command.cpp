@@ -7,9 +7,9 @@
 #include <vector>
 
 // The menu only forwards a selected filesystem directory. Analysis always runs
-// in the ordinary MangoDisk process, outside Explorer's menu-construction path.
+// in the ordinary KmasterMgr process, outside Explorer's menu-construction path.
 static const CLSID command_id = {0x93e49f90, 0xcebd, 0x4ba0, {0x93, 0xba, 0x73, 0x3a, 0x3c, 0x73, 0x22, 0x14}};
-static constexpr auto settings_key = L"Software\\MangoDisk\\ExplorerIntegration";
+static constexpr auto settings_key = L"Software\\KmasterMgr\\ExplorerIntegration";
 static std::atomic<long> objects{0};
 
 static std::wstring read_text(const wchar_t* name) {

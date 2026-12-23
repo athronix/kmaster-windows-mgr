@@ -1,4 +1,4 @@
-use mangodisk_core::ApplicationUninstallScanResult;
+use kmastermgr_core::ApplicationUninstallScanResult;
 use std::sync::RwLock;
 
 #[derive(Default)]
