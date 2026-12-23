@@ -1,0 +1,136 @@
+<canvas id="3:2" name="02  组件与规范" x="0" y="0" width="0" height="0">
+  <symbol id="3:3" name="一级菜单/我的电脑/默认" x="100" y="120" width="216" height="36">
+    <frame id="3:4" name="图标/home" x="16" y="8" width="20" height="20" />
+    <text id="3:6" name="我的电脑" x="44" y="7" width="56" height="22" />
+  </symbol>
+  <symbol id="3:7" name="一级菜单/我的电脑/选中" x="336" y="120" width="216" height="36">
+    <frame id="3:8" name="图标/home" x="16" y="8" width="20" height="20" />
+    <text id="3:10" name="我的电脑" x="44" y="7" width="56" height="22" />
+  </symbol>
+  <symbol id="3:11" name="一级菜单/清理加速/默认" x="100" y="172" width="216" height="36">
+    <frame id="3:12" name="图标/clean" x="16" y="8" width="20" height="20" />
+    <text id="3:14" name="清理加速" x="44" y="7" width="56" height="22" />
+  </symbol>
+  <symbol id="3:15" name="一级菜单/清理加速/选中" x="336" y="172" width="216" height="36">
+    <frame id="3:16" name="图标/clean" x="16" y="8" width="20" height="20" />
+    <text id="3:18" name="清理加速" x="44" y="7" width="56" height="22" />
+  </symbol>
+  <symbol id="3:19" name="一级菜单/AI 专区/默认" x="100" y="276" width="216" height="36">
+    <frame id="3:20" name="图标/ai" x="16" y="8" width="20" height="20" />
+    <text id="3:22" name="AI 专区" x="44" y="7" width="44" height="22" />
+  </symbol>
+  <symbol id="3:23" name="一级菜单/AI 专区/选中" x="336" y="276" width="216" height="36">
+    <frame id="3:24" name="图标/ai" x="16" y="8" width="20" height="20" />
+    <text id="3:26" name="AI 专区" x="44" y="7" width="45" height="22" />
+  </symbol>
+  <symbol id="3:27" name="一级菜单/软件管理/默认" x="100" y="328" width="216" height="36">
+    <frame id="3:28" name="图标/app" x="16" y="8" width="20" height="20" />
+    <text id="3:30" name="软件管理" x="44" y="7" width="56" height="22" />
+  </symbol>
+  <symbol id="3:31" name="一级菜单/软件管理/选中" x="336" y="328" width="216" height="36">
+    <frame id="3:32" name="图标/app" x="16" y="8" width="20" height="20" />
+    <text id="3:34" name="软件管理" x="44" y="7" width="56" height="22" />
+  </symbol>
+  <symbol id="3:35" name="一级菜单/高级工具/默认" x="100" y="224" width="216" height="36">
+    <frame id="3:36" name="图标/tools" x="16" y="8" width="20" height="20" />
+    <text id="3:38" name="高级工具" x="44" y="7" width="56" height="22" />
+  </symbol>
+  <symbol id="3:39" name="一级菜单/高级工具/选中" x="336" y="224" width="216" height="36">
+    <frame id="3:40" name="图标/tools" x="16" y="8" width="20" height="20" />
+    <text id="3:42" name="高级工具" x="44" y="7" width="56" height="22" />
+  </symbol>
+  <symbol id="3:43" name="一级菜单/设置中心/默认" x="100" y="380" width="216" height="36">
+    <frame id="3:44" name="图标/settings" x="16" y="8" width="20" height="20" />
+    <text id="3:46" name="设置中心" x="44" y="7" width="56" height="22" />
+  </symbol>
+  <symbol id="3:47" name="一级菜单/设置中心/选中" x="336" y="380" width="216" height="36">
+    <frame id="3:48" name="图标/settings" x="16" y="8" width="20" height="20" />
+    <text id="3:50" name="设置中心" x="44" y="7" width="56" height="22" />
+  </symbol>
+  <symbol id="3:51" name="顶部选项卡/默认" x="612" y="120" width="88" height="48">
+    <frame id="3:52" name="content" x="8" y="8" width="72" height="32">
+      <text id="3:53" name="选项名称" x="8" y="5" width="56" height="22" />
+    </frame>
+  </symbol>
+  <symbol id="3:54" name="顶部选项卡/选中" x="728" y="120" width="88" height="48">
+    <frame id="3:55" name="content" x="8" y="8" width="72" height="32">
+      <text id="3:56" name="选项名称" x="8" y="5" width="56" height="22" />
+    </frame>
+    <rounded-rectangle id="3:57" name="选中指示线" x="0" y="46" width="88" height="2" />
+  </symbol>
+  <symbol id="3:58" name="按钮/主要" x="612" y="208" width="88" height="32">
+    <text id="3:59" name="按钮文案" x="16" y="5" width="56" height="22" />
+  </symbol>
+  <symbol id="3:60" name="按钮/次要" x="724" y="208" width="88" height="32">
+    <text id="3:61" name="按钮文案" x="16" y="5" width="56" height="22" />
+  </symbol>
+  <symbol id="3:62" name="按钮/一键加速" x="836" y="208" width="152" height="40">
+    <frame id="3:63" name="图标/rocket" x="30" y="10" width="20" height="20" />
+    <text id="3:65" name="按钮文案" x="58" y="8" width="64" height="24" />
+  </symbol>
+  <symbol id="3:66" name="开关/关" x="612" y="292" width="36" height="20">
+    <rounded-rectangle id="3:67" name="滑块" x="2" y="2" width="16" height="16" />
+  </symbol>
+  <symbol id="3:68" name="开关/开" x="668" y="292" width="36" height="20">
+    <rounded-rectangle id="3:69" name="滑块" x="18" y="2" width="16" height="16" />
+  </symbol>
+  <symbol id="3:70" name="复选框/未选" x="612" y="350" width="16" height="16" />
+  <symbol id="3:71" name="复选框/选中" x="668" y="350" width="16" height="16">
+    <text id="3:72" name="✓" x="2.5" y="0" width="11" height="16" />
+  </symbol>
+  <frame id="3:73" name="设计依据" x="100" y="470" width="912" height="184">
+    <text id="3:74" name="KMaster Windows   /   组件说明" x="24" y="24" width="256" height="26" />
+    <text id="3:76" name="正文 14 / 22，标题 18 / 26。原稿使用苹方，本文件采用 Noto Sans SC，数字使用 Inter。" x="24" y="62" width="552" height="22" />
+    <frame id="3:77" name="界面用色" x="24" y="96" width="864" height="36">
+      <frame id="3:78" name="主色" x="0" y="2" width="123" height="32">
+        <rounded-rectangle id="3:79" name="主色" x="0" y="6" width="20" height="20" />
+        <text id="3:80" name="主色  #0052D9" x="28" y="6" width="78" height="20" />
+      </frame>
+      <frame id="3:81" name="选中" x="145" y="2" width="123" height="32">
+        <rounded-rectangle id="3:82" name="选中" x="0" y="6" width="20" height="20" />
+        <text id="3:83" name="选中  #F2F7FF" x="28" y="6" width="76" height="20" />
+      </frame>
+      <frame id="3:84" name="正文" x="290" y="2" width="123" height="32">
+        <rounded-rectangle id="3:85" name="正文" x="0" y="6" width="20" height="20" />
+        <text id="3:86" name="正文  #191919" x="28" y="6" width="76" height="20" />
+      </frame>
+      <frame id="3:87" name="次级" x="435" y="2" width="123" height="32">
+        <rounded-rectangle id="3:88" name="次级" x="0" y="6" width="20" height="20" />
+        <text id="3:89" name="次级  #666666" x="28" y="6" width="76" height="20" />
+      </frame>
+      <frame id="3:90" name="分隔线" x="580" y="2" width="123" height="32">
+        <rounded-rectangle id="3:91" name="分隔线" x="0" y="6" width="20" height="20" />
+        <text id="3:92" name="分隔线  #E7E7E7" x="28" y="6" width="90" height="20" />
+      </frame>
+      <frame id="3:93" name="成功" x="725" y="2" width="123" height="32">
+        <rounded-rectangle id="3:94" name="成功" x="0" y="6" width="20" height="20" />
+        <text id="3:95" name="成功  #008858" x="28" y="6" width="76" height="20" />
+      </frame>
+    </frame>
+  </frame>
+  <symbol id="5:1407" name="复选框/部分选中" x="724" y="350" width="16" height="16">
+    <rounded-rectangle id="5:1409" name="部分选中" x="4" y="7" width="8" height="2" />
+  </symbol>
+  <symbol id="26:1366" name="一级菜单/系统工具/默认" x="100" y="700" width="216" height="36">
+    <frame id="26:1367" name="图标/tools" x="16" y="8" width="20" height="20" />
+    <text id="26:1369" name="系统工具" x="44" y="7" width="56" height="22" />
+  </symbol>
+  <symbol id="26:1370" name="一级菜单/系统工具/选中" x="336" y="700" width="216" height="36">
+    <frame id="26:1371" name="图标/tools" x="16" y="8" width="20" height="20" />
+    <text id="26:1373" name="系统工具" x="44" y="7" width="56" height="22" />
+  </symbol>
+  <symbol id="26:1374" name="一级菜单/AI管家/默认" x="100" y="754" width="216" height="36">
+    <frame id="26:1375" name="图标/ai" x="16" y="8" width="20" height="20" />
+    <text id="26:1377" name="AI管家" x="44" y="7" width="41" height="22" />
+    <frame id="26:1378" name="暂未开放" x="140" y="8" width="64" height="20">
+      <text id="26:1379" name="暂未开放" x="10" y="0.5" width="44" height="19" />
+    </frame>
+  </symbol>
+  <symbol id="26:1380" name="一级菜单/AI管家/选中" x="336" y="754" width="216" height="36">
+    <frame id="26:1381" name="图标/ai" x="16" y="8" width="20" height="20" />
+    <text id="26:1383" name="AI管家" x="44" y="7" width="42" height="22" />
+    <frame id="26:1384" name="暂未开放" x="140" y="8" width="64" height="20">
+      <text id="26:1385" name="暂未开放" x="10" y="0.5" width="44" height="19" />
+    </frame>
+  </symbol>
+</canvas>

@@ -1,0 +1,2733 @@
+{
+  "schema": "fig2design/frame@1",
+  "id": "32:2574",
+  "name": "06.8  火箭加速球 · 组件与动效",
+  "type": "FRAME",
+  "pageId": "0:1",
+  "pageName": "01  界面与交互",
+  "size": {
+    "w": 800,
+    "h": 526
+  },
+  "modes": {},
+  "stats": {
+    "nodes": 62,
+    "texts": 43,
+    "images": 1,
+    "icons": 8,
+    "vectors": 0
+  },
+  "sections": [
+    {
+      "k": "32:2575",
+      "name": "Windows 11  /  一键加速",
+      "type": "TEXT",
+      "y": 25,
+      "w": 306,
+      "h": 26
+    },
+    {
+      "k": "32:2576",
+      "name": "火箭 / 加速",
+      "type": "SYMBOL",
+      "y": 247,
+      "w": 48,
+      "h": 62
+    },
+    {
+      "k": "32:2644",
+      "name": "火箭",
+      "type": "TEXT",
+      "y": 452,
+      "w": 106,
+      "h": 21
+    },
+    {
+      "k": "32:2645",
+      "name": "加速前",
+      "type": "TEXT",
+      "y": 452,
+      "w": 114,
+      "h": 21
+    },
+    {
+      "k": "32:2646",
+      "name": "加速后",
+      "type": "TEXT",
+      "y": 452,
+      "w": 114,
+      "h": 21
+    },
+    {
+      "k": "32:2661",
+      "name": "火箭加速动效",
+      "type": "TEXT",
+      "y": 449,
+      "w": 176,
+      "h": 26
+    },
+    {
+      "k": "32:2662",
+      "name": "1.6 s   ·   25 fps   ·   224 × 224",
+      "type": "TEXT",
+      "y": 481,
+      "w": 232,
+      "h": 18
+    },
+    {
+      "k": "32:2663",
+      "name": "性能加速球 / 常态",
+      "type": "SYMBOL",
+      "y": 139,
+      "w": 56,
+      "h": 280
+    },
+    {
+      "k": "32:2686",
+      "name": "性能加速球 / 已加速",
+      "type": "SYMBOL",
+      "y": 139,
+      "w": 56,
+      "h": 280
+    },
+    {
+      "k": "32:2709",
+      "name": "性能加速球 / 点火",
+      "type": "SYMBOL",
+      "y": 139,
+      "w": 56,
+      "h": 280
+    },
+    {
+      "k": "32:2731",
+      "name": "GIF / 原型播放",
+      "type": "FRAME",
+      "y": 188,
+      "w": 56,
+      "h": 56
+    }
+  ],
+  "layoutDigest": {
+    "sections": [
+      {
+        "k": "32:2575",
+        "name": "Windows 11  /  一键加速",
+        "y": 25,
+        "w": 306,
+        "h": 26,
+        "type": "TEXT"
+      },
+      {
+        "k": "32:2576",
+        "name": "火箭 / 加速",
+        "y": 247,
+        "w": 48,
+        "h": 62,
+        "type": "SYMBOL"
+      },
+      {
+        "k": "32:2644",
+        "name": "火箭",
+        "y": 452,
+        "w": 106,
+        "h": 21,
+        "type": "TEXT"
+      },
+      {
+        "k": "32:2645",
+        "name": "加速前",
+        "y": 452,
+        "w": 114,
+        "h": 21,
+        "type": "TEXT"
+      },
+      {
+        "k": "32:2646",
+        "name": "加速后",
+        "y": 452,
+        "w": 114,
+        "h": 21,
+        "type": "TEXT"
+      },
+      {
+        "k": "32:2661",
+        "name": "火箭加速动效",
+        "y": 449,
+        "w": 176,
+        "h": 26,
+        "type": "TEXT"
+      },
+      {
+        "k": "32:2662",
+        "name": "1.6 s   ·   25 fps   ·   224 × 224",
+        "y": 481,
+        "w": 232,
+        "h": 18,
+        "type": "TEXT"
+      },
+      {
+        "k": "32:2663",
+        "name": "性能加速球 / 常态",
+        "y": 139,
+        "w": 56,
+        "h": 280,
+        "type": "SYMBOL"
+      },
+      {
+        "k": "32:2686",
+        "name": "性能加速球 / 已加速",
+        "y": 139,
+        "w": 56,
+        "h": 280,
+        "type": "SYMBOL"
+      },
+      {
+        "k": "32:2709",
+        "name": "性能加速球 / 点火",
+        "y": 139,
+        "w": 56,
+        "h": 280,
+        "type": "SYMBOL"
+      },
+      {
+        "k": "32:2731",
+        "name": "GIF / 原型播放",
+        "y": 188,
+        "w": 56,
+        "h": 56,
+        "type": "FRAME"
+      }
+    ],
+    "typeScale": [
+      {
+        "size": 22,
+        "weight": 700,
+        "family": "Inter",
+        "count": 2
+      },
+      {
+        "size": 18,
+        "weight": 700,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 17,
+        "weight": 600,
+        "family": "Inter",
+        "count": 3
+      },
+      {
+        "size": 16,
+        "weight": 600,
+        "family": "Inter",
+        "count": 3
+      },
+      {
+        "size": 15,
+        "weight": 500,
+        "family": "Inter",
+        "count": 6
+      },
+      {
+        "size": 15,
+        "weight": 700,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 14,
+        "weight": 700,
+        "family": "Noto Sans SC",
+        "count": 6
+      },
+      {
+        "size": 13,
+        "weight": 500,
+        "family": "Noto Sans SC",
+        "count": 3
+      },
+      {
+        "size": 12,
+        "weight": 500,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 11,
+        "weight": 600,
+        "family": "Inter",
+        "count": 6
+      },
+      {
+        "size": 11,
+        "weight": 500,
+        "family": "Inter",
+        "count": 3
+      },
+      {
+        "size": 10,
+        "weight": 500,
+        "family": "Inter",
+        "count": 6
+      },
+      {
+        "size": 10,
+        "weight": 600,
+        "family": "Inter",
+        "count": 2
+      }
+    ],
+    "radii": [
+      {
+        "value": [
+          11,
+          11,
+          28,
+          28
+        ],
+        "count": 3
+      },
+      {
+        "value": 5,
+        "count": 3
+      },
+      {
+        "value": 24,
+        "count": 1
+      }
+    ],
+    "roles": {}
+  },
+  "components": [
+    {
+      "name": "火箭 / 加速",
+      "set": null,
+      "variant": null,
+      "id": "32:2576",
+      "count": 1,
+      "first": "32:2717"
+    }
+  ],
+  "images": [
+    "3a91d7170e0baa7fac11b9e67a5920f16796c169"
+  ],
+  "fonts": [
+    {
+      "family": "Noto Sans SC",
+      "style": "Bold",
+      "weight": 700,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    },
+    {
+      "family": "Noto Sans SC",
+      "style": "Medium",
+      "weight": 500,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    },
+    {
+      "family": "Inter",
+      "style": "Bold",
+      "weight": 700,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2102272510528564,
+      "digest": "d483e2c7f8032c6638d047167efbeba0030f0649"
+    },
+    {
+      "family": "Inter",
+      "style": "Semi Bold",
+      "weight": 600,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2102272510528564,
+      "digest": "d483e2c7f8032c6638d047167efbeba0030f0649"
+    },
+    {
+      "family": "Inter",
+      "style": "Medium",
+      "weight": 500,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2102272510528564,
+      "digest": "d483e2c7f8032c6638d047167efbeba0030f0649"
+    }
+  ],
+  "usedVariables": [],
+  "root": {
+    "k": "32:2574",
+    "name": "06.8  火箭加速球 · 组件与动效",
+    "type": "FRAME",
+    "x": 9060,
+    "y": -860,
+    "w": 800,
+    "h": 526,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#dbe9fa"
+      }
+    ],
+    "radius": 24,
+    "children": [
+      {
+        "k": "32:2575",
+        "name": "Windows 11  /  一键加速",
+        "type": "TEXT",
+        "x": 36,
+        "y": 25,
+        "w": 306,
+        "h": 26,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#162942"
+          }
+        ],
+        "text": {
+          "chars": "Windows 11  /  一键加速",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Bold",
+            "weight": 700
+          },
+          "size": 18,
+          "lh": {
+            "value": 26,
+            "units": "PIXELS"
+          },
+          "align": "left",
+          "valign": "center",
+          "resolved": {
+            "size": 18,
+            "weight": 700,
+            "lh": {
+              "value": 26,
+              "units": "PIXELS"
+            },
+            "family": "Noto Sans SC"
+          }
+        },
+        "abs": [
+          36,
+          25
+        ]
+      },
+      {
+        "k": "32:2576",
+        "name": "火箭 / 加速",
+        "type": "SYMBOL",
+        "x": 49,
+        "y": 247,
+        "w": 48,
+        "h": 62,
+        "asset": "7752a4eb33e3",
+        "flatten": {
+          "reason": "vector-only-icon",
+          "asset": "7752a4eb33e3"
+        },
+        "abs": [
+          49,
+          247
+        ]
+      },
+      {
+        "k": "32:2644",
+        "name": "火箭",
+        "type": "TEXT",
+        "x": 20,
+        "y": 452,
+        "w": 106,
+        "h": 21,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#364d69"
+          }
+        ],
+        "text": {
+          "chars": "火箭",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Medium",
+            "weight": 500
+          },
+          "size": 13,
+          "lh": {
+            "value": 21,
+            "units": "PIXELS"
+          },
+          "align": "center",
+          "valign": "center",
+          "resolved": {
+            "size": 13,
+            "weight": 500,
+            "lh": {
+              "value": 21,
+              "units": "PIXELS"
+            },
+            "family": "Noto Sans SC"
+          }
+        },
+        "abs": [
+          20,
+          452
+        ]
+      },
+      {
+        "k": "32:2645",
+        "name": "加速前",
+        "type": "TEXT",
+        "x": 148,
+        "y": 452,
+        "w": 114,
+        "h": 21,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#364d69"
+          }
+        ],
+        "text": {
+          "chars": "加速前",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Medium",
+            "weight": 500
+          },
+          "size": 13,
+          "lh": {
+            "value": 21,
+            "units": "PIXELS"
+          },
+          "align": "center",
+          "valign": "center",
+          "resolved": {
+            "size": 13,
+            "weight": 500,
+            "lh": {
+              "value": 21,
+              "units": "PIXELS"
+            },
+            "family": "Noto Sans SC"
+          }
+        },
+        "abs": [
+          148,
+          452
+        ]
+      },
+      {
+        "k": "32:2646",
+        "name": "加速后",
+        "type": "TEXT",
+        "x": 294,
+        "y": 452,
+        "w": 114,
+        "h": 21,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#364d69"
+          }
+        ],
+        "text": {
+          "chars": "加速后",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Medium",
+            "weight": 500
+          },
+          "size": 13,
+          "lh": {
+            "value": 21,
+            "units": "PIXELS"
+          },
+          "align": "center",
+          "valign": "center",
+          "resolved": {
+            "size": 13,
+            "weight": 500,
+            "lh": {
+              "value": 21,
+              "units": "PIXELS"
+            },
+            "family": "Noto Sans SC"
+          }
+        },
+        "abs": [
+          294,
+          452
+        ]
+      },
+      {
+        "k": "32:2661",
+        "name": "火箭加速动效",
+        "type": "TEXT",
+        "x": 513,
+        "y": 449,
+        "w": 176,
+        "h": 26,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#213c59"
+          }
+        ],
+        "text": {
+          "chars": "火箭加速动效",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Bold",
+            "weight": 700
+          },
+          "size": 15,
+          "lh": {
+            "value": 26,
+            "units": "PIXELS"
+          },
+          "align": "center",
+          "valign": "center",
+          "resolved": {
+            "size": 15,
+            "weight": 700,
+            "lh": {
+              "value": 26,
+              "units": "PIXELS"
+            },
+            "family": "Noto Sans SC"
+          }
+        },
+        "abs": [
+          513,
+          449
+        ]
+      },
+      {
+        "k": "32:2662",
+        "name": "1.6 s   ·   25 fps   ·   224 × 224",
+        "type": "TEXT",
+        "x": 485,
+        "y": 481,
+        "w": 232,
+        "h": 18,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#526a84"
+          }
+        ],
+        "text": {
+          "chars": "1.6 s   ·   25 fps   ·   224 × 224",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Medium",
+            "weight": 500
+          },
+          "size": 12,
+          "lh": {
+            "value": 18,
+            "units": "PIXELS"
+          },
+          "align": "center",
+          "valign": "center",
+          "resolved": {
+            "size": 12,
+            "weight": 500,
+            "lh": {
+              "value": 18,
+              "units": "PIXELS"
+            },
+            "family": "Noto Sans SC"
+          }
+        },
+        "abs": [
+          485,
+          481
+        ]
+      },
+      {
+        "k": "32:2663",
+        "name": "性能加速球 / 常态",
+        "type": "SYMBOL",
+        "x": 177,
+        "y": 139,
+        "w": 56,
+        "h": 280,
+        "fills": [
+          {
+            "type": "linear",
+            "stops": [
+              {
+                "pos": 0,
+                "color": "#30353e"
+              },
+              {
+                "pos": 0.5,
+                "color": "#252b36"
+              },
+              {
+                "pos": 1,
+                "color": "#303342"
+              }
+            ],
+            "transform": [
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1
+            ],
+            "from": [
+              0.5,
+              0
+            ],
+            "to": [
+              0.5,
+              1
+            ],
+            "angle": 180
+          }
+        ],
+        "radius": [
+          11,
+          11,
+          28,
+          28
+        ],
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "color": "#101e3e",
+            "a": 0.24
+          }
+        ],
+        "children": [
+          {
+            "k": "32:2664",
+            "name": "防护正常",
+            "type": "FRAME",
+            "x": 16,
+            "y": 11,
+            "w": 24,
+            "h": 26,
+            "clip": true,
+            "asset": "d0f4568ac295",
+            "flatten": {
+              "reason": "vector-only-icon",
+              "asset": "d0f4568ac295"
+            },
+            "abs": [
+              193,
+              150
+            ]
+          },
+          {
+            "k": "32:2668",
+            "name": "内存占用 / 进度环",
+            "type": "FRAME",
+            "x": 0,
+            "y": 49,
+            "w": 56,
+            "h": 56,
+            "clip": true,
+            "asset": "dc39a438be64",
+            "flatten": {
+              "reason": "vector-only-icon",
+              "asset": "dc39a438be64"
+            },
+            "abs": [
+              177,
+              188
+            ]
+          },
+          {
+            "k": "32:2671",
+            "name": "87",
+            "type": "TEXT",
+            "x": 6,
+            "y": 62,
+            "w": 34,
+            "h": 28,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "text": {
+              "chars": "87",
+              "font": {
+                "family": "Inter",
+                "style": "Bold",
+                "weight": 700
+              },
+              "size": 22,
+              "lh": {
+                "value": 28,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 22,
+                "weight": 700,
+                "lh": {
+                  "value": 28,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              183,
+              201
+            ]
+          },
+          {
+            "k": "32:2672",
+            "name": "%",
+            "type": "TEXT",
+            "x": 34,
+            "y": 71,
+            "w": 15,
+            "h": 15,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#d7e0e8"
+              }
+            ],
+            "text": {
+              "chars": "%",
+              "font": {
+                "family": "Inter",
+                "style": "Semi Bold",
+                "weight": 600
+              },
+              "size": 10,
+              "lh": {
+                "value": 15,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 10,
+                "weight": 600,
+                "lh": {
+                  "value": 15,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              211,
+              210
+            ]
+          },
+          {
+            "k": "32:2673",
+            "name": "下载速率",
+            "type": "TEXT",
+            "x": 4,
+            "y": 114,
+            "w": 15,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#60cdff"
+              }
+            ],
+            "text": {
+              "chars": "↓",
+              "font": {
+                "family": "Noto Sans SC",
+                "style": "Bold",
+                "weight": 700
+              },
+              "size": 14,
+              "lh": {
+                "value": 19,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 14,
+                "weight": 700,
+                "lh": {
+                  "value": 19,
+                  "units": "PIXELS"
+                },
+                "family": "Noto Sans SC"
+              }
+            },
+            "abs": [
+              181,
+              253
+            ]
+          },
+          {
+            "k": "32:2674",
+            "name": "0.0",
+            "type": "TEXT",
+            "x": 14,
+            "y": 111,
+            "w": 36,
+            "h": 20,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#f5f8ff"
+              }
+            ],
+            "text": {
+              "chars": "0.0",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 15,
+              "lh": {
+                "value": 20,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 15,
+                "weight": 500,
+                "lh": {
+                  "value": 20,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              191,
+              250
+            ]
+          },
+          {
+            "k": "32:2675",
+            "name": "K/s",
+            "type": "TEXT",
+            "x": 14,
+            "y": 128,
+            "w": 36,
+            "h": 14,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#bbc5d1"
+              }
+            ],
+            "text": {
+              "chars": "K/s",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 10,
+              "lh": {
+                "value": 14,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 10,
+                "weight": 500,
+                "lh": {
+                  "value": 14,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              191,
+              267
+            ]
+          },
+          {
+            "k": "32:2676",
+            "name": "上传速率",
+            "type": "TEXT",
+            "x": 4,
+            "y": 155,
+            "w": 15,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#32e9b7"
+              }
+            ],
+            "text": {
+              "chars": "↑",
+              "font": {
+                "family": "Noto Sans SC",
+                "style": "Bold",
+                "weight": 700
+              },
+              "size": 14,
+              "lh": {
+                "value": 19,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 14,
+                "weight": 700,
+                "lh": {
+                  "value": 19,
+                  "units": "PIXELS"
+                },
+                "family": "Noto Sans SC"
+              }
+            },
+            "abs": [
+              181,
+              294
+            ]
+          },
+          {
+            "k": "32:2677",
+            "name": "1.8",
+            "type": "TEXT",
+            "x": 14,
+            "y": 152,
+            "w": 36,
+            "h": 20,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#f5f8ff"
+              }
+            ],
+            "text": {
+              "chars": "1.8",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 15,
+              "lh": {
+                "value": 20,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 15,
+                "weight": 500,
+                "lh": {
+                  "value": 20,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              191,
+              291
+            ]
+          },
+          {
+            "k": "32:2678",
+            "name": "K/s",
+            "type": "TEXT",
+            "x": 14,
+            "y": 169,
+            "w": 36,
+            "h": 14,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#bbc5d1"
+              }
+            ],
+            "text": {
+              "chars": "K/s",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 10,
+              "lh": {
+                "value": 14,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 10,
+                "weight": 500,
+                "lh": {
+                  "value": 14,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              191,
+              308
+            ]
+          },
+          {
+            "k": "32:2679",
+            "name": "分隔",
+            "type": "FRAME",
+            "x": 11,
+            "y": 194,
+            "w": 34,
+            "h": 1,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#444c59"
+              }
+            ],
+            "abs": [
+              188,
+              333
+            ]
+          },
+          {
+            "k": "32:2680",
+            "name": "CPU 状态",
+            "type": "FRAME",
+            "x": 11,
+            "y": 201,
+            "w": 34,
+            "h": 16,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#25434b"
+              }
+            ],
+            "radius": 5,
+            "children": [
+              {
+                "k": "32:2681",
+                "name": "CPU",
+                "type": "TEXT",
+                "x": 0,
+                "y": 0,
+                "w": 34,
+                "h": 16,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#59e6d7"
+                  }
+                ],
+                "text": {
+                  "chars": "CPU",
+                  "font": {
+                    "family": "Inter",
+                    "style": "Semi Bold",
+                    "weight": 600
+                  },
+                  "size": 11,
+                  "lh": {
+                    "value": 16,
+                    "units": "PIXELS"
+                  },
+                  "align": "center",
+                  "valign": "center",
+                  "resolved": {
+                    "size": 11,
+                    "weight": 600,
+                    "lh": {
+                      "value": 16,
+                      "units": "PIXELS"
+                    },
+                    "family": "Inter"
+                  }
+                },
+                "abs": [
+                  188,
+                  340
+                ]
+              }
+            ],
+            "abs": [
+              188,
+              340
+            ]
+          },
+          {
+            "k": "32:2682",
+            "name": "8",
+            "type": "TEXT",
+            "x": 14,
+            "y": 220,
+            "w": 20,
+            "h": 24,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#f5f8ff"
+              }
+            ],
+            "text": {
+              "chars": "8",
+              "font": {
+                "family": "Inter",
+                "style": "Semi Bold",
+                "weight": 600
+              },
+              "size": 17,
+              "lh": {
+                "value": 24,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 17,
+                "weight": 600,
+                "lh": {
+                  "value": 24,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              191,
+              359
+            ]
+          },
+          {
+            "k": "32:2683",
+            "name": "%",
+            "type": "TEXT",
+            "x": 30,
+            "y": 224,
+            "w": 15,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#cad2dd"
+              }
+            ],
+            "text": {
+              "chars": "%",
+              "font": {
+                "family": "Inter",
+                "style": "Semi Bold",
+                "weight": 600
+              },
+              "size": 11,
+              "lh": {
+                "value": 19,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 11,
+                "weight": 600,
+                "lh": {
+                  "value": 19,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              207,
+              363
+            ]
+          },
+          {
+            "k": "32:2684",
+            "name": "61",
+            "type": "TEXT",
+            "x": 8,
+            "y": 244,
+            "w": 27,
+            "h": 24,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#f5f8ff"
+              }
+            ],
+            "text": {
+              "chars": "61",
+              "font": {
+                "family": "Inter",
+                "style": "Semi Bold",
+                "weight": 600
+              },
+              "size": 16,
+              "lh": {
+                "value": 24,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 16,
+                "weight": 600,
+                "lh": {
+                  "value": 24,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              185,
+              383
+            ]
+          },
+          {
+            "k": "32:2685",
+            "name": "°C",
+            "type": "TEXT",
+            "x": 30,
+            "y": 247,
+            "w": 18,
+            "h": 17,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#dde3f0"
+              }
+            ],
+            "text": {
+              "chars": "°C",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 11,
+              "lh": {
+                "value": 17,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 11,
+                "weight": 500,
+                "lh": {
+                  "value": 17,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              207,
+              386
+            ]
+          }
+        ],
+        "abs": [
+          177,
+          139
+        ]
+      },
+      {
+        "k": "32:2686",
+        "name": "性能加速球 / 已加速",
+        "type": "SYMBOL",
+        "x": 323,
+        "y": 139,
+        "w": 56,
+        "h": 280,
+        "fills": [
+          {
+            "type": "linear",
+            "stops": [
+              {
+                "pos": 0,
+                "color": "#30353e"
+              },
+              {
+                "pos": 0.5,
+                "color": "#252b36"
+              },
+              {
+                "pos": 1,
+                "color": "#303342"
+              }
+            ],
+            "transform": [
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1
+            ],
+            "from": [
+              0.5,
+              0
+            ],
+            "to": [
+              0.5,
+              1
+            ],
+            "angle": 180
+          }
+        ],
+        "radius": [
+          11,
+          11,
+          28,
+          28
+        ],
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "color": "#101e3e",
+            "a": 0.24
+          }
+        ],
+        "children": [
+          {
+            "k": "32:2687",
+            "name": "防护正常",
+            "type": "FRAME",
+            "x": 16,
+            "y": 11,
+            "w": 24,
+            "h": 26,
+            "clip": true,
+            "asset": "d0f4568ac295",
+            "flatten": {
+              "reason": "vector-only-icon",
+              "asset": "d0f4568ac295"
+            },
+            "abs": [
+              339,
+              150
+            ]
+          },
+          {
+            "k": "32:2691",
+            "name": "内存占用 / 进度环",
+            "type": "FRAME",
+            "x": 0,
+            "y": 49,
+            "w": 56,
+            "h": 56,
+            "clip": true,
+            "asset": "dc39a438be64",
+            "flatten": {
+              "reason": "vector-only-icon",
+              "asset": "dc39a438be64"
+            },
+            "abs": [
+              323,
+              188
+            ]
+          },
+          {
+            "k": "32:2694",
+            "name": "45",
+            "type": "TEXT",
+            "x": 6,
+            "y": 62,
+            "w": 34,
+            "h": 28,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#ffffff"
+              }
+            ],
+            "text": {
+              "chars": "45",
+              "font": {
+                "family": "Inter",
+                "style": "Bold",
+                "weight": 700
+              },
+              "size": 22,
+              "lh": {
+                "value": 28,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 22,
+                "weight": 700,
+                "lh": {
+                  "value": 28,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              329,
+              201
+            ]
+          },
+          {
+            "k": "32:2695",
+            "name": "%",
+            "type": "TEXT",
+            "x": 34,
+            "y": 71,
+            "w": 15,
+            "h": 15,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#d7e0e8"
+              }
+            ],
+            "text": {
+              "chars": "%",
+              "font": {
+                "family": "Inter",
+                "style": "Semi Bold",
+                "weight": 600
+              },
+              "size": 10,
+              "lh": {
+                "value": 15,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 10,
+                "weight": 600,
+                "lh": {
+                  "value": 15,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              357,
+              210
+            ]
+          },
+          {
+            "k": "32:2696",
+            "name": "下载速率",
+            "type": "TEXT",
+            "x": 4,
+            "y": 114,
+            "w": 15,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#60cdff"
+              }
+            ],
+            "text": {
+              "chars": "↓",
+              "font": {
+                "family": "Noto Sans SC",
+                "style": "Bold",
+                "weight": 700
+              },
+              "size": 14,
+              "lh": {
+                "value": 19,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 14,
+                "weight": 700,
+                "lh": {
+                  "value": 19,
+                  "units": "PIXELS"
+                },
+                "family": "Noto Sans SC"
+              }
+            },
+            "abs": [
+              327,
+              253
+            ]
+          },
+          {
+            "k": "32:2697",
+            "name": "0.0",
+            "type": "TEXT",
+            "x": 14,
+            "y": 111,
+            "w": 36,
+            "h": 20,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#f5f8ff"
+              }
+            ],
+            "text": {
+              "chars": "0.0",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 15,
+              "lh": {
+                "value": 20,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 15,
+                "weight": 500,
+                "lh": {
+                  "value": 20,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              337,
+              250
+            ]
+          },
+          {
+            "k": "32:2698",
+            "name": "K/s",
+            "type": "TEXT",
+            "x": 14,
+            "y": 128,
+            "w": 36,
+            "h": 14,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#bbc5d1"
+              }
+            ],
+            "text": {
+              "chars": "K/s",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 10,
+              "lh": {
+                "value": 14,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 10,
+                "weight": 500,
+                "lh": {
+                  "value": 14,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              337,
+              267
+            ]
+          },
+          {
+            "k": "32:2699",
+            "name": "上传速率",
+            "type": "TEXT",
+            "x": 4,
+            "y": 155,
+            "w": 15,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#32e9b7"
+              }
+            ],
+            "text": {
+              "chars": "↑",
+              "font": {
+                "family": "Noto Sans SC",
+                "style": "Bold",
+                "weight": 700
+              },
+              "size": 14,
+              "lh": {
+                "value": 19,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 14,
+                "weight": 700,
+                "lh": {
+                  "value": 19,
+                  "units": "PIXELS"
+                },
+                "family": "Noto Sans SC"
+              }
+            },
+            "abs": [
+              327,
+              294
+            ]
+          },
+          {
+            "k": "32:2700",
+            "name": "1.8",
+            "type": "TEXT",
+            "x": 14,
+            "y": 152,
+            "w": 36,
+            "h": 20,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#f5f8ff"
+              }
+            ],
+            "text": {
+              "chars": "1.8",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 15,
+              "lh": {
+                "value": 20,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 15,
+                "weight": 500,
+                "lh": {
+                  "value": 20,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              337,
+              291
+            ]
+          },
+          {
+            "k": "32:2701",
+            "name": "K/s",
+            "type": "TEXT",
+            "x": 14,
+            "y": 169,
+            "w": 36,
+            "h": 14,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#bbc5d1"
+              }
+            ],
+            "text": {
+              "chars": "K/s",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 10,
+              "lh": {
+                "value": 14,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 10,
+                "weight": 500,
+                "lh": {
+                  "value": 14,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              337,
+              308
+            ]
+          },
+          {
+            "k": "32:2702",
+            "name": "分隔",
+            "type": "FRAME",
+            "x": 11,
+            "y": 194,
+            "w": 34,
+            "h": 1,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#444c59"
+              }
+            ],
+            "abs": [
+              334,
+              333
+            ]
+          },
+          {
+            "k": "32:2703",
+            "name": "CPU 状态",
+            "type": "FRAME",
+            "x": 11,
+            "y": 201,
+            "w": 34,
+            "h": 16,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#25434b"
+              }
+            ],
+            "radius": 5,
+            "children": [
+              {
+                "k": "32:2704",
+                "name": "CPU",
+                "type": "TEXT",
+                "x": 0,
+                "y": 0,
+                "w": 34,
+                "h": 16,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#59e6d7"
+                  }
+                ],
+                "text": {
+                  "chars": "CPU",
+                  "font": {
+                    "family": "Inter",
+                    "style": "Semi Bold",
+                    "weight": 600
+                  },
+                  "size": 11,
+                  "lh": {
+                    "value": 16,
+                    "units": "PIXELS"
+                  },
+                  "align": "center",
+                  "valign": "center",
+                  "resolved": {
+                    "size": 11,
+                    "weight": 600,
+                    "lh": {
+                      "value": 16,
+                      "units": "PIXELS"
+                    },
+                    "family": "Inter"
+                  }
+                },
+                "abs": [
+                  334,
+                  340
+                ]
+              }
+            ],
+            "abs": [
+              334,
+              340
+            ]
+          },
+          {
+            "k": "32:2705",
+            "name": "8",
+            "type": "TEXT",
+            "x": 14,
+            "y": 220,
+            "w": 20,
+            "h": 24,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#f5f8ff"
+              }
+            ],
+            "text": {
+              "chars": "8",
+              "font": {
+                "family": "Inter",
+                "style": "Semi Bold",
+                "weight": 600
+              },
+              "size": 17,
+              "lh": {
+                "value": 24,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 17,
+                "weight": 600,
+                "lh": {
+                  "value": 24,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              337,
+              359
+            ]
+          },
+          {
+            "k": "32:2706",
+            "name": "%",
+            "type": "TEXT",
+            "x": 30,
+            "y": 224,
+            "w": 15,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#cad2dd"
+              }
+            ],
+            "text": {
+              "chars": "%",
+              "font": {
+                "family": "Inter",
+                "style": "Semi Bold",
+                "weight": 600
+              },
+              "size": 11,
+              "lh": {
+                "value": 19,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 11,
+                "weight": 600,
+                "lh": {
+                  "value": 19,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              353,
+              363
+            ]
+          },
+          {
+            "k": "32:2707",
+            "name": "61",
+            "type": "TEXT",
+            "x": 8,
+            "y": 244,
+            "w": 27,
+            "h": 24,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#f5f8ff"
+              }
+            ],
+            "text": {
+              "chars": "61",
+              "font": {
+                "family": "Inter",
+                "style": "Semi Bold",
+                "weight": 600
+              },
+              "size": 16,
+              "lh": {
+                "value": 24,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 16,
+                "weight": 600,
+                "lh": {
+                  "value": 24,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              331,
+              383
+            ]
+          },
+          {
+            "k": "32:2708",
+            "name": "°C",
+            "type": "TEXT",
+            "x": 30,
+            "y": 247,
+            "w": 18,
+            "h": 17,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#dde3f0"
+              }
+            ],
+            "text": {
+              "chars": "°C",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 11,
+              "lh": {
+                "value": 17,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 11,
+                "weight": 500,
+                "lh": {
+                  "value": 17,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              353,
+              386
+            ]
+          }
+        ],
+        "abs": [
+          323,
+          139
+        ]
+      },
+      {
+        "k": "32:2709",
+        "name": "性能加速球 / 点火",
+        "type": "SYMBOL",
+        "x": 573,
+        "y": 139,
+        "w": 56,
+        "h": 280,
+        "fills": [
+          {
+            "type": "linear",
+            "stops": [
+              {
+                "pos": 0,
+                "color": "#30353e"
+              },
+              {
+                "pos": 0.5,
+                "color": "#252b36"
+              },
+              {
+                "pos": 1,
+                "color": "#303342"
+              }
+            ],
+            "transform": [
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1
+            ],
+            "from": [
+              0.5,
+              0
+            ],
+            "to": [
+              0.5,
+              1
+            ],
+            "angle": 180
+          }
+        ],
+        "radius": [
+          11,
+          11,
+          28,
+          28
+        ],
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 4,
+            "blur": 12,
+            "color": "#101e3e",
+            "a": 0.24
+          }
+        ],
+        "children": [
+          {
+            "k": "32:2710",
+            "name": "防护正常",
+            "type": "FRAME",
+            "x": 16,
+            "y": 11,
+            "w": 24,
+            "h": 26,
+            "clip": true,
+            "asset": "d0f4568ac295",
+            "flatten": {
+              "reason": "vector-only-icon",
+              "asset": "d0f4568ac295"
+            },
+            "abs": [
+              589,
+              150
+            ]
+          },
+          {
+            "k": "32:2714",
+            "name": "内存占用 / 进度环",
+            "type": "FRAME",
+            "x": 0,
+            "y": 49,
+            "w": 56,
+            "h": 56,
+            "clip": true,
+            "asset": "dc39a438be64",
+            "flatten": {
+              "reason": "vector-only-icon",
+              "asset": "dc39a438be64"
+            },
+            "abs": [
+              573,
+              188
+            ]
+          },
+          {
+            "k": "32:2717",
+            "name": "火箭 / 点火",
+            "type": "INSTANCE",
+            "x": 13,
+            "y": 56,
+            "w": 30,
+            "h": 38.75,
+            "component": {
+              "name": "火箭 / 加速",
+              "id": "32:2576"
+            },
+            "asset": "46c914b9c8fa",
+            "flatten": {
+              "reason": "vector-only-icon",
+              "asset": "46c914b9c8fa"
+            },
+            "abs": [
+              586,
+              195
+            ]
+          },
+          {
+            "k": "32:2718",
+            "name": "下载速率",
+            "type": "TEXT",
+            "x": 4,
+            "y": 114,
+            "w": 15,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#60cdff"
+              }
+            ],
+            "text": {
+              "chars": "↓",
+              "font": {
+                "family": "Noto Sans SC",
+                "style": "Bold",
+                "weight": 700
+              },
+              "size": 14,
+              "lh": {
+                "value": 19,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 14,
+                "weight": 700,
+                "lh": {
+                  "value": 19,
+                  "units": "PIXELS"
+                },
+                "family": "Noto Sans SC"
+              }
+            },
+            "abs": [
+              577,
+              253
+            ]
+          },
+          {
+            "k": "32:2719",
+            "name": "0.0",
+            "type": "TEXT",
+            "x": 14,
+            "y": 111,
+            "w": 36,
+            "h": 20,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#f5f8ff"
+              }
+            ],
+            "text": {
+              "chars": "0.0",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 15,
+              "lh": {
+                "value": 20,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 15,
+                "weight": 500,
+                "lh": {
+                  "value": 20,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              587,
+              250
+            ]
+          },
+          {
+            "k": "32:2720",
+            "name": "K/s",
+            "type": "TEXT",
+            "x": 14,
+            "y": 128,
+            "w": 36,
+            "h": 14,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#bbc5d1"
+              }
+            ],
+            "text": {
+              "chars": "K/s",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 10,
+              "lh": {
+                "value": 14,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 10,
+                "weight": 500,
+                "lh": {
+                  "value": 14,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              587,
+              267
+            ]
+          },
+          {
+            "k": "32:2721",
+            "name": "上传速率",
+            "type": "TEXT",
+            "x": 4,
+            "y": 155,
+            "w": 15,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#32e9b7"
+              }
+            ],
+            "text": {
+              "chars": "↑",
+              "font": {
+                "family": "Noto Sans SC",
+                "style": "Bold",
+                "weight": 700
+              },
+              "size": 14,
+              "lh": {
+                "value": 19,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 14,
+                "weight": 700,
+                "lh": {
+                  "value": 19,
+                  "units": "PIXELS"
+                },
+                "family": "Noto Sans SC"
+              }
+            },
+            "abs": [
+              577,
+              294
+            ]
+          },
+          {
+            "k": "32:2722",
+            "name": "1.8",
+            "type": "TEXT",
+            "x": 14,
+            "y": 152,
+            "w": 36,
+            "h": 20,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#f5f8ff"
+              }
+            ],
+            "text": {
+              "chars": "1.8",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 15,
+              "lh": {
+                "value": 20,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 15,
+                "weight": 500,
+                "lh": {
+                  "value": 20,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              587,
+              291
+            ]
+          },
+          {
+            "k": "32:2723",
+            "name": "K/s",
+            "type": "TEXT",
+            "x": 14,
+            "y": 169,
+            "w": 36,
+            "h": 14,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#bbc5d1"
+              }
+            ],
+            "text": {
+              "chars": "K/s",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 10,
+              "lh": {
+                "value": 14,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 10,
+                "weight": 500,
+                "lh": {
+                  "value": 14,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              587,
+              308
+            ]
+          },
+          {
+            "k": "32:2724",
+            "name": "分隔",
+            "type": "FRAME",
+            "x": 11,
+            "y": 194,
+            "w": 34,
+            "h": 1,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#444c59"
+              }
+            ],
+            "abs": [
+              584,
+              333
+            ]
+          },
+          {
+            "k": "32:2725",
+            "name": "CPU 状态",
+            "type": "FRAME",
+            "x": 11,
+            "y": 201,
+            "w": 34,
+            "h": 16,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#25434b"
+              }
+            ],
+            "radius": 5,
+            "children": [
+              {
+                "k": "32:2726",
+                "name": "CPU",
+                "type": "TEXT",
+                "x": 0,
+                "y": 0,
+                "w": 34,
+                "h": 16,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#59e6d7"
+                  }
+                ],
+                "text": {
+                  "chars": "CPU",
+                  "font": {
+                    "family": "Inter",
+                    "style": "Semi Bold",
+                    "weight": 600
+                  },
+                  "size": 11,
+                  "lh": {
+                    "value": 16,
+                    "units": "PIXELS"
+                  },
+                  "align": "center",
+                  "valign": "center",
+                  "resolved": {
+                    "size": 11,
+                    "weight": 600,
+                    "lh": {
+                      "value": 16,
+                      "units": "PIXELS"
+                    },
+                    "family": "Inter"
+                  }
+                },
+                "abs": [
+                  584,
+                  340
+                ]
+              }
+            ],
+            "abs": [
+              584,
+              340
+            ]
+          },
+          {
+            "k": "32:2727",
+            "name": "8",
+            "type": "TEXT",
+            "x": 14,
+            "y": 220,
+            "w": 20,
+            "h": 24,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#f5f8ff"
+              }
+            ],
+            "text": {
+              "chars": "8",
+              "font": {
+                "family": "Inter",
+                "style": "Semi Bold",
+                "weight": 600
+              },
+              "size": 17,
+              "lh": {
+                "value": 24,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 17,
+                "weight": 600,
+                "lh": {
+                  "value": 24,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              587,
+              359
+            ]
+          },
+          {
+            "k": "32:2728",
+            "name": "%",
+            "type": "TEXT",
+            "x": 30,
+            "y": 224,
+            "w": 15,
+            "h": 19,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#cad2dd"
+              }
+            ],
+            "text": {
+              "chars": "%",
+              "font": {
+                "family": "Inter",
+                "style": "Semi Bold",
+                "weight": 600
+              },
+              "size": 11,
+              "lh": {
+                "value": 19,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 11,
+                "weight": 600,
+                "lh": {
+                  "value": 19,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              603,
+              363
+            ]
+          },
+          {
+            "k": "32:2729",
+            "name": "61",
+            "type": "TEXT",
+            "x": 8,
+            "y": 244,
+            "w": 27,
+            "h": 24,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#f5f8ff"
+              }
+            ],
+            "text": {
+              "chars": "61",
+              "font": {
+                "family": "Inter",
+                "style": "Semi Bold",
+                "weight": 600
+              },
+              "size": 16,
+              "lh": {
+                "value": 24,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 16,
+                "weight": 600,
+                "lh": {
+                  "value": 24,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              581,
+              383
+            ]
+          },
+          {
+            "k": "32:2730",
+            "name": "°C",
+            "type": "TEXT",
+            "x": 30,
+            "y": 247,
+            "w": 18,
+            "h": 17,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#dde3f0"
+              }
+            ],
+            "text": {
+              "chars": "°C",
+              "font": {
+                "family": "Inter",
+                "style": "Medium",
+                "weight": 500
+              },
+              "size": 11,
+              "lh": {
+                "value": 17,
+                "units": "PIXELS"
+              },
+              "align": "center",
+              "valign": "center",
+              "resolved": {
+                "size": 11,
+                "weight": 500,
+                "lh": {
+                  "value": 17,
+                  "units": "PIXELS"
+                },
+                "family": "Inter"
+              }
+            },
+            "abs": [
+              603,
+              386
+            ]
+          }
+        ],
+        "abs": [
+          573,
+          139
+        ]
+      },
+      {
+        "k": "32:2731",
+        "name": "GIF / 原型播放",
+        "type": "FRAME",
+        "x": 573,
+        "y": 188,
+        "w": 56,
+        "h": 56,
+        "fills": [
+          {
+            "type": "image",
+            "image": "3a91d7170e0baa7fac11b9e67a5920f16796c169",
+            "mode": "fill"
+          }
+        ],
+        "abs": [
+          573,
+          188
+        ]
+      }
+    ],
+    "abs": [
+      0,
+      0
+    ]
+  },
+  "vectorAssets": {
+    "7752a4eb33e3": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"48\" height=\"62\" viewBox=\"0 0 48 62\" fill=\"none\"><path d=\"M7 0L1 6L0 15L9 11L7 0Z\" transform=\"matrix(1 0 0 1 9 30)\" fill=\"#35dfc2\"/><path d=\"M0 7L9 3L8 0L0 7Z\" transform=\"matrix(1 0 0 1 9 38)\" fill=\"#20af9b\"/><path d=\"M2 0L8 6L9 15L0 11L2 0Z\" transform=\"matrix(1 0 0 1 30 30)\" fill=\"#35dfc2\"/><path d=\"M9 7L0 3L1 0L9 7Z\" transform=\"matrix(1 0 0 1 30 38)\" fill=\"#20af9b\"/><path d=\"M0 0L10 0L9 6C9 6.6667 8.6667 7 8 7L2 7C1.3333 7 1 6.6667 1 6L0 0Z\" transform=\"matrix(1 0 0 1 19 44)\" fill=\"#394650\"/><path d=\"M0 0L11 0L11 3L0 3L0 0Z\" transform=\"matrix(1 0 0 1 18.5 43)\" fill=\"#b6c6ce\"/><path d=\"M9.5 0C3.5 5 0 12 0 20C0 25 1 29 3.5 33L15.5 33C18 29 19 25 19 20C19 12 15.5 5 9.5 0Z\" transform=\"matrix(1 0 0 1 14.5 11)\" fill=\"#ffffff\"/><path d=\"M0 0C6 5 9.5 12 9.5 20C9.5 25 8.5 29 6 33L0 33L0 0Z\" transform=\"matrix(1 0 0 1 24 11)\" fill=\"#d8e5ec\"/><path d=\"M9.125 0L9.367 -0.2865C9.2273 -0.4045 9.0227 -0.4045 8.883 -0.2865L9.125 0ZM3.325 32.125L3.0098 32.3281C3.0788 32.4353 3.1975 32.5 3.325 32.5L3.325 32.125ZM14.925 32.125L14.925 32.5C15.0525 32.5 15.1712 32.4353 15.2402 32.3281L14.925 32.125ZM9.125 0L8.883 -0.2865C3.0018 4.6821 -0.375 11.5855 -0.375 19.5L0 19.5L0.375 19.5C0.375 11.8145 3.6482 5.1179 9.367 0.2865L9.125 0ZM0 19.5L-0.375 19.5C-0.375 24.4522 0.5612 28.5278 3.0098 32.3281L3.325 32.125L3.6402 31.9219C1.2888 28.2722 0.375 24.3478 0.375 19.5L0 19.5ZM3.325 32.125L3.325 32.5L14.925 32.5L14.925 32.125L14.925 31.75L3.325 31.75L3.325 32.125ZM14.925 32.125L15.2402 32.3281C17.6888 28.5278 18.625 24.4522 18.625 19.5L18.25 19.5L17.875 19.5C17.875 24.3478 16.9612 28.2722 14.6098 31.9219L14.925 32.125ZM18.25 19.5L18.625 19.5C18.625 11.5855 15.2482 4.6821 9.367 -0.2865L9.125 0L8.883 0.2865C14.6018 5.1179 17.875 11.8145 17.875 19.5L18.25 19.5Z\" transform=\"matrix(1 0 0 1 14.875 11.5)\" fill=\"#aabdc7\"/><path d=\"M4 8C6.2091 8 8 6.2091 8 4C8 1.7909 6.2091 0 4 0C1.7909 0 0 1.7909 0 4C0 6.2091 1.7909 8 4 8Z\" transform=\"matrix(1 0 0 1 20 22)\" fill=\"#57d8ed\"/><path d=\"M8 4L7.25 4C7.25 5.7949 5.7949 7.25 4 7.25L4 8L4 8.75C6.6234 8.75 8.75 6.6234 8.75 4L8 4ZM4 8L4 7.25C2.2051 7.25 0.75 5.7949 0.75 4L0 4L-0.75 4C-0.75 6.6234 1.3766 8.75 4 8.75L4 8ZM0 4L0.75 4C0.75 2.2051 2.2051 0.75 4 0.75L4 0L4 -0.75C1.3766 -0.75 -0.75 1.3766 -0.75 4L0 4ZM4 0L4 0.75C5.7949 0.75 7.25 2.2051 7.25 4L8 4L8.75 4C8.75 1.3766 6.6234 -0.75 4 -0.75L4 0Z\" transform=\"matrix(1 0 0 1 20 22)\" fill=\"#235968\"/><path d=\"M0 2.8C0 1.25 1.25 0 2.8 0L2.8 2.8L0 2.8Z\" transform=\"matrix(1 0 0 1 21.2 23.2)\" fill=\"#b9f2fa\"/></svg>",
+    "d0f4568ac295": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"26\" viewBox=\"0 0 24 26\" fill=\"none\"><path d=\"M1.0607 2.4393C0.4749 1.8536 -0.4749 1.8536 -1.0607 2.4393C-1.6464 3.0251 -1.6464 3.9749 -1.0607 4.5607L0 3.5L1.0607 2.4393ZM4 7.5L2.9393 8.5607C3.5251 9.1464 4.4749 9.1464 5.0607 8.5607L4 7.5ZM12.5607 1.0607C13.1464 0.4749 13.1464 -0.4749 12.5607 -1.0607C11.9749 -1.6464 11.0251 -1.6464 10.4393 -1.0607L11.5 0L12.5607 1.0607ZM0 3.5L-1.0607 4.5607L2.9393 8.5607L4 7.5L5.0607 6.4393L1.0607 2.4393L0 3.5ZM4 7.5L5.0607 8.5607L12.5607 1.0607L11.5 0L10.4393 -1.0607L2.9393 6.4393L4 7.5Z\" transform=\"matrix(1 0 0 1 6.5 9)\" fill=\"#ffffff\"/></svg>",
+    "dc39a438be64": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"56\" height=\"56\" viewBox=\"0 0 56 56\" fill=\"none\"><path d=\"M25 50C38.8071 50 50 38.8071 50 25C50 11.1929 38.8071 0 25 0C11.1929 0 0 11.1929 0 25C0 38.8071 11.1929 50 25 50Z\" transform=\"matrix(1 0 0 1 3 3)\" fill=\"#242a36\"/><path d=\"M50 25L49.2 25C49.2 38.3653 38.3653 49.2 25 49.2L25 50L25 50.8C39.2489 50.8 50.8 39.2489 50.8 25L50 25ZM25 50L25 49.2C11.6347 49.2 0.8 38.3653 0.8 25L0 25L-0.8 25C-0.8 39.2489 10.7511 50.8 25 50.8L25 50ZM0 25L0.8 25C0.8 11.6347 11.6347 0.8 25 0.8L25 0L25 -0.8C10.7511 -0.8 -0.8 10.7511 -0.8 25L0 25ZM25 0L25 0.8C38.3653 0.8 49.2 11.6347 49.2 25L50 25L50.8 25C50.8 10.7511 39.2489 -0.8 25 -0.8L25 0Z\" transform=\"matrix(1 0 0 1 3 3)\" fill=\"#424956\"/></svg>",
+    "46c914b9c8fa": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"30\" height=\"38.75\" viewBox=\"0 0 30 38.75\" fill=\"none\"><path d=\"M4.375 0L0.625 3.75L0 9.375L5.625 6.875L4.375 0Z\" transform=\"matrix(1 0 0 1 9 30)\" fill=\"#35dfc2\"/><path d=\"M0 4.375L5.625 1.875L5 0L0 4.375Z\" transform=\"matrix(1 0 0 1 9 38)\" fill=\"#20af9b\"/><path d=\"M1.25 0L5 3.75L5.625 9.375L0 6.875L1.25 0Z\" transform=\"matrix(1 0 0 1 30 30)\" fill=\"#35dfc2\"/><path d=\"M5.625 4.375L0 1.875L0.625 0L5.625 4.375Z\" transform=\"matrix(1 0 0 1 30 38)\" fill=\"#20af9b\"/><path d=\"M0 0L6.25 0L5.625 3.75C5.625 4.1667 5.4167 4.375 5 4.375L1.25 4.375C0.8333 4.375 0.625 4.1667 0.625 3.75L0 0Z\" transform=\"matrix(1 0 0 1 19 44)\" fill=\"#394650\"/><path d=\"M0 0L6.875 0L6.875 1.875L0 1.875L0 0Z\" transform=\"matrix(1 0 0 1 18.5 43)\" fill=\"#b6c6ce\"/><path d=\"M5.9375 0C2.1875 3.125 0 7.5 0 12.5C0 15.625 0.625 18.125 2.1875 20.625L9.6875 20.625C11.25 18.125 11.875 15.625 11.875 12.5C11.875 7.5 9.6875 3.125 5.9375 0Z\" transform=\"matrix(1 0 0 1 14.5 11)\" fill=\"#ffffff\"/><path d=\"M0 0C3.75 3.125 5.9375 7.5 5.9375 12.5C5.9375 15.625 5.3125 18.125 3.75 20.625L0 20.625L0 0Z\" transform=\"matrix(1 0 0 1 24 11)\" fill=\"#d8e5ec\"/><path d=\"M5.7031 0L5.8544 -0.179C5.767 -0.2528 5.6392 -0.2528 5.5519 -0.179L5.7031 0ZM2.0781 20.0781L1.8811 20.2051C1.9243 20.272 1.9985 20.3125 2.0781 20.3125L2.0781 20.0781ZM9.3281 20.0781L9.3281 20.3125C9.4078 20.3125 9.482 20.272 9.5251 20.2051L9.3281 20.0781ZM5.7031 0L5.5519 -0.179C1.8761 2.9263 -0.2344 7.2409 -0.2344 12.1875L0 12.1875L0.2344 12.1875C0.2344 7.3841 2.2801 3.1987 5.8544 0.179L5.7031 0ZM0 12.1875L-0.2344 12.1875C-0.2344 15.2826 0.3508 17.8299 1.8811 20.2051L2.0781 20.0781L2.2751 19.9512C0.8055 17.6701 0.2344 15.2174 0.2344 12.1875L0 12.1875ZM2.0781 20.0781L2.0781 20.3125L9.3281 20.3125L9.3281 20.0781L9.3281 19.8438L2.0781 19.8438L2.0781 20.0781ZM9.3281 20.0781L9.5251 20.2051C11.0555 17.8299 11.6406 15.2826 11.6406 12.1875L11.4063 12.1875L11.1719 12.1875C11.1719 15.2174 10.6008 17.6701 9.1311 19.9512L9.3281 20.0781ZM11.4063 12.1875L11.6406 12.1875C11.6406 7.2409 9.5301 2.9263 5.8544 -0.179L5.7031 0L5.5519 0.179C9.1261 3.1987 11.1719 7.3841 11.1719 12.1875L11.4063 12.1875Z\" transform=\"matrix(1 0 0 1 14.875 11.5)\" fill=\"#aabdc7\"/><path d=\"M2.5 5C3.8807 5 5 3.8807 5 2.5C5 1.1193 3.8807 0 2.5 0C1.1193 0 0 1.1193 0 2.5C0 3.8807 1.1193 5 2.5 5Z\" transform=\"matrix(1 0 0 1 20 22)\" fill=\"#57d8ed\"/><path d=\"M5 2.5L4.5313 2.5C4.5313 3.6218 3.6218 4.5313 2.5 4.5313L2.5 5L2.5 5.4688C4.1396 5.4688 5.4688 4.1396 5.4688 2.5L5 2.5ZM2.5 5L2.5 4.5313C1.3782 4.5313 0.4688 3.6218 0.4688 2.5L0 2.5L-0.4688 2.5C-0.4688 4.1396 0.8604 5.4688 2.5 5.4688L2.5 5ZM0 2.5L0.4688 2.5C0.4688 1.3782 1.3782 0.4688 2.5 0.4688L2.5 0L2.5 -0.4688C0.8604 -0.4688 -0.4688 0.8604 -0.4688 2.5L0 2.5ZM2.5 0L2.5 0.4688C3.6218 0.4688 4.5313 1.3782 4.5313 2.5L5 2.5L5.4688 2.5C5.4688 0.8604 4.1396 -0.4688 2.5 -0.4688L2.5 0Z\" transform=\"matrix(1 0 0 1 20 22)\" fill=\"#235968\"/><path d=\"M0 1.75C0 0.7812 0.7812 0 1.75 0L1.75 1.75L0 1.75Z\" transform=\"matrix(1 0 0 1 21.2 23.2)\" fill=\"#b9f2fa\"/></svg>"
+  }
+}

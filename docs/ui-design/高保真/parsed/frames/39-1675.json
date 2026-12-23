@@ -1,0 +1,45 @@
+{
+  "schema": "fig2design/frame@1",
+  "id": "39:1675",
+  "name": "01.2  托盘小窗 · CPU（截图占位）",
+  "type": "FRAME",
+  "pageId": "0:1",
+  "pageName": "01  界面与交互",
+  "size": {
+    "w": 1280,
+    "h": 785
+  },
+  "modes": {},
+  "stats": {
+    "nodes": 0,
+    "texts": 0,
+    "images": 0,
+    "icons": 0,
+    "vectors": 0
+  },
+  "sections": [],
+  "layoutDigest": {
+    "sections": [],
+    "typeScale": [],
+    "radii": [],
+    "roles": {}
+  },
+  "components": [],
+  "images": [],
+  "fonts": [],
+  "usedVariables": [],
+  "root": {
+    "k": "39:1675",
+    "name": "01.2  托盘小窗 · CPU（截图占位）",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 785,
+    "children": [],
+    "abs": [
+      0,
+      0
+    ]
+  }
+}

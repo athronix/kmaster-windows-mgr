@@ -1,0 +1,1839 @@
+{
+  "schema": "fig2design/frame@1",
+  "id": "18:8702",
+  "name": "04  网络维护 · 执行中",
+  "type": "FRAME",
+  "pageId": "0:1",
+  "pageName": "01  界面与交互",
+  "size": {
+    "w": 1280,
+    "h": 785
+  },
+  "modes": {},
+  "stats": {
+    "nodes": 45,
+    "texts": 14,
+    "images": 0,
+    "icons": 8,
+    "vectors": 0
+  },
+  "sections": [
+    {
+      "k": "18:8703",
+      "name": "侧边栏",
+      "type": "FRAME",
+      "y": 0,
+      "w": 232,
+      "h": 785
+    },
+    {
+      "k": "18:8717",
+      "name": "主内容",
+      "type": "FRAME",
+      "y": 0,
+      "w": 1048,
+      "h": 785
+    },
+    {
+      "k": "18:8704",
+      "name": "品牌",
+      "type": "FRAME",
+      "y": 0,
+      "w": 216,
+      "h": 56,
+      "parent": "18:8703"
+    },
+    {
+      "k": "18:8709",
+      "name": "一级菜单",
+      "type": "FRAME",
+      "y": 68,
+      "w": 216,
+      "h": 296,
+      "parent": "18:8703"
+    },
+    {
+      "k": "18:8716",
+      "name": "右分割线",
+      "type": "ROUNDED_RECTANGLE",
+      "y": 0,
+      "w": 1,
+      "h": 785,
+      "parent": "18:8703"
+    },
+    {
+      "k": "18:8718",
+      "name": "窗口栏",
+      "type": "FRAME",
+      "y": 0,
+      "w": 1048,
+      "h": 56,
+      "parent": "18:8717"
+    },
+    {
+      "k": "18:8725",
+      "name": "工作区",
+      "type": "FRAME",
+      "y": 56,
+      "w": 1048,
+      "h": 729,
+      "parent": "18:8717"
+    }
+  ],
+  "layoutDigest": {
+    "sections": [
+      {
+        "k": "18:8703",
+        "name": "侧边栏",
+        "y": 0,
+        "w": 232,
+        "h": 785,
+        "type": "FRAME"
+      },
+      {
+        "k": "18:8717",
+        "name": "主内容",
+        "y": 0,
+        "w": 1048,
+        "h": 785,
+        "type": "FRAME"
+      }
+    ],
+    "typeScale": [
+      {
+        "size": 25,
+        "weight": 700,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 18,
+        "weight": 400,
+        "family": "Inter",
+        "count": 3
+      },
+      {
+        "size": 18,
+        "weight": 500,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 16,
+        "weight": 600,
+        "family": "Inter",
+        "count": 1
+      },
+      {
+        "size": 16,
+        "weight": 500,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 14,
+        "weight": 400,
+        "family": "Noto Sans SC",
+        "count": 5
+      },
+      {
+        "size": 14,
+        "weight": 500,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 11,
+        "weight": 400,
+        "family": "Noto Sans SC",
+        "count": 1
+      }
+    ],
+    "radii": [
+      {
+        "value": 8,
+        "count": 6
+      },
+      {
+        "value": 5,
+        "count": 3
+      },
+      {
+        "value": 14,
+        "count": 2
+      },
+      {
+        "value": 6,
+        "count": 1
+      },
+      {
+        "value": 38,
+        "count": 1
+      }
+    ],
+    "roles": {
+      "feature-mark": 1
+    }
+  },
+  "components": [
+    {
+      "name": "一级菜单/我的电脑/默认",
+      "set": null,
+      "variant": null,
+      "id": "3:3",
+      "count": 1,
+      "first": "18:8710"
+    },
+    {
+      "name": "一级菜单/清理加速/默认",
+      "set": null,
+      "variant": null,
+      "id": "3:11",
+      "count": 1,
+      "first": "18:8711"
+    },
+    {
+      "name": "一级菜单/系统工具/选中",
+      "set": null,
+      "variant": null,
+      "id": "26:1370",
+      "count": 1,
+      "first": "18:8712"
+    },
+    {
+      "name": "一级菜单/AI管家/默认",
+      "set": null,
+      "variant": null,
+      "id": "26:1374",
+      "count": 1,
+      "first": "18:8713"
+    },
+    {
+      "name": "一级菜单/软件管理/默认",
+      "set": null,
+      "variant": null,
+      "id": "3:27",
+      "count": 1,
+      "first": "18:8714"
+    },
+    {
+      "name": "一级菜单/设置中心/默认",
+      "set": null,
+      "variant": null,
+      "id": "3:43",
+      "count": 1,
+      "first": "18:8715"
+    }
+  ],
+  "images": [],
+  "fonts": [
+    {
+      "family": "Inter",
+      "style": "Semi Bold",
+      "weight": 600,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2102272510528564,
+      "digest": "d483e2c7f8032c6638d047167efbeba0030f0649"
+    },
+    {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "weight": 400,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    },
+    {
+      "family": "Noto Sans SC",
+      "style": "Medium",
+      "weight": 500,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    },
+    {
+      "family": "Inter",
+      "style": "Regular",
+      "weight": 400,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2102272510528564,
+      "digest": "d483e2c7f8032c6638d047167efbeba0030f0649"
+    },
+    {
+      "family": "Noto Sans SC",
+      "style": "Bold",
+      "weight": 700,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    }
+  ],
+  "usedVariables": [
+    {
+      "name": "执行/工具",
+      "collection": "交互演示",
+      "type": "string",
+      "light": "系统修复 01",
+      "dark": "系统修复 01",
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/执行/工具 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/执行/工具 [Mode 1]"
+      ]
+    }
+  ],
+  "root": {
+    "k": "18:8702",
+    "name": "04  网络维护 · 执行中",
+    "type": "FRAME",
+    "x": 2860,
+    "y": 8200,
+    "w": 1280,
+    "h": 785,
+    "clip": true,
+    "layout": {
+      "dir": "H",
+      "main": "start",
+      "cross": "center",
+      "sizeMain": "fixed",
+      "sizeCross": "fixed"
+    },
+    "fills": [
+      {
+        "type": "linear",
+        "stops": [
+          {
+            "pos": 0,
+            "color": "#ebf3ff"
+          },
+          {
+            "pos": 0.54,
+            "color": "#f5f8fe"
+          },
+          {
+            "pos": 1,
+            "color": "#f2f6fc"
+          }
+        ],
+        "transform": [
+          0,
+          1,
+          0,
+          -1,
+          0,
+          1
+        ],
+        "from": [
+          0.5,
+          0
+        ],
+        "to": [
+          0.5,
+          1
+        ],
+        "angle": 180
+      }
+    ],
+    "radius": 14,
+    "children": [
+      {
+        "k": "18:8703",
+        "name": "侧边栏",
+        "type": "FRAME",
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 785,
+        "layout": {
+          "dir": "V",
+          "gap": 12,
+          "pad": [
+            0,
+            8,
+            0,
+            8
+          ],
+          "main": "start",
+          "cross": "start",
+          "sizeMain": "fixed",
+          "sizeCross": "fixed"
+        },
+        "fills": [
+          {
+            "type": "linear",
+            "stops": [
+              {
+                "pos": 0,
+                "color": "#ffffff"
+              },
+              {
+                "pos": 1,
+                "color": "#f5f9ff"
+              }
+            ],
+            "transform": [
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1
+            ],
+            "from": [
+              0.5,
+              0
+            ],
+            "to": [
+              0.5,
+              1
+            ],
+            "angle": 180
+          }
+        ],
+        "children": [
+          {
+            "k": "18:8704",
+            "name": "品牌",
+            "type": "FRAME",
+            "x": 8,
+            "y": 0,
+            "w": 216,
+            "h": 56,
+            "layout": {
+              "dir": "H",
+              "gap": 10,
+              "pad": [
+                0,
+                12,
+                0,
+                12
+              ],
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "18:8705",
+                "name": "KMaster",
+                "type": "FRAME",
+                "x": 12,
+                "y": 14,
+                "w": 28,
+                "h": 28,
+                "layout": {
+                  "dir": "H",
+                  "main": "center",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ecd499"
+                  }
+                ],
+                "radius": 6,
+                "children": [
+                  {
+                    "k": "18:8706",
+                    "name": "图标/logo",
+                    "type": "FRAME",
+                    "x": 2.5,
+                    "y": 2.5,
+                    "w": 23,
+                    "h": 23,
+                    "clip": true,
+                    "asset": "206fe5e269aa",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "206fe5e269aa"
+                    },
+                    "abs": [
+                      22.5,
+                      16.5
+                    ]
+                  }
+                ],
+                "abs": [
+                  20,
+                  14
+                ]
+              },
+              {
+                "k": "18:8708",
+                "name": "KMaster Windows",
+                "type": "TEXT",
+                "x": 50,
+                "y": 16,
+                "w": 141,
+                "h": 24,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#191919"
+                  }
+                ],
+                "text": {
+                  "chars": "KMaster Windows",
+                  "font": {
+                    "family": "Inter",
+                    "style": "Semi Bold",
+                    "weight": 600
+                  },
+                  "size": 16,
+                  "lh": {
+                    "value": 24,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 16,
+                    "weight": 600,
+                    "lh": {
+                      "value": 24,
+                      "units": "PIXELS"
+                    },
+                    "family": "Inter"
+                  }
+                },
+                "abs": [
+                  58,
+                  16
+                ]
+              }
+            ],
+            "abs": [
+              8,
+              0
+            ]
+          },
+          {
+            "k": "18:8709",
+            "name": "一级菜单",
+            "type": "FRAME",
+            "x": 8,
+            "y": 68,
+            "w": 216,
+            "h": 296,
+            "layout": {
+              "dir": "V",
+              "gap": 10,
+              "pad": [
+                12,
+                0,
+                12,
+                0
+              ],
+              "main": "start",
+              "cross": "start",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "18:8710",
+                "name": "导航/我的电脑",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 12,
+                "w": 216,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "gap": 8,
+                  "pad": [
+                    7,
+                    16,
+                    7,
+                    16
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "radius": 8,
+                "component": {
+                  "name": "一级菜单/我的电脑/默认",
+                  "id": "3:3"
+                },
+                "children": [
+                  {
+                    "k": "3:4",
+                    "name": "图标/home",
+                    "type": "FRAME",
+                    "x": 16,
+                    "y": 8,
+                    "w": 20,
+                    "h": 20,
+                    "clip": true,
+                    "asset": "7acad1a4feec",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "7acad1a4feec"
+                    },
+                    "abs": [
+                      24,
+                      88
+                    ]
+                  },
+                  {
+                    "k": "3:6",
+                    "name": "我的电脑",
+                    "type": "TEXT",
+                    "x": 44,
+                    "y": 7,
+                    "w": 56,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#41516a"
+                      }
+                    ],
+                    "text": {
+                      "chars": "我的电脑",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 400,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      52,
+                      87
+                    ]
+                  }
+                ],
+                "abs": [
+                  8,
+                  80
+                ]
+              },
+              {
+                "k": "18:8711",
+                "name": "导航/清理加速",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 58,
+                "w": 216,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "gap": 8,
+                  "pad": [
+                    7,
+                    16,
+                    7,
+                    16
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "radius": 8,
+                "component": {
+                  "name": "一级菜单/清理加速/默认",
+                  "id": "3:11"
+                },
+                "children": [
+                  {
+                    "k": "3:12",
+                    "name": "图标/clean",
+                    "type": "FRAME",
+                    "x": 16,
+                    "y": 8,
+                    "w": 20,
+                    "h": 20,
+                    "clip": true,
+                    "asset": "7dd144e3ddb7",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "7dd144e3ddb7"
+                    },
+                    "abs": [
+                      24,
+                      134
+                    ]
+                  },
+                  {
+                    "k": "3:14",
+                    "name": "清理加速",
+                    "type": "TEXT",
+                    "x": 44,
+                    "y": 7,
+                    "w": 56,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#41516a"
+                      }
+                    ],
+                    "text": {
+                      "chars": "清理加速",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 400,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      52,
+                      133
+                    ]
+                  }
+                ],
+                "abs": [
+                  8,
+                  126
+                ]
+              },
+              {
+                "k": "18:8712",
+                "name": "导航/系统工具",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 104,
+                "w": 216,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "gap": 8,
+                  "pad": [
+                    7,
+                    16,
+                    7,
+                    16
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "fills": [
+                  {
+                    "type": "linear",
+                    "stops": [
+                      {
+                        "pos": 0,
+                        "color": "#deebff"
+                      },
+                      {
+                        "pos": 1,
+                        "color": "#edf5ff"
+                      }
+                    ],
+                    "transform": [
+                      1,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ],
+                    "from": [
+                      0,
+                      0.5
+                    ],
+                    "to": [
+                      1,
+                      0.5
+                    ],
+                    "angle": 90
+                  }
+                ],
+                "radius": 8,
+                "component": {
+                  "name": "一级菜单/系统工具/选中",
+                  "id": "26:1370"
+                },
+                "children": [
+                  {
+                    "k": "26:1371",
+                    "name": "图标/tools",
+                    "type": "FRAME",
+                    "x": 16,
+                    "y": 8,
+                    "w": 20,
+                    "h": 20,
+                    "clip": true,
+                    "asset": "c7428927c7bf",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "c7428927c7bf"
+                    },
+                    "abs": [
+                      24,
+                      180
+                    ]
+                  },
+                  {
+                    "k": "26:1373",
+                    "name": "系统工具",
+                    "type": "TEXT",
+                    "x": 44,
+                    "y": 7,
+                    "w": 56,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#0052d9"
+                      }
+                    ],
+                    "text": {
+                      "chars": "系统工具",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Medium",
+                        "weight": 500
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 500,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      52,
+                      179
+                    ]
+                  }
+                ],
+                "abs": [
+                  8,
+                  172
+                ]
+              },
+              {
+                "k": "18:8713",
+                "name": "导航/AI管家",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 150,
+                "w": 216,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "gap": 8,
+                  "pad": [
+                    7,
+                    16,
+                    7,
+                    16
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "radius": 8,
+                "component": {
+                  "name": "一级菜单/AI管家/默认",
+                  "id": "26:1374"
+                },
+                "children": [
+                  {
+                    "k": "26:1375",
+                    "name": "图标/ai",
+                    "type": "FRAME",
+                    "x": 16,
+                    "y": 8,
+                    "w": 20,
+                    "h": 20,
+                    "opacity": 0.6,
+                    "clip": true,
+                    "asset": "61c5f7c99c97",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "61c5f7c99c97"
+                    },
+                    "abs": [
+                      24,
+                      226
+                    ]
+                  },
+                  {
+                    "k": "26:1377",
+                    "name": "AI管家",
+                    "type": "TEXT",
+                    "x": 44,
+                    "y": 7,
+                    "w": 41,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#8695ab"
+                      }
+                    ],
+                    "text": {
+                      "chars": "AI管家",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 400,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      52,
+                      225
+                    ]
+                  },
+                  {
+                    "k": "26:1378",
+                    "name": "暂未开放",
+                    "type": "FRAME",
+                    "x": 140,
+                    "y": 8,
+                    "w": 64,
+                    "h": 20,
+                    "layout": {
+                      "dir": "H",
+                      "main": "center",
+                      "cross": "center",
+                      "sizeMain": "fixed",
+                      "sizeCross": "fixed"
+                    },
+                    "child": {
+                      "abs": true
+                    },
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#edf1f7"
+                      }
+                    ],
+                    "radius": 5,
+                    "children": [
+                      {
+                        "k": "26:1379",
+                        "name": "暂未开放",
+                        "type": "TEXT",
+                        "x": 10,
+                        "y": 0.5,
+                        "w": 44,
+                        "h": 19,
+                        "fills": [
+                          {
+                            "type": "solid",
+                            "color": "#76859d"
+                          }
+                        ],
+                        "text": {
+                          "chars": "暂未开放",
+                          "font": {
+                            "family": "Noto Sans SC",
+                            "style": "Regular",
+                            "weight": 400
+                          },
+                          "size": 11,
+                          "lh": {
+                            "value": 19,
+                            "units": "PIXELS"
+                          },
+                          "align": "left",
+                          "valign": "top",
+                          "resize": "width_and_height",
+                          "resolved": {
+                            "size": 11,
+                            "weight": 400,
+                            "lh": {
+                              "value": 19,
+                              "units": "PIXELS"
+                            },
+                            "family": "Noto Sans SC"
+                          }
+                        },
+                        "abs": [
+                          158,
+                          226.5
+                        ]
+                      }
+                    ],
+                    "abs": [
+                      148,
+                      226
+                    ]
+                  }
+                ],
+                "abs": [
+                  8,
+                  218
+                ]
+              },
+              {
+                "k": "18:8714",
+                "name": "导航/软件管理",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 196,
+                "w": 216,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "gap": 8,
+                  "pad": [
+                    7,
+                    16,
+                    7,
+                    16
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "radius": 8,
+                "component": {
+                  "name": "一级菜单/软件管理/默认",
+                  "id": "3:27"
+                },
+                "children": [
+                  {
+                    "k": "3:28",
+                    "name": "图标/app",
+                    "type": "FRAME",
+                    "x": 16,
+                    "y": 8,
+                    "w": 20,
+                    "h": 20,
+                    "clip": true,
+                    "asset": "bc08b2ed0d10",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "bc08b2ed0d10"
+                    },
+                    "abs": [
+                      24,
+                      272
+                    ]
+                  },
+                  {
+                    "k": "3:30",
+                    "name": "软件管理",
+                    "type": "TEXT",
+                    "x": 44,
+                    "y": 7,
+                    "w": 56,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#41516a"
+                      }
+                    ],
+                    "text": {
+                      "chars": "软件管理",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 400,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      52,
+                      271
+                    ]
+                  }
+                ],
+                "abs": [
+                  8,
+                  264
+                ]
+              },
+              {
+                "k": "18:8715",
+                "name": "导航/设置中心",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 242,
+                "w": 216,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "gap": 8,
+                  "pad": [
+                    7,
+                    16,
+                    7,
+                    16
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "radius": 8,
+                "component": {
+                  "name": "一级菜单/设置中心/默认",
+                  "id": "3:43"
+                },
+                "children": [
+                  {
+                    "k": "3:44",
+                    "name": "图标/settings",
+                    "type": "FRAME",
+                    "x": 16,
+                    "y": 8,
+                    "w": 20,
+                    "h": 20,
+                    "clip": true,
+                    "asset": "f3dcff26a23b",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "f3dcff26a23b"
+                    },
+                    "abs": [
+                      24,
+                      318
+                    ]
+                  },
+                  {
+                    "k": "3:46",
+                    "name": "设置中心",
+                    "type": "TEXT",
+                    "x": 44,
+                    "y": 7,
+                    "w": 56,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#41516a"
+                      }
+                    ],
+                    "text": {
+                      "chars": "设置中心",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 400,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      52,
+                      317
+                    ]
+                  }
+                ],
+                "abs": [
+                  8,
+                  310
+                ]
+              }
+            ],
+            "abs": [
+              8,
+              68
+            ]
+          },
+          {
+            "k": "18:8716",
+            "name": "右分割线",
+            "type": "ROUNDED_RECTANGLE",
+            "x": 231,
+            "y": 0,
+            "w": 1,
+            "h": 785,
+            "child": {
+              "abs": true
+            },
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#e8eef7"
+              }
+            ],
+            "abs": [
+              231,
+              0
+            ]
+          }
+        ],
+        "abs": [
+          0,
+          0
+        ]
+      },
+      {
+        "k": "18:8717",
+        "name": "主内容",
+        "type": "FRAME",
+        "x": 232,
+        "y": 0,
+        "w": 1048,
+        "h": 785,
+        "layout": {
+          "dir": "V",
+          "main": "start",
+          "cross": "start",
+          "sizeMain": "fixed",
+          "sizeCross": "fixed"
+        },
+        "children": [
+          {
+            "k": "18:8718",
+            "name": "窗口栏",
+            "type": "FRAME",
+            "x": 0,
+            "y": 0,
+            "w": 1048,
+            "h": 56,
+            "layout": {
+              "dir": "H",
+              "pad": [
+                0,
+                24,
+                0,
+                24
+              ],
+              "main": "between",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "18:8719",
+                "name": "系统工具",
+                "type": "TEXT",
+                "x": 24,
+                "y": 15,
+                "w": 72,
+                "h": 26,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#152540"
+                  }
+                ],
+                "text": {
+                  "chars": "系统工具",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Medium",
+                    "weight": 500
+                  },
+                  "size": 18,
+                  "lh": {
+                    "value": 26,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 18,
+                    "weight": 500,
+                    "lh": {
+                      "value": 26,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  256,
+                  15
+                ]
+              },
+              {
+                "k": "18:8720",
+                "name": "窗口控制",
+                "type": "FRAME",
+                "x": 916,
+                "y": 12,
+                "w": 108,
+                "h": 32,
+                "layout": {
+                  "dir": "H",
+                  "gap": 6,
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "children": [
+                  {
+                    "k": "18:8721",
+                    "name": "−",
+                    "type": "TEXT",
+                    "x": 0,
+                    "y": 4,
+                    "w": 32,
+                    "h": 24,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#666666"
+                      }
+                    ],
+                    "text": {
+                      "chars": "−",
+                      "font": {
+                        "family": "Inter",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 18,
+                      "lh": {
+                        "value": 24,
+                        "units": "PIXELS"
+                      },
+                      "align": "center",
+                      "valign": "top",
+                      "resize": "height",
+                      "resolved": {
+                        "size": 18,
+                        "weight": 400,
+                        "lh": {
+                          "value": 24,
+                          "units": "PIXELS"
+                        },
+                        "family": "Inter"
+                      }
+                    },
+                    "abs": [
+                      1148,
+                      16
+                    ]
+                  },
+                  {
+                    "k": "18:8722",
+                    "name": "□",
+                    "type": "TEXT",
+                    "x": 38,
+                    "y": 4,
+                    "w": 32,
+                    "h": 24,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#666666"
+                      }
+                    ],
+                    "text": {
+                      "chars": "□",
+                      "font": {
+                        "family": "Inter",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 18,
+                      "lh": {
+                        "value": 24,
+                        "units": "PIXELS"
+                      },
+                      "align": "center",
+                      "valign": "top",
+                      "resize": "height",
+                      "resolved": {
+                        "size": 18,
+                        "weight": 400,
+                        "lh": {
+                          "value": 24,
+                          "units": "PIXELS"
+                        },
+                        "family": "Inter"
+                      }
+                    },
+                    "abs": [
+                      1186,
+                      16
+                    ]
+                  },
+                  {
+                    "k": "18:8723",
+                    "name": "×",
+                    "type": "TEXT",
+                    "x": 76,
+                    "y": 4,
+                    "w": 32,
+                    "h": 24,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#666666"
+                      }
+                    ],
+                    "text": {
+                      "chars": "×",
+                      "font": {
+                        "family": "Inter",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 18,
+                      "lh": {
+                        "value": 24,
+                        "units": "PIXELS"
+                      },
+                      "align": "center",
+                      "valign": "top",
+                      "resize": "height",
+                      "resolved": {
+                        "size": 18,
+                        "weight": 400,
+                        "lh": {
+                          "value": 24,
+                          "units": "PIXELS"
+                        },
+                        "family": "Inter"
+                      }
+                    },
+                    "abs": [
+                      1224,
+                      16
+                    ]
+                  }
+                ],
+                "abs": [
+                  1148,
+                  12
+                ]
+              },
+              {
+                "k": "18:8724",
+                "name": "底部分割线",
+                "type": "ROUNDED_RECTANGLE",
+                "x": 0,
+                "y": 55,
+                "w": 1048,
+                "h": 1,
+                "child": {
+                  "abs": true
+                },
+                "abs": [
+                  232,
+                  55
+                ]
+              }
+            ],
+            "abs": [
+              232,
+              0
+            ]
+          },
+          {
+            "k": "18:8725",
+            "name": "工作区",
+            "type": "FRAME",
+            "x": 0,
+            "y": 56,
+            "w": 1048,
+            "h": 729,
+            "layout": {
+              "dir": "V",
+              "gap": 16,
+              "pad": [
+                24,
+                24,
+                24,
+                24
+              ],
+              "main": "start",
+              "cross": "start",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "18:8726",
+                "name": "工具面板",
+                "type": "FRAME",
+                "x": 24,
+                "y": 24,
+                "w": 1000,
+                "h": 681,
+                "clip": true,
+                "layout": {
+                  "dir": "V",
+                  "gap": 20,
+                  "main": "center",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "solid",
+                    "color": "#dce7f5",
+                    "a": 0.73
+                  }
+                ],
+                "stroke": {
+                  "w": 1,
+                  "align": "inside"
+                },
+                "radius": 14,
+                "effects": [
+                  {
+                    "type": "drop-shadow",
+                    "x": 0,
+                    "y": 6,
+                    "blur": 18,
+                    "color": "#254f9b",
+                    "a": 0.055
+                  }
+                ],
+                "children": [
+                  {
+                    "k": "18:8727",
+                    "name": "操作状态",
+                    "type": "FRAME",
+                    "x": 462,
+                    "y": 235,
+                    "w": 76,
+                    "h": 76,
+                    "layout": {
+                      "dir": "H",
+                      "main": "center",
+                      "cross": "center",
+                      "sizeMain": "fixed",
+                      "sizeCross": "fixed"
+                    },
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#eff6ff"
+                      }
+                    ],
+                    "radius": 38,
+                    "children": [
+                      {
+                        "k": "18:8728",
+                        "name": "图标/tools",
+                        "type": "FRAME",
+                        "x": 21,
+                        "y": 21,
+                        "w": 34,
+                        "h": 34,
+                        "clip": true,
+                        "asset": "875a773c3e46",
+                        "flatten": {
+                          "reason": "vector-only-icon",
+                          "asset": "875a773c3e46"
+                        },
+                        "abs": [
+                          739,
+                          336
+                        ]
+                      }
+                    ],
+                    "role": "feature-mark",
+                    "abs": [
+                      718,
+                      315
+                    ]
+                  },
+                  {
+                    "k": "18:8730",
+                    "name": "正在执行",
+                    "type": "TEXT",
+                    "x": 450,
+                    "y": 331,
+                    "w": 100,
+                    "h": 33,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#152540"
+                      }
+                    ],
+                    "text": {
+                      "chars": "正在执行",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Bold",
+                        "weight": 700
+                      },
+                      "size": 25,
+                      "lh": {
+                        "value": 33,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 25,
+                        "weight": 700,
+                        "lh": {
+                          "value": 33,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      706,
+                      411
+                    ]
+                  },
+                  {
+                    "k": "18:8731",
+                    "name": "说明",
+                    "type": "FRAME",
+                    "x": 90,
+                    "y": 384,
+                    "w": 820,
+                    "h": 34,
+                    "layout": {
+                      "dir": "H",
+                      "gap": 6,
+                      "main": "center",
+                      "cross": "center",
+                      "sizeMain": "fixed",
+                      "sizeCross": "fixed"
+                    },
+                    "children": [
+                      {
+                        "k": "18:8732",
+                        "name": "系统修复 01",
+                        "type": "TEXT",
+                        "x": 367,
+                        "y": 5,
+                        "w": 86,
+                        "h": 24,
+                        "bind": {
+                          "textData": "执行/工具"
+                        },
+                        "fills": [
+                          {
+                            "type": "solid",
+                            "color": "#0052d9"
+                          }
+                        ],
+                        "text": {
+                          "chars": "系统修复 01",
+                          "font": {
+                            "family": "Noto Sans SC",
+                            "style": "Medium",
+                            "weight": 500
+                          },
+                          "size": 16,
+                          "lh": {
+                            "value": 24,
+                            "units": "PIXELS"
+                          },
+                          "align": "left",
+                          "valign": "top",
+                          "resize": "width_and_height",
+                          "resolved": {
+                            "size": 16,
+                            "weight": 500,
+                            "lh": {
+                              "value": 24,
+                              "units": "PIXELS"
+                            },
+                            "family": "Noto Sans SC"
+                          }
+                        },
+                        "abs": [
+                          713,
+                          469
+                        ]
+                      }
+                    ],
+                    "abs": [
+                      346,
+                      464
+                    ]
+                  },
+                  {
+                    "k": "18:8733",
+                    "name": "进度",
+                    "type": "FRAME",
+                    "x": 270,
+                    "y": 438,
+                    "w": 460,
+                    "h": 8,
+                    "layout": {
+                      "dir": "H",
+                      "main": "start",
+                      "cross": "center",
+                      "sizeMain": "fixed",
+                      "sizeCross": "fixed"
+                    },
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#e8effb"
+                      }
+                    ],
+                    "radius": 5,
+                    "children": [
+                      {
+                        "k": "18:8734",
+                        "name": "完成比例",
+                        "type": "ROUNDED_RECTANGLE",
+                        "x": 0,
+                        "y": 0,
+                        "w": 331,
+                        "h": 8,
+                        "fills": [
+                          {
+                            "type": "solid",
+                            "color": "#2777fe"
+                          }
+                        ],
+                        "radius": 5,
+                        "abs": [
+                          526,
+                          518
+                        ]
+                      }
+                    ],
+                    "abs": [
+                      526,
+                      518
+                    ]
+                  }
+                ],
+                "abs": [
+                  256,
+                  80
+                ]
+              }
+            ],
+            "abs": [
+              232,
+              56
+            ]
+          }
+        ],
+        "abs": [
+          232,
+          0
+        ]
+      }
+    ],
+    "abs": [
+      0,
+      0
+    ]
+  },
+  "vectorAssets": {
+    "206fe5e269aa": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" viewBox=\"0 0 23 23\" fill=\"none\"><path d=\"M0 4.7917L-0.6283 3.6607C-1.039 3.8889 -1.2938 4.3218 -1.2938 4.7917L0 4.7917ZM8.625 0L9.2533 -1.1309C8.8626 -1.348 8.3874 -1.348 7.9967 -1.1309L8.625 0ZM17.25 4.7917L18.5437 4.7917C18.5437 4.3218 18.289 3.8889 17.8783 3.6607L17.25 4.7917ZM8.625 19.1667L8.2159 20.394C8.4814 20.4825 8.7686 20.4825 9.0341 20.394L8.625 19.1667ZM0 4.7917L0.6283 5.9226L9.2533 1.1309L8.625 0L7.9967 -1.1309L-0.6283 3.6607L0 4.7917ZM8.625 0L7.9967 1.1309L16.6217 5.9226L17.25 4.7917L17.8783 3.6607L9.2533 -1.1309L8.625 0ZM17.25 4.7917L15.9562 4.7917L15.9562 10.5417L17.25 10.5417L18.5437 10.5417L18.5437 4.7917L17.25 4.7917ZM17.25 10.5417L15.9562 10.5417C15.9562 13.5156 13.7969 16.079 8.2159 17.9393L8.625 19.1667L9.0341 20.394C14.9531 18.421 18.5437 15.2344 18.5437 10.5417L17.25 10.5417ZM8.625 19.1667L9.0341 17.9393C3.4531 16.079 1.2938 13.5156 1.2938 10.5417L0 10.5417L-1.2938 10.5417C-1.2938 15.2344 2.2969 18.421 8.2159 20.394L8.625 19.1667ZM0 10.5417L1.2938 10.5417L1.2938 4.7917L0 4.7917L-1.2938 4.7917L-1.2938 10.5417L0 10.5417ZM0 4.7917L-0.6283 5.9226L7.9967 10.7143L8.625 9.5833L9.2533 8.4524L0.6283 3.6607L0 4.7917ZM8.625 9.5833L9.2533 10.7143L17.8783 5.9226L17.25 4.7917L16.6217 3.6607L7.9967 8.4524L8.625 9.5833ZM8.625 9.5833L7.3312 9.5833L7.3312 19.1667L8.625 19.1667L9.9187 19.1667L9.9187 9.5833L8.625 9.5833Z\" transform=\"matrix(1 0 0 1 2.875 1.917)\" fill=\"#593f13\"/></svg>",
+    "7acad1a4feec": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M0 0L0 -0.7083C-0.3912 -0.7083 -0.7083 -0.3912 -0.7083 0L0 0ZM16.6667 0L17.375 0C17.375 -0.3912 17.0579 -0.7083 16.6667 -0.7083L16.6667 0ZM16.6667 11.6667L16.6667 12.375C17.0579 12.375 17.375 12.0579 17.375 11.6667L16.6667 11.6667ZM0 11.6667L-0.7083 11.6667C-0.7083 12.0579 -0.3912 12.375 0 12.375L0 11.6667ZM9.0417 11.6667C9.0417 11.2755 8.7245 10.9583 8.3333 10.9583C7.9421 10.9583 7.625 11.2755 7.625 11.6667L8.3333 11.6667L9.0417 11.6667ZM7.625 15C7.625 15.3912 7.9421 15.7083 8.3333 15.7083C8.7245 15.7083 9.0417 15.3912 9.0417 15L8.3333 15L7.625 15ZM4.1667 14.2917C3.7755 14.2917 3.4583 14.6088 3.4583 15C3.4583 15.3912 3.7755 15.7083 4.1667 15.7083L4.1667 15L4.1667 14.2917ZM12.5 15.7083C12.8912 15.7083 13.2083 15.3912 13.2083 15C13.2083 14.6088 12.8912 14.2917 12.5 14.2917L12.5 15L12.5 15.7083ZM0 0L0 0.7083L16.6667 0.7083L16.6667 0L16.6667 -0.7083L0 -0.7083L0 0ZM16.6667 0L15.9583 0L15.9583 11.6667L16.6667 11.6667L17.375 11.6667L17.375 0L16.6667 0ZM16.6667 11.6667L16.6667 10.9583L0 10.9583L0 11.6667L0 12.375L16.6667 12.375L16.6667 11.6667ZM0 11.6667L0.7083 11.6667L0.7083 0L0 0L-0.7083 0L-0.7083 11.6667L0 11.6667ZM8.3333 11.6667L7.625 11.6667L7.625 15L8.3333 15L9.0417 15L9.0417 11.6667L8.3333 11.6667ZM4.1667 15L4.1667 15.7083L12.5 15.7083L12.5 15L12.5 14.2917L4.1667 14.2917L4.1667 15Z\" transform=\"matrix(1 0 0 1 1.667 2.5)\" fill=\"#666666\"/></svg>",
+    "7dd144e3ddb7": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M6.6667 0L6.6667 -0.7083C6.2755 -0.7083 5.9583 -0.3912 5.9583 0L6.6667 0ZM10 0L10.7083 0C10.7083 -0.3912 10.3912 -0.7083 10 -0.7083L10 0ZM10 6.6667L9.2917 6.6667C9.2917 7.0579 9.6088 7.375 10 7.375L10 6.6667ZM14.1667 6.6667L14.8451 6.4631C14.7552 6.1635 14.4795 5.9583 14.1667 5.9583L14.1667 6.6667ZM16.6667 15L16.6667 15.7083C16.8906 15.7083 17.1013 15.6025 17.235 15.4228C17.3686 15.2432 17.4095 15.0109 17.3451 14.7965L16.6667 15ZM0 15L-0.6785 14.7965C-0.7428 15.0109 -0.7019 15.2432 -0.5683 15.4228C-0.4346 15.6025 -0.2239 15.7083 0 15.7083L0 15ZM2.5 6.6667L2.5 5.9583C2.1872 5.9583 1.9114 6.1635 1.8215 6.4631L2.5 6.6667ZM6.6667 6.6667L6.6667 7.375C7.0579 7.375 7.375 7.0579 7.375 6.6667L6.6667 6.6667ZM2.5 9.2917C2.1088 9.2917 1.7917 9.6088 1.7917 10C1.7917 10.3912 2.1088 10.7083 2.5 10.7083L2.5 10L2.5 9.2917ZM14.1667 10.7083C14.5579 10.7083 14.875 10.3912 14.875 10C14.875 9.6088 14.5579 9.2917 14.1667 9.2917L14.1667 10L14.1667 10.7083ZM5.672 12.724C5.7957 12.3529 5.5951 11.9517 5.224 11.828C4.8529 11.7043 4.4517 11.9049 4.328 12.276L5 12.5L5.672 12.724ZM3.4947 14.776C3.371 15.1471 3.5715 15.5483 3.9427 15.672C4.3138 15.7957 4.7149 15.5951 4.8387 15.224L4.1667 15L3.4947 14.776ZM11.5053 12.276C11.3816 11.9049 10.9805 11.7043 10.6093 11.828C10.2382 11.9517 10.0376 12.3529 10.1613 12.724L10.8333 12.5L11.5053 12.276ZM10.9947 15.224C11.1184 15.5951 11.5195 15.7957 11.8907 15.672C12.2618 15.5483 12.4624 15.1471 12.3387 14.776L11.6667 15L10.9947 15.224ZM6.6667 0L6.6667 0.7083L10 0.7083L10 0L10 -0.7083L6.6667 -0.7083L6.6667 0ZM10 0L9.2917 0L9.2917 6.6667L10 6.6667L10.7083 6.6667L10.7083 0L10 0ZM10 6.6667L10 7.375L14.1667 7.375L14.1667 6.6667L14.1667 5.9583L10 5.9583L10 6.6667ZM14.1667 6.6667L13.4882 6.8702L15.9882 15.2035L16.6667 15L17.3451 14.7965L14.8451 6.4631L14.1667 6.6667ZM16.6667 15L16.6667 14.2917L0 14.2917L0 15L0 15.7083L16.6667 15.7083L16.6667 15ZM0 15L0.6785 15.2035L3.1785 6.8702L2.5 6.6667L1.8215 6.4631L-0.6785 14.7965L0 15ZM2.5 6.6667L2.5 7.375L6.6667 7.375L6.6667 6.6667L6.6667 5.9583L2.5 5.9583L2.5 6.6667ZM6.6667 6.6667L7.375 6.6667L7.375 0L6.6667 0L5.9583 0L5.9583 6.6667L6.6667 6.6667ZM2.5 10L2.5 10.7083L14.1667 10.7083L14.1667 10L14.1667 9.2917L2.5 9.2917L2.5 10ZM5 12.5L4.328 12.276L3.4947 14.776L4.1667 15L4.8387 15.224L5.672 12.724L5 12.5ZM10.8333 12.5L10.1613 12.724L10.9947 15.224L11.6667 15L12.3387 14.776L11.5053 12.276L10.8333 12.5Z\" transform=\"matrix(1 0 0 1 1.667 2.5)\" fill=\"#666666\"/></svg>",
+    "c7428927c7bf": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M10 0.4882L10.5009 0.989C10.6635 0.8264 10.737 0.595 10.6981 0.3684C10.6592 0.1417 10.5128 -0.0519 10.3053 -0.151L10 0.4882ZM3.3333 7.1548L3.8342 7.6557C4.0465 7.4434 4.1019 7.1204 3.9725 6.8496L3.3333 7.1548ZM0 10.4882L-0.5009 9.9873C-0.6337 10.1201 -0.7083 10.3003 -0.7083 10.4882C-0.7083 10.676 -0.6337 10.8562 -0.5009 10.989L0 10.4882ZM2.5 12.9882L1.9991 13.489C2.2758 13.7656 2.7242 13.7656 3.0009 13.489L2.5 12.9882ZM6.6667 8.8215L6.9719 8.1823C6.7011 8.0529 6.3781 8.1084 6.1658 8.3206L6.6667 8.8215ZM13.3333 2.1548L13.9725 1.8496C13.8734 1.6421 13.6798 1.4956 13.4531 1.4567C13.2265 1.4178 12.9951 1.4914 12.8325 1.654L13.3333 2.1548ZM10 5.4882L9.4991 5.989C9.7758 6.2656 10.2242 6.2656 10.5009 5.989L10 5.4882ZM7.5 2.9882L6.9991 2.4873C6.8663 2.6201 6.7917 2.8003 6.7917 2.9882C6.7917 3.176 6.8663 3.3562 6.9991 3.489L7.5 2.9882ZM10 0.4882L10.3053 -0.151C9.2401 -0.6598 8.0433 -0.8257 6.8799 -0.6261L6.9997 0.072L7.1194 0.7701C7.9942 0.6201 8.8939 0.7449 9.6947 1.1273L10 0.4882ZM6.9997 0.072L6.8799 -0.6261C5.7164 -0.4265 4.6435 0.1289 3.8088 0.9636L4.3096 1.4645L4.8105 1.9653C5.4381 1.3378 6.2447 0.9202 7.1194 0.7701L6.9997 0.072ZM4.3096 1.4645L3.8088 0.9636C2.9741 1.7983 2.4187 2.8713 2.2191 4.0347L2.9172 4.1545L3.6153 4.2743C3.7654 3.3996 4.183 2.5929 4.8105 1.9653L4.3096 1.4645ZM2.9172 4.1545L2.2191 4.0347C2.0194 5.1982 2.1854 6.3949 2.6942 7.4601L3.3333 7.1548L3.9725 6.8496C3.59 6.0487 3.4652 5.149 3.6153 4.2743L2.9172 4.1545ZM3.3333 7.1548L2.8325 6.654L-0.5009 9.9873L0 10.4882L0.5009 10.989L3.8342 7.6557L3.3333 7.1548ZM0 10.4882L-0.5009 10.989L1.9991 13.489L2.5 12.9882L3.0009 12.4873L0.5009 9.9873L0 10.4882ZM2.5 12.9882L3.0009 13.489L7.1675 9.3224L6.6667 8.8215L6.1658 8.3206L1.9991 12.4873L2.5 12.9882ZM6.6667 8.8215L6.3614 9.4607C7.4266 9.9694 8.6233 10.1354 9.7868 9.9358L9.667 9.2376L9.5472 8.5395C8.6725 8.6896 7.7728 8.5648 6.9719 8.1823L6.6667 8.8215ZM9.667 9.2376L9.7868 9.9358C10.9502 9.7362 12.0232 9.1808 12.8579 8.346L12.357 7.8452L11.8562 7.3443C11.2286 7.9719 10.4219 8.3894 9.5472 8.5395L9.667 9.2376ZM12.357 7.8452L12.8579 8.346C13.6926 7.5113 14.248 6.4384 14.4476 5.2749L13.7495 5.1552L13.0514 5.0354C12.9013 5.9101 12.4837 6.7168 11.8562 7.3443L12.357 7.8452ZM13.7495 5.1552L14.4476 5.2749C14.6472 4.1115 14.4812 2.9148 13.9725 1.8496L13.3333 2.1548L12.6942 2.4601C13.0766 3.2609 13.2014 4.1607 13.0514 5.0354L13.7495 5.1552ZM13.3333 2.1548L12.8325 1.654L9.4991 4.9873L10 5.4882L10.5009 5.989L13.8342 2.6557L13.3333 2.1548ZM10 5.4882L10.5009 4.9873L8.0009 2.4873L7.5 2.9882L6.9991 3.489L9.4991 5.989L10 5.4882ZM7.5 2.9882L8.0009 3.489L10.5009 0.989L10 0.4882L9.4991 -0.0127L6.9991 2.4873L7.5 2.9882Z\" transform=\"matrix(1 0 0 1 1.667 5.345)\" fill=\"#0052d9\"/></svg>",
+    "61c5f7c99c97": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M8.3333 0L8.9844 -0.279C8.8728 -0.5395 8.6167 -0.7083 8.3333 -0.7083C8.05 -0.7083 7.7939 -0.5395 7.6823 -0.279L8.3333 0ZM10.8333 5.8333L10.1823 6.1124C10.2539 6.2795 10.3871 6.4127 10.5543 6.4844L10.8333 5.8333ZM16.6667 8.3333L16.9457 8.9844C17.2061 8.8728 17.375 8.6167 17.375 8.3333C17.375 8.05 17.2061 7.7939 16.9457 7.6823L16.6667 8.3333ZM10.8333 10.8333L10.5543 10.1823C10.3871 10.2539 10.2539 10.3871 10.1823 10.5543L10.8333 10.8333ZM8.3333 16.6667L7.6823 16.9457C7.7939 17.2061 8.05 17.375 8.3333 17.375C8.6167 17.375 8.8728 17.2061 8.9844 16.9457L8.3333 16.6667ZM5.8333 10.8333L6.4844 10.5543C6.4127 10.3871 6.2795 10.2539 6.1124 10.1823L5.8333 10.8333ZM0 8.3333L-0.279 7.6823C-0.5395 7.7939 -0.7083 8.05 -0.7083 8.3333C-0.7083 8.6167 -0.5395 8.8728 -0.279 8.9844L0 8.3333ZM5.8333 5.8333L6.1124 6.4844C6.2795 6.4127 6.4127 6.2795 6.4844 6.1124L5.8333 5.8333ZM15.7083 0C15.7083 -0.3912 15.3912 -0.7083 15 -0.7083C14.6088 -0.7083 14.2917 -0.3912 14.2917 0L15 0L15.7083 0ZM14.2917 4.1667C14.2917 4.5579 14.6088 4.875 15 4.875C15.3912 4.875 15.7083 4.5579 15.7083 4.1667L15 4.1667L14.2917 4.1667ZM12.9167 1.375C12.5255 1.375 12.2083 1.6921 12.2083 2.0833C12.2083 2.4745 12.5255 2.7917 12.9167 2.7917L12.9167 2.0833L12.9167 1.375ZM17.0833 2.7917C17.4745 2.7917 17.7917 2.4745 17.7917 2.0833C17.7917 1.6921 17.4745 1.375 17.0833 1.375L17.0833 2.0833L17.0833 2.7917ZM2.375 12.5C2.375 12.1088 2.0579 11.7917 1.6667 11.7917C1.2755 11.7917 0.9583 12.1088 0.9583 12.5L1.6667 12.5L2.375 12.5ZM0.9583 15.8333C0.9583 16.2245 1.2755 16.5417 1.6667 16.5417C2.0579 16.5417 2.375 16.2245 2.375 15.8333L1.6667 15.8333L0.9583 15.8333ZM0 13.4583C-0.3912 13.4583 -0.7083 13.7755 -0.7083 14.1667C-0.7083 14.5579 -0.3912 14.875 0 14.875L0 14.1667L0 13.4583ZM3.3333 14.875C3.7245 14.875 4.0417 14.5579 4.0417 14.1667C4.0417 13.7755 3.7245 13.4583 3.3333 13.4583L3.3333 14.1667L3.3333 14.875ZM8.3333 0L7.6823 0.279L10.1823 6.1124L10.8333 5.8333L11.4844 5.5543L8.9844 -0.279L8.3333 0ZM10.8333 5.8333L10.5543 6.4844L16.3876 8.9844L16.6667 8.3333L16.9457 7.6823L11.1124 5.1823L10.8333 5.8333ZM16.6667 8.3333L16.3876 7.6823L10.5543 10.1823L10.8333 10.8333L11.1124 11.4844L16.9457 8.9844L16.6667 8.3333ZM10.8333 10.8333L10.1823 10.5543L7.6823 16.3876L8.3333 16.6667L8.9844 16.9457L11.4844 11.1124L10.8333 10.8333ZM8.3333 16.6667L8.9844 16.3876L6.4844 10.5543L5.8333 10.8333L5.1823 11.1124L7.6823 16.9457L8.3333 16.6667ZM5.8333 10.8333L6.1124 10.1823L0.279 7.6823L0 8.3333L-0.279 8.9844L5.5543 11.4844L5.8333 10.8333ZM0 8.3333L0.279 8.9844L6.1124 6.4844L5.8333 5.8333L5.5543 5.1823L-0.279 7.6823L0 8.3333ZM5.8333 5.8333L6.4844 6.1124L8.9844 0.279L8.3333 0L7.6823 -0.279L5.1823 5.5543L5.8333 5.8333ZM15 0L14.2917 0L14.2917 4.1667L15 4.1667L15.7083 4.1667L15.7083 0L15 0ZM12.9167 2.0833L12.9167 2.7917L17.0833 2.7917L17.0833 2.0833L17.0833 1.375L12.9167 1.375L12.9167 2.0833ZM1.6667 12.5L0.9583 12.5L0.9583 15.8333L1.6667 15.8333L2.375 15.8333L2.375 12.5L1.6667 12.5ZM0 14.1667L0 14.875L3.3333 14.875L3.3333 14.1667L3.3333 13.4583L0 13.4583L0 14.1667Z\" transform=\"matrix(1 0 0 1 1.667 1.667)\" fill=\"#666666\"/></svg>",
+    "bc08b2ed0d10": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M0 0L0 -0.7083C-0.3912 -0.7083 -0.7083 -0.3912 -0.7083 0L0 0ZM5.8333 0L6.5417 0C6.5417 -0.3912 6.2245 -0.7083 5.8333 -0.7083L5.8333 0ZM5.8333 5.8333L5.8333 6.5417C6.2245 6.5417 6.5417 6.2245 6.5417 5.8333L5.8333 5.8333ZM0 5.8333L-0.7083 5.8333C-0.7083 6.2245 -0.3912 6.5417 0 6.5417L0 5.8333ZM9.1667 0L9.1667 -0.7083C8.7755 -0.7083 8.4583 -0.3912 8.4583 0L9.1667 0ZM15 0L15.7083 0C15.7083 -0.3912 15.3912 -0.7083 15 -0.7083L15 0ZM15 5.8333L15 6.5417C15.3912 6.5417 15.7083 6.2245 15.7083 5.8333L15 5.8333ZM9.1667 5.8333L8.4583 5.8333C8.4583 6.2245 8.7755 6.5417 9.1667 6.5417L9.1667 5.8333ZM0 9.1667L0 8.4583C-0.3912 8.4583 -0.7083 8.7755 -0.7083 9.1667L0 9.1667ZM5.8333 9.1667L6.5417 9.1667C6.5417 8.7755 6.2245 8.4583 5.8333 8.4583L5.8333 9.1667ZM5.8333 15L5.8333 15.7083C6.2245 15.7083 6.5417 15.3912 6.5417 15L5.8333 15ZM0 15L-0.7083 15C-0.7083 15.3912 -0.3912 15.7083 0 15.7083L0 15ZM9.1667 9.1667L9.1667 8.4583C8.7755 8.4583 8.4583 8.7755 8.4583 9.1667L9.1667 9.1667ZM15 9.1667L15.7083 9.1667C15.7083 8.7755 15.3912 8.4583 15 8.4583L15 9.1667ZM15 15L15 15.7083C15.3912 15.7083 15.7083 15.3912 15.7083 15L15 15ZM9.1667 15L8.4583 15C8.4583 15.3912 8.7755 15.7083 9.1667 15.7083L9.1667 15ZM0 0L0 0.7083L5.8333 0.7083L5.8333 0L5.8333 -0.7083L0 -0.7083L0 0ZM5.8333 0L5.125 0L5.125 5.8333L5.8333 5.8333L6.5417 5.8333L6.5417 0L5.8333 0ZM5.8333 5.8333L5.8333 5.125L0 5.125L0 5.8333L0 6.5417L5.8333 6.5417L5.8333 5.8333ZM0 5.8333L0.7083 5.8333L0.7083 0L0 0L-0.7083 0L-0.7083 5.8333L0 5.8333ZM9.1667 0L9.1667 0.7083L15 0.7083L15 0L15 -0.7083L9.1667 -0.7083L9.1667 0ZM15 0L14.2917 0L14.2917 5.8333L15 5.8333L15.7083 5.8333L15.7083 0L15 0ZM15 5.8333L15 5.125L9.1667 5.125L9.1667 5.8333L9.1667 6.5417L15 6.5417L15 5.8333ZM9.1667 5.8333L9.875 5.8333L9.875 0L9.1667 0L8.4583 0L8.4583 5.8333L9.1667 5.8333ZM0 9.1667L0 9.875L5.8333 9.875L5.8333 9.1667L5.8333 8.4583L0 8.4583L0 9.1667ZM5.8333 9.1667L5.125 9.1667L5.125 15L5.8333 15L6.5417 15L6.5417 9.1667L5.8333 9.1667ZM5.8333 15L5.8333 14.2917L0 14.2917L0 15L0 15.7083L5.8333 15.7083L5.8333 15ZM0 15L0.7083 15L0.7083 9.1667L0 9.1667L-0.7083 9.1667L-0.7083 15L0 15ZM9.1667 9.1667L9.1667 9.875L15 9.875L15 9.1667L15 8.4583L9.1667 8.4583L9.1667 9.1667ZM15 9.1667L14.2917 9.1667L14.2917 15L15 15L15.7083 15L15.7083 9.1667L15 9.1667ZM15 15L15 14.2917L9.1667 14.2917L9.1667 15L9.1667 15.7083L15 15.7083L15 15ZM9.1667 15L9.875 15L9.875 9.1667L9.1667 9.1667L8.4583 9.1667L8.4583 15L9.1667 15Z\" transform=\"matrix(1 0 0 1 2.5 2.5)\" fill=\"#666666\"/></svg>",
+    "f3dcff26a23b": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M6.6667 0L6.6667 -0.7083C6.3416 -0.7083 6.0583 -0.4871 5.9795 -0.1718L6.6667 0ZM10 0L10.672 -0.224C10.5756 -0.5132 10.3049 -0.7083 10 -0.7083L10 0ZM10.8333 2.5L10.1613 2.724C10.2319 2.9355 10.3978 3.1015 10.6093 3.172L10.8333 2.5ZM13.3333 3.3333L13.1093 4.0053C13.2547 4.0538 13.4119 4.0538 13.5573 4.0053L13.3333 3.3333ZM15.8333 2.5L16.4669 2.1832C16.3092 1.8679 15.9438 1.7165 15.6093 1.828L15.8333 2.5ZM17.5 5.8333L18.0009 6.3342C18.2165 6.1186 18.2699 5.7893 18.1336 5.5166L17.5 5.8333ZM15 8.3333L14.4991 7.8325C14.2835 8.0481 14.2301 8.3774 14.3664 8.6501L15 8.3333ZM16.6667 11.6667L17.2333 12.0917C17.3943 11.877 17.4202 11.5899 17.3002 11.3499L16.6667 11.6667ZM14.1667 15L13.9949 15.6872C14.2714 15.7563 14.5623 15.653 14.7333 15.425L14.1667 15ZM10.8333 14.1667L11.0051 13.4795C10.6461 13.3897 10.2784 13.5915 10.1613 13.9427L10.8333 14.1667ZM10 16.6667L10 17.375C10.3049 17.375 10.5756 17.1799 10.672 16.8907L10 16.6667ZM6.6667 16.6667L5.9947 16.8907C6.0911 17.1799 6.3618 17.375 6.6667 17.375L6.6667 16.6667ZM5.8333 14.1667L6.5053 13.9427C6.3883 13.5915 6.0206 13.3897 5.6615 13.4795L5.8333 14.1667ZM2.5 15L1.9333 15.425C2.1043 15.653 2.3953 15.7563 2.6718 15.6872L2.5 15ZM0 11.6667L-0.6336 11.3499C-0.7535 11.5899 -0.7276 11.877 -0.5667 12.0917L0 11.6667ZM1.6667 8.3333L2.3002 8.6501C2.3999 8.4507 2.3999 8.216 2.3002 8.0166L1.6667 8.3333ZM0 5L-0.5009 4.4991C-0.7165 4.7147 -0.7699 5.0441 -0.6336 5.3168L0 5ZM2.5 2.5L2.6718 1.8128C2.4304 1.7525 2.1751 1.8232 1.9991 1.9991L2.5 2.5ZM5.8333 3.3333L5.6615 4.0205C6.0411 4.1154 6.4256 3.8847 6.5205 3.5051L5.8333 3.3333ZM5 8.3333L4.2917 8.3333L5 8.3333ZM8.3333 11.6667L8.3333 12.375L8.3333 11.6667ZM11.6667 8.3333L12.375 8.3333L11.6667 8.3333ZM8.3333 5L8.3333 4.2917L8.3333 5ZM6.6667 0L6.6667 0.7083L10 0.7083L10 0L10 -0.7083L6.6667 -0.7083L6.6667 0ZM10 0L9.328 0.224L10.1613 2.724L10.8333 2.5L11.5053 2.276L10.672 -0.224L10 0ZM10.8333 2.5L10.6093 3.172L13.1093 4.0053L13.3333 3.3333L13.5573 2.6613L11.0573 1.828L10.8333 2.5ZM13.3333 3.3333L13.5573 4.0053L16.0573 3.172L15.8333 2.5L15.6093 1.828L13.1093 2.6613L13.3333 3.3333ZM15.8333 2.5L15.1998 2.8168L16.8664 6.1501L17.5 5.8333L18.1336 5.5166L16.4669 2.1832L15.8333 2.5ZM17.5 5.8333L16.9991 5.3325L14.4991 7.8325L15 8.3333L15.5009 8.8342L18.0009 6.3342L17.5 5.8333ZM15 8.3333L14.3664 8.6501L16.0331 11.9834L16.6667 11.6667L17.3002 11.3499L15.6336 8.0166L15 8.3333ZM16.6667 11.6667L16.1 11.2417L13.6 14.575L14.1667 15L14.7333 15.425L17.2333 12.0917L16.6667 11.6667ZM14.1667 15L14.3385 14.3128L11.0051 13.4795L10.8333 14.1667L10.6615 14.8539L13.9949 15.6872L14.1667 15ZM10.8333 14.1667L10.1613 13.9427L9.328 16.4427L10 16.6667L10.672 16.8907L11.5053 14.3907L10.8333 14.1667ZM10 16.6667L10 15.9583L6.6667 15.9583L6.6667 16.6667L6.6667 17.375L10 17.375L10 16.6667ZM6.6667 16.6667L7.3387 16.4427L6.5053 13.9427L5.8333 14.1667L5.1613 14.3907L5.9947 16.8907L6.6667 16.6667ZM5.8333 14.1667L5.6615 13.4795L2.3282 14.3128L2.5 15L2.6718 15.6872L6.0051 14.8539L5.8333 14.1667ZM2.5 15L3.0667 14.575L0.5667 11.2417L0 11.6667L-0.5667 12.0917L1.9333 15.425L2.5 15ZM0 11.6667L0.6336 11.9834L2.3002 8.6501L1.6667 8.3333L1.0331 8.0166L-0.6336 11.3499L0 11.6667ZM1.6667 8.3333L2.3002 8.0166L0.6336 4.6832L0 5L-0.6336 5.3168L1.0331 8.6501L1.6667 8.3333ZM0 5L0.5009 5.5009L3.0009 3.0009L2.5 2.5L1.9991 1.9991L-0.5009 4.4991L0 5ZM2.5 2.5L2.3282 3.1872L5.6615 4.0205L5.8333 3.3333L6.0051 2.6461L2.6718 1.8128L2.5 2.5ZM5.8333 3.3333L6.5205 3.5051L7.3539 0.1718L6.6667 0L5.9795 -0.1718L5.1461 3.1615L5.8333 3.3333ZM5 8.3333L4.2917 8.3333C4.2917 9.4052 4.7175 10.4333 5.4754 11.1912L5.9763 10.6904L6.4772 10.1895C5.9849 9.6972 5.7083 9.0295 5.7083 8.3333L5 8.3333ZM5.9763 10.6904L5.4754 11.1912C6.2334 11.9492 7.2614 12.375 8.3333 12.375L8.3333 11.6667L8.3333 10.9583C7.6371 10.9583 6.9695 10.6818 6.4772 10.1895L5.9763 10.6904ZM8.3333 11.6667L8.3333 12.375C9.4052 12.375 10.4333 11.9492 11.1912 11.1912L10.6904 10.6904L10.1895 10.1895C9.6972 10.6818 9.0295 10.9583 8.3333 10.9583L8.3333 11.6667ZM10.6904 10.6904L11.1912 11.1912C11.9492 10.4333 12.375 9.4052 12.375 8.3333L11.6667 8.3333L10.9583 8.3333C10.9583 9.0295 10.6818 9.6972 10.1895 10.1895L10.6904 10.6904ZM11.6667 8.3333L12.375 8.3333C12.375 7.2614 11.9492 6.2334 11.1912 5.4754L10.6904 5.9763L10.1895 6.4772C10.6818 6.9695 10.9583 7.6371 10.9583 8.3333L11.6667 8.3333ZM10.6904 5.9763L11.1912 5.4754C10.4333 4.7175 9.4052 4.2917 8.3333 4.2917L8.3333 5L8.3333 5.7083C9.0295 5.7083 9.6972 5.9849 10.1895 6.4772L10.6904 5.9763ZM8.3333 5L8.3333 4.2917C7.2614 4.2917 6.2334 4.7175 5.4754 5.4754L5.9763 5.9763L6.4772 6.4772C6.9695 5.9849 7.6371 5.7083 8.3333 5.7083L8.3333 5ZM5.9763 5.9763L5.4754 5.4754C4.7175 6.2334 4.2917 7.2614 4.2917 8.3333L5 8.3333L5.7083 8.3333C5.7083 7.6371 5.9849 6.9695 6.4772 6.4772L5.9763 5.9763Z\" transform=\"matrix(1 0 0 1 1.667 1.667)\" fill=\"#666666\"/></svg>",
+    "875a773c3e46": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"34\" height=\"34\" viewBox=\"0 0 34 34\" fill=\"none\"><path d=\"M17 0.8299L17.8515 1.6813C18.1279 1.4049 18.2529 1.0115 18.1868 0.6262C18.1207 0.241 17.8717 -0.0883 17.519 -0.2567L17 0.8299ZM5.6667 12.1632L6.5181 13.0147C6.879 12.6538 6.9732 12.1047 6.7533 11.6443L5.6667 12.1632ZM0 17.8299L-0.8515 16.9784C-1.3217 17.4487 -1.3217 18.2111 -0.8515 18.6813L0 17.8299ZM4.25 22.0799L3.3985 22.9313C3.8688 23.4016 4.6312 23.4016 5.1015 22.9313L4.25 22.0799ZM11.3333 14.9965L11.8523 13.9099C11.3918 13.69 10.8427 13.7842 10.4819 14.1451L11.3333 14.9965ZM22.6667 3.6632L23.7533 3.1443C23.5848 2.7915 23.2556 2.5425 22.8703 2.4764C22.485 2.4103 22.0916 2.5353 21.8152 2.8117L22.6667 3.6632ZM17 9.3299L16.1485 10.1813C16.6188 10.6516 17.3812 10.6516 17.8515 10.1813L17 9.3299ZM12.75 5.0799L11.8985 4.2284C11.4283 4.6987 11.4283 5.4611 11.8985 5.9313L12.75 5.0799ZM17 0.8299L17.519 -0.2567C15.7081 -1.1216 13.6737 -1.4038 11.6958 -1.0644L11.8994 0.1224L12.1031 1.3092C13.5901 1.0541 15.1196 1.2663 16.481 1.9165L17 0.8299ZM11.8994 0.1224L11.6958 -1.0644C9.7179 -0.7251 7.8939 0.2191 6.4749 1.6381L7.3264 2.4896L8.1779 3.3411C9.2447 2.2742 10.6161 1.5644 12.1031 1.3092L11.8994 0.1224ZM7.3264 2.4896L6.4749 1.6381C5.0559 3.0571 4.1117 4.8811 3.7724 6.859L4.9592 7.0626L6.146 7.2663C6.4012 5.7793 7.111 4.4079 8.1779 3.3411L7.3264 2.4896ZM4.9592 7.0626L3.7724 6.859C3.433 8.8369 3.7152 10.8713 4.5801 12.6822L5.6667 12.1632L6.7533 11.6443C6.1031 10.2828 5.8909 8.7533 6.146 7.2663L4.9592 7.0626ZM5.6667 12.1632L4.8152 11.3117L-0.8515 16.9784L0 17.8299L0.8515 18.6813L6.5181 13.0147L5.6667 12.1632ZM0 17.8299L-0.8515 18.6813L3.3985 22.9313L4.25 22.0799L5.1015 21.2284L0.8515 16.9784L0 17.8299ZM4.25 22.0799L5.1015 22.9313L12.1848 15.848L11.3333 14.9965L10.4819 14.1451L3.3985 21.2284L4.25 22.0799ZM11.3333 14.9965L10.8144 16.0831C12.6252 16.948 14.6597 17.2302 16.6375 16.8908L16.4339 15.704L16.2303 14.5172C14.7433 14.7723 13.2137 14.5601 11.8523 13.9099L11.3333 14.9965ZM16.4339 15.704L16.6375 16.8908C18.6154 16.5515 20.4394 15.6073 21.8584 14.1883L21.0069 13.3368L20.1555 12.4853C19.0886 13.5522 17.7173 14.262 16.2303 14.5172L16.4339 15.704ZM21.0069 13.3368L21.8584 14.1883C23.2774 12.7693 24.2216 10.9453 24.5609 8.9674L23.3741 8.7638L22.1873 8.5601C21.9322 10.0472 21.2223 11.4185 20.1555 12.4853L21.0069 13.3368ZM23.3741 8.7638L24.5609 8.9674C24.9003 6.9895 24.6181 4.9551 23.7533 3.1443L22.6667 3.6632L21.5801 4.1822C22.2303 5.5436 22.4424 7.0731 22.1873 8.5601L23.3741 8.7638ZM22.6667 3.6632L21.8152 2.8117L16.1485 8.4784L17 9.3299L17.8515 10.1813L23.5181 4.5147L22.6667 3.6632ZM17 9.3299L17.8515 8.4784L13.6015 4.2284L12.75 5.0799L11.8985 5.9313L16.1485 10.1813L17 9.3299ZM12.75 5.0799L13.6015 5.9313L17.8515 1.6813L17 0.8299L16.1485 -0.0216L11.8985 4.2284L12.75 5.0799Z\" transform=\"matrix(1 0 0 1 2.833 9.087)\" fill=\"#0052d9\"/></svg>"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "schema": "fig2design/frame@1",
+  "id": "3:54",
+  "name": "顶部选项卡/选中",
+  "type": "SYMBOL",
+  "pageId": "3:2",
+  "pageName": "02  组件与规范",
+  "size": {
+    "w": 88,
+    "h": 48
+  },
+  "modes": {},
+  "stats": {
+    "nodes": 4,
+    "texts": 1,
+    "images": 0,
+    "icons": 0,
+    "vectors": 0
+  },
+  "sections": [
+    {
+      "k": "3:55",
+      "name": "content",
+      "type": "FRAME",
+      "y": 8,
+      "w": 72,
+      "h": 32
+    },
+    {
+      "k": "3:57",
+      "name": "选中指示线",
+      "type": "ROUNDED_RECTANGLE",
+      "y": 46,
+      "w": 88,
+      "h": 2
+    }
+  ],
+  "layoutDigest": {
+    "sections": [
+      {
+        "k": "3:55",
+        "name": "content",
+        "y": 8,
+        "w": 72,
+        "h": 32,
+        "type": "FRAME"
+      },
+      {
+        "k": "3:57",
+        "name": "选中指示线",
+        "y": 46,
+        "w": 88,
+        "h": 2,
+        "type": "ROUNDED_RECTANGLE"
+      }
+    ],
+    "typeScale": [
+      {
+        "size": 14,
+        "weight": 400,
+        "family": "Noto Sans SC",
+        "count": 1
+      }
+    ],
+    "radii": [],
+    "roles": {}
+  },
+  "components": [],
+  "images": [],
+  "fonts": [
+    {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "weight": 400,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    }
+  ],
+  "usedVariables": [],
+  "root": {
+    "k": "3:54",
+    "name": "顶部选项卡/选中",
+    "type": "SYMBOL",
+    "x": 728,
+    "y": 120,
+    "w": 88,
+    "h": 48,
+    "layout": {
+      "dir": "H",
+      "pad": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "main": "start",
+      "cross": "center",
+      "sizeMain": "fixed",
+      "sizeCross": "fixed"
+    },
+    "children": [
+      {
+        "k": "3:55",
+        "name": "content",
+        "type": "FRAME",
+        "x": 8,
+        "y": 8,
+        "w": 72,
+        "h": 32,
+        "layout": {
+          "dir": "H",
+          "main": "center",
+          "cross": "center",
+          "sizeMain": "fixed",
+          "sizeCross": "fixed"
+        },
+        "child": {
+          "grow": 1
+        },
+        "children": [
+          {
+            "k": "3:56",
+            "name": "选项名称",
+            "type": "TEXT",
+            "x": 8,
+            "y": 5,
+            "w": 56,
+            "h": 22,
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#0052d9"
+              }
+            ],
+            "text": {
+              "chars": "默认选项",
+              "font": {
+                "family": "Noto Sans SC",
+                "style": "Regular",
+                "weight": 400
+              },
+              "size": 14,
+              "lh": {
+                "value": 22,
+                "units": "PIXELS"
+              },
+              "align": "left",
+              "valign": "top",
+              "resize": "width_and_height",
+              "resolved": {
+                "size": 14,
+                "weight": 400,
+                "lh": {
+                  "value": 22,
+                  "units": "PIXELS"
+                },
+                "family": "Noto Sans SC"
+              }
+            },
+            "abs": [
+              16,
+              13
+            ]
+          }
+        ],
+        "abs": [
+          8,
+          8
+        ]
+      },
+      {
+        "k": "3:57",
+        "name": "选中指示线",
+        "type": "ROUNDED_RECTANGLE",
+        "x": 0,
+        "y": 46,
+        "w": 88,
+        "h": 2,
+        "constraints": {
+          "h": "stretch",
+          "v": "max"
+        },
+        "child": {
+          "abs": true
+        },
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#0052d9"
+          }
+        ],
+        "abs": [
+          0,
+          46
+        ]
+      }
+    ],
+    "abs": [
+      0,
+      0
+    ]
+  }
+}

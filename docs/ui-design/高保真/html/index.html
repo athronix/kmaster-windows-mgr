@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虚拟机管家 · 高保真 HTML 设计总览</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans SC", "Inter", system-ui, sans-serif; background: #f5f7fb; color: #152540; }
+  header { position: sticky; top: 0; z-index: 2; padding: 18px 24px; border-bottom: 1px solid #dfe6f2; background: rgb(255 255 255 / 88%); backdrop-filter: blur(12px); }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  .meta { margin: 0; color: #63748c; font-size: 12px; }
+  .search { margin-top: 12px; width: 100%; max-width: 520px; height: 36px; border: 1px solid #c9d4e6; border-radius: 8px; padding: 0 12px; font: inherit; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; padding: 20px 24px 40px; }
+  .card { display: flex; flex-direction: column; gap: 6px; min-height: 108px; border: 1px solid #d9e2f0; border-radius: 10px; padding: 14px; background: #fff; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .card:hover { border-color: #0052d9; box-shadow: 0 8px 22px rgb(0 82 217 / 12%); transform: translateY(-1px); }
+  .num { color: #0052d9; font-size: 11px; font-weight: 700; }
+  strong { font-size: 14px; line-height: 1.4; }
+  code { margin-top: auto; color: #63748c; font-size: 11px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>虚拟机管家 · 高保真 HTML 设计总览</h1>
+  <p class="meta">由 fig2html 离线生成 · 86 个设计页面 · 点击卡片打开对应 HTML</p>
+  <input class="search" id="search" type="search" placeholder="搜索界面名称或文件名…" aria-label="搜索设计页面">
+</header>
+<main id="grid">
+<a class="card" href="01-1-2.html" data-title="01.1 我的电脑 01-1-2.html"><span class="num">01</span><strong>01.1 我的电脑</strong><code>01-1-2.html</code></a>
+<a class="card" href="01-1.html" data-title="01.1 我的电脑 01-1.html"><span class="num">02</span><strong>01.1 我的电脑</strong><code>01-1.html</code></a>
+<a class="card" href="01-10.html" data-title="01.10 我的电脑 · 暂无可清理项 01-10.html"><span class="num">03</span><strong>01.10 我的电脑 · 暂无可清理项</strong><code>01-10.html</code></a>
+<a class="card" href="01-11.html" data-title="01.11 我的电脑 · 复查后复制设备信息 01-11.html"><span class="num">04</span><strong>01.11 我的电脑 · 复查后复制设备信息</strong><code>01-11.html</code></a>
+<a class="card" href="01-2-2.html" data-title="01.2 我的电脑 · 开始加速 01-2-2.html"><span class="num">05</span><strong>01.2 我的电脑 · 开始加速</strong><code>01-2-2.html</code></a>
+<a class="card" href="01-2-3.html" data-title="01.2 我的电脑 · 加速完成 01-2-3.html"><span class="num">06</span><strong>01.2 我的电脑 · 加速完成</strong><code>01-2-3.html</code></a>
+<a class="card" href="01-2.html" data-title="01.2 托盘小窗 · 设备状态 01-2.html"><span class="num">07</span><strong>01.2 托盘小窗 · 设备状态</strong><code>01-2.html</code></a>
+<a class="card" href="01-3-2.html" data-title="01.3 托盘小窗 · 设备信息 01-3-2.html"><span class="num">08</span><strong>01.3 托盘小窗 · 设备信息</strong><code>01-3-2.html</code></a>
+<a class="card" href="01-3-3.html" data-title="01.3 我的电脑 · 正在加速 01-3-3.html"><span class="num">09</span><strong>01.3 我的电脑 · 正在加速</strong><code>01-3-3.html</code></a>
+<a class="card" href="01-3.html" data-title="01.3 调整加速项 · 推荐方案 01-3.html"><span class="num">10</span><strong>01.3 调整加速项 · 推荐方案</strong><code>01-3.html</code></a>
+<a class="card" href="01-4-2.html" data-title="01.4 我的电脑 · 加速收尾 01-4-2.html"><span class="num">11</span><strong>01.4 我的电脑 · 加速收尾</strong><code>01-4-2.html</code></a>
+<a class="card" href="01-4.html" data-title="01.4 调整加速项 · 保留开机启动 01-4.html"><span class="num">12</span><strong>01.4 调整加速项 · 保留开机启动</strong><code>01-4.html</code></a>
+<a class="card" href="01-5-8.html" data-title="01.5 正在加速 · 8 项 01-5-8.html"><span class="num">13</span><strong>01.5 正在加速 · 8 项</strong><code>01-5-8.html</code></a>
+<a class="card" href="01-5.html" data-title="01.5 我的电脑 · 加速完成 01-5.html"><span class="num">14</span><strong>01.5 我的电脑 · 加速完成</strong><code>01-5.html</code></a>
+<a class="card" href="01-6-7.html" data-title="01.6 正在加速 · 7 项 01-6-7.html"><span class="num">15</span><strong>01.6 正在加速 · 7 项</strong><code>01-6-7.html</code></a>
+<a class="card" href="01-6.html" data-title="01.6 我的电脑 · 设备信息已复制 01-6.html"><span class="num">16</span><strong>01.6 我的电脑 · 设备信息已复制</strong><code>01-6.html</code></a>
+<a class="card" href="01-7-7.html" data-title="01.7 我的电脑 · 已加速 7 项 01-7-7.html"><span class="num">17</span><strong>01.7 我的电脑 · 已加速 7 项</strong><code>01-7-7.html</code></a>
+<a class="card" href="01-7.html" data-title="01.7 我的电脑 · 加速后复制设备信息 01-7.html"><span class="num">18</span><strong>01.7 我的电脑 · 加速后复制设备信息</strong><code>01-7.html</code></a>
+<a class="card" href="01-8-8.html" data-title="01.8 加速结果 · 8 项 01-8-8.html"><span class="num">19</span><strong>01.8 加速结果 · 8 项</strong><code>01-8-8.html</code></a>
+<a class="card" href="01-8.html" data-title="01.8 我的电脑 · 再次加速 01-8.html"><span class="num">20</span><strong>01.8 我的电脑 · 再次加速</strong><code>01-8.html</code></a>
+<a class="card" href="01-9-7.html" data-title="01.9 加速结果 · 7 项 01-9-7.html"><span class="num">21</span><strong>01.9 加速结果 · 7 项</strong><code>01-9-7.html</code></a>
+<a class="card" href="01-9.html" data-title="01.9 我的电脑 · 复查完成 01-9.html"><span class="num">22</span><strong>01.9 我的电脑 · 复查完成</strong><code>01-9.html</code></a>
+<a class="card" href="02-1-2.html" data-title="02.1 清理加速 · 深度清理 02-1-2.html"><span class="num">23</span><strong>02.1 清理加速 · 深度清理</strong><code>02-1-2.html</code></a>
+<a class="card" href="02-1.html" data-title="02.1 清理加速 · 内存清理 02-1.html"><span class="num">24</span><strong>02.1 清理加速 · 内存清理</strong><code>02-1.html</code></a>
+<a class="card" href="02-2-2.html" data-title="02.2 清理加速 · 大文件清理 02-2-2.html"><span class="num">25</span><strong>02.2 清理加速 · 大文件清理</strong><code>02-2-2.html</code></a>
+<a class="card" href="02-2.html" data-title="02.2 清理加速 · 深度清理 02-2.html"><span class="num">26</span><strong>02.2 清理加速 · 深度清理</strong><code>02-2.html</code></a>
+<a class="card" href="02-3-2.html" data-title="02.3 清理加速 · 重复文件清理 02-3-2.html"><span class="num">27</span><strong>02.3 清理加速 · 重复文件清理</strong><code>02-3-2.html</code></a>
+<a class="card" href="02-3.html" data-title="02.3 清理加速 · 大文件清理 02-3.html"><span class="num">28</span><strong>02.3 清理加速 · 大文件清理</strong><code>02-3.html</code></a>
+<a class="card" href="02-4-2.html" data-title="02.4 清理加速 · 磁盘空间分析 02-4-2.html"><span class="num">29</span><strong>02.4 清理加速 · 磁盘空间分析</strong><code>02-4-2.html</code></a>
+<a class="card" href="02-4.html" data-title="02.4 清理加速 · 重复文件清理 02-4.html"><span class="num">30</span><strong>02.4 清理加速 · 重复文件清理</strong><code>02-4.html</code></a>
+<a class="card" href="02-5-2.html" data-title="02.5 清理加速 · 隐私清理 02-5-2.html"><span class="num">31</span><strong>02.5 清理加速 · 隐私清理</strong><code>02-5-2.html</code></a>
+<a class="card" href="02-5.html" data-title="02.5 清理加速 · 空间分析 02-5.html"><span class="num">32</span><strong>02.5 清理加速 · 空间分析</strong><code>02-5.html</code></a>
+<a class="card" href="02-6.html" data-title="02.6 清理加速 · 隐私数据清理 02-6.html"><span class="num">33</span><strong>02.6 清理加速 · 隐私数据清理</strong><code>02-6.html</code></a>
+<a class="card" href="02-7.html" data-title="02.7 清理加速 · 启动项清理 02-7.html"><span class="num">34</span><strong>02.7 清理加速 · 启动项清理</strong><code>02-7.html</code></a>
+<a class="card" href="02-p1.html" data-title="02.p1 内存清理 · 正在清理 02-p1.html"><span class="num">35</span><strong>02.P1 内存清理 · 正在清理</strong><code>02-p1.html</code></a>
+<a class="card" href="02-p2.html" data-title="02.p2 深度清理 · 正在清理 02-p2.html"><span class="num">36</span><strong>02.P2 深度清理 · 正在清理</strong><code>02-p2.html</code></a>
+<a class="card" href="02-p3.html" data-title="02.p3 大文件清理 · 正在清理 02-p3.html"><span class="num">37</span><strong>02.P3 大文件清理 · 正在清理</strong><code>02-p3.html</code></a>
+<a class="card" href="02-p4.html" data-title="02.p4 重复文件清理 · 正在清理 02-p4.html"><span class="num">38</span><strong>02.P4 重复文件清理 · 正在清理</strong><code>02-p4.html</code></a>
+<a class="card" href="02-p5.html" data-title="02.p5 空间分析 · 正在清理 02-p5.html"><span class="num">39</span><strong>02.P5 空间分析 · 正在清理</strong><code>02-p5.html</code></a>
+<a class="card" href="02-p6.html" data-title="02.p6 隐私数据清理 · 正在清理 02-p6.html"><span class="num">40</span><strong>02.P6 隐私数据清理 · 正在清理</strong><code>02-p6.html</code></a>
+<a class="card" href="02-p7.html" data-title="02.p7 启动项清理 · 正在清理 02-p7.html"><span class="num">41</span><strong>02.P7 启动项清理 · 正在清理</strong><code>02-p7.html</code></a>
+<a class="card" href="02-p8.html" data-title="旧版 · 02.p8 一键加速 · 正在清理（内存清理页） 02-p8.html"><span class="num">42</span><strong>旧版 · 02.P8 一键加速 · 正在清理（内存清理页）</strong><code>02-p8.html</code></a>
+<a class="card" href="02-r1.html" data-title="02.r1 内存清理 · 清理完成 02-r1.html"><span class="num">43</span><strong>02.R1 内存清理 · 清理完成</strong><code>02-r1.html</code></a>
+<a class="card" href="02-r2.html" data-title="02.r2 深度清理 · 清理完成 02-r2.html"><span class="num">44</span><strong>02.R2 深度清理 · 清理完成</strong><code>02-r2.html</code></a>
+<a class="card" href="02-r3.html" data-title="02.r3 大文件清理 · 清理完成 02-r3.html"><span class="num">45</span><strong>02.R3 大文件清理 · 清理完成</strong><code>02-r3.html</code></a>
+<a class="card" href="02-r4.html" data-title="02.r4 重复文件清理 · 清理完成 02-r4.html"><span class="num">46</span><strong>02.R4 重复文件清理 · 清理完成</strong><code>02-r4.html</code></a>
+<a class="card" href="02-r5.html" data-title="02.r5 空间分析 · 清理完成 02-r5.html"><span class="num">47</span><strong>02.R5 空间分析 · 清理完成</strong><code>02-r5.html</code></a>
+<a class="card" href="02-r6.html" data-title="02.r6 隐私数据清理 · 清理完成 02-r6.html"><span class="num">48</span><strong>02.R6 隐私数据清理 · 清理完成</strong><code>02-r6.html</code></a>
+<a class="card" href="02-r7.html" data-title="02.r7 启动项清理 · 清理完成 02-r7.html"><span class="num">49</span><strong>02.R7 启动项清理 · 清理完成</strong><code>02-r7.html</code></a>
+<a class="card" href="02-r8.html" data-title="旧版 · 02.r8 一键加速 · 清理完成（内存清理页） 02-r8.html"><span class="num">50</span><strong>旧版 · 02.R8 一键加速 · 清理完成（内存清理页）</strong><code>02-r8.html</code></a>
+<a class="card" href="03-1-2.html" data-title="03.1 系统工具 · 待应用更改配置项 03-1-2.html"><span class="num">51</span><strong>03.1 系统工具 · 待应用更改配置项</strong><code>03-1-2.html</code></a>
+<a class="card" href="03-1.html" data-title="03.1 高级工具 · 启动项管理 03-1.html"><span class="num">52</span><strong>03.1 高级工具 · 启动项管理</strong><code>03-1.html</code></a>
+<a class="card" href="03-10.html" data-title="03.10 系统工具 · 外观偏好配置 03-10.html"><span class="num">53</span><strong>03.10 系统工具 · 外观偏好配置</strong><code>03-10.html</code></a>
+<a class="card" href="03-11.html" data-title="03.11 系统工具 · 优化方案展开（自定义选择） 03-11.html"><span class="num">54</span><strong>03.11 系统工具 · 优化方案展开（自定义选择）</strong><code>03-11.html</code></a>
+<a class="card" href="03-2-2.html" data-title="03.2 系统工具 · 系统修复 03-2-2.html"><span class="num">55</span><strong>03.2 系统工具 · 系统修复</strong><code>03-2-2.html</code></a>
+<a class="card" href="03-2.html" data-title="03.2 高级工具 · 系统优化 03-2.html"><span class="num">56</span><strong>03.2 高级工具 · 系统优化</strong><code>03-2.html</code></a>
+<a class="card" href="03-3-2.html" data-title="03.3 系统工具 · 网络维护 03-3-2.html"><span class="num">57</span><strong>03.3 系统工具 · 网络维护</strong><code>03-3-2.html</code></a>
+<a class="card" href="03-3.html" data-title="03.3 高级工具 · 系统维护 03-3.html"><span class="num">58</span><strong>03.3 高级工具 · 系统维护</strong><code>03-3.html</code></a>
+<a class="card" href="03-4-2.html" data-title="03.4 系统工具 · 搜索与界面 03-4-2.html"><span class="num">59</span><strong>03.4 系统工具 · 搜索与界面</strong><code>03-4-2.html</code></a>
+<a class="card" href="03-4.html" data-title="03.4 高级工具 · 进程管理 03-4.html"><span class="num">60</span><strong>03.4 高级工具 · 进程管理</strong><code>03-4.html</code></a>
+<a class="card" href="03-5.html" data-title="03.5 系统工具 · 性能响应配置 03-5.html"><span class="num">61</span><strong>03.5 系统工具 · 性能响应配置</strong><code>03-5.html</code></a>
+<a class="card" href="03-6.html" data-title="03.6 系统工具 · 效率体验配置 03-6.html"><span class="num">62</span><strong>03.6 系统工具 · 效率体验配置</strong><code>03-6.html</code></a>
+<a class="card" href="03-7.html" data-title="03.7 系统工具 · 隐私与干扰配置 03-7.html"><span class="num">63</span><strong>03.7 系统工具 · 隐私与干扰配置</strong><code>03-7.html</code></a>
+<a class="card" href="03-8.html" data-title="03.8 系统工具 · 存储维护配置 03-8.html"><span class="num">64</span><strong>03.8 系统工具 · 存储维护配置</strong><code>03-8.html</code></a>
+<a class="card" href="03-9.html" data-title="03.9 系统工具 · 游戏体验配置 03-9.html"><span class="num">65</span><strong>03.9 系统工具 · 游戏体验配置</strong><code>03-9.html</code></a>
+<a class="card" href="04-2.html" data-title="04 工具执行完成 04-2.html"><span class="num">66</span><strong>04 工具执行完成</strong><code>04-2.html</code></a>
+<a class="card" href="04-3.html" data-title="04 网络维护 · 执行完成 04-3.html"><span class="num">67</span><strong>04 网络维护 · 执行完成</strong><code>04-3.html</code></a>
+<a class="card" href="04-4.html" data-title="04 执行工具 04-4.html"><span class="num">68</span><strong>04 执行工具</strong><code>04-4.html</code></a>
+<a class="card" href="04-5.html" data-title="04 网络维护 · 执行中 04-5.html"><span class="num">69</span><strong>04 网络维护 · 执行中</strong><code>04-5.html</code></a>
+<a class="card" href="04-6.html" data-title="04 搜索与界面 · 执行完成 04-6.html"><span class="num">70</span><strong>04 搜索与界面 · 执行完成</strong><code>04-6.html</code></a>
+<a class="card" href="04-7.html" data-title="04 重新检查配置项 04-7.html"><span class="num">71</span><strong>04 重新检查配置项</strong><code>04-7.html</code></a>
+<a class="card" href="04-8.html" data-title="04 搜索与界面 · 执行中 04-8.html"><span class="num">72</span><strong>04 搜索与界面 · 执行中</strong><code>04-8.html</code></a>
+<a class="card" href="04.html" data-title="04 确认应用配置 04.html"><span class="num">73</span><strong>04 确认应用配置</strong><code>04.html</code></a>
+<a class="card" href="05-1.html" data-title="05.1 软件管理 · 应用卸载 05-1.html"><span class="num">74</span><strong>05.1 软件管理 · 应用卸载</strong><code>05-1.html</code></a>
+<a class="card" href="05-2.html" data-title="05.2 软件管理 · 确认卸载 05-2.html"><span class="num">75</span><strong>05.2 软件管理 · 确认卸载</strong><code>05-2.html</code></a>
+<a class="card" href="05-3.html" data-title="05.3 软件管理 · 卸载中 05-3.html"><span class="num">76</span><strong>05.3 软件管理 · 卸载中</strong><code>05-3.html</code></a>
+<a class="card" href="05-4.html" data-title="05.4 软件管理 · 卸载完成 05-4.html"><span class="num">77</span><strong>05.4 软件管理 · 卸载完成</strong><code>05-4.html</code></a>
+<a class="card" href="06-2-windows-11.html" data-title="06.2 windows 11 · 悬浮加速球 06-2-windows-11.html"><span class="num">78</span><strong>06.2 Windows 11 · 悬浮加速球</strong><code>06-2-windows-11.html</code></a>
+<a class="card" href="06-3-windows-11.html" data-title="06.3 windows 11 · 加速明细 06-3-windows-11.html"><span class="num">79</span><strong>06.3 Windows 11 · 加速明细</strong><code>06-3-windows-11.html</code></a>
+<a class="card" href="06-4-windows-11.html" data-title="06.4 windows 11 · 火箭点火 06-4-windows-11.html"><span class="num">80</span><strong>06.4 Windows 11 · 火箭点火</strong><code>06-4-windows-11.html</code></a>
+<a class="card" href="06-5-windows-11.html" data-title="06.5 windows 11 · 加速完成 06-5-windows-11.html"><span class="num">81</span><strong>06.5 Windows 11 · 加速完成</strong><code>06-5-windows-11.html</code></a>
+<a class="card" href="06-6-windows-11.html" data-title="06.6 windows 11 · 加速后 06-6-windows-11.html"><span class="num">82</span><strong>06.6 Windows 11 · 加速后</strong><code>06-6-windows-11.html</code></a>
+<a class="card" href="06-8.html" data-title="06.8 火箭加速球 · 组件与动效 06-8.html"><span class="num">83</span><strong>06.8 火箭加速球 · 组件与动效</strong><code>06-8.html</code></a>
+<a class="card" href="design.html" data-title="04 配置已应用 design.html"><span class="num">84</span><strong>04 配置已应用</strong><code>design.html</code></a>
+<a class="card" href="page-2.html" data-title="加速后 page-2.html"><span class="num">85</span><strong>加速后</strong><code>page-2.html</code></a>
+<a class="card" href="page.html" data-title="设计依据 page.html"><span class="num">86</span><strong>设计依据</strong><code>page.html</code></a>
+</main>
+<script>
+const input = document.getElementById('search');
+const cards = [...document.querySelectorAll('.card')];
+input.addEventListener('input', () => {
+  const q = input.value.trim().toLowerCase();
+  for (const card of cards) card.classList.toggle('hidden', q !== '' && !card.dataset.title.includes(q));
+});
+</script>
+</body>
+</html>

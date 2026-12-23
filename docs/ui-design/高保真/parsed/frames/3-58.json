@@ -1,0 +1,144 @@
+{
+  "schema": "fig2design/frame@1",
+  "id": "3:58",
+  "name": "按钮/主要",
+  "type": "SYMBOL",
+  "pageId": "3:2",
+  "pageName": "02  组件与规范",
+  "size": {
+    "w": 88,
+    "h": 32
+  },
+  "modes": {},
+  "stats": {
+    "nodes": 2,
+    "texts": 1,
+    "images": 0,
+    "icons": 0,
+    "vectors": 0
+  },
+  "sections": [
+    {
+      "k": "3:59",
+      "name": "按钮文案",
+      "type": "TEXT",
+      "y": 5,
+      "w": 56,
+      "h": 22
+    }
+  ],
+  "layoutDigest": {
+    "sections": [
+      {
+        "k": "3:59",
+        "name": "按钮文案",
+        "y": 5,
+        "w": 56,
+        "h": 22,
+        "type": "TEXT"
+      }
+    ],
+    "typeScale": [
+      {
+        "size": 14,
+        "weight": 400,
+        "family": "Noto Sans SC",
+        "count": 1
+      }
+    ],
+    "radii": [
+      {
+        "value": 3,
+        "count": 1
+      }
+    ],
+    "roles": {}
+  },
+  "components": [],
+  "images": [],
+  "fonts": [
+    {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "weight": 400,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    }
+  ],
+  "usedVariables": [],
+  "root": {
+    "k": "3:58",
+    "name": "按钮/主要",
+    "type": "SYMBOL",
+    "x": 612,
+    "y": 208,
+    "w": 88,
+    "h": 32,
+    "layout": {
+      "dir": "H",
+      "gap": 8,
+      "main": "center",
+      "cross": "center",
+      "sizeMain": "fixed",
+      "sizeCross": "fixed"
+    },
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#0052d9"
+      }
+    ],
+    "radius": 3,
+    "children": [
+      {
+        "k": "3:59",
+        "name": "按钮文案",
+        "type": "TEXT",
+        "x": 16,
+        "y": 5,
+        "w": 56,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "text": {
+          "chars": "操作按钮",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Regular",
+            "weight": 400
+          },
+          "size": 14,
+          "lh": {
+            "value": 22,
+            "units": "PIXELS"
+          },
+          "align": "left",
+          "valign": "top",
+          "resize": "width_and_height",
+          "resolved": {
+            "size": 14,
+            "weight": 400,
+            "lh": {
+              "value": 22,
+              "units": "PIXELS"
+            },
+            "family": "Noto Sans SC"
+          }
+        },
+        "abs": [
+          16,
+          5
+        ]
+      }
+    ],
+    "abs": [
+      0,
+      0
+    ]
+  }
+}

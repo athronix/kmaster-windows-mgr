@@ -1,0 +1,203 @@
+{
+  "schema": "fig2design/images@1",
+  "images": [
+    {
+      "hash": "d3a9542dda6b6d04cf7378c6523459f628868e16",
+      "file": "images/d3a9542dda6b6d04cf7378c6523459f628868e16.png",
+      "ext": "png",
+      "bytes": 1388597,
+      "source": "zip",
+      "width": 1792,
+      "height": 768,
+      "usedBy": [
+        {
+          "nodeId": "8:337",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "8:515",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "9:357",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "9:625",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "9:1071",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "9:1313",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "9:1548",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "9:1607",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "9:2044",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "14:3233",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "15:664",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "15:891",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "15:1118",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "51:1624",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "51:1846",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "52:1820",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "52:2021",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "52:2222",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "52:2968",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "52:3166",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "52:3220",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "52:3303",
+          "name": "火箭 · 加速主视觉",
+          "field": "fillPaints"
+        }
+      ]
+    },
+    {
+      "hash": "d1cc340381f0eeabe3d47f71016faf1321e1b471",
+      "file": "images/d1cc340381f0eeabe3d47f71016faf1321e1b471.png",
+      "ext": "png",
+      "bytes": 81617,
+      "source": "zip",
+      "width": null,
+      "height": null,
+      "usedBy": []
+    },
+    {
+      "hash": "378aefdf1ae381fa6d405b6b68e2c58172600cfd",
+      "file": "images/378aefdf1ae381fa6d405b6b68e2c58172600cfd.png",
+      "ext": "png",
+      "bytes": 817098,
+      "source": "zip",
+      "width": 1200,
+      "height": 750,
+      "usedBy": [
+        {
+          "nodeId": "32:2442",
+          "name": "客户机桌面",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "32:2449",
+          "name": "客户机桌面",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "32:2472",
+          "name": "客户机桌面",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "32:2497",
+          "name": "客户机桌面",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "32:2507",
+          "name": "客户机桌面",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "32:2780",
+          "name": "监视器 / Windows 桌面",
+          "field": "fillPaints"
+        }
+      ]
+    },
+    {
+      "hash": "3a91d7170e0baa7fac11b9e67a5920f16796c169",
+      "file": "images/3a91d7170e0baa7fac11b9e67a5920f16796c169.gif",
+      "ext": "gif",
+      "bytes": 266168,
+      "source": "zip",
+      "width": 224,
+      "height": 224,
+      "usedBy": [
+        {
+          "nodeId": "32:2488",
+          "name": "火箭发射 · GIF",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "32:2731",
+          "name": "GIF / 原型播放",
+          "field": "fillPaints"
+        },
+        {
+          "nodeId": "52:1677",
+          "name": "一键加速 · 火箭发射 GIF",
+          "field": "fillPaints"
+        }
+      ]
+    }
+  ]
+}
