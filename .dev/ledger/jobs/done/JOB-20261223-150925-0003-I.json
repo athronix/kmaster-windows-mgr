@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261223-150925-0003-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-23T15:09:25+08:00",
+  "input_id": "IN-20261223-150925-0003",
+  "input_ts": "2026-12-23T15:09:25+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-23T15:11:28+08:00",
+  "summary": "记录用户合并另一项目组分支（UI更新与新增API）的请求为 INT-0019，分支仓库/地址与合并策略待确认。"
+}

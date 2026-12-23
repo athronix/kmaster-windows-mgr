@@ -1,0 +1,21 @@
+{
+  "job_id": "JOB-20261223-150925-0003-P",
+  "task": "progress",
+  "status": "done",
+  "created_at": "2026-12-23T15:09:25+08:00",
+  "updated_at": "2026-12-23T15:09:25+08:00",
+  "input_id": "IN-20261223-150925-0003",
+  "input_ts": "2026-12-23T15:09:25+08:00",
+  "kind_hint": "normal",
+  "since": "2026-12-23T09:38:24+08:00",
+  "until": "2026-12-23T15:09:25+08:00",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "transcript_paths": [
+    "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl"
+  ],
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-23T15:11:28+08:00",
+  "summary": "窗口内 ARM64 验证与发布进展已由 PRG-0012/PRG-0013 记录，无新增可记账进展。"
+}

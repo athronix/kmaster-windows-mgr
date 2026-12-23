@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261223-151045-0004-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-23T15:10:45+08:00",
+  "input_id": "IN-20261223-151045-0004",
+  "input_ts": "2026-12-23T15:10:45+08:00",
+  "kind_hint": "interjection_or_approval",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-23T15:11:28+08:00",
+  "summary": "补充说明已并入 INT-0019，无新增意图。"
+}

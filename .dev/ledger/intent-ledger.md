@@ -1,7 +1,7 @@
 # 用户意图台账（自动生成，请勿手改；源：intent-ledger.json）
 
-- 生成时间：2026-12-23T10:30:46+08:00
-- 条目统计：总 18 / enable 18 / disable 0
+- 生成时间：2026-12-23T15:11:29+08:00
+- 条目统计：总 19 / enable 19 / disable 0
 
 | ID | 意图名称 | 分类 | 来源 | 状态 | 纳入文档 | 实现 |
 |---|---|---|---|---|---|---|
@@ -23,6 +23,7 @@
 | INT-0016 | 扩展为x64与ARM64双架构发布 | 项目需求/部署需求 | user | enable | docs/product-requirements.md<br>docs/deployment-operations.md<br>docs/user-guide.md | partial |
 | INT-0017 | 补齐工具链并完成ARM64正式发布 | 项目需求/部署需求 | user | enable | docs/deployment-operations.md<br>docs/test-report.md<br>docs/handover.md<br>docs/changes/CL-017-dual-arch-release/TEST-PLAN.md<br>docs/development-guide.md | done |
 | INT-0018 | 开发过程遵从ddd-skill流程 | 规范/开发规范 | user | enable | docs/development-guide.md | done |
+| INT-0019 | 合并另一项目组分支（UI更新与新增API） | 项目需求/功能需求 | user | enable | — | pending |
 
 ## 明细
 
@@ -159,3 +160,11 @@
 - 原文：「开发过程记得遵从 ddd-skill」
 - 纳入文档：docs/development-guide.md
 - 实现：done — docs/development-guide.md 已明确遵循 ddd-skill 流程。
+
+### INT-0019 合并另一项目组分支（UI更新与新增API）
+- 时间：2026-12-23T15:09:25+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：将另一项目组已提交到 GitHub 的新分支工作合并到当前仓库；该分支主要包含 UI 更新并新增一个 API 接口。待确认分支所在仓库地址、分支名、合并方式与冲突处理策略后执行。
+- 原文：「另一个项目组新开了一个分支（已提交github）你能将分支工作合并过来吗？」 「这个分支主要更新了ui和多提供了一个api接口」
+- 待确认：请提供分支所在仓库/URL 与分支名；确认合并方式（merge/cherry-pick）与冲突处理策略。
+- 纳入文档：—
+- 实现：pending — 缺少分支所在仓库与分支名，尚未合并。
