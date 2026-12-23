@@ -1,0 +1,2552 @@
+{
+  "schema": "fig2design/frame@1",
+  "id": "43:1775",
+  "name": "03.11  系统工具 · 优化方案展开（自定义选择）",
+  "type": "FRAME",
+  "pageId": "0:1",
+  "pageName": "01  界面与交互",
+  "size": {
+    "w": 1000,
+    "h": 330
+  },
+  "modes": {},
+  "stats": {
+    "nodes": 63,
+    "texts": 20,
+    "images": 0,
+    "icons": 3,
+    "vectors": 0
+  },
+  "sections": [
+    {
+      "k": "46:1621",
+      "name": "配置/性能响应配置 03",
+      "type": "FRAME",
+      "y": 181,
+      "w": 952,
+      "h": 60
+    },
+    {
+      "k": "46:1608",
+      "name": "配置/性能响应配置 02",
+      "type": "FRAME",
+      "y": 121,
+      "w": 952,
+      "h": 60
+    },
+    {
+      "k": "46:1595",
+      "name": "配置/性能响应配置 01",
+      "type": "FRAME",
+      "y": 61,
+      "w": 952,
+      "h": 60
+    },
+    {
+      "k": "43:1776",
+      "name": "系统工具底栏",
+      "type": "FRAME",
+      "y": 249,
+      "w": 1000,
+      "h": 81
+    },
+    {
+      "k": "43:1794",
+      "name": "分隔线",
+      "type": "ROUNDED_RECTANGLE",
+      "y": 248,
+      "w": 1000,
+      "h": 1
+    },
+    {
+      "k": "43:1595",
+      "name": "系统工具 / 优化方案 / 五项菜单",
+      "type": "SYMBOL",
+      "y": 57,
+      "w": 184,
+      "h": 208
+    },
+    {
+      "k": "43:1795",
+      "name": "交互说明",
+      "type": "TEXT",
+      "y": 18,
+      "w": 406,
+      "h": 22
+    }
+  ],
+  "layoutDigest": {
+    "sections": [
+      {
+        "k": "46:1621",
+        "name": "配置/性能响应配置 03",
+        "y": 181,
+        "w": 952,
+        "h": 60,
+        "type": "FRAME"
+      },
+      {
+        "k": "46:1608",
+        "name": "配置/性能响应配置 02",
+        "y": 121,
+        "w": 952,
+        "h": 60,
+        "type": "FRAME"
+      },
+      {
+        "k": "46:1595",
+        "name": "配置/性能响应配置 01",
+        "y": 61,
+        "w": 952,
+        "h": 60,
+        "type": "FRAME"
+      },
+      {
+        "k": "43:1776",
+        "name": "系统工具底栏",
+        "y": 249,
+        "w": 1000,
+        "h": 81,
+        "type": "FRAME"
+      },
+      {
+        "k": "43:1794",
+        "name": "分隔线",
+        "y": 248,
+        "w": 1000,
+        "h": 1,
+        "type": "ROUNDED_RECTANGLE"
+      },
+      {
+        "k": "43:1595",
+        "name": "系统工具 / 优化方案 / 五项菜单",
+        "y": 57,
+        "w": 184,
+        "h": 208,
+        "type": "SYMBOL"
+      },
+      {
+        "k": "43:1795",
+        "name": "交互说明",
+        "y": 18,
+        "w": 406,
+        "h": 22,
+        "type": "TEXT"
+      }
+    ],
+    "typeScale": [
+      {
+        "size": 17,
+        "weight": 600,
+        "family": "Inter",
+        "count": 1
+      },
+      {
+        "size": 15,
+        "weight": 500,
+        "family": "Inter",
+        "count": 1
+      },
+      {
+        "size": 14,
+        "weight": 400,
+        "family": "Noto Sans SC",
+        "count": 10
+      },
+      {
+        "size": 14,
+        "weight": 500,
+        "family": "Noto Sans SC",
+        "count": 6
+      },
+      {
+        "size": 13,
+        "weight": 400,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 12,
+        "weight": 400,
+        "family": "Noto Sans SC",
+        "count": 1
+      }
+    ],
+    "radii": [
+      {
+        "value": 8,
+        "count": 5
+      },
+      {
+        "value": 10,
+        "count": 4
+      },
+      {
+        "value": 9,
+        "count": 3
+      },
+      {
+        "value": 6,
+        "count": 2
+      },
+      {
+        "value": 12,
+        "count": 1
+      },
+      {
+        "value": 5,
+        "count": 1
+      }
+    ],
+    "roles": {}
+  },
+  "components": [
+    {
+      "name": "开关/关",
+      "set": null,
+      "variant": null,
+      "id": "3:66",
+      "count": 3,
+      "first": "46:1631"
+    },
+    {
+      "name": "开关/开",
+      "set": null,
+      "variant": null,
+      "id": "3:68",
+      "count": 1,
+      "first": "46:1606"
+    }
+  ],
+  "images": [],
+  "fonts": [
+    {
+      "family": "Noto Sans SC",
+      "style": "Medium",
+      "weight": 500,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    },
+    {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "weight": 400,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    },
+    {
+      "family": "Inter",
+      "style": "Semi Bold",
+      "weight": 600,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2102272510528564,
+      "digest": "d483e2c7f8032c6638d047167efbeba0030f0649"
+    },
+    {
+      "family": "Inter",
+      "style": "Medium",
+      "weight": 500,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2102272510528564,
+      "digest": "d483e2c7f8032c6638d047167efbeba0030f0649"
+    }
+  ],
+  "usedVariables": [
+    {
+      "name": "待应用/为空",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": false,
+      "dark": false,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/待应用/为空 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/待应用/为空 [Mode 1]"
+      ]
+    },
+    {
+      "name": "待应用/显示数量",
+      "collection": "交互演示",
+      "type": "string",
+      "light": "3",
+      "dark": "3",
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/待应用/显示数量 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/待应用/显示数量 [Mode 1]"
+      ]
+    },
+    {
+      "name": "待应用/有更改",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": true,
+      "dark": true,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/待应用/有更改 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/待应用/有更改 [Mode 1]"
+      ]
+    },
+    {
+      "name": "待应用配置/性能响应配置 01",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": true,
+      "dark": true,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/待应用配置/性能响应配置 01 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/待应用配置/性能响应配置 01 [Mode 1]"
+      ]
+    },
+    {
+      "name": "待应用配置/性能响应配置 02",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": false,
+      "dark": false,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/待应用配置/性能响应配置 02 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/待应用配置/性能响应配置 02 [Mode 1]"
+      ]
+    },
+    {
+      "name": "待应用配置/性能响应配置 03",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": false,
+      "dark": false,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/待应用配置/性能响应配置 03 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/待应用配置/性能响应配置 03 [Mode 1]"
+      ]
+    },
+    {
+      "name": "配置/方案",
+      "collection": "交互演示",
+      "type": "string",
+      "light": "自定义选择",
+      "dark": "自定义选择",
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/配置/方案 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/配置/方案 [Mode 1]"
+      ]
+    },
+    {
+      "name": "配置开关/性能响应配置 01",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": true,
+      "dark": true,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/配置开关/性能响应配置 01 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/配置开关/性能响应配置 01 [Mode 1]"
+      ]
+    },
+    {
+      "name": "配置开关/性能响应配置 02",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": false,
+      "dark": false,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/配置开关/性能响应配置 02 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/配置开关/性能响应配置 02 [Mode 1]"
+      ]
+    },
+    {
+      "name": "配置开关/性能响应配置 03",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": false,
+      "dark": false,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/配置开关/性能响应配置 03 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/配置开关/性能响应配置 03 [Mode 1]"
+      ]
+    },
+    {
+      "name": "配置选中/保持当前设置",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": false,
+      "dark": false,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/配置选中/保持当前设置 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/配置选中/保持当前设置 [Mode 1]"
+      ]
+    },
+    {
+      "name": "配置选中/性能优先",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": false,
+      "dark": false,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/配置选中/性能优先 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/配置选中/性能优先 [Mode 1]"
+      ]
+    },
+    {
+      "name": "配置选中/隐私优先",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": false,
+      "dark": false,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/配置选中/隐私优先 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/配置选中/隐私优先 [Mode 1]"
+      ]
+    },
+    {
+      "name": "配置选中/智能推荐",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": false,
+      "dark": false,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/配置选中/智能推荐 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/配置选中/智能推荐 [Mode 1]"
+      ]
+    },
+    {
+      "name": "配置选中/自定义选择",
+      "collection": "交互演示",
+      "type": "boolean",
+      "light": true,
+      "dark": true,
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/配置选中/自定义选择 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/配置选中/自定义选择 [Mode 1]"
+      ]
+    }
+  ],
+  "root": {
+    "k": "43:1775",
+    "name": "03.11  系统工具 · 优化方案展开（自定义选择）",
+    "type": "FRAME",
+    "x": 1480,
+    "y": 7300,
+    "w": 1000,
+    "h": 330,
+    "clip": true,
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#ffffff"
+      }
+    ],
+    "radius": 12,
+    "children": [
+      {
+        "k": "46:1621",
+        "name": "配置/性能响应配置 03",
+        "type": "FRAME",
+        "x": 24,
+        "y": 181,
+        "w": 952,
+        "h": 60,
+        "layout": {
+          "dir": "H",
+          "gap": 12,
+          "pad": [
+            0,
+            14,
+            0,
+            14
+          ],
+          "main": "start",
+          "cross": "center",
+          "sizeMain": "fixed",
+          "sizeCross": "fixed"
+        },
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "children": [
+          {
+            "k": "46:1622",
+            "name": "性能响应配置 03",
+            "type": "FRAME",
+            "x": 14,
+            "y": 14,
+            "w": 32,
+            "h": 32,
+            "layout": {
+              "dir": "H",
+              "main": "center",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#eff6ff"
+              }
+            ],
+            "radius": 9,
+            "children": [
+              {
+                "k": "46:1623",
+                "name": "图标/task",
+                "type": "FRAME",
+                "x": 7,
+                "y": 7,
+                "w": 18,
+                "h": 18,
+                "clip": true,
+                "asset": "802916f35673",
+                "flatten": {
+                  "reason": "vector-only-icon",
+                  "asset": "802916f35673"
+                },
+                "abs": [
+                  45,
+                  202
+                ]
+              }
+            ],
+            "abs": [
+              38,
+              195
+            ]
+          },
+          {
+            "k": "46:1625",
+            "name": "配置名称",
+            "type": "FRAME",
+            "x": 58,
+            "y": 11,
+            "w": 606,
+            "h": 38,
+            "layout": {
+              "dir": "H",
+              "gap": 10,
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "46:1626",
+                "name": "性能响应配置 03",
+                "type": "TEXT",
+                "x": 0,
+                "y": 8,
+                "w": 104,
+                "h": 22,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#152540"
+                  }
+                ],
+                "text": {
+                  "chars": "性能响应配置 03",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Medium",
+                    "weight": 500
+                  },
+                  "size": 14,
+                  "lh": {
+                    "value": 22,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 14,
+                    "weight": 500,
+                    "lh": {
+                      "value": 22,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  82,
+                  200
+                ]
+              }
+            ],
+            "abs": [
+              82,
+              192
+            ]
+          },
+          {
+            "k": "46:1627",
+            "name": "状态",
+            "type": "FRAME",
+            "x": 676,
+            "y": 14,
+            "w": 198,
+            "h": 32,
+            "layout": {
+              "dir": "H",
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "abs": [
+              700,
+              195
+            ]
+          },
+          {
+            "k": "46:1630",
+            "name": "开关/性能响应配置 03",
+            "type": "FRAME",
+            "x": 886,
+            "y": 20,
+            "w": 36,
+            "h": 20,
+            "layout": {
+              "dir": "H",
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "46:1631",
+                "name": "关闭",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 0,
+                "w": 36,
+                "h": 20,
+                "layout": {
+                  "dir": "H",
+                  "pad": [
+                    2,
+                    2,
+                    2,
+                    2
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#c5c5c5"
+                  }
+                ],
+                "radius": 10,
+                "component": {
+                  "name": "开关/关",
+                  "id": "3:66"
+                },
+                "children": [
+                  {
+                    "k": "3:67",
+                    "name": "滑块",
+                    "type": "ROUNDED_RECTANGLE",
+                    "x": 2,
+                    "y": 2,
+                    "w": 16,
+                    "h": 16,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#ffffff"
+                      }
+                    ],
+                    "radius": 8,
+                    "abs": [
+                      912,
+                      203
+                    ]
+                  }
+                ],
+                "abs": [
+                  910,
+                  201
+                ]
+              }
+            ],
+            "abs": [
+              910,
+              201
+            ]
+          },
+          {
+            "k": "46:1633",
+            "name": "分隔线",
+            "type": "ROUNDED_RECTANGLE",
+            "x": 0,
+            "y": 59,
+            "w": 952,
+            "h": 1,
+            "child": {
+              "abs": true
+            },
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#e6edf7"
+              }
+            ],
+            "abs": [
+              24,
+              240
+            ]
+          }
+        ],
+        "abs": [
+          24,
+          181
+        ]
+      },
+      {
+        "k": "46:1608",
+        "name": "配置/性能响应配置 02",
+        "type": "FRAME",
+        "x": 24,
+        "y": 121,
+        "w": 952,
+        "h": 60,
+        "layout": {
+          "dir": "H",
+          "gap": 12,
+          "pad": [
+            0,
+            14,
+            0,
+            14
+          ],
+          "main": "start",
+          "cross": "center",
+          "sizeMain": "fixed",
+          "sizeCross": "fixed"
+        },
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "children": [
+          {
+            "k": "46:1609",
+            "name": "性能响应配置 02",
+            "type": "FRAME",
+            "x": 14,
+            "y": 14,
+            "w": 32,
+            "h": 32,
+            "layout": {
+              "dir": "H",
+              "main": "center",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#eff6ff"
+              }
+            ],
+            "radius": 9,
+            "children": [
+              {
+                "k": "46:1610",
+                "name": "图标/task",
+                "type": "FRAME",
+                "x": 7,
+                "y": 7,
+                "w": 18,
+                "h": 18,
+                "clip": true,
+                "asset": "802916f35673",
+                "flatten": {
+                  "reason": "vector-only-icon",
+                  "asset": "802916f35673"
+                },
+                "abs": [
+                  45,
+                  142
+                ]
+              }
+            ],
+            "abs": [
+              38,
+              135
+            ]
+          },
+          {
+            "k": "46:1612",
+            "name": "配置名称",
+            "type": "FRAME",
+            "x": 58,
+            "y": 11,
+            "w": 606,
+            "h": 38,
+            "layout": {
+              "dir": "H",
+              "gap": 10,
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "46:1613",
+                "name": "性能响应配置 02",
+                "type": "TEXT",
+                "x": 0,
+                "y": 8,
+                "w": 104,
+                "h": 22,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#152540"
+                  }
+                ],
+                "text": {
+                  "chars": "性能响应配置 02",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Medium",
+                    "weight": 500
+                  },
+                  "size": 14,
+                  "lh": {
+                    "value": 22,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 14,
+                    "weight": 500,
+                    "lh": {
+                      "value": 22,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  82,
+                  140
+                ]
+              }
+            ],
+            "abs": [
+              82,
+              132
+            ]
+          },
+          {
+            "k": "46:1614",
+            "name": "状态",
+            "type": "FRAME",
+            "x": 676,
+            "y": 14,
+            "w": 198,
+            "h": 32,
+            "layout": {
+              "dir": "H",
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "abs": [
+              700,
+              135
+            ]
+          },
+          {
+            "k": "46:1617",
+            "name": "开关/性能响应配置 02",
+            "type": "FRAME",
+            "x": 886,
+            "y": 20,
+            "w": 36,
+            "h": 20,
+            "layout": {
+              "dir": "H",
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "46:1618",
+                "name": "关闭",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 0,
+                "w": 36,
+                "h": 20,
+                "layout": {
+                  "dir": "H",
+                  "pad": [
+                    2,
+                    2,
+                    2,
+                    2
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#c5c5c5"
+                  }
+                ],
+                "radius": 10,
+                "component": {
+                  "name": "开关/关",
+                  "id": "3:66"
+                },
+                "children": [
+                  {
+                    "k": "3:67",
+                    "name": "滑块",
+                    "type": "ROUNDED_RECTANGLE",
+                    "x": 2,
+                    "y": 2,
+                    "w": 16,
+                    "h": 16,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#ffffff"
+                      }
+                    ],
+                    "radius": 8,
+                    "abs": [
+                      912,
+                      143
+                    ]
+                  }
+                ],
+                "abs": [
+                  910,
+                  141
+                ]
+              }
+            ],
+            "abs": [
+              910,
+              141
+            ]
+          },
+          {
+            "k": "46:1620",
+            "name": "分隔线",
+            "type": "ROUNDED_RECTANGLE",
+            "x": 0,
+            "y": 59,
+            "w": 952,
+            "h": 1,
+            "child": {
+              "abs": true
+            },
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#e6edf7"
+              }
+            ],
+            "abs": [
+              24,
+              180
+            ]
+          }
+        ],
+        "abs": [
+          24,
+          121
+        ]
+      },
+      {
+        "k": "46:1595",
+        "name": "配置/性能响应配置 01",
+        "type": "FRAME",
+        "x": 24,
+        "y": 61,
+        "w": 952,
+        "h": 60,
+        "layout": {
+          "dir": "H",
+          "gap": 12,
+          "pad": [
+            0,
+            14,
+            0,
+            14
+          ],
+          "main": "start",
+          "cross": "center",
+          "sizeMain": "fixed",
+          "sizeCross": "fixed"
+        },
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "children": [
+          {
+            "k": "46:1596",
+            "name": "性能响应配置 01",
+            "type": "FRAME",
+            "x": 14,
+            "y": 14,
+            "w": 32,
+            "h": 32,
+            "layout": {
+              "dir": "H",
+              "main": "center",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#eff6ff"
+              }
+            ],
+            "radius": 9,
+            "children": [
+              {
+                "k": "46:1597",
+                "name": "图标/task",
+                "type": "FRAME",
+                "x": 7,
+                "y": 7,
+                "w": 18,
+                "h": 18,
+                "clip": true,
+                "asset": "802916f35673",
+                "flatten": {
+                  "reason": "vector-only-icon",
+                  "asset": "802916f35673"
+                },
+                "abs": [
+                  45,
+                  82
+                ]
+              }
+            ],
+            "abs": [
+              38,
+              75
+            ]
+          },
+          {
+            "k": "46:1599",
+            "name": "配置名称",
+            "type": "FRAME",
+            "x": 58,
+            "y": 11,
+            "w": 606,
+            "h": 38,
+            "layout": {
+              "dir": "H",
+              "gap": 10,
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "46:1600",
+                "name": "性能响应配置 01",
+                "type": "TEXT",
+                "x": 0,
+                "y": 8,
+                "w": 104,
+                "h": 22,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#152540"
+                  }
+                ],
+                "text": {
+                  "chars": "性能响应配置 01",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Medium",
+                    "weight": 500
+                  },
+                  "size": 14,
+                  "lh": {
+                    "value": 22,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 14,
+                    "weight": 500,
+                    "lh": {
+                      "value": 22,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  82,
+                  80
+                ]
+              }
+            ],
+            "abs": [
+              82,
+              72
+            ]
+          },
+          {
+            "k": "46:1601",
+            "name": "状态",
+            "type": "FRAME",
+            "x": 676,
+            "y": 14,
+            "w": 198,
+            "h": 32,
+            "layout": {
+              "dir": "H",
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "46:1602",
+                "name": "待应用",
+                "type": "FRAME",
+                "x": 0,
+                "y": 4,
+                "w": 59,
+                "h": 24,
+                "bind": {
+                  "visible": "待应用配置/性能响应配置 01"
+                },
+                "layout": {
+                  "dir": "H",
+                  "main": "center",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#eff6ff"
+                  }
+                ],
+                "radius": 5,
+                "children": [
+                  {
+                    "k": "46:1603",
+                    "name": "待应用",
+                    "type": "TEXT",
+                    "x": 11.5,
+                    "y": 2,
+                    "w": 36,
+                    "h": 20,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#0052d9"
+                      }
+                    ],
+                    "text": {
+                      "chars": "待应用",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 12,
+                      "lh": {
+                        "value": 20,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 12,
+                        "weight": 400,
+                        "lh": {
+                          "value": 20,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      711.5,
+                      81
+                    ]
+                  }
+                ],
+                "abs": [
+                  700,
+                  79
+                ]
+              }
+            ],
+            "abs": [
+              700,
+              75
+            ]
+          },
+          {
+            "k": "46:1604",
+            "name": "开关/性能响应配置 01",
+            "type": "FRAME",
+            "x": 886,
+            "y": 20,
+            "w": 36,
+            "h": 20,
+            "layout": {
+              "dir": "H",
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "46:1605",
+                "name": "关闭",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 0,
+                "w": 36,
+                "h": 20,
+                "layout": {
+                  "dir": "H",
+                  "pad": [
+                    2,
+                    2,
+                    2,
+                    2
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#c5c5c5"
+                  }
+                ],
+                "radius": 10,
+                "component": {
+                  "name": "开关/关",
+                  "id": "3:66"
+                },
+                "children": [
+                  {
+                    "k": "3:67",
+                    "name": "滑块",
+                    "type": "ROUNDED_RECTANGLE",
+                    "x": 2,
+                    "y": 2,
+                    "w": 16,
+                    "h": 16,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#ffffff"
+                      }
+                    ],
+                    "radius": 8,
+                    "abs": [
+                      912,
+                      83
+                    ]
+                  }
+                ],
+                "abs": [
+                  910,
+                  81
+                ]
+              },
+              {
+                "k": "46:1606",
+                "name": "开启",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 0,
+                "w": 36,
+                "h": 20,
+                "bind": {
+                  "visible": "配置开关/性能响应配置 01"
+                },
+                "layout": {
+                  "dir": "H",
+                  "pad": [
+                    2,
+                    2,
+                    2,
+                    2
+                  ],
+                  "main": "end",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "child": {
+                  "abs": true
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#0052d9"
+                  }
+                ],
+                "radius": 10,
+                "component": {
+                  "name": "开关/开",
+                  "id": "3:68"
+                },
+                "children": [
+                  {
+                    "k": "3:69",
+                    "name": "滑块",
+                    "type": "ROUNDED_RECTANGLE",
+                    "x": 18,
+                    "y": 2,
+                    "w": 16,
+                    "h": 16,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#ffffff"
+                      }
+                    ],
+                    "radius": 8,
+                    "abs": [
+                      928,
+                      83
+                    ]
+                  }
+                ],
+                "abs": [
+                  910,
+                  81
+                ]
+              }
+            ],
+            "abs": [
+              910,
+              81
+            ]
+          },
+          {
+            "k": "46:1607",
+            "name": "分隔线",
+            "type": "ROUNDED_RECTANGLE",
+            "x": 0,
+            "y": 59,
+            "w": 952,
+            "h": 1,
+            "child": {
+              "abs": true
+            },
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#e6edf7"
+              }
+            ],
+            "abs": [
+              24,
+              120
+            ]
+          }
+        ],
+        "abs": [
+          24,
+          61
+        ]
+      },
+      {
+        "k": "43:1776",
+        "name": "系统工具底栏",
+        "type": "FRAME",
+        "x": 0,
+        "y": 249,
+        "w": 1000,
+        "h": 81,
+        "layout": {
+          "dir": "H",
+          "pad": [
+            0,
+            24,
+            0,
+            24
+          ],
+          "main": "between",
+          "cross": "center",
+          "sizeMain": "fixed",
+          "sizeCross": "fixed"
+        },
+        "children": [
+          {
+            "k": "43:1777",
+            "name": "待应用更改",
+            "type": "FRAME",
+            "x": 24,
+            "y": 22.5,
+            "w": 385,
+            "h": 36,
+            "layout": {
+              "dir": "H",
+              "gap": 6,
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "43:1778",
+                "name": "待应用更改的配置项",
+                "type": "TEXT",
+                "x": 0,
+                "y": 7,
+                "w": 126,
+                "h": 22,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#63748c"
+                  }
+                ],
+                "text": {
+                  "chars": "待应用更改的配置项",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 14,
+                  "lh": {
+                    "value": 22,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 14,
+                    "weight": 400,
+                    "lh": {
+                      "value": 22,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  24,
+                  278.5
+                ]
+              },
+              {
+                "k": "43:1779",
+                "name": "3",
+                "type": "TEXT",
+                "x": 132,
+                "y": 5.5,
+                "w": 12,
+                "h": 25,
+                "bind": {
+                  "textData": "待应用/显示数量"
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#0052d9"
+                  }
+                ],
+                "text": {
+                  "chars": "3",
+                  "font": {
+                    "family": "Inter",
+                    "style": "Semi Bold",
+                    "weight": 600
+                  },
+                  "size": 17,
+                  "lh": {
+                    "value": 25,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 17,
+                    "weight": 600,
+                    "lh": {
+                      "value": 25,
+                      "units": "PIXELS"
+                    },
+                    "family": "Inter"
+                  }
+                },
+                "abs": [
+                  156,
+                  277
+                ]
+              },
+              {
+                "k": "43:1780",
+                "name": "项",
+                "type": "TEXT",
+                "x": 150,
+                "y": 7,
+                "w": 14,
+                "h": 22,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#63748c"
+                  }
+                ],
+                "text": {
+                  "chars": "项",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 14,
+                  "lh": {
+                    "value": 22,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 14,
+                    "weight": 400,
+                    "lh": {
+                      "value": 22,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  174,
+                  278.5
+                ]
+              }
+            ],
+            "abs": [
+              24,
+              271.5
+            ]
+          },
+          {
+            "k": "43:1781",
+            "name": "优化操作",
+            "type": "FRAME",
+            "x": 484,
+            "y": 20.5,
+            "w": 492,
+            "h": 40,
+            "layout": {
+              "dir": "H",
+              "gap": 12,
+              "main": "end",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "43:1782",
+                "name": "优化方案",
+                "type": "TEXT",
+                "x": 78,
+                "y": 9,
+                "w": 56,
+                "h": 22,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#63748c"
+                  }
+                ],
+                "text": {
+                  "chars": "优化方案",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 14,
+                  "lh": {
+                    "value": 22,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 14,
+                    "weight": 400,
+                    "lh": {
+                      "value": 22,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  562,
+                  278.5
+                ]
+              },
+              {
+                "k": "43:1783",
+                "name": "方案选择",
+                "type": "FRAME",
+                "x": 146,
+                "y": 2,
+                "w": 184,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "pad": [
+                    0,
+                    12,
+                    0,
+                    12
+                  ],
+                  "main": "between",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "solid",
+                    "color": "#0052d9"
+                  }
+                ],
+                "stroke": {
+                  "w": 1,
+                  "align": "inside"
+                },
+                "radius": 6,
+                "children": [
+                  {
+                    "k": "43:1784",
+                    "name": "当前优化方案",
+                    "type": "TEXT",
+                    "x": 13,
+                    "y": 7,
+                    "w": 70,
+                    "h": 22,
+                    "bind": {
+                      "textData": "配置/方案"
+                    },
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#152540"
+                      }
+                    ],
+                    "text": {
+                      "chars": "自定义选择",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 400,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      643,
+                      278.5
+                    ]
+                  },
+                  {
+                    "k": "43:1785",
+                    "name": "展开方案",
+                    "type": "TEXT",
+                    "x": 155,
+                    "y": 7,
+                    "w": 16,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#63748c"
+                      }
+                    ],
+                    "text": {
+                      "chars": "∨",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 13,
+                      "lh": {
+                        "value": 20,
+                        "units": "PIXELS"
+                      },
+                      "align": "center",
+                      "valign": "center",
+                      "resolved": {
+                        "size": 13,
+                        "weight": 400,
+                        "lh": {
+                          "value": 20,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      785,
+                      278.5
+                    ]
+                  }
+                ],
+                "abs": [
+                  630,
+                  271.5
+                ]
+              },
+              {
+                "k": "43:1786",
+                "name": "应用更改",
+                "type": "FRAME",
+                "x": 342,
+                "y": 2,
+                "w": 150,
+                "h": 36,
+                "bind": {
+                  "visible": "待应用/有更改"
+                },
+                "layout": {
+                  "dir": "H",
+                  "gap": 3,
+                  "main": "center",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#0052d9"
+                  }
+                ],
+                "radius": 6,
+                "children": [
+                  {
+                    "k": "43:1787",
+                    "name": "应用",
+                    "type": "TEXT",
+                    "x": 32,
+                    "y": 7,
+                    "w": 28,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#ffffff"
+                      }
+                    ],
+                    "text": {
+                      "chars": "应用",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Medium",
+                        "weight": 500
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 500,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      858,
+                      278.5
+                    ]
+                  },
+                  {
+                    "k": "43:1788",
+                    "name": "3",
+                    "type": "TEXT",
+                    "x": 63,
+                    "y": 7,
+                    "w": 10,
+                    "h": 22,
+                    "bind": {
+                      "textData": "待应用/显示数量"
+                    },
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#ffffff"
+                      }
+                    ],
+                    "text": {
+                      "chars": "3",
+                      "font": {
+                        "family": "Inter",
+                        "style": "Medium",
+                        "weight": 500
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 500,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Inter"
+                      }
+                    },
+                    "abs": [
+                      889,
+                      278.5
+                    ]
+                  },
+                  {
+                    "k": "43:1789",
+                    "name": "项更改",
+                    "type": "TEXT",
+                    "x": 76,
+                    "y": 7,
+                    "w": 42,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#ffffff"
+                      }
+                    ],
+                    "text": {
+                      "chars": "项更改",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Medium",
+                        "weight": 500
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 500,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      902,
+                      278.5
+                    ]
+                  }
+                ],
+                "abs": [
+                  826,
+                  271.5
+                ]
+              }
+            ],
+            "abs": [
+              484,
+              269.5
+            ]
+          }
+        ],
+        "abs": [
+          0,
+          249
+        ]
+      },
+      {
+        "k": "43:1794",
+        "name": "分隔线",
+        "type": "ROUNDED_RECTANGLE",
+        "x": 0,
+        "y": 248,
+        "w": 1000,
+        "h": 1,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#e6edf7"
+          }
+        ],
+        "abs": [
+          0,
+          248
+        ]
+      },
+      {
+        "k": "43:1595",
+        "name": "系统工具 / 优化方案 / 五项菜单",
+        "type": "SYMBOL",
+        "x": 630,
+        "y": 57,
+        "w": 184,
+        "h": 208,
+        "layout": {
+          "dir": "V",
+          "pad": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "main": "start",
+          "cross": "start",
+          "sizeMain": "fixed",
+          "sizeCross": "fixed"
+        },
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "strokes": [
+          {
+            "type": "solid",
+            "color": "#e6edf7"
+          }
+        ],
+        "stroke": {
+          "w": 1,
+          "align": "inside"
+        },
+        "radius": 8,
+        "effects": [
+          {
+            "type": "drop-shadow",
+            "x": 0,
+            "y": 6,
+            "blur": 20,
+            "color": "#294c92",
+            "a": 0.08
+          }
+        ],
+        "children": [
+          {
+            "k": "43:1596",
+            "name": "保持当前设置",
+            "type": "FRAME",
+            "x": 5,
+            "y": 5,
+            "w": 174,
+            "h": 40,
+            "layout": {
+              "dir": "H",
+              "pad": [
+                0,
+                10,
+                0,
+                10
+              ],
+              "main": "between",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "child": {
+              "self": "stretch"
+            },
+            "children": [
+              {
+                "k": "43:1597",
+                "name": "保持当前设置",
+                "type": "TEXT",
+                "x": 10,
+                "y": 9,
+                "w": 84,
+                "h": 22,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#152540"
+                  }
+                ],
+                "text": {
+                  "chars": "保持当前设置",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 14,
+                  "lh": {
+                    "value": 22,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 14,
+                    "weight": 400,
+                    "lh": {
+                      "value": 22,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  645,
+                  71
+                ]
+              }
+            ],
+            "abs": [
+              635,
+              62
+            ]
+          },
+          {
+            "k": "43:1600",
+            "name": "智能推荐",
+            "type": "FRAME",
+            "x": 5,
+            "y": 45,
+            "w": 174,
+            "h": 40,
+            "layout": {
+              "dir": "H",
+              "pad": [
+                0,
+                10,
+                0,
+                10
+              ],
+              "main": "between",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "child": {
+              "self": "stretch"
+            },
+            "children": [
+              {
+                "k": "43:1601",
+                "name": "智能推荐",
+                "type": "TEXT",
+                "x": 10,
+                "y": 9,
+                "w": 56,
+                "h": 22,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#152540"
+                  }
+                ],
+                "text": {
+                  "chars": "智能推荐",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 14,
+                  "lh": {
+                    "value": 22,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 14,
+                    "weight": 400,
+                    "lh": {
+                      "value": 22,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  645,
+                  111
+                ]
+              }
+            ],
+            "abs": [
+              635,
+              102
+            ]
+          },
+          {
+            "k": "43:1604",
+            "name": "性能优先",
+            "type": "FRAME",
+            "x": 5,
+            "y": 85,
+            "w": 174,
+            "h": 40,
+            "layout": {
+              "dir": "H",
+              "pad": [
+                0,
+                10,
+                0,
+                10
+              ],
+              "main": "between",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "child": {
+              "self": "stretch"
+            },
+            "children": [
+              {
+                "k": "43:1605",
+                "name": "性能优先",
+                "type": "TEXT",
+                "x": 10,
+                "y": 9,
+                "w": 56,
+                "h": 22,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#152540"
+                  }
+                ],
+                "text": {
+                  "chars": "性能优先",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 14,
+                  "lh": {
+                    "value": 22,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 14,
+                    "weight": 400,
+                    "lh": {
+                      "value": 22,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  645,
+                  151
+                ]
+              }
+            ],
+            "abs": [
+              635,
+              142
+            ]
+          },
+          {
+            "k": "43:1608",
+            "name": "隐私优先",
+            "type": "FRAME",
+            "x": 5,
+            "y": 125,
+            "w": 174,
+            "h": 40,
+            "layout": {
+              "dir": "H",
+              "pad": [
+                0,
+                10,
+                0,
+                10
+              ],
+              "main": "between",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "child": {
+              "self": "stretch"
+            },
+            "children": [
+              {
+                "k": "43:1609",
+                "name": "隐私优先",
+                "type": "TEXT",
+                "x": 10,
+                "y": 9,
+                "w": 56,
+                "h": 22,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#152540"
+                  }
+                ],
+                "text": {
+                  "chars": "隐私优先",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 14,
+                  "lh": {
+                    "value": 22,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 14,
+                    "weight": 400,
+                    "lh": {
+                      "value": 22,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  645,
+                  191
+                ]
+              }
+            ],
+            "abs": [
+              635,
+              182
+            ]
+          },
+          {
+            "k": "43:1612",
+            "name": "自定义选择",
+            "type": "FRAME",
+            "x": 5,
+            "y": 165,
+            "w": 174,
+            "h": 40,
+            "layout": {
+              "dir": "H",
+              "pad": [
+                0,
+                10,
+                0,
+                10
+              ],
+              "main": "between",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "child": {
+              "self": "stretch"
+            },
+            "children": [
+              {
+                "k": "43:1613",
+                "name": "自定义选择",
+                "type": "TEXT",
+                "x": 10,
+                "y": 9,
+                "w": 70,
+                "h": 22,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#949ca9"
+                  }
+                ],
+                "text": {
+                  "chars": "自定义选择",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 14,
+                  "lh": {
+                    "value": 22,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 14,
+                    "weight": 400,
+                    "lh": {
+                      "value": 22,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  645,
+                  231
+                ]
+              },
+              {
+                "k": "43:1614",
+                "name": "选中 / 自定义选择",
+                "type": "TEXT",
+                "x": 150,
+                "y": 12,
+                "w": 14,
+                "h": 16,
+                "bind": {
+                  "visible": "配置选中/自定义选择"
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#949ca9"
+                  }
+                ],
+                "text": {
+                  "chars": "✓",
+                  "font": {
+                    "family": "Inter",
+                    "style": "Medium",
+                    "weight": 500
+                  },
+                  "size": 15,
+                  "lh": {
+                    "value": 16,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 15,
+                    "weight": 500,
+                    "lh": {
+                      "value": 16,
+                      "units": "PIXELS"
+                    },
+                    "family": "Inter"
+                  }
+                },
+                "abs": [
+                  785,
+                  234
+                ]
+              }
+            ],
+            "abs": [
+              635,
+              222
+            ]
+          }
+        ],
+        "abs": [
+          630,
+          57
+        ]
+      },
+      {
+        "k": "43:1795",
+        "name": "交互说明",
+        "type": "TEXT",
+        "x": 24,
+        "y": 18,
+        "w": 406,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#63748c"
+          }
+        ],
+        "text": {
+          "chars": "手动调整任一配置开关后，优化方案自动切换为「自定义选择」。",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Regular",
+            "weight": 400
+          },
+          "size": 14,
+          "lh": {
+            "value": 22,
+            "units": "PIXELS"
+          },
+          "align": "left",
+          "valign": "top",
+          "resize": "width_and_height",
+          "resolved": {
+            "size": 14,
+            "weight": 400,
+            "lh": {
+              "value": 22,
+              "units": "PIXELS"
+            },
+            "family": "Noto Sans SC"
+          }
+        },
+        "abs": [
+          24,
+          18
+        ]
+      }
+    ],
+    "abs": [
+      0,
+      0
+    ]
+  },
+  "vectorAssets": {
+    "802916f35673": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"none\"><path d=\"M0 0L0 -0.6375C-0.3521 -0.6375 -0.6375 -0.3521 -0.6375 0L0 0ZM13.5 0L14.1375 0C14.1375 -0.3521 13.8521 -0.6375 13.5 -0.6375L13.5 0ZM13.5 13.5L13.5 14.1375C13.8521 14.1375 14.1375 13.8521 14.1375 13.5L13.5 13.5ZM0 13.5L-0.6375 13.5C-0.6375 13.8521 -0.3521 14.1375 0 14.1375L0 13.5ZM2.25 6.8625C1.8979 6.8625 1.6125 7.1479 1.6125 7.5C1.6125 7.8521 1.8979 8.1375 2.25 8.1375L2.25 7.5L2.25 6.8625ZM4.5 7.5L4.5 8.1375C4.7607 8.1375 4.9951 7.9788 5.0919 7.7368L4.5 7.5ZM6 3.75L6.5969 3.5262C6.5045 3.2797 6.2701 3.1154 6.0069 3.1125C5.7437 3.1097 5.5058 3.2689 5.4081 3.5132L6 3.75ZM8.25 9.75L7.6531 9.9738C7.7455 10.2203 7.9799 10.3846 8.2431 10.3875C8.5063 10.3903 8.7442 10.2311 8.8419 9.9868L8.25 9.75ZM9.75 6L9.75 5.3625C9.4893 5.3625 9.2549 5.5212 9.1581 5.7632L9.75 6ZM12 6.6375C12.3521 6.6375 12.6375 6.3521 12.6375 6C12.6375 5.6479 12.3521 5.3625 12 5.3625L12 6L12 6.6375ZM0 0L0 0.6375L13.5 0.6375L13.5 0L13.5 -0.6375L0 -0.6375L0 0ZM13.5 0L12.8625 0L12.8625 13.5L13.5 13.5L14.1375 13.5L14.1375 0L13.5 0ZM13.5 13.5L13.5 12.8625L0 12.8625L0 13.5L0 14.1375L13.5 14.1375L13.5 13.5ZM0 13.5L0.6375 13.5L0.6375 0L0 0L-0.6375 0L-0.6375 13.5L0 13.5ZM2.25 7.5L2.25 8.1375L4.5 8.1375L4.5 7.5L4.5 6.8625L2.25 6.8625L2.25 7.5ZM4.5 7.5L5.0919 7.7368L6.5919 3.9868L6 3.75L5.4081 3.5132L3.9081 7.2632L4.5 7.5ZM6 3.75L5.4031 3.9738L7.6531 9.9738L8.25 9.75L8.8469 9.5262L6.5969 3.5262L6 3.75ZM8.25 9.75L8.8419 9.9868L10.3419 6.2368L9.75 6L9.1581 5.7632L7.6581 9.5132L8.25 9.75ZM9.75 6L9.75 6.6375L12 6.6375L12 6L12 5.3625L9.75 5.3625L9.75 6Z\" transform=\"matrix(1 0 0 1 2.25 2.25)\" fill=\"#0052d9\"/></svg>"
+  }
+}

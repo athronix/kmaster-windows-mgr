@@ -1,0 +1,113 @@
+{
+  "schema": "fig2design/frame@1",
+  "id": "3:68",
+  "name": "开关/开",
+  "type": "SYMBOL",
+  "pageId": "3:2",
+  "pageName": "02  组件与规范",
+  "size": {
+    "w": 36,
+    "h": 20
+  },
+  "modes": {},
+  "stats": {
+    "nodes": 2,
+    "texts": 0,
+    "images": 0,
+    "icons": 0,
+    "vectors": 0
+  },
+  "sections": [
+    {
+      "k": "3:69",
+      "name": "滑块",
+      "type": "ROUNDED_RECTANGLE",
+      "y": 2,
+      "w": 16,
+      "h": 16
+    }
+  ],
+  "layoutDigest": {
+    "sections": [
+      {
+        "k": "3:69",
+        "name": "滑块",
+        "y": 2,
+        "w": 16,
+        "h": 16,
+        "type": "ROUNDED_RECTANGLE"
+      }
+    ],
+    "typeScale": [],
+    "radii": [
+      {
+        "value": 10,
+        "count": 1
+      },
+      {
+        "value": 8,
+        "count": 1
+      }
+    ],
+    "roles": {}
+  },
+  "components": [],
+  "images": [],
+  "fonts": [],
+  "usedVariables": [],
+  "root": {
+    "k": "3:68",
+    "name": "开关/开",
+    "type": "SYMBOL",
+    "x": 668,
+    "y": 292,
+    "w": 36,
+    "h": 20,
+    "layout": {
+      "dir": "H",
+      "pad": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "main": "end",
+      "cross": "center",
+      "sizeMain": "fixed",
+      "sizeCross": "fixed"
+    },
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#0052d9"
+      }
+    ],
+    "radius": 10,
+    "children": [
+      {
+        "k": "3:69",
+        "name": "滑块",
+        "type": "ROUNDED_RECTANGLE",
+        "x": 18,
+        "y": 2,
+        "w": 16,
+        "h": 16,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "radius": 8,
+        "abs": [
+          18,
+          2
+        ]
+      }
+    ],
+    "abs": [
+      0,
+      0
+    ]
+  }
+}

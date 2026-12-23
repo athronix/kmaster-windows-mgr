@@ -1,0 +1,3727 @@
+{
+  "schema": "fig2design/frame@1",
+  "id": "52:1718",
+  "name": "旧版 · 02.R8  一键加速 · 清理完成（内存清理页）",
+  "type": "FRAME",
+  "pageId": "14:3207",
+  "pageName": "03  归档 · 调整前",
+  "size": {
+    "w": 1280,
+    "h": 785
+  },
+  "modes": {},
+  "stats": {
+    "nodes": 102,
+    "texts": 32,
+    "images": 0,
+    "icons": 10,
+    "vectors": 0
+  },
+  "sections": [
+    {
+      "k": "52:1719",
+      "name": "侧边栏",
+      "type": "FRAME",
+      "y": 0,
+      "w": 232,
+      "h": 785
+    },
+    {
+      "k": "52:1733",
+      "name": "主内容",
+      "type": "FRAME",
+      "y": 0,
+      "w": 1048,
+      "h": 785
+    },
+    {
+      "k": "52:1720",
+      "name": "品牌",
+      "type": "FRAME",
+      "y": 0,
+      "w": 216,
+      "h": 56,
+      "parent": "52:1719"
+    },
+    {
+      "k": "52:1725",
+      "name": "一级菜单",
+      "type": "FRAME",
+      "y": 68,
+      "w": 216,
+      "h": 296,
+      "parent": "52:1719"
+    },
+    {
+      "k": "52:1732",
+      "name": "右分割线",
+      "type": "ROUNDED_RECTANGLE",
+      "y": 0,
+      "w": 1,
+      "h": 785,
+      "parent": "52:1719"
+    },
+    {
+      "k": "52:1734",
+      "name": "窗口栏",
+      "type": "FRAME",
+      "y": 0,
+      "w": 1048,
+      "h": 56,
+      "parent": "52:1733"
+    },
+    {
+      "k": "52:1741",
+      "name": "工作区",
+      "type": "FRAME",
+      "y": 56,
+      "w": 1048,
+      "h": 729,
+      "parent": "52:1733"
+    }
+  ],
+  "layoutDigest": {
+    "sections": [
+      {
+        "k": "52:1719",
+        "name": "侧边栏",
+        "y": 0,
+        "w": 232,
+        "h": 785,
+        "type": "FRAME"
+      },
+      {
+        "k": "52:1733",
+        "name": "主内容",
+        "y": 0,
+        "w": 1048,
+        "h": 785,
+        "type": "FRAME"
+      }
+    ],
+    "typeScale": [
+      {
+        "size": 34,
+        "weight": 600,
+        "family": "Inter",
+        "count": 1
+      },
+      {
+        "size": 25,
+        "weight": 700,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 18,
+        "weight": 400,
+        "family": "Inter",
+        "count": 3
+      },
+      {
+        "size": 18,
+        "weight": 500,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 16,
+        "weight": 600,
+        "family": "Inter",
+        "count": 1
+      },
+      {
+        "size": 16,
+        "weight": 500,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 15,
+        "weight": 500,
+        "family": "Noto Sans SC",
+        "count": 3
+      },
+      {
+        "size": 14,
+        "weight": 400,
+        "family": "Noto Sans SC",
+        "count": 12
+      },
+      {
+        "size": 14,
+        "weight": 500,
+        "family": "Noto Sans SC",
+        "count": 5
+      },
+      {
+        "size": 13,
+        "weight": 400,
+        "family": "Noto Sans SC",
+        "count": 3
+      },
+      {
+        "size": 11,
+        "weight": 400,
+        "family": "Noto Sans SC",
+        "count": 1
+      }
+    ],
+    "radii": [
+      {
+        "value": 5,
+        "count": 7
+      },
+      {
+        "value": 8,
+        "count": 6
+      },
+      {
+        "value": 12,
+        "count": 3
+      },
+      {
+        "value": 9,
+        "count": 3
+      },
+      {
+        "value": 14,
+        "count": 2
+      },
+      {
+        "value": 6,
+        "count": 2
+      },
+      {
+        "value": 36,
+        "count": 1
+      }
+    ],
+    "roles": {
+      "composer": 3
+    }
+  },
+  "components": [
+    {
+      "name": "顶部选项卡/默认",
+      "set": null,
+      "variant": null,
+      "id": "3:51",
+      "count": 6,
+      "first": "52:1746"
+    },
+    {
+      "name": "一级菜单/我的电脑/默认",
+      "set": null,
+      "variant": null,
+      "id": "3:3",
+      "count": 1,
+      "first": "52:1726"
+    },
+    {
+      "name": "一级菜单/清理加速/选中",
+      "set": null,
+      "variant": null,
+      "id": "3:15",
+      "count": 1,
+      "first": "52:1727"
+    },
+    {
+      "name": "一级菜单/系统工具/默认",
+      "set": null,
+      "variant": null,
+      "id": "26:1366",
+      "count": 1,
+      "first": "52:1728"
+    },
+    {
+      "name": "一级菜单/AI管家/默认",
+      "set": null,
+      "variant": null,
+      "id": "26:1374",
+      "count": 1,
+      "first": "52:1729"
+    },
+    {
+      "name": "一级菜单/软件管理/默认",
+      "set": null,
+      "variant": null,
+      "id": "3:27",
+      "count": 1,
+      "first": "52:1730"
+    },
+    {
+      "name": "一级菜单/设置中心/默认",
+      "set": null,
+      "variant": null,
+      "id": "3:43",
+      "count": 1,
+      "first": "52:1731"
+    },
+    {
+      "name": "顶部选项卡/选中",
+      "set": null,
+      "variant": null,
+      "id": "3:54",
+      "count": 1,
+      "first": "52:1745"
+    }
+  ],
+  "images": [],
+  "fonts": [
+    {
+      "family": "Inter",
+      "style": "Semi Bold",
+      "weight": 600,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2102272510528564,
+      "digest": "d483e2c7f8032c6638d047167efbeba0030f0649"
+    },
+    {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "weight": 400,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    },
+    {
+      "family": "Noto Sans SC",
+      "style": "Medium",
+      "weight": 500,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    },
+    {
+      "family": "Inter",
+      "style": "Regular",
+      "weight": 400,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2102272510528564,
+      "digest": "d483e2c7f8032c6638d047167efbeba0030f0649"
+    },
+    {
+      "family": "Noto Sans SC",
+      "style": "Bold",
+      "weight": 700,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    }
+  ],
+  "usedVariables": [
+    {
+      "name": "清理结果/一键加速",
+      "collection": "交互演示",
+      "type": "string",
+      "light": "已清理 11 项，释放 1.20 GB 内存和 2.07 GB 磁盘空间",
+      "dark": "已清理 11 项，释放 1.20 GB 内存和 2.07 GB 磁盘空间",
+      "sameInBothModes": true,
+      "lightChain": [
+        "交互演示/清理结果/一键加速 [Mode 1]"
+      ],
+      "darkChain": [
+        "交互演示/清理结果/一键加速 [Mode 1]"
+      ]
+    }
+  ],
+  "root": {
+    "k": "52:1718",
+    "name": "旧版 · 02.R8  一键加速 · 清理完成（内存清理页）",
+    "type": "FRAME",
+    "x": 1451,
+    "y": 7700,
+    "w": 1280,
+    "h": 785,
+    "clip": true,
+    "layout": {
+      "dir": "H",
+      "main": "start",
+      "cross": "center",
+      "sizeMain": "fixed",
+      "sizeCross": "fixed"
+    },
+    "fills": [
+      {
+        "type": "linear",
+        "stops": [
+          {
+            "pos": 0,
+            "color": "#ebf3ff"
+          },
+          {
+            "pos": 0.54,
+            "color": "#f5f8fe"
+          },
+          {
+            "pos": 1,
+            "color": "#f2f6fc"
+          }
+        ],
+        "transform": [
+          0,
+          1,
+          0,
+          -1,
+          0,
+          1
+        ],
+        "from": [
+          0.5,
+          0
+        ],
+        "to": [
+          0.5,
+          1
+        ],
+        "angle": 180
+      }
+    ],
+    "radius": 14,
+    "children": [
+      {
+        "k": "52:1719",
+        "name": "侧边栏",
+        "type": "FRAME",
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 785,
+        "layout": {
+          "dir": "V",
+          "gap": 12,
+          "pad": [
+            0,
+            8,
+            0,
+            8
+          ],
+          "main": "start",
+          "cross": "start",
+          "sizeMain": "fixed",
+          "sizeCross": "fixed"
+        },
+        "fills": [
+          {
+            "type": "linear",
+            "stops": [
+              {
+                "pos": 0,
+                "color": "#ffffff"
+              },
+              {
+                "pos": 1,
+                "color": "#f5f9ff"
+              }
+            ],
+            "transform": [
+              0,
+              1,
+              0,
+              -1,
+              0,
+              1
+            ],
+            "from": [
+              0.5,
+              0
+            ],
+            "to": [
+              0.5,
+              1
+            ],
+            "angle": 180
+          }
+        ],
+        "children": [
+          {
+            "k": "52:1720",
+            "name": "品牌",
+            "type": "FRAME",
+            "x": 8,
+            "y": 0,
+            "w": 216,
+            "h": 56,
+            "layout": {
+              "dir": "H",
+              "gap": 10,
+              "pad": [
+                0,
+                12,
+                0,
+                12
+              ],
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "52:1721",
+                "name": "KMaster",
+                "type": "FRAME",
+                "x": 12,
+                "y": 14,
+                "w": 28,
+                "h": 28,
+                "layout": {
+                  "dir": "H",
+                  "main": "center",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ecd499"
+                  }
+                ],
+                "radius": 6,
+                "children": [
+                  {
+                    "k": "52:1722",
+                    "name": "图标/logo",
+                    "type": "FRAME",
+                    "x": 2.5,
+                    "y": 2.5,
+                    "w": 23,
+                    "h": 23,
+                    "clip": true,
+                    "asset": "206fe5e269aa",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "206fe5e269aa"
+                    },
+                    "abs": [
+                      22.5,
+                      16.5
+                    ]
+                  }
+                ],
+                "abs": [
+                  20,
+                  14
+                ]
+              },
+              {
+                "k": "52:1724",
+                "name": "KMaster Windows",
+                "type": "TEXT",
+                "x": 50,
+                "y": 16,
+                "w": 141,
+                "h": 24,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#191919"
+                  }
+                ],
+                "text": {
+                  "chars": "KMaster Windows",
+                  "font": {
+                    "family": "Inter",
+                    "style": "Semi Bold",
+                    "weight": 600
+                  },
+                  "size": 16,
+                  "lh": {
+                    "value": 24,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 16,
+                    "weight": 600,
+                    "lh": {
+                      "value": 24,
+                      "units": "PIXELS"
+                    },
+                    "family": "Inter"
+                  }
+                },
+                "abs": [
+                  58,
+                  16
+                ]
+              }
+            ],
+            "abs": [
+              8,
+              0
+            ]
+          },
+          {
+            "k": "52:1725",
+            "name": "一级菜单",
+            "type": "FRAME",
+            "x": 8,
+            "y": 68,
+            "w": 216,
+            "h": 296,
+            "layout": {
+              "dir": "V",
+              "gap": 10,
+              "pad": [
+                12,
+                0,
+                12,
+                0
+              ],
+              "main": "start",
+              "cross": "start",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "52:1726",
+                "name": "导航/我的电脑",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 12,
+                "w": 216,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "gap": 8,
+                  "pad": [
+                    7,
+                    16,
+                    7,
+                    16
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "radius": 8,
+                "component": {
+                  "name": "一级菜单/我的电脑/默认",
+                  "id": "3:3"
+                },
+                "children": [
+                  {
+                    "k": "3:4",
+                    "name": "图标/home",
+                    "type": "FRAME",
+                    "x": 16,
+                    "y": 8,
+                    "w": 20,
+                    "h": 20,
+                    "clip": true,
+                    "asset": "7acad1a4feec",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "7acad1a4feec"
+                    },
+                    "abs": [
+                      24,
+                      88
+                    ]
+                  },
+                  {
+                    "k": "3:6",
+                    "name": "我的电脑",
+                    "type": "TEXT",
+                    "x": 44,
+                    "y": 7,
+                    "w": 56,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#41516a"
+                      }
+                    ],
+                    "text": {
+                      "chars": "我的电脑",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 400,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      52,
+                      87
+                    ]
+                  }
+                ],
+                "abs": [
+                  8,
+                  80
+                ]
+              },
+              {
+                "k": "52:1727",
+                "name": "导航/清理加速",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 58,
+                "w": 216,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "gap": 8,
+                  "pad": [
+                    7,
+                    16,
+                    7,
+                    16
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "fills": [
+                  {
+                    "type": "linear",
+                    "stops": [
+                      {
+                        "pos": 0,
+                        "color": "#deebff"
+                      },
+                      {
+                        "pos": 1,
+                        "color": "#edf5ff"
+                      }
+                    ],
+                    "transform": [
+                      1,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ],
+                    "from": [
+                      0,
+                      0.5
+                    ],
+                    "to": [
+                      1,
+                      0.5
+                    ],
+                    "angle": 90
+                  }
+                ],
+                "radius": 8,
+                "component": {
+                  "name": "一级菜单/清理加速/选中",
+                  "id": "3:15"
+                },
+                "children": [
+                  {
+                    "k": "3:16",
+                    "name": "图标/clean",
+                    "type": "FRAME",
+                    "x": 16,
+                    "y": 8,
+                    "w": 20,
+                    "h": 20,
+                    "clip": true,
+                    "asset": "186f5460c38d",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "186f5460c38d"
+                    },
+                    "abs": [
+                      24,
+                      134
+                    ]
+                  },
+                  {
+                    "k": "3:18",
+                    "name": "清理加速",
+                    "type": "TEXT",
+                    "x": 44,
+                    "y": 7,
+                    "w": 56,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#0052d9"
+                      }
+                    ],
+                    "text": {
+                      "chars": "清理加速",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Medium",
+                        "weight": 500
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 500,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      52,
+                      133
+                    ]
+                  }
+                ],
+                "abs": [
+                  8,
+                  126
+                ]
+              },
+              {
+                "k": "52:1728",
+                "name": "导航/系统工具",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 104,
+                "w": 216,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "gap": 8,
+                  "pad": [
+                    7,
+                    16,
+                    7,
+                    16
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "radius": 8,
+                "component": {
+                  "name": "一级菜单/系统工具/默认",
+                  "id": "26:1366"
+                },
+                "children": [
+                  {
+                    "k": "26:1367",
+                    "name": "图标/tools",
+                    "type": "FRAME",
+                    "x": 16,
+                    "y": 8,
+                    "w": 20,
+                    "h": 20,
+                    "clip": true,
+                    "asset": "066700a32236",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "066700a32236"
+                    },
+                    "abs": [
+                      24,
+                      180
+                    ]
+                  },
+                  {
+                    "k": "26:1369",
+                    "name": "系统工具",
+                    "type": "TEXT",
+                    "x": 44,
+                    "y": 7,
+                    "w": 56,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#41516a"
+                      }
+                    ],
+                    "text": {
+                      "chars": "系统工具",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 400,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      52,
+                      179
+                    ]
+                  }
+                ],
+                "abs": [
+                  8,
+                  172
+                ]
+              },
+              {
+                "k": "52:1729",
+                "name": "导航/AI管家",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 150,
+                "w": 216,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "gap": 8,
+                  "pad": [
+                    7,
+                    16,
+                    7,
+                    16
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "radius": 8,
+                "component": {
+                  "name": "一级菜单/AI管家/默认",
+                  "id": "26:1374"
+                },
+                "children": [
+                  {
+                    "k": "26:1375",
+                    "name": "图标/ai",
+                    "type": "FRAME",
+                    "x": 16,
+                    "y": 8,
+                    "w": 20,
+                    "h": 20,
+                    "opacity": 0.6,
+                    "clip": true,
+                    "asset": "61c5f7c99c97",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "61c5f7c99c97"
+                    },
+                    "abs": [
+                      24,
+                      226
+                    ]
+                  },
+                  {
+                    "k": "26:1377",
+                    "name": "AI管家",
+                    "type": "TEXT",
+                    "x": 44,
+                    "y": 7,
+                    "w": 41,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#8695ab"
+                      }
+                    ],
+                    "text": {
+                      "chars": "AI管家",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 400,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      52,
+                      225
+                    ]
+                  },
+                  {
+                    "k": "26:1378",
+                    "name": "暂未开放",
+                    "type": "FRAME",
+                    "x": 140,
+                    "y": 8,
+                    "w": 64,
+                    "h": 20,
+                    "layout": {
+                      "dir": "H",
+                      "main": "center",
+                      "cross": "center",
+                      "sizeMain": "fixed",
+                      "sizeCross": "fixed"
+                    },
+                    "child": {
+                      "abs": true
+                    },
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#edf1f7"
+                      }
+                    ],
+                    "radius": 5,
+                    "children": [
+                      {
+                        "k": "26:1379",
+                        "name": "暂未开放",
+                        "type": "TEXT",
+                        "x": 10,
+                        "y": 0.5,
+                        "w": 44,
+                        "h": 19,
+                        "fills": [
+                          {
+                            "type": "solid",
+                            "color": "#76859d"
+                          }
+                        ],
+                        "text": {
+                          "chars": "暂未开放",
+                          "font": {
+                            "family": "Noto Sans SC",
+                            "style": "Regular",
+                            "weight": 400
+                          },
+                          "size": 11,
+                          "lh": {
+                            "value": 19,
+                            "units": "PIXELS"
+                          },
+                          "align": "left",
+                          "valign": "top",
+                          "resize": "width_and_height",
+                          "resolved": {
+                            "size": 11,
+                            "weight": 400,
+                            "lh": {
+                              "value": 19,
+                              "units": "PIXELS"
+                            },
+                            "family": "Noto Sans SC"
+                          }
+                        },
+                        "abs": [
+                          158,
+                          226.5
+                        ]
+                      }
+                    ],
+                    "abs": [
+                      148,
+                      226
+                    ]
+                  }
+                ],
+                "abs": [
+                  8,
+                  218
+                ]
+              },
+              {
+                "k": "52:1730",
+                "name": "导航/软件管理",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 196,
+                "w": 216,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "gap": 8,
+                  "pad": [
+                    7,
+                    16,
+                    7,
+                    16
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "radius": 8,
+                "component": {
+                  "name": "一级菜单/软件管理/默认",
+                  "id": "3:27"
+                },
+                "children": [
+                  {
+                    "k": "3:28",
+                    "name": "图标/app",
+                    "type": "FRAME",
+                    "x": 16,
+                    "y": 8,
+                    "w": 20,
+                    "h": 20,
+                    "clip": true,
+                    "asset": "bc08b2ed0d10",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "bc08b2ed0d10"
+                    },
+                    "abs": [
+                      24,
+                      272
+                    ]
+                  },
+                  {
+                    "k": "3:30",
+                    "name": "软件管理",
+                    "type": "TEXT",
+                    "x": 44,
+                    "y": 7,
+                    "w": 56,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#41516a"
+                      }
+                    ],
+                    "text": {
+                      "chars": "软件管理",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 400,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      52,
+                      271
+                    ]
+                  }
+                ],
+                "abs": [
+                  8,
+                  264
+                ]
+              },
+              {
+                "k": "52:1731",
+                "name": "导航/设置中心",
+                "type": "INSTANCE",
+                "x": 0,
+                "y": 242,
+                "w": 216,
+                "h": 36,
+                "layout": {
+                  "dir": "H",
+                  "gap": 8,
+                  "pad": [
+                    7,
+                    16,
+                    7,
+                    16
+                  ],
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "radius": 8,
+                "component": {
+                  "name": "一级菜单/设置中心/默认",
+                  "id": "3:43"
+                },
+                "children": [
+                  {
+                    "k": "3:44",
+                    "name": "图标/settings",
+                    "type": "FRAME",
+                    "x": 16,
+                    "y": 8,
+                    "w": 20,
+                    "h": 20,
+                    "clip": true,
+                    "asset": "f3dcff26a23b",
+                    "flatten": {
+                      "reason": "vector-only-icon",
+                      "asset": "f3dcff26a23b"
+                    },
+                    "abs": [
+                      24,
+                      318
+                    ]
+                  },
+                  {
+                    "k": "3:46",
+                    "name": "设置中心",
+                    "type": "TEXT",
+                    "x": 44,
+                    "y": 7,
+                    "w": 56,
+                    "h": 22,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#41516a"
+                      }
+                    ],
+                    "text": {
+                      "chars": "设置中心",
+                      "font": {
+                        "family": "Noto Sans SC",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 14,
+                      "lh": {
+                        "value": 22,
+                        "units": "PIXELS"
+                      },
+                      "align": "left",
+                      "valign": "top",
+                      "resize": "width_and_height",
+                      "resolved": {
+                        "size": 14,
+                        "weight": 400,
+                        "lh": {
+                          "value": 22,
+                          "units": "PIXELS"
+                        },
+                        "family": "Noto Sans SC"
+                      }
+                    },
+                    "abs": [
+                      52,
+                      317
+                    ]
+                  }
+                ],
+                "abs": [
+                  8,
+                  310
+                ]
+              }
+            ],
+            "abs": [
+              8,
+              68
+            ]
+          },
+          {
+            "k": "52:1732",
+            "name": "右分割线",
+            "type": "ROUNDED_RECTANGLE",
+            "x": 231,
+            "y": 0,
+            "w": 1,
+            "h": 785,
+            "child": {
+              "abs": true
+            },
+            "fills": [
+              {
+                "type": "solid",
+                "color": "#e8eef7"
+              }
+            ],
+            "abs": [
+              231,
+              0
+            ]
+          }
+        ],
+        "abs": [
+          0,
+          0
+        ]
+      },
+      {
+        "k": "52:1733",
+        "name": "主内容",
+        "type": "FRAME",
+        "x": 232,
+        "y": 0,
+        "w": 1048,
+        "h": 785,
+        "layout": {
+          "dir": "V",
+          "main": "start",
+          "cross": "start",
+          "sizeMain": "fixed",
+          "sizeCross": "fixed"
+        },
+        "children": [
+          {
+            "k": "52:1734",
+            "name": "窗口栏",
+            "type": "FRAME",
+            "x": 0,
+            "y": 0,
+            "w": 1048,
+            "h": 56,
+            "layout": {
+              "dir": "H",
+              "pad": [
+                0,
+                24,
+                0,
+                24
+              ],
+              "main": "between",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "52:1735",
+                "name": "清理加速",
+                "type": "TEXT",
+                "x": 24,
+                "y": 15,
+                "w": 72,
+                "h": 26,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#152540"
+                  }
+                ],
+                "text": {
+                  "chars": "清理加速",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Medium",
+                    "weight": 500
+                  },
+                  "size": 18,
+                  "lh": {
+                    "value": 26,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 18,
+                    "weight": 500,
+                    "lh": {
+                      "value": 26,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  256,
+                  15
+                ]
+              },
+              {
+                "k": "52:1736",
+                "name": "窗口控制",
+                "type": "FRAME",
+                "x": 916,
+                "y": 12,
+                "w": 108,
+                "h": 32,
+                "layout": {
+                  "dir": "H",
+                  "gap": 6,
+                  "main": "start",
+                  "cross": "center",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "children": [
+                  {
+                    "k": "52:1737",
+                    "name": "−",
+                    "type": "TEXT",
+                    "x": 0,
+                    "y": 4,
+                    "w": 32,
+                    "h": 24,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#666666"
+                      }
+                    ],
+                    "text": {
+                      "chars": "−",
+                      "font": {
+                        "family": "Inter",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 18,
+                      "lh": {
+                        "value": 24,
+                        "units": "PIXELS"
+                      },
+                      "align": "center",
+                      "valign": "top",
+                      "resize": "height",
+                      "resolved": {
+                        "size": 18,
+                        "weight": 400,
+                        "lh": {
+                          "value": 24,
+                          "units": "PIXELS"
+                        },
+                        "family": "Inter"
+                      }
+                    },
+                    "abs": [
+                      1148,
+                      16
+                    ]
+                  },
+                  {
+                    "k": "52:1738",
+                    "name": "□",
+                    "type": "TEXT",
+                    "x": 38,
+                    "y": 4,
+                    "w": 32,
+                    "h": 24,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#666666"
+                      }
+                    ],
+                    "text": {
+                      "chars": "□",
+                      "font": {
+                        "family": "Inter",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 18,
+                      "lh": {
+                        "value": 24,
+                        "units": "PIXELS"
+                      },
+                      "align": "center",
+                      "valign": "top",
+                      "resize": "height",
+                      "resolved": {
+                        "size": 18,
+                        "weight": 400,
+                        "lh": {
+                          "value": 24,
+                          "units": "PIXELS"
+                        },
+                        "family": "Inter"
+                      }
+                    },
+                    "abs": [
+                      1186,
+                      16
+                    ]
+                  },
+                  {
+                    "k": "52:1739",
+                    "name": "×",
+                    "type": "TEXT",
+                    "x": 76,
+                    "y": 4,
+                    "w": 32,
+                    "h": 24,
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#666666"
+                      }
+                    ],
+                    "text": {
+                      "chars": "×",
+                      "font": {
+                        "family": "Inter",
+                        "style": "Regular",
+                        "weight": 400
+                      },
+                      "size": 18,
+                      "lh": {
+                        "value": 24,
+                        "units": "PIXELS"
+                      },
+                      "align": "center",
+                      "valign": "top",
+                      "resize": "height",
+                      "resolved": {
+                        "size": 18,
+                        "weight": 400,
+                        "lh": {
+                          "value": 24,
+                          "units": "PIXELS"
+                        },
+                        "family": "Inter"
+                      }
+                    },
+                    "abs": [
+                      1224,
+                      16
+                    ]
+                  }
+                ],
+                "abs": [
+                  1148,
+                  12
+                ]
+              },
+              {
+                "k": "52:1740",
+                "name": "底部分割线",
+                "type": "ROUNDED_RECTANGLE",
+                "x": 0,
+                "y": 55,
+                "w": 1048,
+                "h": 1,
+                "child": {
+                  "abs": true
+                },
+                "abs": [
+                  232,
+                  55
+                ]
+              }
+            ],
+            "abs": [
+              232,
+              0
+            ]
+          },
+          {
+            "k": "52:1741",
+            "name": "工作区",
+            "type": "FRAME",
+            "x": 0,
+            "y": 56,
+            "w": 1048,
+            "h": 729,
+            "layout": {
+              "dir": "V",
+              "gap": 16,
+              "pad": [
+                24,
+                24,
+                24,
+                24
+              ],
+              "main": "start",
+              "cross": "start",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "52:1742",
+                "name": "清理面板",
+                "type": "FRAME",
+                "x": 24,
+                "y": 24,
+                "w": 1000,
+                "h": 681,
+                "clip": true,
+                "layout": {
+                  "dir": "V",
+                  "main": "start",
+                  "cross": "start",
+                  "sizeMain": "fixed",
+                  "sizeCross": "fixed"
+                },
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#ffffff"
+                  }
+                ],
+                "strokes": [
+                  {
+                    "type": "solid",
+                    "color": "#dce7f5",
+                    "a": 0.73
+                  }
+                ],
+                "stroke": {
+                  "w": 1,
+                  "align": "inside"
+                },
+                "radius": 14,
+                "effects": [
+                  {
+                    "type": "drop-shadow",
+                    "x": 0,
+                    "y": 6,
+                    "blur": 18,
+                    "color": "#254f9b",
+                    "a": 0.055
+                  }
+                ],
+                "children": [
+                  {
+                    "k": "52:1743",
+                    "name": "选项卡",
+                    "type": "FRAME",
+                    "x": 1,
+                    "y": 1,
+                    "w": 1000,
+                    "h": 48,
+                    "layout": {
+                      "dir": "H",
+                      "pad": [
+                        0,
+                        8,
+                        0,
+                        8
+                      ],
+                      "main": "start",
+                      "cross": "center",
+                      "sizeMain": "fixed",
+                      "sizeCross": "fixed"
+                    },
+                    "fills": [
+                      {
+                        "type": "solid",
+                        "color": "#ffffff"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "k": "52:1744",
+                        "name": "分隔线",
+                        "type": "ROUNDED_RECTANGLE",
+                        "x": 0,
+                        "y": 47,
+                        "w": 1000,
+                        "h": 1,
+                        "child": {
+                          "abs": true
+                        },
+                        "fills": [
+                          {
+                            "type": "solid",
+                            "color": "#e6edf7"
+                          }
+                        ],
+                        "abs": [
+                          257,
+                          128
+                        ]
+                      },
+                      {
+                        "k": "52:1745",
+                        "name": "切换/内存清理",
+                        "type": "INSTANCE",
+                        "x": 8,
+                        "y": 0,
+                        "w": 88,
+                        "h": 48,
+                        "layout": {
+                          "dir": "H",
+                          "pad": [
+                            8,
+                            8,
+                            8,
+                            8
+                          ],
+                          "main": "start",
+                          "cross": "center",
+                          "sizeMain": "fixed",
+                          "sizeCross": "fixed"
+                        },
+                        "component": {
+                          "name": "顶部选项卡/选中",
+                          "id": "3:54"
+                        },
+                        "children": [
+                          {
+                            "k": "3:55",
+                            "name": "content",
+                            "type": "FRAME",
+                            "x": 8,
+                            "y": 8,
+                            "w": 72,
+                            "h": 32,
+                            "layout": {
+                              "dir": "H",
+                              "main": "center",
+                              "cross": "center",
+                              "sizeMain": "fixed",
+                              "sizeCross": "fixed"
+                            },
+                            "child": {
+                              "grow": 1
+                            },
+                            "children": [
+                              {
+                                "k": "3:56",
+                                "name": "选项名称",
+                                "type": "TEXT",
+                                "x": 8,
+                                "y": 5,
+                                "w": 56,
+                                "h": 22,
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#0052d9"
+                                  }
+                                ],
+                                "text": {
+                                  "chars": "内存清理",
+                                  "font": {
+                                    "family": "Noto Sans SC",
+                                    "style": "Regular",
+                                    "weight": 400
+                                  },
+                                  "size": 14,
+                                  "lh": {
+                                    "value": 22,
+                                    "units": "PIXELS"
+                                  },
+                                  "align": "left",
+                                  "valign": "top",
+                                  "resize": "width_and_height",
+                                  "resolved": {
+                                    "size": 14,
+                                    "weight": 400,
+                                    "lh": {
+                                      "value": 22,
+                                      "units": "PIXELS"
+                                    },
+                                    "family": "Noto Sans SC"
+                                  }
+                                },
+                                "abs": [
+                                  281,
+                                  94
+                                ]
+                              }
+                            ],
+                            "abs": [
+                              273,
+                              89
+                            ]
+                          },
+                          {
+                            "k": "3:57",
+                            "name": "选中指示线",
+                            "type": "ROUNDED_RECTANGLE",
+                            "x": 0,
+                            "y": 46,
+                            "w": 88,
+                            "h": 2,
+                            "constraints": {
+                              "h": "stretch",
+                              "v": "max"
+                            },
+                            "child": {
+                              "abs": true
+                            },
+                            "fills": [
+                              {
+                                "type": "solid",
+                                "color": "#0052d9"
+                              }
+                            ],
+                            "abs": [
+                              265,
+                              127
+                            ]
+                          }
+                        ],
+                        "abs": [
+                          265,
+                          81
+                        ]
+                      },
+                      {
+                        "k": "52:1746",
+                        "name": "切换/深度清理",
+                        "type": "INSTANCE",
+                        "x": 96,
+                        "y": 0,
+                        "w": 88,
+                        "h": 48,
+                        "layout": {
+                          "dir": "H",
+                          "pad": [
+                            8,
+                            8,
+                            8,
+                            8
+                          ],
+                          "main": "start",
+                          "cross": "center",
+                          "sizeMain": "fixed",
+                          "sizeCross": "fixed"
+                        },
+                        "component": {
+                          "name": "顶部选项卡/默认",
+                          "id": "3:51"
+                        },
+                        "children": [
+                          {
+                            "k": "3:52",
+                            "name": "content",
+                            "type": "FRAME",
+                            "x": 8,
+                            "y": 8,
+                            "w": 72,
+                            "h": 32,
+                            "layout": {
+                              "dir": "H",
+                              "main": "center",
+                              "cross": "center",
+                              "sizeMain": "fixed",
+                              "sizeCross": "fixed"
+                            },
+                            "child": {
+                              "grow": 1
+                            },
+                            "children": [
+                              {
+                                "k": "3:53",
+                                "name": "选项名称",
+                                "type": "TEXT",
+                                "x": 8,
+                                "y": 5,
+                                "w": 56,
+                                "h": 22,
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#666666"
+                                  }
+                                ],
+                                "text": {
+                                  "chars": "深度清理",
+                                  "font": {
+                                    "family": "Noto Sans SC",
+                                    "style": "Regular",
+                                    "weight": 400
+                                  },
+                                  "size": 14,
+                                  "lh": {
+                                    "value": 22,
+                                    "units": "PIXELS"
+                                  },
+                                  "align": "left",
+                                  "valign": "top",
+                                  "resize": "width_and_height",
+                                  "resolved": {
+                                    "size": 14,
+                                    "weight": 400,
+                                    "lh": {
+                                      "value": 22,
+                                      "units": "PIXELS"
+                                    },
+                                    "family": "Noto Sans SC"
+                                  }
+                                },
+                                "abs": [
+                                  369,
+                                  94
+                                ]
+                              }
+                            ],
+                            "abs": [
+                              361,
+                              89
+                            ]
+                          }
+                        ],
+                        "abs": [
+                          353,
+                          81
+                        ]
+                      },
+                      {
+                        "k": "52:1747",
+                        "name": "切换/大文件清理",
+                        "type": "INSTANCE",
+                        "x": 184,
+                        "y": 0,
+                        "w": 102,
+                        "h": 48,
+                        "layout": {
+                          "dir": "H",
+                          "pad": [
+                            8,
+                            8,
+                            8,
+                            8
+                          ],
+                          "main": "start",
+                          "cross": "center",
+                          "sizeMain": "fixed",
+                          "sizeCross": "fixed"
+                        },
+                        "component": {
+                          "name": "顶部选项卡/默认",
+                          "id": "3:51"
+                        },
+                        "children": [
+                          {
+                            "k": "3:52",
+                            "name": "content",
+                            "type": "FRAME",
+                            "x": 8,
+                            "y": 8,
+                            "w": 86,
+                            "h": 32,
+                            "layout": {
+                              "dir": "H",
+                              "main": "center",
+                              "cross": "center",
+                              "sizeMain": "fixed",
+                              "sizeCross": "fixed"
+                            },
+                            "child": {
+                              "grow": 1
+                            },
+                            "children": [
+                              {
+                                "k": "3:53",
+                                "name": "选项名称",
+                                "type": "TEXT",
+                                "x": 8,
+                                "y": 5,
+                                "w": 70,
+                                "h": 22,
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#666666"
+                                  }
+                                ],
+                                "text": {
+                                  "chars": "大文件清理",
+                                  "font": {
+                                    "family": "Noto Sans SC",
+                                    "style": "Regular",
+                                    "weight": 400
+                                  },
+                                  "size": 14,
+                                  "lh": {
+                                    "value": 22,
+                                    "units": "PIXELS"
+                                  },
+                                  "align": "left",
+                                  "valign": "top",
+                                  "resize": "width_and_height",
+                                  "resolved": {
+                                    "size": 14,
+                                    "weight": 400,
+                                    "lh": {
+                                      "value": 22,
+                                      "units": "PIXELS"
+                                    },
+                                    "family": "Noto Sans SC"
+                                  }
+                                },
+                                "abs": [
+                                  457,
+                                  94
+                                ]
+                              }
+                            ],
+                            "abs": [
+                              449,
+                              89
+                            ]
+                          }
+                        ],
+                        "abs": [
+                          441,
+                          81
+                        ]
+                      },
+                      {
+                        "k": "52:1748",
+                        "name": "切换/重复文件清理",
+                        "type": "INSTANCE",
+                        "x": 286,
+                        "y": 0,
+                        "w": 116,
+                        "h": 48,
+                        "layout": {
+                          "dir": "H",
+                          "pad": [
+                            8,
+                            8,
+                            8,
+                            8
+                          ],
+                          "main": "start",
+                          "cross": "center",
+                          "sizeMain": "fixed",
+                          "sizeCross": "fixed"
+                        },
+                        "component": {
+                          "name": "顶部选项卡/默认",
+                          "id": "3:51"
+                        },
+                        "children": [
+                          {
+                            "k": "3:52",
+                            "name": "content",
+                            "type": "FRAME",
+                            "x": 8,
+                            "y": 8,
+                            "w": 100,
+                            "h": 32,
+                            "layout": {
+                              "dir": "H",
+                              "main": "center",
+                              "cross": "center",
+                              "sizeMain": "fixed",
+                              "sizeCross": "fixed"
+                            },
+                            "child": {
+                              "grow": 1
+                            },
+                            "children": [
+                              {
+                                "k": "3:53",
+                                "name": "选项名称",
+                                "type": "TEXT",
+                                "x": 8,
+                                "y": 5,
+                                "w": 84,
+                                "h": 22,
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#666666"
+                                  }
+                                ],
+                                "text": {
+                                  "chars": "重复文件清理",
+                                  "font": {
+                                    "family": "Noto Sans SC",
+                                    "style": "Regular",
+                                    "weight": 400
+                                  },
+                                  "size": 14,
+                                  "lh": {
+                                    "value": 22,
+                                    "units": "PIXELS"
+                                  },
+                                  "align": "left",
+                                  "valign": "top",
+                                  "resize": "width_and_height",
+                                  "resolved": {
+                                    "size": 14,
+                                    "weight": 400,
+                                    "lh": {
+                                      "value": 22,
+                                      "units": "PIXELS"
+                                    },
+                                    "family": "Noto Sans SC"
+                                  }
+                                },
+                                "abs": [
+                                  559,
+                                  94
+                                ]
+                              }
+                            ],
+                            "abs": [
+                              551,
+                              89
+                            ]
+                          }
+                        ],
+                        "abs": [
+                          543,
+                          81
+                        ]
+                      },
+                      {
+                        "k": "52:1749",
+                        "name": "切换/空间分析",
+                        "type": "INSTANCE",
+                        "x": 402,
+                        "y": 0,
+                        "w": 88,
+                        "h": 48,
+                        "layout": {
+                          "dir": "H",
+                          "pad": [
+                            8,
+                            8,
+                            8,
+                            8
+                          ],
+                          "main": "start",
+                          "cross": "center",
+                          "sizeMain": "fixed",
+                          "sizeCross": "fixed"
+                        },
+                        "component": {
+                          "name": "顶部选项卡/默认",
+                          "id": "3:51"
+                        },
+                        "children": [
+                          {
+                            "k": "3:52",
+                            "name": "content",
+                            "type": "FRAME",
+                            "x": 8,
+                            "y": 8,
+                            "w": 72,
+                            "h": 32,
+                            "layout": {
+                              "dir": "H",
+                              "main": "center",
+                              "cross": "center",
+                              "sizeMain": "fixed",
+                              "sizeCross": "fixed"
+                            },
+                            "child": {
+                              "grow": 1
+                            },
+                            "children": [
+                              {
+                                "k": "3:53",
+                                "name": "选项名称",
+                                "type": "TEXT",
+                                "x": 8,
+                                "y": 5,
+                                "w": 56,
+                                "h": 22,
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#666666"
+                                  }
+                                ],
+                                "text": {
+                                  "chars": "空间分析",
+                                  "font": {
+                                    "family": "Noto Sans SC",
+                                    "style": "Regular",
+                                    "weight": 400
+                                  },
+                                  "size": 14,
+                                  "lh": {
+                                    "value": 22,
+                                    "units": "PIXELS"
+                                  },
+                                  "align": "left",
+                                  "valign": "top",
+                                  "resize": "width_and_height",
+                                  "resolved": {
+                                    "size": 14,
+                                    "weight": 400,
+                                    "lh": {
+                                      "value": 22,
+                                      "units": "PIXELS"
+                                    },
+                                    "family": "Noto Sans SC"
+                                  }
+                                },
+                                "abs": [
+                                  675,
+                                  94
+                                ]
+                              }
+                            ],
+                            "abs": [
+                              667,
+                              89
+                            ]
+                          }
+                        ],
+                        "abs": [
+                          659,
+                          81
+                        ]
+                      },
+                      {
+                        "k": "52:1750",
+                        "name": "切换/隐私数据清理",
+                        "type": "INSTANCE",
+                        "x": 490,
+                        "y": 0,
+                        "w": 116,
+                        "h": 48,
+                        "layout": {
+                          "dir": "H",
+                          "pad": [
+                            8,
+                            8,
+                            8,
+                            8
+                          ],
+                          "main": "start",
+                          "cross": "center",
+                          "sizeMain": "fixed",
+                          "sizeCross": "fixed"
+                        },
+                        "component": {
+                          "name": "顶部选项卡/默认",
+                          "id": "3:51"
+                        },
+                        "children": [
+                          {
+                            "k": "3:52",
+                            "name": "content",
+                            "type": "FRAME",
+                            "x": 8,
+                            "y": 8,
+                            "w": 100,
+                            "h": 32,
+                            "layout": {
+                              "dir": "H",
+                              "main": "center",
+                              "cross": "center",
+                              "sizeMain": "fixed",
+                              "sizeCross": "fixed"
+                            },
+                            "child": {
+                              "grow": 1
+                            },
+                            "children": [
+                              {
+                                "k": "3:53",
+                                "name": "选项名称",
+                                "type": "TEXT",
+                                "x": 8,
+                                "y": 5,
+                                "w": 84,
+                                "h": 22,
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#666666"
+                                  }
+                                ],
+                                "text": {
+                                  "chars": "隐私数据清理",
+                                  "font": {
+                                    "family": "Noto Sans SC",
+                                    "style": "Regular",
+                                    "weight": 400
+                                  },
+                                  "size": 14,
+                                  "lh": {
+                                    "value": 22,
+                                    "units": "PIXELS"
+                                  },
+                                  "align": "left",
+                                  "valign": "top",
+                                  "resize": "width_and_height",
+                                  "resolved": {
+                                    "size": 14,
+                                    "weight": 400,
+                                    "lh": {
+                                      "value": 22,
+                                      "units": "PIXELS"
+                                    },
+                                    "family": "Noto Sans SC"
+                                  }
+                                },
+                                "abs": [
+                                  763,
+                                  94
+                                ]
+                              }
+                            ],
+                            "abs": [
+                              755,
+                              89
+                            ]
+                          }
+                        ],
+                        "abs": [
+                          747,
+                          81
+                        ]
+                      },
+                      {
+                        "k": "52:1751",
+                        "name": "切换/启动项清理",
+                        "type": "INSTANCE",
+                        "x": 606,
+                        "y": 0,
+                        "w": 102,
+                        "h": 48,
+                        "layout": {
+                          "dir": "H",
+                          "pad": [
+                            8,
+                            8,
+                            8,
+                            8
+                          ],
+                          "main": "start",
+                          "cross": "center",
+                          "sizeMain": "fixed",
+                          "sizeCross": "fixed"
+                        },
+                        "component": {
+                          "name": "顶部选项卡/默认",
+                          "id": "3:51"
+                        },
+                        "children": [
+                          {
+                            "k": "3:52",
+                            "name": "content",
+                            "type": "FRAME",
+                            "x": 8,
+                            "y": 8,
+                            "w": 86,
+                            "h": 32,
+                            "layout": {
+                              "dir": "H",
+                              "main": "center",
+                              "cross": "center",
+                              "sizeMain": "fixed",
+                              "sizeCross": "fixed"
+                            },
+                            "child": {
+                              "grow": 1
+                            },
+                            "children": [
+                              {
+                                "k": "3:53",
+                                "name": "选项名称",
+                                "type": "TEXT",
+                                "x": 8,
+                                "y": 5,
+                                "w": 70,
+                                "h": 22,
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#666666"
+                                  }
+                                ],
+                                "text": {
+                                  "chars": "启动项清理",
+                                  "font": {
+                                    "family": "Noto Sans SC",
+                                    "style": "Regular",
+                                    "weight": 400
+                                  },
+                                  "size": 14,
+                                  "lh": {
+                                    "value": 22,
+                                    "units": "PIXELS"
+                                  },
+                                  "align": "left",
+                                  "valign": "top",
+                                  "resize": "width_and_height",
+                                  "resolved": {
+                                    "size": 14,
+                                    "weight": 400,
+                                    "lh": {
+                                      "value": 22,
+                                      "units": "PIXELS"
+                                    },
+                                    "family": "Noto Sans SC"
+                                  }
+                                },
+                                "abs": [
+                                  879,
+                                  94
+                                ]
+                              }
+                            ],
+                            "abs": [
+                              871,
+                              89
+                            ]
+                          }
+                        ],
+                        "abs": [
+                          863,
+                          81
+                        ]
+                      }
+                    ],
+                    "abs": [
+                      257,
+                      81
+                    ]
+                  },
+                  {
+                    "k": "52:1752",
+                    "name": "一键加速结果",
+                    "type": "FRAME",
+                    "x": 1,
+                    "y": 49,
+                    "w": 1000,
+                    "h": 633,
+                    "layout": {
+                      "dir": "V",
+                      "gap": 18,
+                      "pad": [
+                        0,
+                        24,
+                        0,
+                        24
+                      ],
+                      "main": "center",
+                      "cross": "center",
+                      "sizeMain": "fixed",
+                      "sizeCross": "fixed"
+                    },
+                    "children": [
+                      {
+                        "k": "52:1753",
+                        "name": "图标",
+                        "type": "FRAME",
+                        "x": 464,
+                        "y": 73,
+                        "w": 72,
+                        "h": 72,
+                        "layout": {
+                          "dir": "H",
+                          "main": "center",
+                          "cross": "center",
+                          "sizeMain": "fixed",
+                          "sizeCross": "fixed"
+                        },
+                        "fills": [
+                          {
+                            "type": "solid",
+                            "color": "#e0f8f1"
+                          }
+                        ],
+                        "radius": 36,
+                        "children": [
+                          {
+                            "k": "52:1754",
+                            "name": "✓",
+                            "type": "TEXT",
+                            "x": 21,
+                            "y": 15,
+                            "w": 30,
+                            "h": 42,
+                            "fills": [
+                              {
+                                "type": "solid",
+                                "color": "#008d76"
+                              }
+                            ],
+                            "text": {
+                              "chars": "✓",
+                              "font": {
+                                "family": "Inter",
+                                "style": "Semi Bold",
+                                "weight": 600
+                              },
+                              "size": 34,
+                              "lh": {
+                                "value": 42,
+                                "units": "PIXELS"
+                              },
+                              "align": "left",
+                              "valign": "top",
+                              "resize": "width_and_height",
+                              "resolved": {
+                                "size": 34,
+                                "weight": 600,
+                                "lh": {
+                                  "value": 42,
+                                  "units": "PIXELS"
+                                },
+                                "family": "Inter"
+                              }
+                            },
+                            "abs": [
+                              742,
+                              217
+                            ]
+                          }
+                        ],
+                        "abs": [
+                          721,
+                          202
+                        ]
+                      },
+                      {
+                        "k": "52:1755",
+                        "name": "一键加速完成",
+                        "type": "TEXT",
+                        "x": 425,
+                        "y": 163,
+                        "w": 150,
+                        "h": 33,
+                        "fills": [
+                          {
+                            "type": "solid",
+                            "color": "#152540"
+                          }
+                        ],
+                        "text": {
+                          "chars": "一键加速完成",
+                          "font": {
+                            "family": "Noto Sans SC",
+                            "style": "Bold",
+                            "weight": 700
+                          },
+                          "size": 25,
+                          "lh": {
+                            "value": 33,
+                            "units": "PIXELS"
+                          },
+                          "align": "left",
+                          "valign": "top",
+                          "resize": "width_and_height",
+                          "resolved": {
+                            "size": 25,
+                            "weight": 700,
+                            "lh": {
+                              "value": 33,
+                              "units": "PIXELS"
+                            },
+                            "family": "Noto Sans SC"
+                          }
+                        },
+                        "abs": [
+                          682,
+                          292
+                        ]
+                      },
+                      {
+                        "k": "52:1756",
+                        "name": "任务信息",
+                        "type": "FRAME",
+                        "x": 95,
+                        "y": 214,
+                        "w": 810,
+                        "h": 28,
+                        "layout": {
+                          "dir": "H",
+                          "main": "center",
+                          "cross": "center",
+                          "sizeMain": "fixed",
+                          "sizeCross": "fixed"
+                        },
+                        "children": [
+                          {
+                            "k": "52:1757",
+                            "name": "已清理 11 项，释放 1.20 GB 内存和 2.07 GB 磁盘空间",
+                            "type": "TEXT",
+                            "x": 215,
+                            "y": 2,
+                            "w": 380,
+                            "h": 24,
+                            "bind": {
+                              "textData": "清理结果/一键加速"
+                            },
+                            "fills": [
+                              {
+                                "type": "solid",
+                                "color": "#008d76"
+                              }
+                            ],
+                            "text": {
+                              "chars": "已清理 11 项，释放 1.20 GB 内存和 2.07 GB 磁盘空间",
+                              "font": {
+                                "family": "Noto Sans SC",
+                                "style": "Medium",
+                                "weight": 500
+                              },
+                              "size": 16,
+                              "lh": {
+                                "value": 24,
+                                "units": "PIXELS"
+                              },
+                              "align": "left",
+                              "valign": "top",
+                              "resize": "width_and_height",
+                              "resolved": {
+                                "size": 16,
+                                "weight": 500,
+                                "lh": {
+                                  "value": 24,
+                                  "units": "PIXELS"
+                                },
+                                "family": "Noto Sans SC"
+                              }
+                            },
+                            "abs": [
+                              567,
+                              345
+                            ]
+                          }
+                        ],
+                        "abs": [
+                          352,
+                          343
+                        ]
+                      },
+                      {
+                        "k": "52:1758",
+                        "name": "并行智能清理",
+                        "type": "FRAME",
+                        "x": 175,
+                        "y": 260,
+                        "w": 650,
+                        "h": 226,
+                        "layout": {
+                          "dir": "V",
+                          "gap": 10,
+                          "main": "start",
+                          "cross": "start",
+                          "sizeMain": "fixed",
+                          "sizeCross": "fixed"
+                        },
+                        "children": [
+                          {
+                            "k": "52:1759",
+                            "name": "内存清理",
+                            "type": "FRAME",
+                            "x": 0,
+                            "y": 0,
+                            "w": 650,
+                            "h": 68,
+                            "layout": {
+                              "dir": "H",
+                              "gap": 16,
+                              "pad": [
+                                0,
+                                16,
+                                0,
+                                16
+                              ],
+                              "main": "start",
+                              "cross": "center",
+                              "sizeMain": "fixed",
+                              "sizeCross": "fixed"
+                            },
+                            "fills": [
+                              {
+                                "type": "solid",
+                                "color": "#f6f9fe"
+                              }
+                            ],
+                            "radius": 12,
+                            "children": [
+                              {
+                                "k": "52:1760",
+                                "name": "内存清理",
+                                "type": "FRAME",
+                                "x": 16,
+                                "y": 18,
+                                "w": 32,
+                                "h": 32,
+                                "layout": {
+                                  "dir": "H",
+                                  "main": "center",
+                                  "cross": "center",
+                                  "sizeMain": "fixed",
+                                  "sizeCross": "fixed"
+                                },
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#eff6ff"
+                                  }
+                                ],
+                                "radius": 9,
+                                "children": [
+                                  {
+                                    "k": "52:1761",
+                                    "name": "图标/ram",
+                                    "type": "FRAME",
+                                    "x": 7,
+                                    "y": 7,
+                                    "w": 18,
+                                    "h": 18,
+                                    "clip": true,
+                                    "asset": "1b20a82c3e15",
+                                    "flatten": {
+                                      "reason": "vector-only-icon",
+                                      "asset": "1b20a82c3e15"
+                                    },
+                                    "abs": [
+                                      455,
+                                      414
+                                    ]
+                                  }
+                                ],
+                                "abs": [
+                                  448,
+                                  407
+                                ]
+                              },
+                              {
+                                "k": "52:1763",
+                                "name": "内存清理",
+                                "type": "FRAME",
+                                "x": 64,
+                                "y": 12,
+                                "w": 420,
+                                "h": 44,
+                                "layout": {
+                                  "dir": "V",
+                                  "gap": 8,
+                                  "main": "start",
+                                  "cross": "start",
+                                  "sizeMain": "fixed",
+                                  "sizeCross": "fixed"
+                                },
+                                "children": [
+                                  {
+                                    "k": "52:1764",
+                                    "name": "类别",
+                                    "type": "FRAME",
+                                    "x": 0,
+                                    "y": 0,
+                                    "w": 420,
+                                    "h": 24,
+                                    "layout": {
+                                      "dir": "H",
+                                      "main": "between",
+                                      "cross": "center",
+                                      "sizeMain": "fixed",
+                                      "sizeCross": "fixed"
+                                    },
+                                    "children": [
+                                      {
+                                        "k": "52:1765",
+                                        "name": "内存清理",
+                                        "type": "TEXT",
+                                        "x": 0,
+                                        "y": 0.5,
+                                        "w": 60,
+                                        "h": 23,
+                                        "fills": [
+                                          {
+                                            "type": "solid",
+                                            "color": "#152540"
+                                          }
+                                        ],
+                                        "text": {
+                                          "chars": "内存清理",
+                                          "font": {
+                                            "family": "Noto Sans SC",
+                                            "style": "Medium",
+                                            "weight": 500
+                                          },
+                                          "size": 15,
+                                          "lh": {
+                                            "value": 23,
+                                            "units": "PIXELS"
+                                          },
+                                          "align": "left",
+                                          "valign": "top",
+                                          "resize": "width_and_height",
+                                          "resolved": {
+                                            "size": 15,
+                                            "weight": 500,
+                                            "lh": {
+                                              "value": 23,
+                                              "units": "PIXELS"
+                                            },
+                                            "family": "Noto Sans SC"
+                                          }
+                                        },
+                                        "abs": [
+                                          496,
+                                          401.5
+                                        ]
+                                      },
+                                      {
+                                        "k": "52:1766",
+                                        "name": "智能清理",
+                                        "type": "TEXT",
+                                        "x": 368,
+                                        "y": 1.5,
+                                        "w": 52,
+                                        "h": 21,
+                                        "fills": [
+                                          {
+                                            "type": "solid",
+                                            "color": "#63748c"
+                                          }
+                                        ],
+                                        "text": {
+                                          "chars": "智能清理",
+                                          "font": {
+                                            "family": "Noto Sans SC",
+                                            "style": "Regular",
+                                            "weight": 400
+                                          },
+                                          "size": 13,
+                                          "lh": {
+                                            "value": 21,
+                                            "units": "PIXELS"
+                                          },
+                                          "align": "left",
+                                          "valign": "top",
+                                          "resize": "width_and_height",
+                                          "resolved": {
+                                            "size": 13,
+                                            "weight": 400,
+                                            "lh": {
+                                              "value": 21,
+                                              "units": "PIXELS"
+                                            },
+                                            "family": "Noto Sans SC"
+                                          }
+                                        },
+                                        "abs": [
+                                          864,
+                                          402.5
+                                        ]
+                                      }
+                                    ],
+                                    "abs": [
+                                      496,
+                                      401
+                                    ]
+                                  },
+                                  {
+                                    "k": "52:1767",
+                                    "name": "进度",
+                                    "type": "FRAME",
+                                    "x": 0,
+                                    "y": 32,
+                                    "w": 420,
+                                    "h": 8,
+                                    "layout": {
+                                      "dir": "H",
+                                      "main": "start",
+                                      "cross": "center",
+                                      "sizeMain": "fixed",
+                                      "sizeCross": "fixed"
+                                    },
+                                    "fills": [
+                                      {
+                                        "type": "solid",
+                                        "color": "#e8effb"
+                                      }
+                                    ],
+                                    "radius": 5,
+                                    "children": [
+                                      {
+                                        "k": "52:1768",
+                                        "name": "完成比例",
+                                        "type": "ROUNDED_RECTANGLE",
+                                        "x": 0,
+                                        "y": 0,
+                                        "w": 420,
+                                        "h": 8,
+                                        "fills": [
+                                          {
+                                            "type": "solid",
+                                            "color": "#00af90"
+                                          }
+                                        ],
+                                        "radius": 5,
+                                        "abs": [
+                                          496,
+                                          433
+                                        ]
+                                      }
+                                    ],
+                                    "abs": [
+                                      496,
+                                      433
+                                    ]
+                                  }
+                                ],
+                                "abs": [
+                                  496,
+                                  401
+                                ]
+                              },
+                              {
+                                "k": "52:1769",
+                                "name": "1 项 · 1.20 GB",
+                                "type": "TEXT",
+                                "x": 500,
+                                "y": 23,
+                                "w": 96,
+                                "h": 22,
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#008d76"
+                                  }
+                                ],
+                                "text": {
+                                  "chars": "1 项 · 1.20 GB",
+                                  "font": {
+                                    "family": "Noto Sans SC",
+                                    "style": "Medium",
+                                    "weight": 500
+                                  },
+                                  "size": 14,
+                                  "lh": {
+                                    "value": 22,
+                                    "units": "PIXELS"
+                                  },
+                                  "align": "left",
+                                  "valign": "top",
+                                  "resize": "width_and_height",
+                                  "resolved": {
+                                    "size": 14,
+                                    "weight": 500,
+                                    "lh": {
+                                      "value": 22,
+                                      "units": "PIXELS"
+                                    },
+                                    "family": "Noto Sans SC"
+                                  }
+                                },
+                                "abs": [
+                                  932,
+                                  412
+                                ]
+                              }
+                            ],
+                            "role": "composer",
+                            "abs": [
+                              432,
+                              389
+                            ]
+                          },
+                          {
+                            "k": "52:1770",
+                            "name": "C 盘深度清理",
+                            "type": "FRAME",
+                            "x": 0,
+                            "y": 78,
+                            "w": 650,
+                            "h": 68,
+                            "layout": {
+                              "dir": "H",
+                              "gap": 16,
+                              "pad": [
+                                0,
+                                16,
+                                0,
+                                16
+                              ],
+                              "main": "start",
+                              "cross": "center",
+                              "sizeMain": "fixed",
+                              "sizeCross": "fixed"
+                            },
+                            "fills": [
+                              {
+                                "type": "solid",
+                                "color": "#f6f9fe"
+                              }
+                            ],
+                            "radius": 12,
+                            "children": [
+                              {
+                                "k": "52:1771",
+                                "name": "C 盘深度清理",
+                                "type": "FRAME",
+                                "x": 16,
+                                "y": 18,
+                                "w": 32,
+                                "h": 32,
+                                "layout": {
+                                  "dir": "H",
+                                  "main": "center",
+                                  "cross": "center",
+                                  "sizeMain": "fixed",
+                                  "sizeCross": "fixed"
+                                },
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#eff6ff"
+                                  }
+                                ],
+                                "radius": 9,
+                                "children": [
+                                  {
+                                    "k": "52:1772",
+                                    "name": "图标/clean",
+                                    "type": "FRAME",
+                                    "x": 7,
+                                    "y": 7,
+                                    "w": 18,
+                                    "h": 18,
+                                    "clip": true,
+                                    "asset": "f6ba3484ef50",
+                                    "flatten": {
+                                      "reason": "vector-only-icon",
+                                      "asset": "f6ba3484ef50"
+                                    },
+                                    "abs": [
+                                      455,
+                                      492
+                                    ]
+                                  }
+                                ],
+                                "abs": [
+                                  448,
+                                  485
+                                ]
+                              },
+                              {
+                                "k": "52:1774",
+                                "name": "C 盘深度清理",
+                                "type": "FRAME",
+                                "x": 64,
+                                "y": 12,
+                                "w": 420,
+                                "h": 44,
+                                "layout": {
+                                  "dir": "V",
+                                  "gap": 8,
+                                  "main": "start",
+                                  "cross": "start",
+                                  "sizeMain": "fixed",
+                                  "sizeCross": "fixed"
+                                },
+                                "children": [
+                                  {
+                                    "k": "52:1775",
+                                    "name": "类别",
+                                    "type": "FRAME",
+                                    "x": 0,
+                                    "y": 0,
+                                    "w": 420,
+                                    "h": 24,
+                                    "layout": {
+                                      "dir": "H",
+                                      "main": "between",
+                                      "cross": "center",
+                                      "sizeMain": "fixed",
+                                      "sizeCross": "fixed"
+                                    },
+                                    "children": [
+                                      {
+                                        "k": "52:1776",
+                                        "name": "C 盘深度清理",
+                                        "type": "TEXT",
+                                        "x": 0,
+                                        "y": 0.5,
+                                        "w": 89,
+                                        "h": 23,
+                                        "fills": [
+                                          {
+                                            "type": "solid",
+                                            "color": "#152540"
+                                          }
+                                        ],
+                                        "text": {
+                                          "chars": "C 盘深度清理",
+                                          "font": {
+                                            "family": "Noto Sans SC",
+                                            "style": "Medium",
+                                            "weight": 500
+                                          },
+                                          "size": 15,
+                                          "lh": {
+                                            "value": 23,
+                                            "units": "PIXELS"
+                                          },
+                                          "align": "left",
+                                          "valign": "top",
+                                          "resize": "width_and_height",
+                                          "resolved": {
+                                            "size": 15,
+                                            "weight": 500,
+                                            "lh": {
+                                              "value": 23,
+                                              "units": "PIXELS"
+                                            },
+                                            "family": "Noto Sans SC"
+                                          }
+                                        },
+                                        "abs": [
+                                          496,
+                                          479.5
+                                        ]
+                                      },
+                                      {
+                                        "k": "52:1777",
+                                        "name": "智能清理",
+                                        "type": "TEXT",
+                                        "x": 368,
+                                        "y": 1.5,
+                                        "w": 52,
+                                        "h": 21,
+                                        "fills": [
+                                          {
+                                            "type": "solid",
+                                            "color": "#63748c"
+                                          }
+                                        ],
+                                        "text": {
+                                          "chars": "智能清理",
+                                          "font": {
+                                            "family": "Noto Sans SC",
+                                            "style": "Regular",
+                                            "weight": 400
+                                          },
+                                          "size": 13,
+                                          "lh": {
+                                            "value": 21,
+                                            "units": "PIXELS"
+                                          },
+                                          "align": "left",
+                                          "valign": "top",
+                                          "resize": "width_and_height",
+                                          "resolved": {
+                                            "size": 13,
+                                            "weight": 400,
+                                            "lh": {
+                                              "value": 21,
+                                              "units": "PIXELS"
+                                            },
+                                            "family": "Noto Sans SC"
+                                          }
+                                        },
+                                        "abs": [
+                                          864,
+                                          480.5
+                                        ]
+                                      }
+                                    ],
+                                    "abs": [
+                                      496,
+                                      479
+                                    ]
+                                  },
+                                  {
+                                    "k": "52:1778",
+                                    "name": "进度",
+                                    "type": "FRAME",
+                                    "x": 0,
+                                    "y": 32,
+                                    "w": 420,
+                                    "h": 8,
+                                    "layout": {
+                                      "dir": "H",
+                                      "main": "start",
+                                      "cross": "center",
+                                      "sizeMain": "fixed",
+                                      "sizeCross": "fixed"
+                                    },
+                                    "fills": [
+                                      {
+                                        "type": "solid",
+                                        "color": "#e8effb"
+                                      }
+                                    ],
+                                    "radius": 5,
+                                    "children": [
+                                      {
+                                        "k": "52:1779",
+                                        "name": "完成比例",
+                                        "type": "ROUNDED_RECTANGLE",
+                                        "x": 0,
+                                        "y": 0,
+                                        "w": 420,
+                                        "h": 8,
+                                        "fills": [
+                                          {
+                                            "type": "solid",
+                                            "color": "#00af90"
+                                          }
+                                        ],
+                                        "radius": 5,
+                                        "abs": [
+                                          496,
+                                          511
+                                        ]
+                                      }
+                                    ],
+                                    "abs": [
+                                      496,
+                                      511
+                                    ]
+                                  }
+                                ],
+                                "abs": [
+                                  496,
+                                  479
+                                ]
+                              },
+                              {
+                                "k": "52:1780",
+                                "name": "8 项 · 2.07 GB",
+                                "type": "TEXT",
+                                "x": 500,
+                                "y": 23,
+                                "w": 96,
+                                "h": 22,
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#008d76"
+                                  }
+                                ],
+                                "text": {
+                                  "chars": "8 项 · 2.07 GB",
+                                  "font": {
+                                    "family": "Noto Sans SC",
+                                    "style": "Medium",
+                                    "weight": 500
+                                  },
+                                  "size": 14,
+                                  "lh": {
+                                    "value": 22,
+                                    "units": "PIXELS"
+                                  },
+                                  "align": "left",
+                                  "valign": "top",
+                                  "resize": "width_and_height",
+                                  "resolved": {
+                                    "size": 14,
+                                    "weight": 500,
+                                    "lh": {
+                                      "value": 22,
+                                      "units": "PIXELS"
+                                    },
+                                    "family": "Noto Sans SC"
+                                  }
+                                },
+                                "abs": [
+                                  932,
+                                  490
+                                ]
+                              }
+                            ],
+                            "role": "composer",
+                            "abs": [
+                              432,
+                              467
+                            ]
+                          },
+                          {
+                            "k": "52:1781",
+                            "name": "启动项清理",
+                            "type": "FRAME",
+                            "x": 0,
+                            "y": 156,
+                            "w": 650,
+                            "h": 68,
+                            "layout": {
+                              "dir": "H",
+                              "gap": 16,
+                              "pad": [
+                                0,
+                                16,
+                                0,
+                                16
+                              ],
+                              "main": "start",
+                              "cross": "center",
+                              "sizeMain": "fixed",
+                              "sizeCross": "fixed"
+                            },
+                            "fills": [
+                              {
+                                "type": "solid",
+                                "color": "#f6f9fe"
+                              }
+                            ],
+                            "radius": 12,
+                            "children": [
+                              {
+                                "k": "52:1782",
+                                "name": "启动项清理",
+                                "type": "FRAME",
+                                "x": 16,
+                                "y": 18,
+                                "w": 32,
+                                "h": 32,
+                                "layout": {
+                                  "dir": "H",
+                                  "main": "center",
+                                  "cross": "center",
+                                  "sizeMain": "fixed",
+                                  "sizeCross": "fixed"
+                                },
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#eff6ff"
+                                  }
+                                ],
+                                "radius": 9,
+                                "children": [
+                                  {
+                                    "k": "52:1783",
+                                    "name": "图标/power",
+                                    "type": "FRAME",
+                                    "x": 7,
+                                    "y": 7,
+                                    "w": 18,
+                                    "h": 18,
+                                    "clip": true,
+                                    "asset": "177690be3b06",
+                                    "flatten": {
+                                      "reason": "vector-only-icon",
+                                      "asset": "177690be3b06"
+                                    },
+                                    "abs": [
+                                      455,
+                                      570
+                                    ]
+                                  }
+                                ],
+                                "abs": [
+                                  448,
+                                  563
+                                ]
+                              },
+                              {
+                                "k": "52:1785",
+                                "name": "启动项清理",
+                                "type": "FRAME",
+                                "x": 64,
+                                "y": 12,
+                                "w": 420,
+                                "h": 44,
+                                "layout": {
+                                  "dir": "V",
+                                  "gap": 8,
+                                  "main": "start",
+                                  "cross": "start",
+                                  "sizeMain": "fixed",
+                                  "sizeCross": "fixed"
+                                },
+                                "children": [
+                                  {
+                                    "k": "52:1786",
+                                    "name": "类别",
+                                    "type": "FRAME",
+                                    "x": 0,
+                                    "y": 0,
+                                    "w": 420,
+                                    "h": 24,
+                                    "layout": {
+                                      "dir": "H",
+                                      "main": "between",
+                                      "cross": "center",
+                                      "sizeMain": "fixed",
+                                      "sizeCross": "fixed"
+                                    },
+                                    "children": [
+                                      {
+                                        "k": "52:1787",
+                                        "name": "启动项清理",
+                                        "type": "TEXT",
+                                        "x": 0,
+                                        "y": 0.5,
+                                        "w": 75,
+                                        "h": 23,
+                                        "fills": [
+                                          {
+                                            "type": "solid",
+                                            "color": "#152540"
+                                          }
+                                        ],
+                                        "text": {
+                                          "chars": "启动项清理",
+                                          "font": {
+                                            "family": "Noto Sans SC",
+                                            "style": "Medium",
+                                            "weight": 500
+                                          },
+                                          "size": 15,
+                                          "lh": {
+                                            "value": 23,
+                                            "units": "PIXELS"
+                                          },
+                                          "align": "left",
+                                          "valign": "top",
+                                          "resize": "width_and_height",
+                                          "resolved": {
+                                            "size": 15,
+                                            "weight": 500,
+                                            "lh": {
+                                              "value": 23,
+                                              "units": "PIXELS"
+                                            },
+                                            "family": "Noto Sans SC"
+                                          }
+                                        },
+                                        "abs": [
+                                          496,
+                                          557.5
+                                        ]
+                                      },
+                                      {
+                                        "k": "52:1788",
+                                        "name": "智能清理",
+                                        "type": "TEXT",
+                                        "x": 368,
+                                        "y": 1.5,
+                                        "w": 52,
+                                        "h": 21,
+                                        "fills": [
+                                          {
+                                            "type": "solid",
+                                            "color": "#63748c"
+                                          }
+                                        ],
+                                        "text": {
+                                          "chars": "智能清理",
+                                          "font": {
+                                            "family": "Noto Sans SC",
+                                            "style": "Regular",
+                                            "weight": 400
+                                          },
+                                          "size": 13,
+                                          "lh": {
+                                            "value": 21,
+                                            "units": "PIXELS"
+                                          },
+                                          "align": "left",
+                                          "valign": "top",
+                                          "resize": "width_and_height",
+                                          "resolved": {
+                                            "size": 13,
+                                            "weight": 400,
+                                            "lh": {
+                                              "value": 21,
+                                              "units": "PIXELS"
+                                            },
+                                            "family": "Noto Sans SC"
+                                          }
+                                        },
+                                        "abs": [
+                                          864,
+                                          558.5
+                                        ]
+                                      }
+                                    ],
+                                    "abs": [
+                                      496,
+                                      557
+                                    ]
+                                  },
+                                  {
+                                    "k": "52:1789",
+                                    "name": "进度",
+                                    "type": "FRAME",
+                                    "x": 0,
+                                    "y": 32,
+                                    "w": 420,
+                                    "h": 8,
+                                    "layout": {
+                                      "dir": "H",
+                                      "main": "start",
+                                      "cross": "center",
+                                      "sizeMain": "fixed",
+                                      "sizeCross": "fixed"
+                                    },
+                                    "fills": [
+                                      {
+                                        "type": "solid",
+                                        "color": "#e8effb"
+                                      }
+                                    ],
+                                    "radius": 5,
+                                    "children": [
+                                      {
+                                        "k": "52:1790",
+                                        "name": "完成比例",
+                                        "type": "ROUNDED_RECTANGLE",
+                                        "x": 0,
+                                        "y": 0,
+                                        "w": 420,
+                                        "h": 8,
+                                        "fills": [
+                                          {
+                                            "type": "solid",
+                                            "color": "#00af90"
+                                          }
+                                        ],
+                                        "radius": 5,
+                                        "abs": [
+                                          496,
+                                          589
+                                        ]
+                                      }
+                                    ],
+                                    "abs": [
+                                      496,
+                                      589
+                                    ]
+                                  }
+                                ],
+                                "abs": [
+                                  496,
+                                  557
+                                ]
+                              },
+                              {
+                                "k": "52:1791",
+                                "name": "2 项 · 残留项",
+                                "type": "TEXT",
+                                "x": 500,
+                                "y": 23,
+                                "w": 88,
+                                "h": 22,
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#008d76"
+                                  }
+                                ],
+                                "text": {
+                                  "chars": "2 项 · 残留项",
+                                  "font": {
+                                    "family": "Noto Sans SC",
+                                    "style": "Medium",
+                                    "weight": 500
+                                  },
+                                  "size": 14,
+                                  "lh": {
+                                    "value": 22,
+                                    "units": "PIXELS"
+                                  },
+                                  "align": "left",
+                                  "valign": "top",
+                                  "resize": "width_and_height",
+                                  "resolved": {
+                                    "size": 14,
+                                    "weight": 500,
+                                    "lh": {
+                                      "value": 22,
+                                      "units": "PIXELS"
+                                    },
+                                    "family": "Noto Sans SC"
+                                  }
+                                },
+                                "abs": [
+                                  932,
+                                  568
+                                ]
+                              }
+                            ],
+                            "role": "composer",
+                            "abs": [
+                              432,
+                              545
+                            ]
+                          }
+                        ],
+                        "abs": [
+                          432,
+                          389
+                        ]
+                      },
+                      {
+                        "k": "52:1792",
+                        "name": "操作",
+                        "type": "FRAME",
+                        "x": 300,
+                        "y": 504,
+                        "w": 400,
+                        "h": 56,
+                        "layout": {
+                          "dir": "H",
+                          "gap": 16,
+                          "main": "center",
+                          "cross": "center",
+                          "sizeMain": "fixed",
+                          "sizeCross": "fixed"
+                        },
+                        "children": [
+                          {
+                            "k": "52:1793",
+                            "name": "完成",
+                            "type": "FRAME",
+                            "x": 146,
+                            "y": 10,
+                            "w": 108,
+                            "h": 36,
+                            "layout": {
+                              "dir": "H",
+                              "gap": 6,
+                              "main": "center",
+                              "cross": "center",
+                              "sizeMain": "fixed",
+                              "sizeCross": "fixed"
+                            },
+                            "fills": [
+                              {
+                                "type": "solid",
+                                "color": "#0052d9"
+                              }
+                            ],
+                            "radius": 6,
+                            "children": [
+                              {
+                                "k": "52:1794",
+                                "name": "完成",
+                                "type": "TEXT",
+                                "x": 40,
+                                "y": 7,
+                                "w": 28,
+                                "h": 22,
+                                "fills": [
+                                  {
+                                    "type": "solid",
+                                    "color": "#ffffff"
+                                  }
+                                ],
+                                "text": {
+                                  "chars": "完成",
+                                  "font": {
+                                    "family": "Noto Sans SC",
+                                    "style": "Medium",
+                                    "weight": 500
+                                  },
+                                  "size": 14,
+                                  "lh": {
+                                    "value": 22,
+                                    "units": "PIXELS"
+                                  },
+                                  "align": "left",
+                                  "valign": "top",
+                                  "resize": "width_and_height",
+                                  "resolved": {
+                                    "size": 14,
+                                    "weight": 500,
+                                    "lh": {
+                                      "value": 22,
+                                      "units": "PIXELS"
+                                    },
+                                    "family": "Noto Sans SC"
+                                  }
+                                },
+                                "abs": [
+                                  743,
+                                  650
+                                ]
+                              }
+                            ],
+                            "abs": [
+                              703,
+                              643
+                            ]
+                          }
+                        ],
+                        "abs": [
+                          557,
+                          633
+                        ]
+                      }
+                    ],
+                    "abs": [
+                      257,
+                      129
+                    ]
+                  }
+                ],
+                "abs": [
+                  256,
+                  80
+                ]
+              }
+            ],
+            "abs": [
+              232,
+              56
+            ]
+          }
+        ],
+        "abs": [
+          232,
+          0
+        ]
+      }
+    ],
+    "abs": [
+      0,
+      0
+    ]
+  },
+  "vectorAssets": {
+    "206fe5e269aa": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" viewBox=\"0 0 23 23\" fill=\"none\"><path d=\"M0 4.7917L-0.6283 3.6607C-1.039 3.8889 -1.2938 4.3218 -1.2938 4.7917L0 4.7917ZM8.625 0L9.2533 -1.1309C8.8626 -1.348 8.3874 -1.348 7.9967 -1.1309L8.625 0ZM17.25 4.7917L18.5437 4.7917C18.5437 4.3218 18.289 3.8889 17.8783 3.6607L17.25 4.7917ZM8.625 19.1667L8.2159 20.394C8.4814 20.4825 8.7686 20.4825 9.0341 20.394L8.625 19.1667ZM0 4.7917L0.6283 5.9226L9.2533 1.1309L8.625 0L7.9967 -1.1309L-0.6283 3.6607L0 4.7917ZM8.625 0L7.9967 1.1309L16.6217 5.9226L17.25 4.7917L17.8783 3.6607L9.2533 -1.1309L8.625 0ZM17.25 4.7917L15.9562 4.7917L15.9562 10.5417L17.25 10.5417L18.5437 10.5417L18.5437 4.7917L17.25 4.7917ZM17.25 10.5417L15.9562 10.5417C15.9562 13.5156 13.7969 16.079 8.2159 17.9393L8.625 19.1667L9.0341 20.394C14.9531 18.421 18.5437 15.2344 18.5437 10.5417L17.25 10.5417ZM8.625 19.1667L9.0341 17.9393C3.4531 16.079 1.2938 13.5156 1.2938 10.5417L0 10.5417L-1.2938 10.5417C-1.2938 15.2344 2.2969 18.421 8.2159 20.394L8.625 19.1667ZM0 10.5417L1.2938 10.5417L1.2938 4.7917L0 4.7917L-1.2938 4.7917L-1.2938 10.5417L0 10.5417ZM0 4.7917L-0.6283 5.9226L7.9967 10.7143L8.625 9.5833L9.2533 8.4524L0.6283 3.6607L0 4.7917ZM8.625 9.5833L9.2533 10.7143L17.8783 5.9226L17.25 4.7917L16.6217 3.6607L7.9967 8.4524L8.625 9.5833ZM8.625 9.5833L7.3312 9.5833L7.3312 19.1667L8.625 19.1667L9.9187 19.1667L9.9187 9.5833L8.625 9.5833Z\" transform=\"matrix(1 0 0 1 2.875 1.917)\" fill=\"#593f13\"/></svg>",
+    "7acad1a4feec": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M0 0L0 -0.7083C-0.3912 -0.7083 -0.7083 -0.3912 -0.7083 0L0 0ZM16.6667 0L17.375 0C17.375 -0.3912 17.0579 -0.7083 16.6667 -0.7083L16.6667 0ZM16.6667 11.6667L16.6667 12.375C17.0579 12.375 17.375 12.0579 17.375 11.6667L16.6667 11.6667ZM0 11.6667L-0.7083 11.6667C-0.7083 12.0579 -0.3912 12.375 0 12.375L0 11.6667ZM9.0417 11.6667C9.0417 11.2755 8.7245 10.9583 8.3333 10.9583C7.9421 10.9583 7.625 11.2755 7.625 11.6667L8.3333 11.6667L9.0417 11.6667ZM7.625 15C7.625 15.3912 7.9421 15.7083 8.3333 15.7083C8.7245 15.7083 9.0417 15.3912 9.0417 15L8.3333 15L7.625 15ZM4.1667 14.2917C3.7755 14.2917 3.4583 14.6088 3.4583 15C3.4583 15.3912 3.7755 15.7083 4.1667 15.7083L4.1667 15L4.1667 14.2917ZM12.5 15.7083C12.8912 15.7083 13.2083 15.3912 13.2083 15C13.2083 14.6088 12.8912 14.2917 12.5 14.2917L12.5 15L12.5 15.7083ZM0 0L0 0.7083L16.6667 0.7083L16.6667 0L16.6667 -0.7083L0 -0.7083L0 0ZM16.6667 0L15.9583 0L15.9583 11.6667L16.6667 11.6667L17.375 11.6667L17.375 0L16.6667 0ZM16.6667 11.6667L16.6667 10.9583L0 10.9583L0 11.6667L0 12.375L16.6667 12.375L16.6667 11.6667ZM0 11.6667L0.7083 11.6667L0.7083 0L0 0L-0.7083 0L-0.7083 11.6667L0 11.6667ZM8.3333 11.6667L7.625 11.6667L7.625 15L8.3333 15L9.0417 15L9.0417 11.6667L8.3333 11.6667ZM4.1667 15L4.1667 15.7083L12.5 15.7083L12.5 15L12.5 14.2917L4.1667 14.2917L4.1667 15Z\" transform=\"matrix(1 0 0 1 1.667 2.5)\" fill=\"#666666\"/></svg>",
+    "186f5460c38d": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M6.6667 0L6.6667 -0.7083C6.2755 -0.7083 5.9583 -0.3912 5.9583 0L6.6667 0ZM10 0L10.7083 0C10.7083 -0.3912 10.3912 -0.7083 10 -0.7083L10 0ZM10 6.6667L9.2917 6.6667C9.2917 7.0579 9.6088 7.375 10 7.375L10 6.6667ZM14.1667 6.6667L14.8451 6.4631C14.7552 6.1635 14.4795 5.9583 14.1667 5.9583L14.1667 6.6667ZM16.6667 15L16.6667 15.7083C16.8906 15.7083 17.1013 15.6025 17.235 15.4228C17.3686 15.2432 17.4095 15.0109 17.3451 14.7965L16.6667 15ZM0 15L-0.6785 14.7965C-0.7428 15.0109 -0.7019 15.2432 -0.5683 15.4228C-0.4346 15.6025 -0.2239 15.7083 0 15.7083L0 15ZM2.5 6.6667L2.5 5.9583C2.1872 5.9583 1.9114 6.1635 1.8215 6.4631L2.5 6.6667ZM6.6667 6.6667L6.6667 7.375C7.0579 7.375 7.375 7.0579 7.375 6.6667L6.6667 6.6667ZM2.5 9.2917C2.1088 9.2917 1.7917 9.6088 1.7917 10C1.7917 10.3912 2.1088 10.7083 2.5 10.7083L2.5 10L2.5 9.2917ZM14.1667 10.7083C14.5579 10.7083 14.875 10.3912 14.875 10C14.875 9.6088 14.5579 9.2917 14.1667 9.2917L14.1667 10L14.1667 10.7083ZM5.672 12.724C5.7957 12.3529 5.5951 11.9517 5.224 11.828C4.8529 11.7043 4.4517 11.9049 4.328 12.276L5 12.5L5.672 12.724ZM3.4947 14.776C3.371 15.1471 3.5715 15.5483 3.9427 15.672C4.3138 15.7957 4.7149 15.5951 4.8387 15.224L4.1667 15L3.4947 14.776ZM11.5053 12.276C11.3816 11.9049 10.9805 11.7043 10.6093 11.828C10.2382 11.9517 10.0376 12.3529 10.1613 12.724L10.8333 12.5L11.5053 12.276ZM10.9947 15.224C11.1184 15.5951 11.5195 15.7957 11.8907 15.672C12.2618 15.5483 12.4624 15.1471 12.3387 14.776L11.6667 15L10.9947 15.224ZM6.6667 0L6.6667 0.7083L10 0.7083L10 0L10 -0.7083L6.6667 -0.7083L6.6667 0ZM10 0L9.2917 0L9.2917 6.6667L10 6.6667L10.7083 6.6667L10.7083 0L10 0ZM10 6.6667L10 7.375L14.1667 7.375L14.1667 6.6667L14.1667 5.9583L10 5.9583L10 6.6667ZM14.1667 6.6667L13.4882 6.8702L15.9882 15.2035L16.6667 15L17.3451 14.7965L14.8451 6.4631L14.1667 6.6667ZM16.6667 15L16.6667 14.2917L0 14.2917L0 15L0 15.7083L16.6667 15.7083L16.6667 15ZM0 15L0.6785 15.2035L3.1785 6.8702L2.5 6.6667L1.8215 6.4631L-0.6785 14.7965L0 15ZM2.5 6.6667L2.5 7.375L6.6667 7.375L6.6667 6.6667L6.6667 5.9583L2.5 5.9583L2.5 6.6667ZM6.6667 6.6667L7.375 6.6667L7.375 0L6.6667 0L5.9583 0L5.9583 6.6667L6.6667 6.6667ZM2.5 10L2.5 10.7083L14.1667 10.7083L14.1667 10L14.1667 9.2917L2.5 9.2917L2.5 10ZM5 12.5L4.328 12.276L3.4947 14.776L4.1667 15L4.8387 15.224L5.672 12.724L5 12.5ZM10.8333 12.5L10.1613 12.724L10.9947 15.224L11.6667 15L12.3387 14.776L11.5053 12.276L10.8333 12.5Z\" transform=\"matrix(1 0 0 1 1.667 2.5)\" fill=\"#0052d9\"/></svg>",
+    "066700a32236": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M10 0.4882L10.5009 0.989C10.6635 0.8264 10.737 0.595 10.6981 0.3684C10.6592 0.1417 10.5128 -0.0519 10.3053 -0.151L10 0.4882ZM3.3333 7.1548L3.8342 7.6557C4.0465 7.4434 4.1019 7.1204 3.9725 6.8496L3.3333 7.1548ZM0 10.4882L-0.5009 9.9873C-0.6337 10.1201 -0.7083 10.3003 -0.7083 10.4882C-0.7083 10.676 -0.6337 10.8562 -0.5009 10.989L0 10.4882ZM2.5 12.9882L1.9991 13.489C2.2758 13.7656 2.7242 13.7656 3.0009 13.489L2.5 12.9882ZM6.6667 8.8215L6.9719 8.1823C6.7011 8.0529 6.3781 8.1084 6.1658 8.3206L6.6667 8.8215ZM13.3333 2.1548L13.9725 1.8496C13.8734 1.6421 13.6798 1.4956 13.4531 1.4567C13.2265 1.4178 12.9951 1.4914 12.8325 1.654L13.3333 2.1548ZM10 5.4882L9.4991 5.989C9.7758 6.2656 10.2242 6.2656 10.5009 5.989L10 5.4882ZM7.5 2.9882L6.9991 2.4873C6.8663 2.6201 6.7917 2.8003 6.7917 2.9882C6.7917 3.176 6.8663 3.3562 6.9991 3.489L7.5 2.9882ZM10 0.4882L10.3053 -0.151C9.2401 -0.6598 8.0433 -0.8257 6.8799 -0.6261L6.9997 0.072L7.1194 0.7701C7.9942 0.6201 8.8939 0.7449 9.6947 1.1273L10 0.4882ZM6.9997 0.072L6.8799 -0.6261C5.7164 -0.4265 4.6435 0.1289 3.8088 0.9636L4.3096 1.4645L4.8105 1.9653C5.4381 1.3378 6.2447 0.9202 7.1194 0.7701L6.9997 0.072ZM4.3096 1.4645L3.8088 0.9636C2.9741 1.7983 2.4187 2.8713 2.2191 4.0347L2.9172 4.1545L3.6153 4.2743C3.7654 3.3996 4.183 2.5929 4.8105 1.9653L4.3096 1.4645ZM2.9172 4.1545L2.2191 4.0347C2.0194 5.1982 2.1854 6.3949 2.6942 7.4601L3.3333 7.1548L3.9725 6.8496C3.59 6.0487 3.4652 5.149 3.6153 4.2743L2.9172 4.1545ZM3.3333 7.1548L2.8325 6.654L-0.5009 9.9873L0 10.4882L0.5009 10.989L3.8342 7.6557L3.3333 7.1548ZM0 10.4882L-0.5009 10.989L1.9991 13.489L2.5 12.9882L3.0009 12.4873L0.5009 9.9873L0 10.4882ZM2.5 12.9882L3.0009 13.489L7.1675 9.3224L6.6667 8.8215L6.1658 8.3206L1.9991 12.4873L2.5 12.9882ZM6.6667 8.8215L6.3614 9.4607C7.4266 9.9694 8.6233 10.1354 9.7868 9.9358L9.667 9.2376L9.5472 8.5395C8.6725 8.6896 7.7728 8.5648 6.9719 8.1823L6.6667 8.8215ZM9.667 9.2376L9.7868 9.9358C10.9502 9.7362 12.0232 9.1808 12.8579 8.346L12.357 7.8452L11.8562 7.3443C11.2286 7.9719 10.4219 8.3894 9.5472 8.5395L9.667 9.2376ZM12.357 7.8452L12.8579 8.346C13.6926 7.5113 14.248 6.4384 14.4476 5.2749L13.7495 5.1552L13.0514 5.0354C12.9013 5.9101 12.4837 6.7168 11.8562 7.3443L12.357 7.8452ZM13.7495 5.1552L14.4476 5.2749C14.6472 4.1115 14.4812 2.9148 13.9725 1.8496L13.3333 2.1548L12.6942 2.4601C13.0766 3.2609 13.2014 4.1607 13.0514 5.0354L13.7495 5.1552ZM13.3333 2.1548L12.8325 1.654L9.4991 4.9873L10 5.4882L10.5009 5.989L13.8342 2.6557L13.3333 2.1548ZM10 5.4882L10.5009 4.9873L8.0009 2.4873L7.5 2.9882L6.9991 3.489L9.4991 5.989L10 5.4882ZM7.5 2.9882L8.0009 3.489L10.5009 0.989L10 0.4882L9.4991 -0.0127L6.9991 2.4873L7.5 2.9882Z\" transform=\"matrix(1 0 0 1 1.667 5.345)\" fill=\"#666666\"/></svg>",
+    "61c5f7c99c97": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M8.3333 0L8.9844 -0.279C8.8728 -0.5395 8.6167 -0.7083 8.3333 -0.7083C8.05 -0.7083 7.7939 -0.5395 7.6823 -0.279L8.3333 0ZM10.8333 5.8333L10.1823 6.1124C10.2539 6.2795 10.3871 6.4127 10.5543 6.4844L10.8333 5.8333ZM16.6667 8.3333L16.9457 8.9844C17.2061 8.8728 17.375 8.6167 17.375 8.3333C17.375 8.05 17.2061 7.7939 16.9457 7.6823L16.6667 8.3333ZM10.8333 10.8333L10.5543 10.1823C10.3871 10.2539 10.2539 10.3871 10.1823 10.5543L10.8333 10.8333ZM8.3333 16.6667L7.6823 16.9457C7.7939 17.2061 8.05 17.375 8.3333 17.375C8.6167 17.375 8.8728 17.2061 8.9844 16.9457L8.3333 16.6667ZM5.8333 10.8333L6.4844 10.5543C6.4127 10.3871 6.2795 10.2539 6.1124 10.1823L5.8333 10.8333ZM0 8.3333L-0.279 7.6823C-0.5395 7.7939 -0.7083 8.05 -0.7083 8.3333C-0.7083 8.6167 -0.5395 8.8728 -0.279 8.9844L0 8.3333ZM5.8333 5.8333L6.1124 6.4844C6.2795 6.4127 6.4127 6.2795 6.4844 6.1124L5.8333 5.8333ZM15.7083 0C15.7083 -0.3912 15.3912 -0.7083 15 -0.7083C14.6088 -0.7083 14.2917 -0.3912 14.2917 0L15 0L15.7083 0ZM14.2917 4.1667C14.2917 4.5579 14.6088 4.875 15 4.875C15.3912 4.875 15.7083 4.5579 15.7083 4.1667L15 4.1667L14.2917 4.1667ZM12.9167 1.375C12.5255 1.375 12.2083 1.6921 12.2083 2.0833C12.2083 2.4745 12.5255 2.7917 12.9167 2.7917L12.9167 2.0833L12.9167 1.375ZM17.0833 2.7917C17.4745 2.7917 17.7917 2.4745 17.7917 2.0833C17.7917 1.6921 17.4745 1.375 17.0833 1.375L17.0833 2.0833L17.0833 2.7917ZM2.375 12.5C2.375 12.1088 2.0579 11.7917 1.6667 11.7917C1.2755 11.7917 0.9583 12.1088 0.9583 12.5L1.6667 12.5L2.375 12.5ZM0.9583 15.8333C0.9583 16.2245 1.2755 16.5417 1.6667 16.5417C2.0579 16.5417 2.375 16.2245 2.375 15.8333L1.6667 15.8333L0.9583 15.8333ZM0 13.4583C-0.3912 13.4583 -0.7083 13.7755 -0.7083 14.1667C-0.7083 14.5579 -0.3912 14.875 0 14.875L0 14.1667L0 13.4583ZM3.3333 14.875C3.7245 14.875 4.0417 14.5579 4.0417 14.1667C4.0417 13.7755 3.7245 13.4583 3.3333 13.4583L3.3333 14.1667L3.3333 14.875ZM8.3333 0L7.6823 0.279L10.1823 6.1124L10.8333 5.8333L11.4844 5.5543L8.9844 -0.279L8.3333 0ZM10.8333 5.8333L10.5543 6.4844L16.3876 8.9844L16.6667 8.3333L16.9457 7.6823L11.1124 5.1823L10.8333 5.8333ZM16.6667 8.3333L16.3876 7.6823L10.5543 10.1823L10.8333 10.8333L11.1124 11.4844L16.9457 8.9844L16.6667 8.3333ZM10.8333 10.8333L10.1823 10.5543L7.6823 16.3876L8.3333 16.6667L8.9844 16.9457L11.4844 11.1124L10.8333 10.8333ZM8.3333 16.6667L8.9844 16.3876L6.4844 10.5543L5.8333 10.8333L5.1823 11.1124L7.6823 16.9457L8.3333 16.6667ZM5.8333 10.8333L6.1124 10.1823L0.279 7.6823L0 8.3333L-0.279 8.9844L5.5543 11.4844L5.8333 10.8333ZM0 8.3333L0.279 8.9844L6.1124 6.4844L5.8333 5.8333L5.5543 5.1823L-0.279 7.6823L0 8.3333ZM5.8333 5.8333L6.4844 6.1124L8.9844 0.279L8.3333 0L7.6823 -0.279L5.1823 5.5543L5.8333 5.8333ZM15 0L14.2917 0L14.2917 4.1667L15 4.1667L15.7083 4.1667L15.7083 0L15 0ZM12.9167 2.0833L12.9167 2.7917L17.0833 2.7917L17.0833 2.0833L17.0833 1.375L12.9167 1.375L12.9167 2.0833ZM1.6667 12.5L0.9583 12.5L0.9583 15.8333L1.6667 15.8333L2.375 15.8333L2.375 12.5L1.6667 12.5ZM0 14.1667L0 14.875L3.3333 14.875L3.3333 14.1667L3.3333 13.4583L0 13.4583L0 14.1667Z\" transform=\"matrix(1 0 0 1 1.667 1.667)\" fill=\"#666666\"/></svg>",
+    "bc08b2ed0d10": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M0 0L0 -0.7083C-0.3912 -0.7083 -0.7083 -0.3912 -0.7083 0L0 0ZM5.8333 0L6.5417 0C6.5417 -0.3912 6.2245 -0.7083 5.8333 -0.7083L5.8333 0ZM5.8333 5.8333L5.8333 6.5417C6.2245 6.5417 6.5417 6.2245 6.5417 5.8333L5.8333 5.8333ZM0 5.8333L-0.7083 5.8333C-0.7083 6.2245 -0.3912 6.5417 0 6.5417L0 5.8333ZM9.1667 0L9.1667 -0.7083C8.7755 -0.7083 8.4583 -0.3912 8.4583 0L9.1667 0ZM15 0L15.7083 0C15.7083 -0.3912 15.3912 -0.7083 15 -0.7083L15 0ZM15 5.8333L15 6.5417C15.3912 6.5417 15.7083 6.2245 15.7083 5.8333L15 5.8333ZM9.1667 5.8333L8.4583 5.8333C8.4583 6.2245 8.7755 6.5417 9.1667 6.5417L9.1667 5.8333ZM0 9.1667L0 8.4583C-0.3912 8.4583 -0.7083 8.7755 -0.7083 9.1667L0 9.1667ZM5.8333 9.1667L6.5417 9.1667C6.5417 8.7755 6.2245 8.4583 5.8333 8.4583L5.8333 9.1667ZM5.8333 15L5.8333 15.7083C6.2245 15.7083 6.5417 15.3912 6.5417 15L5.8333 15ZM0 15L-0.7083 15C-0.7083 15.3912 -0.3912 15.7083 0 15.7083L0 15ZM9.1667 9.1667L9.1667 8.4583C8.7755 8.4583 8.4583 8.7755 8.4583 9.1667L9.1667 9.1667ZM15 9.1667L15.7083 9.1667C15.7083 8.7755 15.3912 8.4583 15 8.4583L15 9.1667ZM15 15L15 15.7083C15.3912 15.7083 15.7083 15.3912 15.7083 15L15 15ZM9.1667 15L8.4583 15C8.4583 15.3912 8.7755 15.7083 9.1667 15.7083L9.1667 15ZM0 0L0 0.7083L5.8333 0.7083L5.8333 0L5.8333 -0.7083L0 -0.7083L0 0ZM5.8333 0L5.125 0L5.125 5.8333L5.8333 5.8333L6.5417 5.8333L6.5417 0L5.8333 0ZM5.8333 5.8333L5.8333 5.125L0 5.125L0 5.8333L0 6.5417L5.8333 6.5417L5.8333 5.8333ZM0 5.8333L0.7083 5.8333L0.7083 0L0 0L-0.7083 0L-0.7083 5.8333L0 5.8333ZM9.1667 0L9.1667 0.7083L15 0.7083L15 0L15 -0.7083L9.1667 -0.7083L9.1667 0ZM15 0L14.2917 0L14.2917 5.8333L15 5.8333L15.7083 5.8333L15.7083 0L15 0ZM15 5.8333L15 5.125L9.1667 5.125L9.1667 5.8333L9.1667 6.5417L15 6.5417L15 5.8333ZM9.1667 5.8333L9.875 5.8333L9.875 0L9.1667 0L8.4583 0L8.4583 5.8333L9.1667 5.8333ZM0 9.1667L0 9.875L5.8333 9.875L5.8333 9.1667L5.8333 8.4583L0 8.4583L0 9.1667ZM5.8333 9.1667L5.125 9.1667L5.125 15L5.8333 15L6.5417 15L6.5417 9.1667L5.8333 9.1667ZM5.8333 15L5.8333 14.2917L0 14.2917L0 15L0 15.7083L5.8333 15.7083L5.8333 15ZM0 15L0.7083 15L0.7083 9.1667L0 9.1667L-0.7083 9.1667L-0.7083 15L0 15ZM9.1667 9.1667L9.1667 9.875L15 9.875L15 9.1667L15 8.4583L9.1667 8.4583L9.1667 9.1667ZM15 9.1667L14.2917 9.1667L14.2917 15L15 15L15.7083 15L15.7083 9.1667L15 9.1667ZM15 15L15 14.2917L9.1667 14.2917L9.1667 15L9.1667 15.7083L15 15.7083L15 15ZM9.1667 15L9.875 15L9.875 9.1667L9.1667 9.1667L8.4583 9.1667L8.4583 15L9.1667 15Z\" transform=\"matrix(1 0 0 1 2.5 2.5)\" fill=\"#666666\"/></svg>",
+    "f3dcff26a23b": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M6.6667 0L6.6667 -0.7083C6.3416 -0.7083 6.0583 -0.4871 5.9795 -0.1718L6.6667 0ZM10 0L10.672 -0.224C10.5756 -0.5132 10.3049 -0.7083 10 -0.7083L10 0ZM10.8333 2.5L10.1613 2.724C10.2319 2.9355 10.3978 3.1015 10.6093 3.172L10.8333 2.5ZM13.3333 3.3333L13.1093 4.0053C13.2547 4.0538 13.4119 4.0538 13.5573 4.0053L13.3333 3.3333ZM15.8333 2.5L16.4669 2.1832C16.3092 1.8679 15.9438 1.7165 15.6093 1.828L15.8333 2.5ZM17.5 5.8333L18.0009 6.3342C18.2165 6.1186 18.2699 5.7893 18.1336 5.5166L17.5 5.8333ZM15 8.3333L14.4991 7.8325C14.2835 8.0481 14.2301 8.3774 14.3664 8.6501L15 8.3333ZM16.6667 11.6667L17.2333 12.0917C17.3943 11.877 17.4202 11.5899 17.3002 11.3499L16.6667 11.6667ZM14.1667 15L13.9949 15.6872C14.2714 15.7563 14.5623 15.653 14.7333 15.425L14.1667 15ZM10.8333 14.1667L11.0051 13.4795C10.6461 13.3897 10.2784 13.5915 10.1613 13.9427L10.8333 14.1667ZM10 16.6667L10 17.375C10.3049 17.375 10.5756 17.1799 10.672 16.8907L10 16.6667ZM6.6667 16.6667L5.9947 16.8907C6.0911 17.1799 6.3618 17.375 6.6667 17.375L6.6667 16.6667ZM5.8333 14.1667L6.5053 13.9427C6.3883 13.5915 6.0206 13.3897 5.6615 13.4795L5.8333 14.1667ZM2.5 15L1.9333 15.425C2.1043 15.653 2.3953 15.7563 2.6718 15.6872L2.5 15ZM0 11.6667L-0.6336 11.3499C-0.7535 11.5899 -0.7276 11.877 -0.5667 12.0917L0 11.6667ZM1.6667 8.3333L2.3002 8.6501C2.3999 8.4507 2.3999 8.216 2.3002 8.0166L1.6667 8.3333ZM0 5L-0.5009 4.4991C-0.7165 4.7147 -0.7699 5.0441 -0.6336 5.3168L0 5ZM2.5 2.5L2.6718 1.8128C2.4304 1.7525 2.1751 1.8232 1.9991 1.9991L2.5 2.5ZM5.8333 3.3333L5.6615 4.0205C6.0411 4.1154 6.4256 3.8847 6.5205 3.5051L5.8333 3.3333ZM5 8.3333L4.2917 8.3333L5 8.3333ZM8.3333 11.6667L8.3333 12.375L8.3333 11.6667ZM11.6667 8.3333L12.375 8.3333L11.6667 8.3333ZM8.3333 5L8.3333 4.2917L8.3333 5ZM6.6667 0L6.6667 0.7083L10 0.7083L10 0L10 -0.7083L6.6667 -0.7083L6.6667 0ZM10 0L9.328 0.224L10.1613 2.724L10.8333 2.5L11.5053 2.276L10.672 -0.224L10 0ZM10.8333 2.5L10.6093 3.172L13.1093 4.0053L13.3333 3.3333L13.5573 2.6613L11.0573 1.828L10.8333 2.5ZM13.3333 3.3333L13.5573 4.0053L16.0573 3.172L15.8333 2.5L15.6093 1.828L13.1093 2.6613L13.3333 3.3333ZM15.8333 2.5L15.1998 2.8168L16.8664 6.1501L17.5 5.8333L18.1336 5.5166L16.4669 2.1832L15.8333 2.5ZM17.5 5.8333L16.9991 5.3325L14.4991 7.8325L15 8.3333L15.5009 8.8342L18.0009 6.3342L17.5 5.8333ZM15 8.3333L14.3664 8.6501L16.0331 11.9834L16.6667 11.6667L17.3002 11.3499L15.6336 8.0166L15 8.3333ZM16.6667 11.6667L16.1 11.2417L13.6 14.575L14.1667 15L14.7333 15.425L17.2333 12.0917L16.6667 11.6667ZM14.1667 15L14.3385 14.3128L11.0051 13.4795L10.8333 14.1667L10.6615 14.8539L13.9949 15.6872L14.1667 15ZM10.8333 14.1667L10.1613 13.9427L9.328 16.4427L10 16.6667L10.672 16.8907L11.5053 14.3907L10.8333 14.1667ZM10 16.6667L10 15.9583L6.6667 15.9583L6.6667 16.6667L6.6667 17.375L10 17.375L10 16.6667ZM6.6667 16.6667L7.3387 16.4427L6.5053 13.9427L5.8333 14.1667L5.1613 14.3907L5.9947 16.8907L6.6667 16.6667ZM5.8333 14.1667L5.6615 13.4795L2.3282 14.3128L2.5 15L2.6718 15.6872L6.0051 14.8539L5.8333 14.1667ZM2.5 15L3.0667 14.575L0.5667 11.2417L0 11.6667L-0.5667 12.0917L1.9333 15.425L2.5 15ZM0 11.6667L0.6336 11.9834L2.3002 8.6501L1.6667 8.3333L1.0331 8.0166L-0.6336 11.3499L0 11.6667ZM1.6667 8.3333L2.3002 8.0166L0.6336 4.6832L0 5L-0.6336 5.3168L1.0331 8.6501L1.6667 8.3333ZM0 5L0.5009 5.5009L3.0009 3.0009L2.5 2.5L1.9991 1.9991L-0.5009 4.4991L0 5ZM2.5 2.5L2.3282 3.1872L5.6615 4.0205L5.8333 3.3333L6.0051 2.6461L2.6718 1.8128L2.5 2.5ZM5.8333 3.3333L6.5205 3.5051L7.3539 0.1718L6.6667 0L5.9795 -0.1718L5.1461 3.1615L5.8333 3.3333ZM5 8.3333L4.2917 8.3333C4.2917 9.4052 4.7175 10.4333 5.4754 11.1912L5.9763 10.6904L6.4772 10.1895C5.9849 9.6972 5.7083 9.0295 5.7083 8.3333L5 8.3333ZM5.9763 10.6904L5.4754 11.1912C6.2334 11.9492 7.2614 12.375 8.3333 12.375L8.3333 11.6667L8.3333 10.9583C7.6371 10.9583 6.9695 10.6818 6.4772 10.1895L5.9763 10.6904ZM8.3333 11.6667L8.3333 12.375C9.4052 12.375 10.4333 11.9492 11.1912 11.1912L10.6904 10.6904L10.1895 10.1895C9.6972 10.6818 9.0295 10.9583 8.3333 10.9583L8.3333 11.6667ZM10.6904 10.6904L11.1912 11.1912C11.9492 10.4333 12.375 9.4052 12.375 8.3333L11.6667 8.3333L10.9583 8.3333C10.9583 9.0295 10.6818 9.6972 10.1895 10.1895L10.6904 10.6904ZM11.6667 8.3333L12.375 8.3333C12.375 7.2614 11.9492 6.2334 11.1912 5.4754L10.6904 5.9763L10.1895 6.4772C10.6818 6.9695 10.9583 7.6371 10.9583 8.3333L11.6667 8.3333ZM10.6904 5.9763L11.1912 5.4754C10.4333 4.7175 9.4052 4.2917 8.3333 4.2917L8.3333 5L8.3333 5.7083C9.0295 5.7083 9.6972 5.9849 10.1895 6.4772L10.6904 5.9763ZM8.3333 5L8.3333 4.2917C7.2614 4.2917 6.2334 4.7175 5.4754 5.4754L5.9763 5.9763L6.4772 6.4772C6.9695 5.9849 7.6371 5.7083 8.3333 5.7083L8.3333 5ZM5.9763 5.9763L5.4754 5.4754C4.7175 6.2334 4.2917 7.2614 4.2917 8.3333L5 8.3333L5.7083 8.3333C5.7083 7.6371 5.9849 6.9695 6.4772 6.4772L5.9763 5.9763Z\" transform=\"matrix(1 0 0 1 1.667 1.667)\" fill=\"#666666\"/></svg>",
+    "1b20a82c3e15": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"none\"><path d=\"M0 0L0 -0.6375C-0.3521 -0.6375 -0.6375 -0.3521 -0.6375 0L0 0ZM15 0L15.6375 0C15.6375 -0.3521 15.3521 -0.6375 15 -0.6375L15 0ZM15 8.25L15 8.8875C15.3521 8.8875 15.6375 8.6021 15.6375 8.25L15 8.25ZM0 8.25L-0.6375 8.25C-0.6375 8.6021 -0.3521 8.8875 0 8.8875L0 8.25ZM3.6375 3C3.6375 2.6479 3.3521 2.3625 3 2.3625C2.6479 2.3625 2.3625 2.6479 2.3625 3L3 3L3.6375 3ZM2.3625 5.25C2.3625 5.6021 2.6479 5.8875 3 5.8875C3.3521 5.8875 3.6375 5.6021 3.6375 5.25L3 5.25L2.3625 5.25ZM6.6375 3C6.6375 2.6479 6.3521 2.3625 6 2.3625C5.6479 2.3625 5.3625 2.6479 5.3625 3L6 3L6.6375 3ZM5.3625 5.25C5.3625 5.6021 5.6479 5.8875 6 5.8875C6.3521 5.8875 6.6375 5.6021 6.6375 5.25L6 5.25L5.3625 5.25ZM9.6375 3C9.6375 2.6479 9.3521 2.3625 9 2.3625C8.6479 2.3625 8.3625 2.6479 8.3625 3L9 3L9.6375 3ZM8.3625 5.25C8.3625 5.6021 8.6479 5.8875 9 5.8875C9.3521 5.8875 9.6375 5.6021 9.6375 5.25L9 5.25L8.3625 5.25ZM12.6375 3C12.6375 2.6479 12.3521 2.3625 12 2.3625C11.6479 2.3625 11.3625 2.6479 11.3625 3L12 3L12.6375 3ZM11.3625 5.25C11.3625 5.6021 11.6479 5.8875 12 5.8875C12.3521 5.8875 12.6375 5.6021 12.6375 5.25L12 5.25L11.3625 5.25ZM2.8875 8.25C2.8875 7.8979 2.6021 7.6125 2.25 7.6125C1.8979 7.6125 1.6125 7.8979 1.6125 8.25L2.25 8.25L2.8875 8.25ZM1.6125 10.5C1.6125 10.8521 1.8979 11.1375 2.25 11.1375C2.6021 11.1375 2.8875 10.8521 2.8875 10.5L2.25 10.5L1.6125 10.5ZM6.6375 8.25C6.6375 7.8979 6.3521 7.6125 6 7.6125C5.6479 7.6125 5.3625 7.8979 5.3625 8.25L6 8.25L6.6375 8.25ZM5.3625 10.5C5.3625 10.8521 5.6479 11.1375 6 11.1375C6.3521 11.1375 6.6375 10.8521 6.6375 10.5L6 10.5L5.3625 10.5ZM10.3875 8.25C10.3875 7.8979 10.1021 7.6125 9.75 7.6125C9.3979 7.6125 9.1125 7.8979 9.1125 8.25L9.75 8.25L10.3875 8.25ZM9.1125 10.5C9.1125 10.8521 9.3979 11.1375 9.75 11.1375C10.1021 11.1375 10.3875 10.8521 10.3875 10.5L9.75 10.5L9.1125 10.5ZM14.1375 8.25C14.1375 7.8979 13.8521 7.6125 13.5 7.6125C13.1479 7.6125 12.8625 7.8979 12.8625 8.25L13.5 8.25L14.1375 8.25ZM12.8625 10.5C12.8625 10.8521 13.1479 11.1375 13.5 11.1375C13.8521 11.1375 14.1375 10.8521 14.1375 10.5L13.5 10.5L12.8625 10.5ZM0 0L0 0.6375L15 0.6375L15 0L15 -0.6375L0 -0.6375L0 0ZM15 0L14.3625 0L14.3625 8.25L15 8.25L15.6375 8.25L15.6375 0L15 0ZM15 8.25L15 7.6125L0 7.6125L0 8.25L0 8.8875L15 8.8875L15 8.25ZM0 8.25L0.6375 8.25L0.6375 0L0 0L-0.6375 0L-0.6375 8.25L0 8.25ZM3 3L2.3625 3L2.3625 5.25L3 5.25L3.6375 5.25L3.6375 3L3 3ZM6 3L5.3625 3L5.3625 5.25L6 5.25L6.6375 5.25L6.6375 3L6 3ZM9 3L8.3625 3L8.3625 5.25L9 5.25L9.6375 5.25L9.6375 3L9 3ZM12 3L11.3625 3L11.3625 5.25L12 5.25L12.6375 5.25L12.6375 3L12 3ZM2.25 8.25L1.6125 8.25L1.6125 10.5L2.25 10.5L2.8875 10.5L2.8875 8.25L2.25 8.25ZM6 8.25L5.3625 8.25L5.3625 10.5L6 10.5L6.6375 10.5L6.6375 8.25L6 8.25ZM9.75 8.25L9.1125 8.25L9.1125 10.5L9.75 10.5L10.3875 10.5L10.3875 8.25L9.75 8.25ZM13.5 8.25L12.8625 8.25L12.8625 10.5L13.5 10.5L14.1375 10.5L14.1375 8.25L13.5 8.25Z\" transform=\"matrix(1 0 0 1 1.5 4.5)\" fill=\"#0052d9\"/></svg>",
+    "f6ba3484ef50": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"none\"><path d=\"M6 0L6 -0.6375C5.6479 -0.6375 5.3625 -0.3521 5.3625 0L6 0ZM9 0L9.6375 0C9.6375 -0.3521 9.3521 -0.6375 9 -0.6375L9 0ZM9 6L8.3625 6C8.3625 6.3521 8.6479 6.6375 9 6.6375L9 6ZM12.75 6L13.3606 5.8168C13.2797 5.5472 13.0315 5.3625 12.75 5.3625L12.75 6ZM15 13.5L15 14.1375C15.2015 14.1375 15.3912 14.0422 15.5115 13.8805C15.6318 13.7189 15.6685 13.5098 15.6106 13.3168L15 13.5ZM0 13.5L-0.6106 13.3168C-0.6685 13.5098 -0.6318 13.7189 -0.5115 13.8805C-0.3912 14.0422 -0.2015 14.1375 0 14.1375L0 13.5ZM2.25 6L2.25 5.3625C1.9685 5.3625 1.7203 5.5472 1.6394 5.8168L2.25 6ZM6 6L6 6.6375C6.3521 6.6375 6.6375 6.3521 6.6375 6L6 6ZM2.25 8.3625C1.8979 8.3625 1.6125 8.6479 1.6125 9C1.6125 9.3521 1.8979 9.6375 2.25 9.6375L2.25 9L2.25 8.3625ZM12.75 9.6375C13.1021 9.6375 13.3875 9.3521 13.3875 9C13.3875 8.6479 13.1021 8.3625 12.75 8.3625L12.75 9L12.75 9.6375ZM5.1048 11.4516C5.2161 11.1176 5.0356 10.7566 4.7016 10.6452C4.3676 10.5339 4.0066 10.7144 3.8952 11.0484L4.5 11.25L5.1048 11.4516ZM3.1452 13.2984C3.0339 13.6324 3.2144 13.9934 3.5484 14.1048C3.8824 14.2161 4.2434 14.0356 4.3548 13.7016L3.75 13.5L3.1452 13.2984ZM10.3548 11.0484C10.2434 10.7144 9.8824 10.5339 9.5484 10.6452C9.2144 10.7566 9.0339 11.1176 9.1452 11.4516L9.75 11.25L10.3548 11.0484ZM9.8952 13.7016C10.0066 14.0356 10.3676 14.2161 10.7016 14.1048C11.0356 13.9934 11.2161 13.6324 11.1048 13.2984L10.5 13.5L9.8952 13.7016ZM6 0L6 0.6375L9 0.6375L9 0L9 -0.6375L6 -0.6375L6 0ZM9 0L8.3625 0L8.3625 6L9 6L9.6375 6L9.6375 0L9 0ZM9 6L9 6.6375L12.75 6.6375L12.75 6L12.75 5.3625L9 5.3625L9 6ZM12.75 6L12.1394 6.1832L14.3894 13.6832L15 13.5L15.6106 13.3168L13.3606 5.8168L12.75 6ZM15 13.5L15 12.8625L0 12.8625L0 13.5L0 14.1375L15 14.1375L15 13.5ZM0 13.5L0.6106 13.6832L2.8606 6.1832L2.25 6L1.6394 5.8168L-0.6106 13.3168L0 13.5ZM2.25 6L2.25 6.6375L6 6.6375L6 6L6 5.3625L2.25 5.3625L2.25 6ZM6 6L6.6375 6L6.6375 0L6 0L5.3625 0L5.3625 6L6 6ZM2.25 9L2.25 9.6375L12.75 9.6375L12.75 9L12.75 8.3625L2.25 8.3625L2.25 9ZM4.5 11.25L3.8952 11.0484L3.1452 13.2984L3.75 13.5L4.3548 13.7016L5.1048 11.4516L4.5 11.25ZM9.75 11.25L9.1452 11.4516L9.8952 13.7016L10.5 13.5L11.1048 13.2984L10.3548 11.0484L9.75 11.25Z\" transform=\"matrix(1 0 0 1 1.5 2.25)\" fill=\"#0052d9\"/></svg>",
+    "177690be3b06": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"none\"><path d=\"M7.3875 0C7.3875 -0.3521 7.1021 -0.6375 6.75 -0.6375C6.3979 -0.6375 6.1125 -0.3521 6.1125 0L6.75 0L7.3875 0ZM6.1125 7.5C6.1125 7.8521 6.3979 8.1375 6.75 8.1375C7.1021 8.1375 7.3875 7.8521 7.3875 7.5L6.75 7.5L6.1125 7.5ZM2.675 2.7252C2.9374 2.4904 2.9599 2.0874 2.7252 1.825C2.4904 1.5626 2.0874 1.5401 1.825 1.7748L2.25 2.25L2.675 2.7252ZM6.75 14.0312L6.75 13.3937L6.75 14.0312ZM11.675 1.7748C11.4126 1.5401 11.0096 1.5626 10.7748 1.825C10.5401 2.0874 10.5626 2.4904 10.825 2.7252L11.25 2.25L11.675 1.7748ZM6.75 0L6.1125 0L6.1125 7.5L6.75 7.5L7.3875 7.5L7.3875 0L6.75 0ZM2.25 2.25L1.825 1.7748C0.7098 2.7723 -0.0762 4.0848 -0.4291 5.5387L0.1904 5.6891L0.81 5.8395C1.1019 4.6365 1.7523 3.5505 2.675 2.7252L2.25 2.25ZM0.1904 5.6891L-0.4291 5.5387C-0.782 6.9927 -0.6851 8.5195 -0.1512 9.9172L0.4443 9.6897L1.0399 9.4622C0.5982 8.3058 0.518 7.0425 0.81 5.8395L0.1904 5.6891ZM0.4443 9.6897L-0.1512 9.9172C0.3827 11.3148 1.3283 12.5175 2.5606 13.3659L2.9222 12.8408L3.2837 12.3158C2.264 11.6137 1.4816 10.6187 1.0399 9.4622L0.4443 9.6897ZM2.9222 12.8408L2.5606 13.3659C3.793 14.2144 5.2538 14.6687 6.75 14.6687L6.75 14.0312L6.75 13.3937C5.5121 13.3937 4.3033 13.0178 3.2837 12.3158L2.9222 12.8408ZM6.75 14.0312L6.75 14.6687C8.2462 14.6687 9.707 14.2144 10.9394 13.3659L10.5778 12.8408L10.2163 12.3158C9.1967 13.0178 7.9879 13.3937 6.75 13.3937L6.75 14.0312ZM10.5778 12.8408L10.9394 13.3659C12.1717 12.5175 13.1173 11.3148 13.6512 9.9172L13.0557 9.6897L12.4601 9.4622C12.0184 10.6187 11.236 11.6137 10.2163 12.3158L10.5778 12.8408ZM13.0557 9.6897L13.6512 9.9172C14.1851 8.5195 14.282 6.9927 13.9291 5.5387L13.3096 5.6891L12.6901 5.8395C12.982 7.0425 12.9019 8.3058 12.4601 9.4622L13.0557 9.6897ZM13.3096 5.6891L13.9291 5.5387C13.5762 4.0848 12.7902 2.7723 11.675 1.7748L11.25 2.25L10.825 2.7252C11.7477 3.5505 12.3981 4.6365 12.6901 5.8395L13.3096 5.6891Z\" transform=\"matrix(1 0 0 1 2.25 1.5)\" fill=\"#0052d9\"/></svg>"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "fig2design/frame@1",
+  "id": "5:1407",
+  "name": "复选框/部分选中",
+  "type": "SYMBOL",
+  "pageId": "3:2",
+  "pageName": "02  组件与规范",
+  "size": {
+    "w": 16,
+    "h": 16
+  },
+  "modes": {},
+  "stats": {
+    "nodes": 2,
+    "texts": 0,
+    "images": 0,
+    "icons": 0,
+    "vectors": 0
+  },
+  "sections": [
+    {
+      "k": "5:1409",
+      "name": "部分选中",
+      "type": "ROUNDED_RECTANGLE",
+      "y": 7,
+      "w": 8,
+      "h": 2
+    }
+  ],
+  "layoutDigest": {
+    "sections": [
+      {
+        "k": "5:1409",
+        "name": "部分选中",
+        "y": 7,
+        "w": 8,
+        "h": 2,
+        "type": "ROUNDED_RECTANGLE"
+      }
+    ],
+    "typeScale": [],
+    "radii": [
+      {
+        "value": 3,
+        "count": 1
+      }
+    ],
+    "roles": {}
+  },
+  "components": [],
+  "images": [],
+  "fonts": [],
+  "usedVariables": [],
+  "root": {
+    "k": "5:1407",
+    "name": "复选框/部分选中",
+    "type": "SYMBOL",
+    "x": 724,
+    "y": 350,
+    "w": 16,
+    "h": 16,
+    "layout": {
+      "dir": "H",
+      "main": "center",
+      "cross": "center",
+      "sizeMain": "fixed",
+      "sizeCross": "fixed"
+    },
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#0052d9"
+      }
+    ],
+    "radius": 3,
+    "children": [
+      {
+        "k": "5:1409",
+        "name": "部分选中",
+        "type": "ROUNDED_RECTANGLE",
+        "x": 4,
+        "y": 7,
+        "w": 8,
+        "h": 2,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#ffffff"
+          }
+        ],
+        "abs": [
+          4,
+          7
+        ]
+      }
+    ],
+    "abs": [
+      0,
+      0
+    ]
+  }
+}

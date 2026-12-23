@@ -1,0 +1,859 @@
+{
+  "schema": "fig2design/frame@1",
+  "id": "3:73",
+  "name": "设计依据",
+  "type": "FRAME",
+  "pageId": "3:2",
+  "pageName": "02  组件与规范",
+  "size": {
+    "w": 912,
+    "h": 184
+  },
+  "modes": {},
+  "stats": {
+    "nodes": 22,
+    "texts": 8,
+    "images": 0,
+    "icons": 0,
+    "vectors": 0
+  },
+  "sections": [
+    {
+      "k": "3:74",
+      "name": "KMaster Windows   /   组件说明",
+      "type": "TEXT",
+      "y": 24,
+      "w": 256,
+      "h": 26
+    },
+    {
+      "k": "3:76",
+      "name": "正文 14 / 22，标题 18 / 26。原稿使用苹方，本文件采用 Noto Sans SC，数字使用 Inter。",
+      "type": "TEXT",
+      "y": 62,
+      "w": 552,
+      "h": 22
+    },
+    {
+      "k": "3:77",
+      "name": "界面用色",
+      "type": "FRAME",
+      "y": 96,
+      "w": 864,
+      "h": 36
+    },
+    {
+      "k": "3:78",
+      "name": "主色",
+      "type": "FRAME",
+      "y": 2,
+      "w": 123,
+      "h": 32,
+      "parent": "3:77"
+    },
+    {
+      "k": "3:81",
+      "name": "选中",
+      "type": "FRAME",
+      "y": 2,
+      "w": 123,
+      "h": 32,
+      "parent": "3:77"
+    },
+    {
+      "k": "3:84",
+      "name": "正文",
+      "type": "FRAME",
+      "y": 2,
+      "w": 123,
+      "h": 32,
+      "parent": "3:77"
+    },
+    {
+      "k": "3:87",
+      "name": "次级",
+      "type": "FRAME",
+      "y": 2,
+      "w": 123,
+      "h": 32,
+      "parent": "3:77"
+    },
+    {
+      "k": "3:90",
+      "name": "分隔线",
+      "type": "FRAME",
+      "y": 2,
+      "w": 123,
+      "h": 32,
+      "parent": "3:77"
+    },
+    {
+      "k": "3:93",
+      "name": "成功",
+      "type": "FRAME",
+      "y": 2,
+      "w": 123,
+      "h": 32,
+      "parent": "3:77"
+    }
+  ],
+  "layoutDigest": {
+    "sections": [
+      {
+        "k": "3:74",
+        "name": "KMaster Windows   /   组件说明",
+        "y": 24,
+        "w": 256,
+        "h": 26,
+        "type": "TEXT"
+      },
+      {
+        "k": "3:76",
+        "name": "正文 14 / 22，标题 18 / 26。原稿使用苹方，本文件采用 Noto Sans SC，数字使用 Inter。",
+        "y": 62,
+        "w": 552,
+        "h": 22,
+        "type": "TEXT"
+      },
+      {
+        "k": "3:77",
+        "name": "界面用色",
+        "y": 96,
+        "w": 864,
+        "h": 36,
+        "type": "FRAME"
+      }
+    ],
+    "typeScale": [
+      {
+        "size": 18,
+        "weight": 500,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 14,
+        "weight": 400,
+        "family": "Noto Sans SC",
+        "count": 1
+      },
+      {
+        "size": 12,
+        "weight": 400,
+        "family": "Noto Sans SC",
+        "count": 6
+      }
+    ],
+    "radii": [
+      {
+        "value": 3,
+        "count": 6
+      },
+      {
+        "value": 6,
+        "count": 1
+      }
+    ],
+    "roles": {}
+  },
+  "components": [],
+  "images": [],
+  "fonts": [
+    {
+      "family": "Noto Sans SC",
+      "style": "Medium",
+      "weight": 500,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    },
+    {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "weight": 400,
+      "fontStyle": "NORMAL",
+      "lineHeightRatio": 1.2000000476837158,
+      "digest": "37b2d35c754f15922b79bcf32339b5662d60b91e"
+    }
+  ],
+  "usedVariables": [],
+  "root": {
+    "k": "3:73",
+    "name": "设计依据",
+    "type": "FRAME",
+    "x": 100,
+    "y": 470,
+    "w": 912,
+    "h": 184,
+    "layout": {
+      "dir": "V",
+      "gap": 12,
+      "pad": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "main": "start",
+      "cross": "start",
+      "sizeMain": "fixed",
+      "sizeCross": "fixed"
+    },
+    "fills": [
+      {
+        "type": "solid",
+        "color": "#ffffff"
+      }
+    ],
+    "radius": 6,
+    "effects": [
+      {
+        "type": "drop-shadow",
+        "x": 0,
+        "y": 1,
+        "blur": 2,
+        "color": "#000000",
+        "a": 0.045
+      }
+    ],
+    "children": [
+      {
+        "k": "3:74",
+        "name": "KMaster Windows   /   组件说明",
+        "type": "TEXT",
+        "x": 24,
+        "y": 24,
+        "w": 256,
+        "h": 26,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#191919"
+          }
+        ],
+        "text": {
+          "chars": "KMaster Windows   /   组件说明",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Medium",
+            "weight": 500
+          },
+          "size": 18,
+          "lh": {
+            "value": 26,
+            "units": "PIXELS"
+          },
+          "align": "left",
+          "valign": "top",
+          "resize": "width_and_height",
+          "resolved": {
+            "size": 18,
+            "weight": 500,
+            "lh": {
+              "value": 26,
+              "units": "PIXELS"
+            },
+            "family": "Noto Sans SC"
+          }
+        },
+        "abs": [
+          24,
+          24
+        ]
+      },
+      {
+        "k": "3:76",
+        "name": "正文 14 / 22，标题 18 / 26。原稿使用苹方，本文件采用 Noto Sans SC，数字使用 Inter。",
+        "type": "TEXT",
+        "x": 24,
+        "y": 62,
+        "w": 552,
+        "h": 22,
+        "fills": [
+          {
+            "type": "solid",
+            "color": "#666666"
+          }
+        ],
+        "text": {
+          "chars": "正文 14 / 22，标题 18 / 26。原稿使用苹方，本文件采用 Noto Sans SC，数字使用 Inter。",
+          "font": {
+            "family": "Noto Sans SC",
+            "style": "Regular",
+            "weight": 400
+          },
+          "size": 14,
+          "lh": {
+            "value": 22,
+            "units": "PIXELS"
+          },
+          "align": "left",
+          "valign": "top",
+          "resize": "width_and_height",
+          "resolved": {
+            "size": 14,
+            "weight": 400,
+            "lh": {
+              "value": 22,
+              "units": "PIXELS"
+            },
+            "family": "Noto Sans SC"
+          }
+        },
+        "abs": [
+          24,
+          62
+        ]
+      },
+      {
+        "k": "3:77",
+        "name": "界面用色",
+        "type": "FRAME",
+        "x": 24,
+        "y": 96,
+        "w": 864,
+        "h": 36,
+        "layout": {
+          "dir": "H",
+          "gap": 22,
+          "main": "start",
+          "cross": "center",
+          "sizeMain": "fixed",
+          "sizeCross": "fixed"
+        },
+        "children": [
+          {
+            "k": "3:78",
+            "name": "主色",
+            "type": "FRAME",
+            "x": 0,
+            "y": 2,
+            "w": 123,
+            "h": 32,
+            "layout": {
+              "dir": "H",
+              "gap": 8,
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "3:79",
+                "name": "主色",
+                "type": "ROUNDED_RECTANGLE",
+                "x": 0,
+                "y": 6,
+                "w": 20,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#0052d9"
+                  }
+                ],
+                "radius": 3,
+                "abs": [
+                  24,
+                  104
+                ]
+              },
+              {
+                "k": "3:80",
+                "name": "主色  #0052D9",
+                "type": "TEXT",
+                "x": 28,
+                "y": 6,
+                "w": 78,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#666666"
+                  }
+                ],
+                "text": {
+                  "chars": "主色  #0052D9",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 12,
+                  "lh": {
+                    "value": 20,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 12,
+                    "weight": 400,
+                    "lh": {
+                      "value": 20,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  52,
+                  104
+                ]
+              }
+            ],
+            "abs": [
+              24,
+              98
+            ]
+          },
+          {
+            "k": "3:81",
+            "name": "选中",
+            "type": "FRAME",
+            "x": 145,
+            "y": 2,
+            "w": 123,
+            "h": 32,
+            "layout": {
+              "dir": "H",
+              "gap": 8,
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "3:82",
+                "name": "选中",
+                "type": "ROUNDED_RECTANGLE",
+                "x": 0,
+                "y": 6,
+                "w": 20,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#f2f7ff"
+                  }
+                ],
+                "radius": 3,
+                "abs": [
+                  169,
+                  104
+                ]
+              },
+              {
+                "k": "3:83",
+                "name": "选中  #F2F7FF",
+                "type": "TEXT",
+                "x": 28,
+                "y": 6,
+                "w": 76,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#666666"
+                  }
+                ],
+                "text": {
+                  "chars": "选中  #F2F7FF",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 12,
+                  "lh": {
+                    "value": 20,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 12,
+                    "weight": 400,
+                    "lh": {
+                      "value": 20,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  197,
+                  104
+                ]
+              }
+            ],
+            "abs": [
+              169,
+              98
+            ]
+          },
+          {
+            "k": "3:84",
+            "name": "正文",
+            "type": "FRAME",
+            "x": 290,
+            "y": 2,
+            "w": 123,
+            "h": 32,
+            "layout": {
+              "dir": "H",
+              "gap": 8,
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "3:85",
+                "name": "正文",
+                "type": "ROUNDED_RECTANGLE",
+                "x": 0,
+                "y": 6,
+                "w": 20,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#191919"
+                  }
+                ],
+                "radius": 3,
+                "abs": [
+                  314,
+                  104
+                ]
+              },
+              {
+                "k": "3:86",
+                "name": "正文  #191919",
+                "type": "TEXT",
+                "x": 28,
+                "y": 6,
+                "w": 76,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#666666"
+                  }
+                ],
+                "text": {
+                  "chars": "正文  #191919",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 12,
+                  "lh": {
+                    "value": 20,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 12,
+                    "weight": 400,
+                    "lh": {
+                      "value": 20,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  342,
+                  104
+                ]
+              }
+            ],
+            "abs": [
+              314,
+              98
+            ]
+          },
+          {
+            "k": "3:87",
+            "name": "次级",
+            "type": "FRAME",
+            "x": 435,
+            "y": 2,
+            "w": 123,
+            "h": 32,
+            "layout": {
+              "dir": "H",
+              "gap": 8,
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "3:88",
+                "name": "次级",
+                "type": "ROUNDED_RECTANGLE",
+                "x": 0,
+                "y": 6,
+                "w": 20,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#666666"
+                  }
+                ],
+                "radius": 3,
+                "abs": [
+                  459,
+                  104
+                ]
+              },
+              {
+                "k": "3:89",
+                "name": "次级  #666666",
+                "type": "TEXT",
+                "x": 28,
+                "y": 6,
+                "w": 76,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#666666"
+                  }
+                ],
+                "text": {
+                  "chars": "次级  #666666",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 12,
+                  "lh": {
+                    "value": 20,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 12,
+                    "weight": 400,
+                    "lh": {
+                      "value": 20,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  487,
+                  104
+                ]
+              }
+            ],
+            "abs": [
+              459,
+              98
+            ]
+          },
+          {
+            "k": "3:90",
+            "name": "分隔线",
+            "type": "FRAME",
+            "x": 580,
+            "y": 2,
+            "w": 123,
+            "h": 32,
+            "layout": {
+              "dir": "H",
+              "gap": 8,
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "3:91",
+                "name": "分隔线",
+                "type": "ROUNDED_RECTANGLE",
+                "x": 0,
+                "y": 6,
+                "w": 20,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#e7e7e7"
+                  }
+                ],
+                "radius": 3,
+                "abs": [
+                  604,
+                  104
+                ]
+              },
+              {
+                "k": "3:92",
+                "name": "分隔线  #E7E7E7",
+                "type": "TEXT",
+                "x": 28,
+                "y": 6,
+                "w": 90,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#666666"
+                  }
+                ],
+                "text": {
+                  "chars": "分隔线  #E7E7E7",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 12,
+                  "lh": {
+                    "value": 20,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 12,
+                    "weight": 400,
+                    "lh": {
+                      "value": 20,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  632,
+                  104
+                ]
+              }
+            ],
+            "abs": [
+              604,
+              98
+            ]
+          },
+          {
+            "k": "3:93",
+            "name": "成功",
+            "type": "FRAME",
+            "x": 725,
+            "y": 2,
+            "w": 123,
+            "h": 32,
+            "layout": {
+              "dir": "H",
+              "gap": 8,
+              "main": "start",
+              "cross": "center",
+              "sizeMain": "fixed",
+              "sizeCross": "fixed"
+            },
+            "children": [
+              {
+                "k": "3:94",
+                "name": "成功",
+                "type": "ROUNDED_RECTANGLE",
+                "x": 0,
+                "y": 6,
+                "w": 20,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#008858"
+                  }
+                ],
+                "radius": 3,
+                "abs": [
+                  749,
+                  104
+                ]
+              },
+              {
+                "k": "3:95",
+                "name": "成功  #008858",
+                "type": "TEXT",
+                "x": 28,
+                "y": 6,
+                "w": 76,
+                "h": 20,
+                "fills": [
+                  {
+                    "type": "solid",
+                    "color": "#666666"
+                  }
+                ],
+                "text": {
+                  "chars": "成功  #008858",
+                  "font": {
+                    "family": "Noto Sans SC",
+                    "style": "Regular",
+                    "weight": 400
+                  },
+                  "size": 12,
+                  "lh": {
+                    "value": 20,
+                    "units": "PIXELS"
+                  },
+                  "align": "left",
+                  "valign": "top",
+                  "resize": "width_and_height",
+                  "resolved": {
+                    "size": 12,
+                    "weight": 400,
+                    "lh": {
+                      "value": 20,
+                      "units": "PIXELS"
+                    },
+                    "family": "Noto Sans SC"
+                  }
+                },
+                "abs": [
+                  777,
+                  104
+                ]
+              }
+            ],
+            "abs": [
+              749,
+              98
+            ]
+          }
+        ],
+        "abs": [
+          24,
+          96
+        ]
+      }
+    ],
+    "abs": [
+      0,
+      0
+    ]
+  }
+}

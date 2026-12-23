@@ -1,0 +1,6648 @@
+{
+  "schema": "fig2design/variables@1",
+  "collections": [
+    {
+      "id": "16:530",
+      "name": "交互演示",
+      "modes": [
+        {
+          "id": "16:0",
+          "name": "Mode 1"
+        }
+      ],
+      "variables": [
+        {
+          "id": "16:553",
+          "name": "内存清理/内存整理",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "16:553",
+                  "name": "内存清理/内存整理",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "16:569",
+          "name": "内存清理/Microsoft Edge",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "16:569",
+                  "name": "内存清理/Microsoft Edge",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "16:585",
+          "name": "内存清理/微信",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "16:585",
+                  "name": "内存清理/微信",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "16:615",
+          "name": "内存清理/提示",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:615",
+                  "name": "内存清理/提示",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已选择 1 项，预计释放 1.20 GB"
+            }
+          }
+        },
+        {
+          "id": "16:624",
+          "name": "内存清理/方案",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:624",
+                  "name": "内存清理/方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "智能清理"
+            }
+          }
+        },
+        {
+          "id": "16:625",
+          "name": "内存清理/显示方案",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "16:625",
+                  "name": "内存清理/显示方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "16:636",
+          "name": "深度清理/提示",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:636",
+                  "name": "深度清理/提示",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已选择 8 项，预计释放 2.07 GB"
+            }
+          }
+        },
+        {
+          "id": "16:645",
+          "name": "深度清理/方案",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:645",
+                  "name": "深度清理/方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "智能清理"
+            }
+          }
+        },
+        {
+          "id": "16:646",
+          "name": "深度清理/显示方案",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "16:646",
+                  "name": "深度清理/显示方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "16:657",
+          "name": "大文件清理/提示",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:657",
+                  "name": "大文件清理/提示",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已选择 1 项，预计释放 875 MB"
+            }
+          }
+        },
+        {
+          "id": "16:666",
+          "name": "大文件清理/方案",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:666",
+                  "name": "大文件清理/方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "智能清理"
+            }
+          }
+        },
+        {
+          "id": "16:667",
+          "name": "大文件清理/显示方案",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "16:667",
+                  "name": "大文件清理/显示方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "16:678",
+          "name": "重复文件清理/提示",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:678",
+                  "name": "重复文件清理/提示",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已选择 2 项，预计释放 16 MB"
+            }
+          }
+        },
+        {
+          "id": "16:687",
+          "name": "重复文件清理/方案",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:687",
+                  "name": "重复文件清理/方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "智能清理"
+            }
+          }
+        },
+        {
+          "id": "16:688",
+          "name": "重复文件清理/显示方案",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "16:688",
+                  "name": "重复文件清理/显示方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "16:699",
+          "name": "空间分析/提示",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:699",
+                  "name": "空间分析/提示",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "C 盘可清理 8 项，预计释放 2.07 GB"
+            }
+          }
+        },
+        {
+          "id": "16:708",
+          "name": "空间分析/方案",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:708",
+                  "name": "空间分析/方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "智能清理"
+            }
+          }
+        },
+        {
+          "id": "16:709",
+          "name": "空间分析/显示方案",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "16:709",
+                  "name": "空间分析/显示方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "16:720",
+          "name": "隐私数据清理/提示",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:720",
+                  "name": "隐私数据清理/提示",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已选择 176 项，预计释放 24 MB"
+            }
+          }
+        },
+        {
+          "id": "16:729",
+          "name": "隐私数据清理/方案",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:729",
+                  "name": "隐私数据清理/方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "智能清理"
+            }
+          }
+        },
+        {
+          "id": "16:730",
+          "name": "隐私数据清理/显示方案",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "16:730",
+                  "name": "隐私数据清理/显示方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "16:761",
+          "name": "启动项清理/已卸载应用 A",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "16:761",
+                  "name": "启动项清理/已卸载应用 A",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "16:777",
+          "name": "启动项清理/已卸载应用 B",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "16:777",
+                  "name": "启动项清理/已卸载应用 B",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "16:887",
+          "name": "启动项清理/提示",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:887",
+                  "name": "启动项清理/提示",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已选择 2 个残留启动项"
+            }
+          }
+        },
+        {
+          "id": "16:896",
+          "name": "启动项清理/方案",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "16:896",
+                  "name": "启动项清理/方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "智能清理"
+            }
+          }
+        },
+        {
+          "id": "16:897",
+          "name": "启动项清理/显示方案",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "16:897",
+                  "name": "启动项清理/显示方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "17:513",
+          "name": "清理结果/内存清理",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "17:513",
+                  "name": "清理结果/内存清理",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已清理 1 项，释放 1.20 GB 内存"
+            }
+          }
+        },
+        {
+          "id": "17:786",
+          "name": "清理结果/深度清理",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "17:786",
+                  "name": "清理结果/深度清理",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已清理 8 项，释放 2.07 GB 空间"
+            }
+          }
+        },
+        {
+          "id": "17:1123",
+          "name": "清理结果/大文件清理",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "17:1123",
+                  "name": "清理结果/大文件清理",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已清理 1 项，释放 875 MB 空间"
+            }
+          }
+        },
+        {
+          "id": "17:1416",
+          "name": "清理结果/重复文件清理",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "17:1416",
+                  "name": "清理结果/重复文件清理",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已清理 2 项，释放 16 MB 空间"
+            }
+          }
+        },
+        {
+          "id": "17:1705",
+          "name": "清理结果/空间分析",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "17:1705",
+                  "name": "清理结果/空间分析",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已清理 8 项，释放 2.07 GB 空间"
+            }
+          }
+        },
+        {
+          "id": "17:1948",
+          "name": "清理结果/隐私数据清理",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "17:1948",
+                  "name": "清理结果/隐私数据清理",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已清理 176 条使用痕迹，释放 24 MB 空间"
+            }
+          }
+        },
+        {
+          "id": "17:2241",
+          "name": "清理结果/启动项清理",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "17:2241",
+                  "name": "清理结果/启动项清理",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已清理 2 个残留启动项，释放 0 MB 空间"
+            }
+          }
+        },
+        {
+          "id": "17:2650",
+          "name": "清理结果/一键加速",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "17:2650",
+                  "name": "清理结果/一键加速",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "已清理 11 项，释放 1.20 GB 内存和 2.07 GB 磁盘空间"
+            }
+          }
+        },
+        {
+          "id": "18:2460",
+          "name": "待应用/数量",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "FLOAT",
+              "chain": [
+                {
+                  "id": "18:2460",
+                  "name": "待应用/数量",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": 3
+            }
+          }
+        },
+        {
+          "id": "18:2461",
+          "name": "待应用/显示数量",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "18:2461",
+                  "name": "待应用/显示数量",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "3"
+            }
+          }
+        },
+        {
+          "id": "18:2462",
+          "name": "待应用/为空",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:2462",
+                  "name": "待应用/为空",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:2463",
+          "name": "待应用/有更改",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:2463",
+                  "name": "待应用/有更改",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "18:2464",
+          "name": "配置/方案",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "18:2464",
+                  "name": "配置/方案",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "自定义选择"
+            }
+          }
+        },
+        {
+          "id": "18:2465",
+          "name": "执行/工具",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "18:2465",
+                  "name": "执行/工具",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "系统修复 01"
+            }
+          }
+        },
+        {
+          "id": "18:2466",
+          "name": "配置/菜单",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:2466",
+                  "name": "配置/菜单",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:3773",
+          "name": "配置开关/性能响应配置 01",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:3773",
+                  "name": "配置开关/性能响应配置 01",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "18:3774",
+          "name": "待应用配置/性能响应配置 01",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:3774",
+                  "name": "待应用配置/性能响应配置 01",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "18:3896",
+          "name": "配置开关/性能响应配置 02",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:3896",
+                  "name": "配置开关/性能响应配置 02",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:3897",
+          "name": "待应用配置/性能响应配置 02",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:3897",
+                  "name": "待应用配置/性能响应配置 02",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:3929",
+          "name": "配置开关/性能响应配置 03",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:3929",
+                  "name": "配置开关/性能响应配置 03",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:3930",
+          "name": "待应用配置/性能响应配置 03",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:3930",
+                  "name": "待应用配置/性能响应配置 03",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:3962",
+          "name": "配置开关/性能响应配置 04",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:3962",
+                  "name": "配置开关/性能响应配置 04",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:3963",
+          "name": "待应用配置/性能响应配置 04",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:3963",
+                  "name": "待应用配置/性能响应配置 04",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:3995",
+          "name": "配置开关/性能响应配置 05",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:3995",
+                  "name": "配置开关/性能响应配置 05",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:3996",
+          "name": "待应用配置/性能响应配置 05",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:3996",
+                  "name": "待应用配置/性能响应配置 05",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4028",
+          "name": "配置开关/性能响应配置 06",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4028",
+                  "name": "配置开关/性能响应配置 06",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4029",
+          "name": "待应用配置/性能响应配置 06",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4029",
+                  "name": "待应用配置/性能响应配置 06",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4061",
+          "name": "配置开关/性能响应配置 07",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4061",
+                  "name": "配置开关/性能响应配置 07",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4062",
+          "name": "待应用配置/性能响应配置 07",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4062",
+                  "name": "待应用配置/性能响应配置 07",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4094",
+          "name": "配置开关/性能响应配置 08",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4094",
+                  "name": "配置开关/性能响应配置 08",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4095",
+          "name": "待应用配置/性能响应配置 08",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4095",
+                  "name": "待应用配置/性能响应配置 08",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4127",
+          "name": "配置开关/性能响应配置 09",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4127",
+                  "name": "配置开关/性能响应配置 09",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4128",
+          "name": "待应用配置/性能响应配置 09",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4128",
+                  "name": "待应用配置/性能响应配置 09",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4160",
+          "name": "配置开关/性能响应配置 10",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4160",
+                  "name": "配置开关/性能响应配置 10",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4161",
+          "name": "待应用配置/性能响应配置 10",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4161",
+                  "name": "待应用配置/性能响应配置 10",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4193",
+          "name": "配置开关/性能响应配置 11",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4193",
+                  "name": "配置开关/性能响应配置 11",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4194",
+          "name": "待应用配置/性能响应配置 11",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4194",
+                  "name": "待应用配置/性能响应配置 11",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4226",
+          "name": "配置开关/性能响应配置 12",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4226",
+                  "name": "配置开关/性能响应配置 12",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4227",
+          "name": "待应用配置/性能响应配置 12",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4227",
+                  "name": "待应用配置/性能响应配置 12",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4259",
+          "name": "配置开关/性能响应配置 13",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4259",
+                  "name": "配置开关/性能响应配置 13",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4260",
+          "name": "待应用配置/性能响应配置 13",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4260",
+                  "name": "待应用配置/性能响应配置 13",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4292",
+          "name": "配置开关/性能响应配置 14",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4292",
+                  "name": "配置开关/性能响应配置 14",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4293",
+          "name": "待应用配置/性能响应配置 14",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4293",
+                  "name": "待应用配置/性能响应配置 14",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4325",
+          "name": "配置开关/性能响应配置 15",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4325",
+                  "name": "配置开关/性能响应配置 15",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4326",
+          "name": "待应用配置/性能响应配置 15",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4326",
+                  "name": "待应用配置/性能响应配置 15",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4358",
+          "name": "配置开关/效率体验配置 01",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4358",
+                  "name": "配置开关/效率体验配置 01",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "18:4359",
+          "name": "待应用配置/效率体验配置 01",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4359",
+                  "name": "待应用配置/效率体验配置 01",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "18:4391",
+          "name": "配置开关/效率体验配置 02",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4391",
+                  "name": "配置开关/效率体验配置 02",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4392",
+          "name": "待应用配置/效率体验配置 02",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4392",
+                  "name": "待应用配置/效率体验配置 02",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4424",
+          "name": "配置开关/效率体验配置 03",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4424",
+                  "name": "配置开关/效率体验配置 03",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4425",
+          "name": "待应用配置/效率体验配置 03",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4425",
+                  "name": "待应用配置/效率体验配置 03",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4457",
+          "name": "配置开关/效率体验配置 04",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4457",
+                  "name": "配置开关/效率体验配置 04",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4458",
+          "name": "待应用配置/效率体验配置 04",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4458",
+                  "name": "待应用配置/效率体验配置 04",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4490",
+          "name": "配置开关/效率体验配置 05",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4490",
+                  "name": "配置开关/效率体验配置 05",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4491",
+          "name": "待应用配置/效率体验配置 05",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4491",
+                  "name": "待应用配置/效率体验配置 05",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4523",
+          "name": "配置开关/效率体验配置 06",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4523",
+                  "name": "配置开关/效率体验配置 06",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4524",
+          "name": "待应用配置/效率体验配置 06",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4524",
+                  "name": "待应用配置/效率体验配置 06",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4556",
+          "name": "配置开关/效率体验配置 07",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4556",
+                  "name": "配置开关/效率体验配置 07",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4557",
+          "name": "待应用配置/效率体验配置 07",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4557",
+                  "name": "待应用配置/效率体验配置 07",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4589",
+          "name": "配置开关/效率体验配置 08",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4589",
+                  "name": "配置开关/效率体验配置 08",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4590",
+          "name": "待应用配置/效率体验配置 08",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4590",
+                  "name": "待应用配置/效率体验配置 08",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4622",
+          "name": "配置开关/效率体验配置 09",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4622",
+                  "name": "配置开关/效率体验配置 09",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4623",
+          "name": "待应用配置/效率体验配置 09",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4623",
+                  "name": "待应用配置/效率体验配置 09",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4655",
+          "name": "配置开关/效率体验配置 10",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4655",
+                  "name": "配置开关/效率体验配置 10",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4656",
+          "name": "待应用配置/效率体验配置 10",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4656",
+                  "name": "待应用配置/效率体验配置 10",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4688",
+          "name": "配置开关/效率体验配置 11",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4688",
+                  "name": "配置开关/效率体验配置 11",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4689",
+          "name": "待应用配置/效率体验配置 11",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4689",
+                  "name": "待应用配置/效率体验配置 11",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4721",
+          "name": "配置开关/效率体验配置 12",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4721",
+                  "name": "配置开关/效率体验配置 12",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4722",
+          "name": "待应用配置/效率体验配置 12",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4722",
+                  "name": "待应用配置/效率体验配置 12",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4754",
+          "name": "配置开关/效率体验配置 13",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4754",
+                  "name": "配置开关/效率体验配置 13",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4755",
+          "name": "待应用配置/效率体验配置 13",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4755",
+                  "name": "待应用配置/效率体验配置 13",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4787",
+          "name": "配置开关/效率体验配置 14",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4787",
+                  "name": "配置开关/效率体验配置 14",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4788",
+          "name": "待应用配置/效率体验配置 14",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4788",
+                  "name": "待应用配置/效率体验配置 14",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4820",
+          "name": "配置开关/效率体验配置 15",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4820",
+                  "name": "配置开关/效率体验配置 15",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4821",
+          "name": "待应用配置/效率体验配置 15",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4821",
+                  "name": "待应用配置/效率体验配置 15",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4853",
+          "name": "配置开关/效率体验配置 16",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4853",
+                  "name": "配置开关/效率体验配置 16",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4854",
+          "name": "待应用配置/效率体验配置 16",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4854",
+                  "name": "待应用配置/效率体验配置 16",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4886",
+          "name": "配置开关/效率体验配置 17",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4886",
+                  "name": "配置开关/效率体验配置 17",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4887",
+          "name": "待应用配置/效率体验配置 17",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4887",
+                  "name": "待应用配置/效率体验配置 17",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4919",
+          "name": "配置开关/效率体验配置 18",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4919",
+                  "name": "配置开关/效率体验配置 18",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4920",
+          "name": "待应用配置/效率体验配置 18",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4920",
+                  "name": "待应用配置/效率体验配置 18",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4952",
+          "name": "配置开关/效率体验配置 19",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4952",
+                  "name": "配置开关/效率体验配置 19",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4953",
+          "name": "待应用配置/效率体验配置 19",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4953",
+                  "name": "待应用配置/效率体验配置 19",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4985",
+          "name": "配置开关/效率体验配置 20",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4985",
+                  "name": "配置开关/效率体验配置 20",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:4986",
+          "name": "待应用配置/效率体验配置 20",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:4986",
+                  "name": "待应用配置/效率体验配置 20",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5018",
+          "name": "配置开关/效率体验配置 21",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5018",
+                  "name": "配置开关/效率体验配置 21",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5019",
+          "name": "待应用配置/效率体验配置 21",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5019",
+                  "name": "待应用配置/效率体验配置 21",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5051",
+          "name": "配置开关/效率体验配置 22",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5051",
+                  "name": "配置开关/效率体验配置 22",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5052",
+          "name": "待应用配置/效率体验配置 22",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5052",
+                  "name": "待应用配置/效率体验配置 22",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5084",
+          "name": "配置开关/效率体验配置 23",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5084",
+                  "name": "配置开关/效率体验配置 23",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5085",
+          "name": "待应用配置/效率体验配置 23",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5085",
+                  "name": "待应用配置/效率体验配置 23",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5117",
+          "name": "配置开关/效率体验配置 24",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5117",
+                  "name": "配置开关/效率体验配置 24",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5118",
+          "name": "待应用配置/效率体验配置 24",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5118",
+                  "name": "待应用配置/效率体验配置 24",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5150",
+          "name": "配置开关/效率体验配置 25",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5150",
+                  "name": "配置开关/效率体验配置 25",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5151",
+          "name": "待应用配置/效率体验配置 25",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5151",
+                  "name": "待应用配置/效率体验配置 25",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5183",
+          "name": "配置开关/效率体验配置 26",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5183",
+                  "name": "配置开关/效率体验配置 26",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5184",
+          "name": "待应用配置/效率体验配置 26",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5184",
+                  "name": "待应用配置/效率体验配置 26",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5216",
+          "name": "配置开关/效率体验配置 27",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5216",
+                  "name": "配置开关/效率体验配置 27",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5217",
+          "name": "待应用配置/效率体验配置 27",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5217",
+                  "name": "待应用配置/效率体验配置 27",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5249",
+          "name": "配置开关/效率体验配置 28",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5249",
+                  "name": "配置开关/效率体验配置 28",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5250",
+          "name": "待应用配置/效率体验配置 28",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5250",
+                  "name": "待应用配置/效率体验配置 28",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5282",
+          "name": "配置开关/效率体验配置 29",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5282",
+                  "name": "配置开关/效率体验配置 29",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5283",
+          "name": "待应用配置/效率体验配置 29",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5283",
+                  "name": "待应用配置/效率体验配置 29",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5315",
+          "name": "配置开关/效率体验配置 30",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5315",
+                  "name": "配置开关/效率体验配置 30",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5316",
+          "name": "待应用配置/效率体验配置 30",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5316",
+                  "name": "待应用配置/效率体验配置 30",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5348",
+          "name": "配置开关/效率体验配置 31",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5348",
+                  "name": "配置开关/效率体验配置 31",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5349",
+          "name": "待应用配置/效率体验配置 31",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5349",
+                  "name": "待应用配置/效率体验配置 31",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5381",
+          "name": "配置开关/效率体验配置 32",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5381",
+                  "name": "配置开关/效率体验配置 32",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5382",
+          "name": "待应用配置/效率体验配置 32",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5382",
+                  "name": "待应用配置/效率体验配置 32",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5414",
+          "name": "配置开关/效率体验配置 33",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5414",
+                  "name": "配置开关/效率体验配置 33",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5415",
+          "name": "待应用配置/效率体验配置 33",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5415",
+                  "name": "待应用配置/效率体验配置 33",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5447",
+          "name": "配置开关/效率体验配置 34",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5447",
+                  "name": "配置开关/效率体验配置 34",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5448",
+          "name": "待应用配置/效率体验配置 34",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5448",
+                  "name": "待应用配置/效率体验配置 34",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5480",
+          "name": "配置开关/效率体验配置 35",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5480",
+                  "name": "配置开关/效率体验配置 35",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5481",
+          "name": "待应用配置/效率体验配置 35",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5481",
+                  "name": "待应用配置/效率体验配置 35",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5513",
+          "name": "配置开关/效率体验配置 36",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5513",
+                  "name": "配置开关/效率体验配置 36",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5514",
+          "name": "待应用配置/效率体验配置 36",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5514",
+                  "name": "待应用配置/效率体验配置 36",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5546",
+          "name": "配置开关/效率体验配置 37",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5546",
+                  "name": "配置开关/效率体验配置 37",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5547",
+          "name": "待应用配置/效率体验配置 37",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5547",
+                  "name": "待应用配置/效率体验配置 37",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5579",
+          "name": "配置开关/效率体验配置 38",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5579",
+                  "name": "配置开关/效率体验配置 38",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5580",
+          "name": "待应用配置/效率体验配置 38",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5580",
+                  "name": "待应用配置/效率体验配置 38",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5612",
+          "name": "配置开关/效率体验配置 39",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5612",
+                  "name": "配置开关/效率体验配置 39",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5613",
+          "name": "待应用配置/效率体验配置 39",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5613",
+                  "name": "待应用配置/效率体验配置 39",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5645",
+          "name": "配置开关/隐私与干扰配置 01",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5645",
+                  "name": "配置开关/隐私与干扰配置 01",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5646",
+          "name": "待应用配置/隐私与干扰配置 01",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5646",
+                  "name": "待应用配置/隐私与干扰配置 01",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5678",
+          "name": "配置开关/隐私与干扰配置 02",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5678",
+                  "name": "配置开关/隐私与干扰配置 02",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5679",
+          "name": "待应用配置/隐私与干扰配置 02",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5679",
+                  "name": "待应用配置/隐私与干扰配置 02",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5711",
+          "name": "配置开关/隐私与干扰配置 03",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5711",
+                  "name": "配置开关/隐私与干扰配置 03",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5712",
+          "name": "待应用配置/隐私与干扰配置 03",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5712",
+                  "name": "待应用配置/隐私与干扰配置 03",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5744",
+          "name": "配置开关/隐私与干扰配置 04",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5744",
+                  "name": "配置开关/隐私与干扰配置 04",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5745",
+          "name": "待应用配置/隐私与干扰配置 04",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5745",
+                  "name": "待应用配置/隐私与干扰配置 04",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5777",
+          "name": "配置开关/隐私与干扰配置 05",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5777",
+                  "name": "配置开关/隐私与干扰配置 05",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5778",
+          "name": "待应用配置/隐私与干扰配置 05",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5778",
+                  "name": "待应用配置/隐私与干扰配置 05",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5810",
+          "name": "配置开关/隐私与干扰配置 06",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5810",
+                  "name": "配置开关/隐私与干扰配置 06",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5811",
+          "name": "待应用配置/隐私与干扰配置 06",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5811",
+                  "name": "待应用配置/隐私与干扰配置 06",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5843",
+          "name": "配置开关/隐私与干扰配置 07",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5843",
+                  "name": "配置开关/隐私与干扰配置 07",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5844",
+          "name": "待应用配置/隐私与干扰配置 07",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5844",
+                  "name": "待应用配置/隐私与干扰配置 07",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5876",
+          "name": "配置开关/隐私与干扰配置 08",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5876",
+                  "name": "配置开关/隐私与干扰配置 08",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5877",
+          "name": "待应用配置/隐私与干扰配置 08",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5877",
+                  "name": "待应用配置/隐私与干扰配置 08",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5909",
+          "name": "配置开关/隐私与干扰配置 09",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5909",
+                  "name": "配置开关/隐私与干扰配置 09",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5910",
+          "name": "待应用配置/隐私与干扰配置 09",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5910",
+                  "name": "待应用配置/隐私与干扰配置 09",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5942",
+          "name": "配置开关/隐私与干扰配置 10",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5942",
+                  "name": "配置开关/隐私与干扰配置 10",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5943",
+          "name": "待应用配置/隐私与干扰配置 10",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5943",
+                  "name": "待应用配置/隐私与干扰配置 10",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5975",
+          "name": "配置开关/隐私与干扰配置 11",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5975",
+                  "name": "配置开关/隐私与干扰配置 11",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:5976",
+          "name": "待应用配置/隐私与干扰配置 11",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:5976",
+                  "name": "待应用配置/隐私与干扰配置 11",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6008",
+          "name": "配置开关/隐私与干扰配置 12",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6008",
+                  "name": "配置开关/隐私与干扰配置 12",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6009",
+          "name": "待应用配置/隐私与干扰配置 12",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6009",
+                  "name": "待应用配置/隐私与干扰配置 12",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6041",
+          "name": "配置开关/隐私与干扰配置 13",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6041",
+                  "name": "配置开关/隐私与干扰配置 13",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6042",
+          "name": "待应用配置/隐私与干扰配置 13",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6042",
+                  "name": "待应用配置/隐私与干扰配置 13",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6074",
+          "name": "配置开关/隐私与干扰配置 14",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6074",
+                  "name": "配置开关/隐私与干扰配置 14",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6075",
+          "name": "待应用配置/隐私与干扰配置 14",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6075",
+                  "name": "待应用配置/隐私与干扰配置 14",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6107",
+          "name": "配置开关/隐私与干扰配置 15",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6107",
+                  "name": "配置开关/隐私与干扰配置 15",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6108",
+          "name": "待应用配置/隐私与干扰配置 15",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6108",
+                  "name": "待应用配置/隐私与干扰配置 15",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6140",
+          "name": "配置开关/隐私与干扰配置 16",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6140",
+                  "name": "配置开关/隐私与干扰配置 16",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6141",
+          "name": "待应用配置/隐私与干扰配置 16",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6141",
+                  "name": "待应用配置/隐私与干扰配置 16",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6173",
+          "name": "配置开关/隐私与干扰配置 17",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6173",
+                  "name": "配置开关/隐私与干扰配置 17",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6174",
+          "name": "待应用配置/隐私与干扰配置 17",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6174",
+                  "name": "待应用配置/隐私与干扰配置 17",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6206",
+          "name": "配置开关/隐私与干扰配置 18",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6206",
+                  "name": "配置开关/隐私与干扰配置 18",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6207",
+          "name": "待应用配置/隐私与干扰配置 18",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6207",
+                  "name": "待应用配置/隐私与干扰配置 18",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6239",
+          "name": "配置开关/隐私与干扰配置 19",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6239",
+                  "name": "配置开关/隐私与干扰配置 19",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6240",
+          "name": "待应用配置/隐私与干扰配置 19",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6240",
+                  "name": "待应用配置/隐私与干扰配置 19",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6272",
+          "name": "配置开关/隐私与干扰配置 20",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6272",
+                  "name": "配置开关/隐私与干扰配置 20",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6273",
+          "name": "待应用配置/隐私与干扰配置 20",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6273",
+                  "name": "待应用配置/隐私与干扰配置 20",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6305",
+          "name": "配置开关/隐私与干扰配置 21",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6305",
+                  "name": "配置开关/隐私与干扰配置 21",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6306",
+          "name": "待应用配置/隐私与干扰配置 21",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6306",
+                  "name": "待应用配置/隐私与干扰配置 21",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6338",
+          "name": "配置开关/隐私与干扰配置 22",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6338",
+                  "name": "配置开关/隐私与干扰配置 22",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6339",
+          "name": "待应用配置/隐私与干扰配置 22",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6339",
+                  "name": "待应用配置/隐私与干扰配置 22",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6371",
+          "name": "配置开关/隐私与干扰配置 23",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6371",
+                  "name": "配置开关/隐私与干扰配置 23",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6372",
+          "name": "待应用配置/隐私与干扰配置 23",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6372",
+                  "name": "待应用配置/隐私与干扰配置 23",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6404",
+          "name": "配置开关/隐私与干扰配置 24",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6404",
+                  "name": "配置开关/隐私与干扰配置 24",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6405",
+          "name": "待应用配置/隐私与干扰配置 24",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6405",
+                  "name": "待应用配置/隐私与干扰配置 24",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6437",
+          "name": "配置开关/隐私与干扰配置 25",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6437",
+                  "name": "配置开关/隐私与干扰配置 25",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6438",
+          "name": "待应用配置/隐私与干扰配置 25",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6438",
+                  "name": "待应用配置/隐私与干扰配置 25",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6470",
+          "name": "配置开关/隐私与干扰配置 26",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6470",
+                  "name": "配置开关/隐私与干扰配置 26",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6471",
+          "name": "待应用配置/隐私与干扰配置 26",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6471",
+                  "name": "待应用配置/隐私与干扰配置 26",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6503",
+          "name": "配置开关/隐私与干扰配置 27",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6503",
+                  "name": "配置开关/隐私与干扰配置 27",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6504",
+          "name": "待应用配置/隐私与干扰配置 27",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6504",
+                  "name": "待应用配置/隐私与干扰配置 27",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6536",
+          "name": "配置开关/隐私与干扰配置 28",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6536",
+                  "name": "配置开关/隐私与干扰配置 28",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6537",
+          "name": "待应用配置/隐私与干扰配置 28",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6537",
+                  "name": "待应用配置/隐私与干扰配置 28",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6569",
+          "name": "配置开关/隐私与干扰配置 29",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6569",
+                  "name": "配置开关/隐私与干扰配置 29",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6570",
+          "name": "待应用配置/隐私与干扰配置 29",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6570",
+                  "name": "待应用配置/隐私与干扰配置 29",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6602",
+          "name": "配置开关/隐私与干扰配置 30",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6602",
+                  "name": "配置开关/隐私与干扰配置 30",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6603",
+          "name": "待应用配置/隐私与干扰配置 30",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6603",
+                  "name": "待应用配置/隐私与干扰配置 30",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6635",
+          "name": "配置开关/隐私与干扰配置 31",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6635",
+                  "name": "配置开关/隐私与干扰配置 31",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6636",
+          "name": "待应用配置/隐私与干扰配置 31",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6636",
+                  "name": "待应用配置/隐私与干扰配置 31",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6668",
+          "name": "配置开关/隐私与干扰配置 32",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6668",
+                  "name": "配置开关/隐私与干扰配置 32",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6669",
+          "name": "待应用配置/隐私与干扰配置 32",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6669",
+                  "name": "待应用配置/隐私与干扰配置 32",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6701",
+          "name": "配置开关/隐私与干扰配置 33",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6701",
+                  "name": "配置开关/隐私与干扰配置 33",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6702",
+          "name": "待应用配置/隐私与干扰配置 33",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6702",
+                  "name": "待应用配置/隐私与干扰配置 33",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6734",
+          "name": "配置开关/隐私与干扰配置 34",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6734",
+                  "name": "配置开关/隐私与干扰配置 34",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6735",
+          "name": "待应用配置/隐私与干扰配置 34",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6735",
+                  "name": "待应用配置/隐私与干扰配置 34",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6767",
+          "name": "配置开关/隐私与干扰配置 35",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6767",
+                  "name": "配置开关/隐私与干扰配置 35",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6768",
+          "name": "待应用配置/隐私与干扰配置 35",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6768",
+                  "name": "待应用配置/隐私与干扰配置 35",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6800",
+          "name": "配置开关/隐私与干扰配置 36",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6800",
+                  "name": "配置开关/隐私与干扰配置 36",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6801",
+          "name": "待应用配置/隐私与干扰配置 36",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6801",
+                  "name": "待应用配置/隐私与干扰配置 36",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6833",
+          "name": "配置开关/隐私与干扰配置 37",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6833",
+                  "name": "配置开关/隐私与干扰配置 37",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6834",
+          "name": "待应用配置/隐私与干扰配置 37",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6834",
+                  "name": "待应用配置/隐私与干扰配置 37",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6866",
+          "name": "配置开关/隐私与干扰配置 38",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6866",
+                  "name": "配置开关/隐私与干扰配置 38",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6867",
+          "name": "待应用配置/隐私与干扰配置 38",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6867",
+                  "name": "待应用配置/隐私与干扰配置 38",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6899",
+          "name": "配置开关/隐私与干扰配置 39",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6899",
+                  "name": "配置开关/隐私与干扰配置 39",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6900",
+          "name": "待应用配置/隐私与干扰配置 39",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6900",
+                  "name": "待应用配置/隐私与干扰配置 39",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6932",
+          "name": "配置开关/隐私与干扰配置 40",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6932",
+                  "name": "配置开关/隐私与干扰配置 40",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6933",
+          "name": "待应用配置/隐私与干扰配置 40",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6933",
+                  "name": "待应用配置/隐私与干扰配置 40",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6965",
+          "name": "配置开关/隐私与干扰配置 41",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6965",
+                  "name": "配置开关/隐私与干扰配置 41",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6966",
+          "name": "待应用配置/隐私与干扰配置 41",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6966",
+                  "name": "待应用配置/隐私与干扰配置 41",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6998",
+          "name": "配置开关/隐私与干扰配置 42",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6998",
+                  "name": "配置开关/隐私与干扰配置 42",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:6999",
+          "name": "待应用配置/隐私与干扰配置 42",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:6999",
+                  "name": "待应用配置/隐私与干扰配置 42",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7031",
+          "name": "配置开关/隐私与干扰配置 43",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7031",
+                  "name": "配置开关/隐私与干扰配置 43",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7032",
+          "name": "待应用配置/隐私与干扰配置 43",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7032",
+                  "name": "待应用配置/隐私与干扰配置 43",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7064",
+          "name": "配置开关/隐私与干扰配置 44",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7064",
+                  "name": "配置开关/隐私与干扰配置 44",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7065",
+          "name": "待应用配置/隐私与干扰配置 44",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7065",
+                  "name": "待应用配置/隐私与干扰配置 44",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7097",
+          "name": "配置开关/隐私与干扰配置 45",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7097",
+                  "name": "配置开关/隐私与干扰配置 45",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7098",
+          "name": "待应用配置/隐私与干扰配置 45",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7098",
+                  "name": "待应用配置/隐私与干扰配置 45",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7130",
+          "name": "配置开关/隐私与干扰配置 46",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7130",
+                  "name": "配置开关/隐私与干扰配置 46",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7131",
+          "name": "待应用配置/隐私与干扰配置 46",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7131",
+                  "name": "待应用配置/隐私与干扰配置 46",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7163",
+          "name": "配置开关/隐私与干扰配置 47",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7163",
+                  "name": "配置开关/隐私与干扰配置 47",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7164",
+          "name": "待应用配置/隐私与干扰配置 47",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7164",
+                  "name": "待应用配置/隐私与干扰配置 47",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7196",
+          "name": "配置开关/隐私与干扰配置 48",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7196",
+                  "name": "配置开关/隐私与干扰配置 48",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7197",
+          "name": "待应用配置/隐私与干扰配置 48",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7197",
+                  "name": "待应用配置/隐私与干扰配置 48",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7229",
+          "name": "配置开关/隐私与干扰配置 49",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7229",
+                  "name": "配置开关/隐私与干扰配置 49",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7230",
+          "name": "待应用配置/隐私与干扰配置 49",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7230",
+                  "name": "待应用配置/隐私与干扰配置 49",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7262",
+          "name": "配置开关/隐私与干扰配置 50",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7262",
+                  "name": "配置开关/隐私与干扰配置 50",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7263",
+          "name": "待应用配置/隐私与干扰配置 50",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7263",
+                  "name": "待应用配置/隐私与干扰配置 50",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7295",
+          "name": "配置开关/隐私与干扰配置 51",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7295",
+                  "name": "配置开关/隐私与干扰配置 51",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7296",
+          "name": "待应用配置/隐私与干扰配置 51",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7296",
+                  "name": "待应用配置/隐私与干扰配置 51",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7328",
+          "name": "配置开关/隐私与干扰配置 52",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7328",
+                  "name": "配置开关/隐私与干扰配置 52",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7329",
+          "name": "待应用配置/隐私与干扰配置 52",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7329",
+                  "name": "待应用配置/隐私与干扰配置 52",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7361",
+          "name": "配置开关/隐私与干扰配置 53",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7361",
+                  "name": "配置开关/隐私与干扰配置 53",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7362",
+          "name": "待应用配置/隐私与干扰配置 53",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7362",
+                  "name": "待应用配置/隐私与干扰配置 53",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7394",
+          "name": "配置开关/隐私与干扰配置 54",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7394",
+                  "name": "配置开关/隐私与干扰配置 54",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7395",
+          "name": "待应用配置/隐私与干扰配置 54",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7395",
+                  "name": "待应用配置/隐私与干扰配置 54",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7427",
+          "name": "配置开关/隐私与干扰配置 55",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7427",
+                  "name": "配置开关/隐私与干扰配置 55",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7428",
+          "name": "待应用配置/隐私与干扰配置 55",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7428",
+                  "name": "待应用配置/隐私与干扰配置 55",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7460",
+          "name": "配置开关/隐私与干扰配置 56",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7460",
+                  "name": "配置开关/隐私与干扰配置 56",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7461",
+          "name": "待应用配置/隐私与干扰配置 56",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7461",
+                  "name": "待应用配置/隐私与干扰配置 56",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7493",
+          "name": "配置开关/存储维护配置 01",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7493",
+                  "name": "配置开关/存储维护配置 01",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "18:7494",
+          "name": "待应用配置/存储维护配置 01",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7494",
+                  "name": "待应用配置/存储维护配置 01",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "18:7526",
+          "name": "配置开关/存储维护配置 02",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7526",
+                  "name": "配置开关/存储维护配置 02",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7527",
+          "name": "待应用配置/存储维护配置 02",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7527",
+                  "name": "待应用配置/存储维护配置 02",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7559",
+          "name": "配置开关/存储维护配置 03",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7559",
+                  "name": "配置开关/存储维护配置 03",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7560",
+          "name": "待应用配置/存储维护配置 03",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7560",
+                  "name": "待应用配置/存储维护配置 03",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7592",
+          "name": "配置开关/存储维护配置 04",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7592",
+                  "name": "配置开关/存储维护配置 04",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7593",
+          "name": "待应用配置/存储维护配置 04",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7593",
+                  "name": "待应用配置/存储维护配置 04",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7625",
+          "name": "配置开关/存储维护配置 05",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7625",
+                  "name": "配置开关/存储维护配置 05",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7626",
+          "name": "待应用配置/存储维护配置 05",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7626",
+                  "name": "待应用配置/存储维护配置 05",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7658",
+          "name": "配置开关/存储维护配置 06",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7658",
+                  "name": "配置开关/存储维护配置 06",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7659",
+          "name": "待应用配置/存储维护配置 06",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7659",
+                  "name": "待应用配置/存储维护配置 06",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7691",
+          "name": "配置开关/游戏体验配置 01",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7691",
+                  "name": "配置开关/游戏体验配置 01",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7692",
+          "name": "待应用配置/游戏体验配置 01",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7692",
+                  "name": "待应用配置/游戏体验配置 01",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7724",
+          "name": "配置开关/游戏体验配置 02",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7724",
+                  "name": "配置开关/游戏体验配置 02",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7725",
+          "name": "待应用配置/游戏体验配置 02",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7725",
+                  "name": "待应用配置/游戏体验配置 02",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7757",
+          "name": "配置开关/游戏体验配置 03",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7757",
+                  "name": "配置开关/游戏体验配置 03",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7758",
+          "name": "待应用配置/游戏体验配置 03",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7758",
+                  "name": "待应用配置/游戏体验配置 03",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7790",
+          "name": "配置开关/游戏体验配置 04",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7790",
+                  "name": "配置开关/游戏体验配置 04",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7791",
+          "name": "待应用配置/游戏体验配置 04",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7791",
+                  "name": "待应用配置/游戏体验配置 04",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7823",
+          "name": "配置开关/游戏体验配置 05",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7823",
+                  "name": "配置开关/游戏体验配置 05",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7824",
+          "name": "待应用配置/游戏体验配置 05",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7824",
+                  "name": "待应用配置/游戏体验配置 05",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7856",
+          "name": "配置开关/游戏体验配置 06",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7856",
+                  "name": "配置开关/游戏体验配置 06",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7857",
+          "name": "待应用配置/游戏体验配置 06",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7857",
+                  "name": "待应用配置/游戏体验配置 06",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7889",
+          "name": "配置开关/游戏体验配置 07",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7889",
+                  "name": "配置开关/游戏体验配置 07",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7890",
+          "name": "待应用配置/游戏体验配置 07",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7890",
+                  "name": "待应用配置/游戏体验配置 07",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7922",
+          "name": "配置开关/游戏体验配置 08",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7922",
+                  "name": "配置开关/游戏体验配置 08",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7923",
+          "name": "待应用配置/游戏体验配置 08",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7923",
+                  "name": "待应用配置/游戏体验配置 08",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7955",
+          "name": "配置开关/游戏体验配置 09",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7955",
+                  "name": "配置开关/游戏体验配置 09",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7956",
+          "name": "待应用配置/游戏体验配置 09",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7956",
+                  "name": "待应用配置/游戏体验配置 09",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7988",
+          "name": "配置开关/游戏体验配置 10",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7988",
+                  "name": "配置开关/游戏体验配置 10",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:7989",
+          "name": "待应用配置/游戏体验配置 10",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:7989",
+                  "name": "待应用配置/游戏体验配置 10",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8021",
+          "name": "配置开关/游戏体验配置 11",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8021",
+                  "name": "配置开关/游戏体验配置 11",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8022",
+          "name": "待应用配置/游戏体验配置 11",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8022",
+                  "name": "待应用配置/游戏体验配置 11",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8054",
+          "name": "配置开关/游戏体验配置 12",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8054",
+                  "name": "配置开关/游戏体验配置 12",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8055",
+          "name": "待应用配置/游戏体验配置 12",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8055",
+                  "name": "待应用配置/游戏体验配置 12",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8087",
+          "name": "配置开关/游戏体验配置 13",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8087",
+                  "name": "配置开关/游戏体验配置 13",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8088",
+          "name": "待应用配置/游戏体验配置 13",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8088",
+                  "name": "待应用配置/游戏体验配置 13",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8120",
+          "name": "配置开关/游戏体验配置 14",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8120",
+                  "name": "配置开关/游戏体验配置 14",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8121",
+          "name": "待应用配置/游戏体验配置 14",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8121",
+                  "name": "待应用配置/游戏体验配置 14",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8153",
+          "name": "配置开关/游戏体验配置 15",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8153",
+                  "name": "配置开关/游戏体验配置 15",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8154",
+          "name": "待应用配置/游戏体验配置 15",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8154",
+                  "name": "待应用配置/游戏体验配置 15",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8186",
+          "name": "配置开关/游戏体验配置 16",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8186",
+                  "name": "配置开关/游戏体验配置 16",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8187",
+          "name": "待应用配置/游戏体验配置 16",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8187",
+                  "name": "待应用配置/游戏体验配置 16",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8219",
+          "name": "配置开关/外观偏好配置 01",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8219",
+                  "name": "配置开关/外观偏好配置 01",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8220",
+          "name": "待应用配置/外观偏好配置 01",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8220",
+                  "name": "待应用配置/外观偏好配置 01",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8252",
+          "name": "配置开关/外观偏好配置 02",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8252",
+                  "name": "配置开关/外观偏好配置 02",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8253",
+          "name": "待应用配置/外观偏好配置 02",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8253",
+                  "name": "待应用配置/外观偏好配置 02",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8285",
+          "name": "配置开关/外观偏好配置 03",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8285",
+                  "name": "配置开关/外观偏好配置 03",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8286",
+          "name": "待应用配置/外观偏好配置 03",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8286",
+                  "name": "待应用配置/外观偏好配置 03",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8318",
+          "name": "配置开关/外观偏好配置 04",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8318",
+                  "name": "配置开关/外观偏好配置 04",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8319",
+          "name": "待应用配置/外观偏好配置 04",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8319",
+                  "name": "待应用配置/外观偏好配置 04",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8351",
+          "name": "配置开关/外观偏好配置 05",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8351",
+                  "name": "配置开关/外观偏好配置 05",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8352",
+          "name": "待应用配置/外观偏好配置 05",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8352",
+                  "name": "待应用配置/外观偏好配置 05",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8384",
+          "name": "配置开关/外观偏好配置 06",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8384",
+                  "name": "配置开关/外观偏好配置 06",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8385",
+          "name": "待应用配置/外观偏好配置 06",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8385",
+                  "name": "待应用配置/外观偏好配置 06",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8417",
+          "name": "配置开关/外观偏好配置 07",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8417",
+                  "name": "配置开关/外观偏好配置 07",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8418",
+          "name": "待应用配置/外观偏好配置 07",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8418",
+                  "name": "待应用配置/外观偏好配置 07",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8450",
+          "name": "配置开关/外观偏好配置 08",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8450",
+                  "name": "配置开关/外观偏好配置 08",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8451",
+          "name": "待应用配置/外观偏好配置 08",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8451",
+                  "name": "待应用配置/外观偏好配置 08",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8483",
+          "name": "配置开关/外观偏好配置 09",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8483",
+                  "name": "配置开关/外观偏好配置 09",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8484",
+          "name": "待应用配置/外观偏好配置 09",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8484",
+                  "name": "待应用配置/外观偏好配置 09",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8516",
+          "name": "配置开关/外观偏好配置 10",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8516",
+                  "name": "配置开关/外观偏好配置 10",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8517",
+          "name": "待应用配置/外观偏好配置 10",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8517",
+                  "name": "待应用配置/外观偏好配置 10",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8549",
+          "name": "配置开关/外观偏好配置 11",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8549",
+                  "name": "配置开关/外观偏好配置 11",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8550",
+          "name": "待应用配置/外观偏好配置 11",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8550",
+                  "name": "待应用配置/外观偏好配置 11",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8582",
+          "name": "配置开关/外观偏好配置 12",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8582",
+                  "name": "配置开关/外观偏好配置 12",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8583",
+          "name": "待应用配置/外观偏好配置 12",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8583",
+                  "name": "待应用配置/外观偏好配置 12",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8615",
+          "name": "配置开关/外观偏好配置 13",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8615",
+                  "name": "配置开关/外观偏好配置 13",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8616",
+          "name": "待应用配置/外观偏好配置 13",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "18:8616",
+                  "name": "待应用配置/外观偏好配置 13",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "18:8648",
+          "name": "已应用/数量",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "18:8648",
+                  "name": "已应用/数量",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "3"
+            }
+          }
+        },
+        {
+          "id": "27:1590",
+          "name": "软件管理/当前应用",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "27:1590",
+                  "name": "软件管理/当前应用",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "WPS Office"
+            }
+          }
+        },
+        {
+          "id": "27:1591",
+          "name": "软件管理/释放大小",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "27:1591",
+                  "name": "软件管理/释放大小",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "1.32 GB"
+            }
+          }
+        },
+        {
+          "id": "27:1592",
+          "name": "软件管理/安装数量",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "FLOAT",
+              "chain": [
+                {
+                  "id": "27:1592",
+                  "name": "软件管理/安装数量",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": 7
+            }
+          }
+        },
+        {
+          "id": "27:1593",
+          "name": "软件管理/已安装数量",
+          "type": "STRING",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "STRING",
+              "chain": [
+                {
+                  "id": "27:1593",
+                  "name": "软件管理/已安装数量",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": "7"
+            }
+          }
+        },
+        {
+          "id": "27:1594",
+          "name": "软件管理/全部卸载",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "27:1594",
+                  "name": "软件管理/全部卸载",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "27:1595",
+          "name": "软件管理/已安装/WPS Office",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "27:1595",
+                  "name": "软件管理/已安装/WPS Office",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "27:1596",
+          "name": "软件管理/已安装/企业微信",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "27:1596",
+                  "name": "软件管理/已安装/企业微信",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "27:1597",
+          "name": "软件管理/已安装/腾讯会议",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "27:1597",
+                  "name": "软件管理/已安装/腾讯会议",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "27:1598",
+          "name": "软件管理/已安装/微信",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "27:1598",
+                  "name": "软件管理/已安装/微信",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "27:1599",
+          "name": "软件管理/已安装/百度网盘",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "27:1599",
+                  "name": "软件管理/已安装/百度网盘",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "27:1600",
+          "name": "软件管理/已安装/网易云音乐",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "27:1600",
+                  "name": "软件管理/已安装/网易云音乐",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "27:1601",
+          "name": "软件管理/已安装/7-Zip",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "27:1601",
+                  "name": "软件管理/已安装/7-Zip",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        },
+        {
+          "id": "42:1600",
+          "name": "配置选中/保持当前设置",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "42:1600",
+                  "name": "配置选中/保持当前设置",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "42:1601",
+          "name": "配置选中/智能推荐",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "42:1601",
+                  "name": "配置选中/智能推荐",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "42:1602",
+          "name": "配置选中/性能优先",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "42:1602",
+                  "name": "配置选中/性能优先",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "42:1603",
+          "name": "配置选中/隐私优先",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "42:1603",
+                  "name": "配置选中/隐私优先",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "42:1604",
+          "name": "配置选中/自定义选择",
+          "type": "BOOLEAN",
+          "valuesByMode": {
+            "Mode 1": {
+              "type": "BOOLEAN",
+              "chain": [
+                {
+                  "id": "42:1604",
+                  "name": "配置选中/自定义选择",
+                  "collection": "交互演示",
+                  "mode": "Mode 1"
+                }
+              ],
+              "value": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
