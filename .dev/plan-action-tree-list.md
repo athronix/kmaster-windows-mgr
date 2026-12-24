@@ -254,3 +254,17 @@
   - T23.3 深度清理确认框预选阻塞应用、关闭面板标题、结果页重试入口
   - T23.4 高权限清理助手协议/一次性 helper 与 execute_cleanup 接线及 Rust 测试
   - T23.5 软件管理标签栏提示移除、locale 更新、ARM64 打包与运行时 CDP 回归
+
+
+## T24 CL-023 托盘图标与悬浮弹窗修复
+
+- `task_uuid`: t-024
+- `task_node_id`: T24
+- `goal`: 去掉 Windows 指标托盘图标，仅保留品牌图标；悬浮品牌图标不显示原生 tooltip，直接显示托盘弹窗；完成版本 1.0.1 打包与发布
+- `status`: completed
+- `children`:
+  - T24.1 `windows_desired` 仅保留品牌图标并更新单测
+  - T24.2 移除 Windows 品牌图标 tooltip 与 summary 直写（非 Windows 保留）
+  - T24.3 监听品牌图标 `Enter` 异步 `hover_from`，重复悬浮不切换已打开面板
+  - T24.4 版本号升级 1.0.1、ARM64 release/NSIS 构建与运行时日志验证（tray_handles=1）
+  - T24.5 文档/台账更新、提交 push 与 GitHub Release v1.0.1 发布

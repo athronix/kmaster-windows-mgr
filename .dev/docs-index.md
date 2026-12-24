@@ -57,6 +57,7 @@
 | CL-019 | `docs/changes/CL-019-ui-navigation-refactor/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；导航/标签重构、悬浮加速球、应用卸载缓存、产品身份命名清理 | 已完成（前端与 Rust 全量验证通过；ARM64 未签名安装包已构建） |
 | CL-020 | `docs/changes/CL-020-design-alignment/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；我的电脑 01.1/一键加速 01.2~01.5、系统工具标签计数、悬浮球 06.*、内存清理 02.1、并行智能加速与启动项智能推荐 | 已完成（前端门禁/单测/覆盖率与运行时截图验证通过；ARM64 未签名安装包已重建） |
 | CL-022 | `docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；深度清理确认/高权限清理助手、启动项预置方案与待应用标签页、软件管理标签栏提示移除 | 已完成（前端门禁/单测/构建、Rust 测试、ARM64 未签名安装包与运行时 CDP 回归通过；真实 UAC 未验证） |
+| CL-023 | `docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；Windows 托盘仅保留品牌图标、移除指标托盘图标、悬浮品牌图标直接显示托盘弹窗、版本 1.0.1 | 已完成并发布 GitHub Release v1.0.1 |
 | CL-018 | `docs/changes/CL-018-merge-branch-overview-ui/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`docs/ui-design/功能分类导航.md`、`docs/ui-design/高保真/`；远端分支合并与冲突处理 | 合并完成（前端与 Rust 基础验证通过） |
 
 ## 更新记录
@@ -78,3 +79,4 @@
 | 2026-12-24 | `docs/changes/CL-020-design-alignment/`、`docs/user-guide.md`、`docs/product-features.md`、`.dev/*` | CL-020 高保真设计对齐与智能清理重构：我的电脑布局与加速状态、系统工具标签计数、悬浮加速球设计、内存清理页、并行一键智能加速、启动项智能推荐安全规则 | agent |
 | 2026-12-24 | `docs/changes/CL-021-ui-fixes/`、`docs/user-guide.md`、`docs/product-features.md`、`docs/test-report.md`、`docs/handover.md` | CL-021 交互缺陷修复：启动项 catalog 会话过期自动重扫重试、悬浮球整球拖动/右键原生菜单/隐藏同步/双击仅内存整理、内存清理方案状态机与移除 W、主题颜色“经典”、CPU 温度限制登记 | agent |
 | 2026-12-24 | `docs/changes/CL-022-cleanup-startup-fixes/`、`docs/user-guide.md`、`docs/product-features.md`、`docs/test-report.md`、`docs/handover.md`、`docs/deployment-operations.md`、`.dev/*` | CL-022 深度清理/启动项清理修复：启动项预置方案（保持当前选择/智能推荐/自定义）、待应用启动配置项标签页、深度清理关闭应用确认与高权限清理助手、移除软件管理标签栏提示 | agent |
+| 2026-12-24 | `docs/changes/CL-023-tray-icons-hover/`、`docs/user-guide.md`、`docs/product-features.md`、`docs/test-report.md`、`docs/handover.md`、`docs/deployment-operations.md`、`.dev/*` | CL-023 Windows 托盘图标与悬浮弹窗修复，版本 1.0.1 打包并发布 GitHub Release v1.0.1 | agent |

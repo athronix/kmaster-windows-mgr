@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-24T18:50:30+08:00",
+  "updated_at": "2026-12-24T19:17:09+08:00",
   "meta": {
     "next_progress_seq": 22,
-    "last_audit_job_id": "JOB-20261224-165526-0007-P",
-    "last_audit_input_id": "IN-20261224-184120-0008",
-    "last_audit_until": "2026-12-24T18:41:20+08:00",
+    "last_audit_job_id": "JOB-20261224-191108-0011-P",
+    "last_audit_input_id": "IN-20261224-191108-0011",
+    "last_audit_until": "2026-12-24T19:11:08+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-24T18:41:20+08:00",
-        "last_audit_input_id": "IN-20261224-184120-0008",
-        "last_audit_job_id": "JOB-20261224-165526-0007-P",
+        "last_audit_until": "2026-12-24T19:11:08+08:00",
+        "last_audit_input_id": "IN-20261224-191108-0011",
+        "last_audit_job_id": "JOB-20261224-191108-0011-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -57,7 +57,8 @@
           "IN-20261224-110731-0005",
           "IN-20261224-144916-0006",
           "IN-20261224-165526-0007",
-          "IN-20261224-184120-0008"
+          "IN-20261224-184120-0008",
+          "IN-20261224-191108-0011"
         ]
       }
     }
@@ -1108,8 +1109,8 @@
         "from": "2026-12-24T14:49:16+08:00",
         "to": "2026-12-24T18:41:20+08:00"
       },
-      "description": "新增 src/lib/utils/startup/startup-draft.ts 与单测（保持当前选择/智能推荐/自定义解析、待应用变更与目录刷新协调）；扩展 startup-store 草稿状态机、方案选择与待应用视图；启动项页底栏方案下拉、待应用列表与按禁用/启用分批应用；清理加速与系统工具标签栏动态显示“待应用启动配置项”标签并支持跳转；软件管理标签栏移除“应用市场、分类和更新暂未开放”提示；同步 11 个 locale。pnpm test 261 文件/2811 用例通过，i18n/静态门禁与 vue-tsc 通过。待办：locale 构建预算实测更新、ARM64 打包、运行时 CDP 回归与文档提交。",
-      "status": "partial",
+      "description": "新增 src/lib/utils/startup/startup-draft.ts 与单测（保持当前选择/智能推荐/自定义解析、待应用变更与目录刷新协调）；扩展 startup-store 草稿状态机、方案选择与待应用视图；启动项页底栏方案下拉、待应用列表与按禁用/启用分批应用；清理加速与系统工具标签栏动态显示“待应用启动配置项”标签并支持跳转；软件管理标签栏移除“应用市场、分类和更新暂未开放”提示；同步 11 个 locale。pnpm test 261 文件/2811 用例通过，i18n/静态门禁与 vue-tsc 通过。已完成：locale 构建预算按实测更新，ARM64 未签名安装包已构建（18,720,159 字节，SHA-256 52D6E3EB...CA56DE），运行时 CDP 验证方案/自定义/待应用标签与视图/软件管理提示移除，文档回填并提交 6b39ff2a。",
+      "status": "done",
       "related_files": [
         "src/lib/utils/startup/startup-draft.ts",
         "src/stores/startup-store.ts",
@@ -1133,7 +1134,7 @@
       ],
       "source_job_id": "JOB-20261224-165526-0007-P",
       "created_at": "2026-12-24T18:50:25+08:00",
-      "updated_at": "2026-12-24T18:50:25+08:00"
+      "updated_at": "2026-12-24T19:20:00+08:00"
     },
     {
       "id": "PRG-0021",
@@ -1143,8 +1144,8 @@
         "from": "2026-12-24T14:49:16+08:00",
         "to": "2026-12-24T18:41:20+08:00"
       },
-      "description": "深度清理确认框打开时预选阻塞清理的运行中应用，主按钮显示“关闭 N 个应用并继续”，关闭面板标题改为“需要关闭运行中的应用”，结果存在失败项时提供“重新清理未完成项”。Rust 侧 CleanupResult 支持反序列化；elevation protocol 新增 Cleanup 能力与 launch_cleanup_helper；新增 src-tauri/src/services/cleanup_helper.rs 一次性高权限清理助手（摘要/nonce 校验、Core 清理、取消与父进程存活检测、Core 数据目录配置）；execute_cleanup 非提权进程优先走高权限助手并触发取消事件，main/lib 接入 helper 模式；cargo check 通过。待办：Rust helper/协议测试、ARM64 构建、真实 UAC 端到端验证、运行时回归与文档提交；当前 KMasterPrivileged 服务未注册清理能力，改用受控一次 elevation 助手路径。",
-      "status": "partial",
+      "description": "深度清理确认框打开时预选阻塞清理的运行中应用，主按钮显示“关闭 N 个应用并继续”，关闭面板标题改为“需要关闭运行中的应用”，结果存在失败项时提供“重新清理未完成项”。Rust 侧 CleanupResult 支持反序列化；elevation protocol 新增 Cleanup 能力与 launch_cleanup_helper；新增 src-tauri/src/services/cleanup_helper.rs 一次性高权限清理助手（摘要/nonce 校验、Core 清理、取消与父进程存活检测、Core 数据目录配置）；execute_cleanup 非提权进程优先走高权限助手并触发取消事件，main/lib 接入 helper 模式；cargo check 通过。已完成：Rust 协议/helper 测试（protocol 4、宿主 380 passed/5 ignored）、ARM64 构建、运行时 CDP 验证深度清理确认框默认预选 Chrome 与“关闭 1 个应用并继续”（未确认执行），文档回填并提交 6b39ff2a；真实 UAC 端到端仍未验证。",
+      "status": "done",
       "related_files": [
         "src/pages/cleanup/components/md-cleanup-plan-dialog.vue",
         "src/pages/cleanup/components/md-cleanup-result-dialog.vue",
@@ -1167,7 +1168,7 @@
       ],
       "source_job_id": "JOB-20261224-165526-0007-P",
       "created_at": "2026-12-24T18:50:25+08:00",
-      "updated_at": "2026-12-24T18:50:25+08:00"
+      "updated_at": "2026-12-24T19:20:00+08:00"
     }
   ]
 }

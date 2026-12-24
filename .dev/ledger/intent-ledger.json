@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-24T18:50:31+08:00",
+  "updated_at": "2026-12-24T19:17:10+08:00",
   "meta": {
-    "next_intent_seq": 46,
+    "next_intent_seq": 49,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -48,9 +48,11 @@
       "IN-20261224-165526-0007",
       "IN-20261224-184120-0008",
       "IN-20261224-184519-0009",
-      "IN-20261224-184822-0010"
+      "IN-20261224-184822-0010",
+      "IN-20261224-191108-0011",
+      "IN-20261224-191426-0012"
     ],
-    "last_processed_at": "2026-12-24T18:50:31+08:00"
+    "last_processed_at": "2026-12-24T19:17:10+08:00"
   },
   "intents": [
     {
@@ -1048,6 +1050,10 @@
         {
           "id": "INT-0024",
           "relation": "depends_on"
+        },
+        {
+          "id": "INT-0048",
+          "relation": "supplemented_by"
         }
       ],
       "status": "enable",
@@ -1066,7 +1072,7 @@
       },
       "source_job_id": "JOB-20261223-191850-0010-I",
       "created_at": "2026-12-23T19:19:17+08:00",
-      "updated_at": "2026-12-24T10:09:31+08:00"
+      "updated_at": "2026-12-24T19:20:00+08:00"
     },
     {
       "id": "INT-0026",
@@ -1093,6 +1099,14 @@
         {
           "id": "INT-0027",
           "relation": "supplemented_by"
+        },
+        {
+          "id": "INT-0046",
+          "relation": "supplemented_by"
+        },
+        {
+          "id": "INT-0047",
+          "relation": "supplemented_by"
         }
       ],
       "status": "enable",
@@ -1111,7 +1125,7 @@
       },
       "source_job_id": "JOB-20261224-093533-0001-I",
       "created_at": "2026-12-24T10:03:12+08:00",
-      "updated_at": "2026-12-24T10:09:31+08:00"
+      "updated_at": "2026-12-24T19:20:00+08:00"
     },
     {
       "id": "INT-0027",
@@ -1785,7 +1799,7 @@
       ],
       "source_job_id": "JOB-20261224-165526-0007-I",
       "created_at": "2026-12-24T18:50:00+08:00",
-      "updated_at": "2026-12-24T18:50:25+08:00",
+      "updated_at": "2026-12-24T19:20:00+08:00",
       "name": "深度清理关闭应用提示与高权限执行",
       "content": "深度清理需要关闭应用时必须弹窗提示并允许关闭应用；权限不足的清理动作应通过高权限执行通道触发，修复因应用占用或无权限导致的跳过失败。",
       "category": "项目需求/功能需求",
@@ -1799,8 +1813,8 @@
         }
       ],
       "implementation": {
-        "status": "partial",
-        "note": "CL-022 已实现前端确认框预选/关闭提示/重试入口与 Rust 一次性高权限清理助手路径，cargo check 通过；待 Rust 测试、ARM64 打包与真实 UAC 验证（PRG-0021）。",
+        "status": "done",
+        "note": "CL-022 已完成并通过前端 261 文件/2811 用例、门禁/构建、Rust 测试、ARM64 未签名安装包与运行时 CDP 回归，提交 6b39ff2a（真实 UAC 清理仍待人工验证）。",
         "docs": []
       }
     },
@@ -1823,7 +1837,7 @@
       ],
       "source_job_id": "JOB-20261224-165526-0007-I",
       "created_at": "2026-12-24T18:50:00+08:00",
-      "updated_at": "2026-12-24T18:50:25+08:00",
+      "updated_at": "2026-12-24T19:20:00+08:00",
       "name": "启动项清理预置方案",
       "content": "启动项清理提供预置清理方案：保持当前选择（系统现状）、智能推荐（智能清理配置），当开关项配置集与前两个预置集合不同时才显示并选中自定义。",
       "category": "项目需求/功能需求",
@@ -1841,8 +1855,8 @@
         }
       ],
       "implementation": {
-        "status": "partial",
-        "note": "CL-022 已实现启动项草稿方案（保持当前选择/智能推荐/自定义）与单测，pnpm test 通过；待打包与运行时回归（PRG-0020）。",
+        "status": "done",
+        "note": "CL-022 已完成并通过前端 261 文件/2811 用例、门禁/构建、Rust 测试、ARM64 未签名安装包与运行时 CDP 回归，提交 6b39ff2a（真实 UAC 清理仍待人工验证）。",
         "docs": []
       }
     },
@@ -1865,7 +1879,7 @@
       ],
       "source_job_id": "JOB-20261224-165526-0007-I",
       "created_at": "2026-12-24T18:50:00+08:00",
-      "updated_at": "2026-12-24T18:50:25+08:00",
+      "updated_at": "2026-12-24T19:20:00+08:00",
       "name": "待应用启动配置项标签页",
       "content": "对启动项开关配置做出修改后，在系统工具标签栏增加“待应用启动配置项”标签页（带数量），列出将要改动的启动项及待启用/待停用状态，类似待应用更改配置项页面。",
       "category": "项目需求/功能需求",
@@ -1879,8 +1893,8 @@
         }
       ],
       "implementation": {
-        "status": "partial",
-        "note": "CL-022 已实现清理加速/系统工具标签栏“待应用启动配置项”标签、待应用列表与分批应用（PRG-0020）；待打包与运行时回归。",
+        "status": "done",
+        "note": "CL-022 已完成并通过前端 261 文件/2811 用例、门禁/构建、Rust 测试、ARM64 未签名安装包与运行时 CDP 回归，提交 6b39ff2a（真实 UAC 清理仍待人工验证）。",
         "docs": []
       }
     },
@@ -1903,7 +1917,7 @@
       ],
       "source_job_id": "JOB-20261224-165526-0007-I",
       "created_at": "2026-12-24T18:50:00+08:00",
-      "updated_at": "2026-12-24T18:50:25+08:00",
+      "updated_at": "2026-12-24T19:20:00+08:00",
       "name": "软件管理标签栏移除暂未开放提示",
       "content": "软件管理页标签栏去掉文字提示“应用市场、分类和更新暂未开放”。",
       "category": "项目需求/功能需求",
@@ -1912,8 +1926,122 @@
       ],
       "related_intents": [],
       "implementation": {
+        "status": "done",
+        "note": "CL-022 已完成并通过前端 261 文件/2811 用例、门禁/构建、Rust 测试、ARM64 未签名安装包与运行时 CDP 回归，提交 6b39ff2a（真实 UAC 清理仍待人工验证）。",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0046",
+      "timestamp": "2026-12-24T19:20:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-191108-0011"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md",
+        "docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md",
+        "docs/user-guide.md",
+        "docs/product-features.md"
+      ],
+      "source_job_id": "JOB-20261224-191108-0011-I",
+      "created_at": "2026-12-24T19:20:00+08:00",
+      "updated_at": "2026-12-24T19:20:00+08:00",
+      "name": "移除 Windows 托盘指标图标",
+      "content": "Windows 托盘仅保留虚拟机管家品牌图标，去掉 D/网络上下行/M/C 等指标托盘图标；指标继续通过任务栏展示、悬浮窗与托盘弹窗呈现。",
+      "category": "项目需求/界面需求",
+      "source_quotes": [
+        "去掉托盘这些 图标"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0026",
+          "relation": "supplements"
+        }
+      ],
+      "implementation": {
         "status": "partial",
-        "note": "CL-022 已移除软件管理标签栏“应用市场、分类和更新暂未开放”提示并同步 locale，测试通过（PRG-0020）。",
+        "note": "CL-023 已实现 Windows 仅保留品牌托盘图标、移除原生 tooltip 并通过 Enter 悬浮事件直接打开托盘面板；Rust 测试/构建与运行时验证进行中（PRG-0022/PRG-0023）。",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0047",
+      "timestamp": "2026-12-24T19:20:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-191108-0011"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md",
+        "docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md",
+        "docs/user-guide.md",
+        "docs/product-features.md"
+      ],
+      "source_job_id": "JOB-20261224-191108-0011-I",
+      "created_at": "2026-12-24T19:20:00+08:00",
+      "updated_at": "2026-12-24T19:20:00+08:00",
+      "name": "悬浮托盘图标直接显示托盘弹窗",
+      "content": "鼠标悬浮在 Windows 托盘 KmasterMgr 品牌图标上时不显示原生 tooltip 摘要，直接显示托盘弹窗；重复悬浮/Enter 不得关闭已打开的面板。",
+      "category": "项目需求/界面需求",
+      "source_quotes": [
+        "鼠标悬浮在托盘kmasterMgr图标上 不用显示这些信息，直接显示 托盘弹窗 即可"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0026",
+          "relation": "supplements"
+        }
+      ],
+      "implementation": {
+        "status": "partial",
+        "note": "CL-023 已实现 Windows 仅保留品牌托盘图标、移除原生 tooltip 并通过 Enter 悬浮事件直接打开托盘面板；Rust 测试/构建与运行时验证进行中（PRG-0022/PRG-0023）。",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0048",
+      "timestamp": "2026-12-24T19:20:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-191426-0012"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md",
+        "docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md",
+        "docs/user-guide.md",
+        "docs/product-features.md"
+      ],
+      "source_job_id": "JOB-20261224-191426-0012-I",
+      "created_at": "2026-12-24T19:20:00+08:00",
+      "updated_at": "2026-12-24T19:20:00+08:00",
+      "name": "CL-023 完善后提交 push 并打包发布新版本",
+      "content": "完成托盘图标与悬浮弹窗修复并验证后，提交本地改动、push main、构建 ARM64 安装包并发布新版本（版本号 1.0.1），发布说明如实标注未签名与未验证范围。",
+      "category": "项目需求/部署需求",
+      "source_quotes": [
+        "完善后 提交 push 并 打包 发布 一个新版"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0025",
+          "relation": "supplements"
+        }
+      ],
+      "implementation": {
+        "status": "pending",
+        "note": "",
         "docs": []
       }
     }

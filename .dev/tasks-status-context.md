@@ -1,7 +1,7 @@
 # Tasks Status Context
 
 - 最后更新：2026-12-24
-- 当前执行节点：T23（已完成）；CL-001 ~ CL-022 与 T18~T23 已完成
+- 当前执行节点：T24（已完成）；CL-001 ~ CL-023 与 T18~T24 已完成，v1.0.1 已发布
 
 ## 任务状态
 
@@ -32,6 +32,7 @@
 | T21 | t-021 | completed | CL-020 高保真设计对齐：我的电脑 01.1/一键加速状态、系统工具顶部标签计数并隐藏第二行、悬浮加速球 06.* 设计、内存清理 02.1、共享 smart-boost-store 并行智能加速、启动项智能推荐安全规则；pnpm test 257 文件/2791 用例、coverage 阈值、ESLint/Prettier/i18n/style/architecture/build:frontend 通过；运行时截图验证通过；ARM64 未签名安装包 18,657,210 字节 SHA-256 `399A77FB...F4B790` 已构建 |
 | T22 | t-022 | completed | CL-021 交互缺陷修复：启动项过期会话自动重扫重试、悬浮球整球拖动/右键原生菜单/隐藏同步/双击仅安全内存整理、内存清理方案状态机与开关/移除 W、主题颜色“经典”；前端测试/门禁/构建与运行时 CDP 回归通过；ARM64 未签名包 18,666,621 字节 SHA-256 `A5A44A0C...1E3C04` 已重建 |
 | T23 | t-023 | completed | CL-022 深度清理/启动项清理修复：启动项预置方案与待应用标签页、深度清理确认框预选与高权限清理助手、移除软件管理标签栏提示；pnpm test 261 文件/2811 用例、门禁/构建、Rust protocol 4 与宿主 380 passed/5 ignored、ARM64 未签名包 18,720,159 字节 SHA-256 `52D6E3EB...CA56DE`、运行时 CDP 回归通过；真实 UAC 端到端未验证 |
+| T24 | t-024 | completed | CL-023 Windows 托盘仅保留品牌图标与悬浮直接弹出托盘面板；`cargo test -p kmastermgr --lib` 381 passed/5 ignored、clippy/fmt、`pnpm test` 261 文件/2811 用例、ARM64 未签名安装包 18,839,602 字节 SHA-256 `583D9CEF...C794` 与运行时 `tray_handles=1` 验证通过；GitHub Release v1.0.1 已发布 |
 
 ## 检查点
 

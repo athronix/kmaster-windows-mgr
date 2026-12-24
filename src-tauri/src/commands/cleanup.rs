@@ -163,7 +163,7 @@ pub async fn execute_cleanup(
                 &application_identifier,
             )? {
                 crate::services::cleanup_helper::CleanupHelperOutcome::Completed(result) => {
-                    return Ok(result);
+                    return Ok(*result);
                 }
                 crate::services::cleanup_helper::CleanupHelperOutcome::Cancelled => {
                     return Err(CoreError::operation_cancelled());

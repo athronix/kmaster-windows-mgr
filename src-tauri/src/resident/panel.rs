@@ -74,7 +74,18 @@ pub fn toggle_from(
     source: &str,
     page: Option<PanelPage>,
 ) -> tauri::Result<()> {
-    toggle_entry(app, source, EntryRequest::Resume(page))
+    entry_entry(app, source, EntryRequest::Resume(page), true)
+}
+
+/// Open the panel from a Windows tray hover without toggling a panel that is
+/// already open; repeated hover/enter events must not hide it.
+#[cfg(windows)]
+pub fn hover_from(
+    app: &tauri::AppHandle,
+    source: &str,
+    page: Option<PanelPage>,
+) -> tauri::Result<()> {
+    entry_entry(app, source, EntryRequest::Resume(page), false)
 }
 
 #[cfg(windows)]
@@ -83,7 +94,7 @@ pub fn toggle_page_from(
     source: &str,
     page: PanelPage,
 ) -> tauri::Result<()> {
-    toggle_entry(app, source, EntryRequest::Select(page))
+    entry_entry(app, source, EntryRequest::Select(page), true)
 }
 
 #[derive(Clone, Copy)]
@@ -121,7 +132,12 @@ impl EntryRequest {
     }
 }
 
-fn toggle_entry(app: &tauri::AppHandle, source: &str, request: EntryRequest) -> tauri::Result<()> {
+fn entry_entry(
+    app: &tauri::AppHandle,
+    source: &str,
+    request: EntryRequest,
+    allow_toggle: bool,
+) -> tauri::Result<()> {
     let state = app.state::<Arc<ResidentState>>();
     // Resolve shortcuts before repeat detection so an unavailable Power entry
     // still toggles the CPU page it actually opened on a batteryless desktop.
@@ -143,6 +159,9 @@ fn toggle_entry(app: &tauri::AppHandle, source: &str, request: EntryRequest) -> 
         .as_str()
         == source;
     let was_open = state.panel_open.load(Ordering::Relaxed);
+    if entry_should_skip(was_open, allow_toggle) {
+        return Ok(());
+    }
     let previous = *state
         .panel_page
         .lock()
@@ -168,6 +187,12 @@ fn toggle_entry(app: &tauri::AppHandle, source: &str, request: EntryRequest) -> 
     }
     log::info!("resident_panel_entry source={source} switching={was_open} metric={selected:?}");
     open(app)
+}
+
+fn entry_should_skip(was_open: bool, allow_toggle: bool) -> bool {
+    // Hover entry never toggles an already-open panel; repeated Enter events
+    // or focus handoff must not hide it.
+    was_open && !allow_toggle
 }
 
 fn entry_selection(previous: PanelPage, requested: Option<PanelPage>, is_open: bool) -> PanelPage {
@@ -904,6 +929,14 @@ mod tests {
         assert!(defer_entry_blur(false, true));
         assert!(defer_entry_blur(true, false));
         assert!(!defer_entry_blur(false, false));
+    }
+
+    #[test]
+    fn hover_entry_never_toggles_an_open_panel() {
+        assert!(entry_should_skip(true, false));
+        assert!(!entry_should_skip(false, false));
+        assert!(!entry_should_skip(true, true));
+        assert!(!entry_should_skip(false, true));
     }
 
     #[test]

@@ -36,6 +36,7 @@ pub struct DisplayState {
     entries: HashMap<DisplayId, DisplayEntry>,
     locale: String,
     visible: Vec<DisplayId>,
+    #[cfg(not(windows))]
     summary: String,
     pub renders: u64,
     #[cfg(target_os = "macos")]
@@ -222,8 +223,11 @@ fn ensure(app: &tauri::AppHandle, id: DisplayId, labels: &labels::Labels) -> tau
     let builder = TrayIconBuilder::with_id(id.tray_id())
         .icon(icon)
         .icon_as_template(cfg!(target_os = "macos"))
-        .tooltip(labels.app_name())
-        .show_menu_on_left_click(false)
+        .show_menu_on_left_click(false);
+    // Windows opens the tray panel on hover instead of showing a native tooltip.
+    #[cfg(not(windows))]
+    let builder = builder.tooltip(labels.app_name());
+    let builder = builder
         .on_menu_event(|app, event| match event.id().as_ref() {
             #[cfg(target_os = "linux")]
             "resident-status" => {
@@ -259,6 +263,16 @@ fn ensure(app: &tauri::AppHandle, id: DisplayId, labels: &labels::Labels) -> tau
             #[cfg(windows)]
             if matches!(event, TrayIconEvent::Leave { .. }) {
                 panel::tray_pointer_left(tray.app_handle());
+            }
+            #[cfg(windows)]
+            if id == DisplayId::App && matches!(event, TrayIconEvent::Enter { .. }) {
+                let app = tray.app_handle().clone();
+                // Never create or focus WebView2 inside the native tray callback.
+                tauri::async_runtime::spawn(async move {
+                    if let Err(error) = panel::hover_from(&app, id.tray_id(), id.page()) {
+                        super::diagnostics::Failure::record("panel_hover_entry", &error);
+                    }
+                });
             }
             if matches!(
                 event,
@@ -502,14 +516,16 @@ fn render(
         state.locale = labels.locale;
         return Ok(());
     }
+    // Windows shows the tray panel directly on hover, so its brand icon keeps
+    // no native tooltip and never falls back to separate metric tray icons.
+    // Other platforms retain the native summary tooltip behavior.
+    #[cfg(not(windows))]
     let summary = entries
         .iter()
         .map(|entry| entry.tooltip.as_str())
         .collect::<Vec<_>>()
         .join("\n");
-    // Windows removes hidden icons from the notification area, so NIM_MODIFY
-    // fails for the retained brand handle. Keep its tooltip cache unchanged
-    // while hidden and apply the latest summary when that entry is shown again.
+    #[cfg(not(windows))]
     if state.visible.contains(&DisplayId::App) && state.summary != summary {
         if let Some(tray) = app.tray_by_id(DisplayId::App.tray_id()) {
             tray.set_tooltip(Some(format!("{}\n{summary}", labels.app_name())))?;

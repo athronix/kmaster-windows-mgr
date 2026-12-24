@@ -25,6 +25,7 @@ impl Labels {
         }
     }
 
+    #[cfg(not(windows))]
     pub fn app_name(&self) -> &'static str {
         self.messages.text("/common/appName")
     }

@@ -52,3 +52,4 @@
 - `src-tauri/src/resident/boost_ball.rs`、`src-tauri/capabilities/boost-ball.json`：悬浮加速球 Tauri 窗口与权限。
 - `src/components/custom/md-page-tabs.vue`、`src/layouts/components/md-cleanup-tabs.vue`、`src/layouts/components/md-system-tools-tabs.vue`：页面标签栏组件。
 - `docs/changes/CL-022-cleanup-startup-fixes/`：CL-022 深度清理与启动项清理修复调研、技术方案与测试文档。
+- `docs/changes/CL-023-tray-icons-hover/`：CL-023 Windows 托盘图标与悬浮弹窗修复调研、技术方案与测试文档。

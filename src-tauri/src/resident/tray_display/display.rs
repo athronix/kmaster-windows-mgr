@@ -66,6 +66,7 @@ pub fn indicator_title(
     (!title.is_empty()).then_some(title)
 }
 
+#[cfg(any(not(windows), test))]
 pub fn desired(preferences: &ResidentPreferences) -> Vec<DisplayId> {
     if !preferences.enabled {
         return Vec::new();
@@ -108,22 +109,14 @@ pub fn desired(preferences: &ResidentPreferences) -> Vec<DisplayId> {
 }
 
 #[cfg(any(windows, test))]
-pub fn windows_desired(preferences: &ResidentPreferences, taskbar_active: bool) -> Vec<DisplayId> {
-    if !preferences.enabled {
+pub fn windows_desired(preferences: &ResidentPreferences, _taskbar_active: bool) -> Vec<DisplayId> {
+    // Windows shows only the brand tray icon. Metric values belong to the
+    // taskbar display, floating monitor, or tray panel, never separate
+    // notification-area icons (which also avoid depending on taskbar fallback).
+    if !preferences.enabled || !preferences.effective_icon() {
         return Vec::new();
     }
-    if taskbar_active
-        || preferences.windows_display_mode
-            == crate::resident::preference_schema::WindowsDisplayMode::Floating
-    {
-        if preferences.effective_icon() {
-            vec![DisplayId::App]
-        } else {
-            Vec::new()
-        }
-    } else {
-        desired(preferences)
-    }
+    vec![DisplayId::App]
 }
 
 pub fn entries(

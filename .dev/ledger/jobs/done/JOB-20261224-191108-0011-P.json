@@ -1,0 +1,21 @@
+{
+  "job_id": "JOB-20261224-191108-0011-P",
+  "task": "progress",
+  "status": "done",
+  "created_at": "2026-12-24T19:11:08+08:00",
+  "updated_at": "2026-12-24T19:11:08+08:00",
+  "input_id": "IN-20261224-191108-0011",
+  "input_ts": "2026-12-24T19:11:08+08:00",
+  "kind_hint": "normal",
+  "since": "2026-12-24T18:41:20+08:00",
+  "until": "2026-12-24T19:11:08+08:00",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "transcript_paths": [
+    "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl"
+  ],
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-24T19:17:09+08:00",
+  "summary": "CL-022 进展收尾：更新 PRG-0020/0021 为 done（ARM64 打包、运行时 CDP 回归、文档回填与提交 6b39ff2a）"
+}

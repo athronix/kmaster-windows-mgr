@@ -97,7 +97,7 @@ struct HelperResponse {
 }
 
 pub enum CleanupHelperOutcome {
-    Completed(CleanupResult),
+    Completed(Box<CleanupResult>),
     Fallback,
     Cancelled,
 }
@@ -200,7 +200,7 @@ pub fn execute_with_privileges(
             result: Some(result),
             error_code: None,
             ..
-        }) => Ok(CleanupHelperOutcome::Completed(result)),
+        }) => Ok(CleanupHelperOutcome::Completed(Box::new(result))),
         Ok(HelperResponse {
             error_code: Some(HelperErrorCode::Cancelled),
             ..

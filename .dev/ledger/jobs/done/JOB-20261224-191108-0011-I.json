@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261224-191108-0011-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-24T19:11:08+08:00",
+  "input_id": "IN-20261224-191108-0011",
+  "input_ts": "2026-12-24T19:11:08+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-24T19:17:09+08:00",
+  "summary": "录入 CL-023 两条意图：移除 Windows 托盘指标图标（仅保留品牌图标）与悬浮托盘图标直接显示托盘弹窗"
+}

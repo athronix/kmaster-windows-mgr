@@ -615,7 +615,7 @@ fn disk_tooltips_use_shared_capacity_precision_without_explanatory_text() {
 }
 
 #[test]
-fn taskbar_fallback_restores_all_metrics_and_never_loses_the_last_entry() {
+fn windows_tray_never_falls_back_to_metric_notification_icons() {
     for bits in 0..(1 << ResidentPreferences::default().metrics.len()) {
         for show_icon in [false, true] {
             let mut prefs = ResidentPreferences {
@@ -625,10 +625,14 @@ fn taskbar_fallback_restores_all_metrics_and_never_loses_the_last_entry() {
             for (i, item) in prefs.metrics.iter_mut().enumerate() {
                 item.enabled = bits & (1 << i) != 0;
             }
-            assert_eq!(windows_desired(&prefs, false), desired(&prefs));
-            let active = windows_desired(&prefs, true);
-            assert_eq!(active.contains(&DisplayId::App), prefs.effective_icon());
-            assert!(active.len() <= 1);
+            let expected = if prefs.effective_icon() {
+                vec![DisplayId::App]
+            } else {
+                Vec::new()
+            };
+            assert_eq!(windows_desired(&prefs, false), expected);
+            assert_eq!(windows_desired(&prefs, true), expected);
+            assert!(windows_desired(&prefs, false).len() <= 1);
             prefs.enabled = false;
             assert!(windows_desired(&prefs, true).is_empty());
             assert!(windows_desired(&prefs, false).is_empty());

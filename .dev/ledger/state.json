@@ -1,10 +1,10 @@
 {
-  "active_turn": true,
-  "last_event": "UserPromptSubmit",
-  "last_event_at": "2026-12-24T18:48:22+08:00",
-  "last_input_id": "IN-20261224-184822-0010",
+  "active_turn": false,
+  "last_event": "session.execution.succeeded",
+  "last_event_at": "2026-12-24T19:32:53+08:00",
+  "last_input_id": null,
   "seq_date": "20261224",
-  "seq_today": 10,
+  "seq_today": 12,
   "sessions": {
     "__default__": {
       "active_turn": true,
@@ -15,14 +15,14 @@
     "ses_d636fee11ffdg8454oQf4fPJst": {
       "active_turn": false,
       "last_event": "session.execution.succeeded",
-      "last_event_at": "2026-12-23T18:18:11+08:00",
+      "last_event_at": "2026-12-24T19:32:53+08:00",
       "last_input_id": null
     },
     "ses_d6377461dffddEeqdvyEV1lEKK": {
       "active_turn": true,
       "last_event": "UserPromptSubmit",
-      "last_event_at": "2026-12-24T18:48:22+08:00",
-      "last_input_id": "IN-20261224-184822-0010"
+      "last_event_at": "2026-12-24T19:14:26+08:00",
+      "last_input_id": "IN-20261224-191426-0012"
     },
     "ses_d5f70bb89ffdxtT3VS6mwhdIYj": {
       "active_turn": false,

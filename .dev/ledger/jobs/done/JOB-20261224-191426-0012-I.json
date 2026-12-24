@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261224-191426-0012-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-24T19:14:26+08:00",
+  "input_id": "IN-20261224-191426-0012",
+  "input_ts": "2026-12-24T19:14:26+08:00",
+  "kind_hint": "interjection_or_approval",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-24T19:17:10+08:00",
+  "summary": "录入用户发布意图：CL-023 完成后提交 push、打包并发布新版本"
+}

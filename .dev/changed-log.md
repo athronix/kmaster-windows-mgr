@@ -251,3 +251,15 @@
 - 验证：`pnpm test` 261 文件/2811 用例通过；i18n/style/source-language/source-architecture/generated-ui/identity/rule-sources、ESLint `--max-warnings 0` 与 Prettier `--check` 通过；`pnpm build:frontend` 通过（82 JS chunks/11 locale chunks，locale chunk 预算按实测更新）；`cargo fmt --all -- --check` 通过；`cargo test -p kmastermgr-platform --lib elevation::protocol` 4 passed；`cargo test -p kmastermgr --lib` 380 passed/5 ignored；ARM64 release/NSIS 构建通过；本地 release exe + WebView2 CDP 验证启动项方案/自定义出现与消失/待应用标签（清理加速与系统工具）与待应用视图/软件管理无提示/深度清理确认框预选 Chrome 与“关闭 1 个应用并继续”主按钮。
 - 产物：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，18,720,159 字节，SHA-256 `52D6E3EB797F49CD9FE50E37A2C0C77C0F3D3A1912FAE4E5D8402D9E32CA56DE`；`KmasterMgr.exe` 46,119,936 字节（ARM64）；未签名（NotSigned）。
 - 限制：高权限清理助手真实 UAC 端到端执行与取消授权回退路径未验证（当前会话非管理员、UAC 交互无法自动确认）；未点击应用启动项更改与深度清理确认按钮以避免改动本机真实数据；未执行签名、管理员安装/升级/卸载与 x64 构建。
+
+
+## CL-023 Windows 托盘图标与悬浮弹窗修复
+
+- 日期：2026-12-24
+- 类型：fix / ui / release
+- 状态：已完成并发布 v1.0.1（ARM64 未签名）
+- 变更：Windows `tray_display::display::windows_desired` 仅返回品牌图标 `DisplayId::App`（enabled && effective_icon），不再在任务栏展示回退时创建 D/网络上下行/M/C 等指标托盘图标；Windows 品牌图标不设置原生 tooltip（`DisplayState.summary` 与 `set_tooltip` 摘要仅在非 Windows 平台启用，`Labels::app_name` 条件编译）；Windows 监听 `TrayIconEvent::Enter`（仅品牌图标）异步调用 `panel::hover_from` 直接打开托盘面板；`panel::entry_entry(..., allow_toggle=false)` 对已打开面板直接返回，保证重复悬浮/Enter 不关闭面板；顺手将 `CleanupHelperOutcome::Completed` 装箱修复 clippy `large_enum_variant`。版本号统一升级至 1.0.1（package.json、src-tauri/tauri.conf.json、Cargo workspace）。
+- 文件：`src-tauri/src/resident/tray_display/display.rs`、`src-tauri/src/resident/tray_display/display_tests.rs`、`src-tauri/src/resident/tray_display/mod.rs`、`src-tauri/src/resident/tray_display/labels.rs`、`src-tauri/src/resident/panel.rs`、`src-tauri/src/services/cleanup_helper.rs`、`src-tauri/src/commands/cleanup.rs`、`package.json`、`src-tauri/tauri.conf.json`、`Cargo.toml`、`Cargo.lock`、`docs/changes/CL-023-tray-icons-hover/`、`docs/user-guide.md`、`docs/product-features.md`、`docs/test-report.md`、`docs/handover.md`、`docs/deployment-operations.md`、`.dev/` 索引与台账。
+- 验证：`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr --lib -- -D warnings` 通过；`cargo test -p kmastermgr --lib` 381 passed/5 ignored；`pnpm test` 261 文件/2811 用例、`pnpm check:i18n`、Prettier 通过；ARM64 release/NSIS 构建通过；本地 release exe 日志确认 `version=1.0.1`、`resident_runtime_summary tray_handles=1`（仅 1 个品牌托盘图标，旧版 6 个）。
+- 产物：`dist-installer/KmasterMgr-1.0.1-arm64-setup.exe`，18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`；`KmasterMgr.exe` 46,381,056 字节（版本 1.0.1，ARM64）；未签名（NotSigned）；GitHub Release `v1.0.1` 已发布。
+- 限制：系统托盘悬浮/点击未能在 CDP 中自动触发（由 Enter 接线与单元测试覆盖）；未执行签名、管理员安装/升级/卸载与 x64 构建。
