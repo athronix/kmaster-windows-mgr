@@ -305,7 +305,6 @@
     "scanFailedDescription": "Aucun contenu système n'a été modifié. Réessayez la vérification ; si le problème persiste, consultez les journaux dans Paramètres",
     "authorizationPrompt": "KmasterMgr a besoin de l'autorisation de l'administrateur pour exécuter cette tâche de maintenance",
     "rescan": "Vérifiez à nouveau",
-    "filterCategory": "Filtrer les catégories de maintenance",
     "executeOne": "Exécuter",
     "executingOne": "En cours d'exécution",
     "retryOne": "Réessayer",
@@ -342,8 +341,6 @@
       }
     },
     "categories": {
-      "all": "Tous",
-      "recommended": "Suggéré",
       "systemRepair": "Réparation du système",
       "searchAndInterface": "Recherche et interface",
       "network": "Maintenance réseau"
@@ -501,14 +498,12 @@
     "checking": "Vérification des paramètres…",
     "rescan": "Vérifiez à nouveau",
     "restorePrevious": "Restaurer les paramètres précédents",
-    "filterCategory": "Filtrer les catégories d'optimisation",
     "pendingEmpty": {
       "title": "Aucune modification en attente",
       "description": "Choisissez un préréglage ou ajustez les commutateurs pour collecter les modifications ici"
     },
     "categories": {
       "pending": "Modifications en attente",
-      "all": "Tous",
       "performance": "Performances",
       "productivity": "Productivité",
       "privacy": "Confidentialité et distractions",
@@ -1656,6 +1651,9 @@
       "modified": "Configuration modifiée",
       "diagnostics": "A besoin d'attention",
       "missingTarget": "Cible introuvable"
+    },
+    "smartCleanup": {
+      "action": "Nettoyage intelligent ({count})"
     }
   },
   "common": {
@@ -1798,28 +1796,37 @@
     "rescan": "Relancer l’analyse",
     "deviceStatus": "État de l'appareil",
     "deviceInfo": "Infos de l'appareil",
-    "deviceName": "Nom",
+    "deviceName": "Nom de l’appareil",
     "system": "Système",
     "uptime": "Temps de fonctionnement",
     "uptimeFormat": "{days}j {hours}h {minutes}min",
-    "recommendedCleanup": "Nettoyage recommandé",
-    "checkedAt": "Vérifié le {time}",
     "notScanned": "Pas encore analysé",
     "diskSpace": "Espace disque",
-    "availableSpace": "Espace disponible",
-    "totalSpace": "{size} au total",
-    "usedSpace": "Utilisé {size}",
     "analyzeSpace": "Analyser l'espace",
-    "cleanupRecords": "Historique de nettoyage",
-    "dataRemoved": "Données supprimées",
-    "cleanupCount": "{count} nettoyages",
-    "days7": "7 jours",
-    "days30": "30 jours",
-    "days90": "90 jours",
-    "emptyRecords": "Aucun historique de nettoyage",
     "cpuTemperature": "Temp. CPU",
     "boostTitle": "Accélérer le PC",
-    "boostAction": "Accélérer"
+    "boostAction": "Accélérer",
+    "boost": {
+      "idleTitle": "{count} éléments peuvent être accélérés",
+      "idleSummary": "Libération estimée : {memory} de mémoire et {disk} de disque",
+      "runningTitle": "Accélération",
+      "runningHint": "Nettoyage des trois éléments en même temps",
+      "cancelAction": "Annuler l’accélération",
+      "completedTitle": "Accélération terminée",
+      "completedSummary": "{count} éléments nettoyés, {memory} de mémoire et {disk} de disque libérés",
+      "boostAgain": "Accélérer à nouveau",
+      "smartHint": "Les trois utilisent le nettoyage intelligent",
+      "memoryScope": "Nettoyage de la mémoire",
+      "deepScope": "Nettoyage approfondi du C :",
+      "startupScope": "Nettoyage du démarrage",
+      "scopeCount": "{name} {count}"
+    },
+    "startupCard": "Éléments de démarrage",
+    "startupTotal": "Total des éléments de démarrage",
+    "currentNetwork": "Réseau",
+    "diskActivity": "E/S disque",
+    "used": "Utilisé",
+    "totalCapacity": "Total"
   },
   "cleanup": {
     "diskUsageSummary": "{available} disponible",
@@ -3076,8 +3083,8 @@
       },
       "app.vesktop-cache": {
         "name": "Cache de Vesktop",
-        "description": "Caches des réponses web et du code de Vesktop.",
-        "impact": "Quittez Vesktop avant. Connexion, réglages et thèmes conservés."
+        "description": "Caches des réponses web et du code de Vesktop",
+        "impact": "Quittez Vesktop avant. Connexion, réglages et thèmes conservés"
       },
       "app.discord-cache": {
         "name": "Cache Discord",
@@ -3107,7 +3114,7 @@
       "app.netease-music-playback-cache": {
         "name": "Cache de lecture NetEase Music",
         "description": "Données audio temporaires de la lecture en ligne",
-        "impact": "Les téléchargements, playlists et données de compte sont conservés. La lecture peut nécessiter un nouveau chargement. Fermez NetEase Music avant le nettoyage."
+        "impact": "Les téléchargements, playlists et données de compte sont conservés. La lecture peut nécessiter un nouveau chargement. Fermez NetEase Music avant le nettoyage"
       },
       "app.netease-cloud-music-cache": {
         "name": "Cache NetEase Cloud Music",
@@ -3471,23 +3478,23 @@
       },
       "browser.zen-cache": {
         "name": "Cache Zen",
-        "description": "Caches de pages web et de démarrage créés par Zen.",
-        "impact": "Les caches sont recréés au besoin ; les données de navigation sont conservées."
+        "description": "Caches de pages web et de démarrage créés par Zen",
+        "impact": "Les caches sont recréés au besoin ; les données de navigation sont conservées"
       },
       "browser.helium-cache": {
         "name": "Cache Helium",
-        "description": "Caches de pages web, de scripts et graphiques créés par Helium.",
-        "impact": "Les caches sont recréés au besoin ; les données de navigation sont conservées."
+        "description": "Caches de pages web, de scripts et graphiques créés par Helium",
+        "impact": "Les caches sont recréés au besoin ; les données de navigation sont conservées"
       },
       "dev.puppeteer-cache": {
         "name": "Navigateurs Puppeteer",
-        "description": "Environnements Chrome et Firefox téléchargés par Puppeteer.",
-        "impact": "Il faut retélécharger des navigateurs compatibles avant toute automatisation ; impossible hors ligne."
+        "description": "Environnements Chrome et Firefox téléchargés par Puppeteer",
+        "impact": "Il faut retélécharger des navigateurs compatibles avant toute automatisation ; impossible hors ligne"
       },
       "dev.electron-builder-cache": {
         "name": "Cache electron-builder",
-        "description": "Outils de compilation téléchargés par electron-builder.",
-        "impact": "Les prochaines compilations peuvent nécessiter de nouveaux téléchargements et échouer hors ligne."
+        "description": "Outils de compilation téléchargés par electron-builder",
+        "impact": "Les prochaines compilations peuvent nécessiter de nouveaux téléchargements et échouer hors ligne"
       },
       "dev.browser-automation-cache": {
         "name": "Cache d'automatisation du navigateur",
@@ -3631,8 +3638,8 @@
       },
       "special.ai-model-comfyui": {
         "name": "Modèles locaux ComfyUI",
-        "description": "Poids et modèles complets des installations ComfyUI et des dossiers de modèles partagés ou personnalisés.",
-        "impact": "Supprime définitivement les modèles sélectionnés ; les tâches en cours et les autres apps utilisant des modèles partagés peuvent être affectées. Les fichiers impossibles à supprimer car utilisés ou sans autorisation sont ignorés. Sauvegardez vos poids personnalisés. Entrées, sorties et workflows conservés."
+        "description": "Poids et modèles complets des installations ComfyUI et des dossiers de modèles partagés ou personnalisés",
+        "impact": "Supprime définitivement les modèles sélectionnés ; les tâches en cours et les autres apps utilisant des modèles partagés peuvent être affectées. Les fichiers impossibles à supprimer car utilisés ou sans autorisation sont ignorés. Sauvegardez vos poids personnalisés. Entrées, sorties et workflows conservés"
       },
       "special.ai-model-jan": {
         "name": "Modèles locaux Jan",
@@ -3811,8 +3818,8 @@
       },
       "special.windows-system-temp": {
         "name": "Fichiers temporaires système",
-        "description": "Nettoie les fichiers SystemTemp de plus de 7 jours.",
-        "impact": "Conserve les fichiers récents et ignore ceux qui ne peuvent pas être supprimés. Des droits administrateur peuvent être nécessaires."
+        "description": "Nettoie les fichiers SystemTemp de plus de 7 jours",
+        "impact": "Conserve les fichiers récents et ignore ceux qui ne peuvent pas être supprimés. Des droits administrateur peuvent être nécessaires"
       },
       "special.windows-system-logs": {
         "name": "Fichiers journaux Windows",
@@ -4789,16 +4796,27 @@
     "usageTitle": "Utilisation mémoire {percent}",
     "smartBadge": "Nettoyage intelligent recommandé",
     "description": "Le nettoyage intelligent libère uniquement la mémoire, sans risque et réversible. Activez l’option pour fermer aussi les processus gourmands en arrière-plan ; enregistrez d’abord",
-    "metricsLabel": "Indicateurs mémoire",
-    "unknown": "Indisponible",
-    "cpuHint": "Utilisation du processeur",
-    "diskHint": "Utilisation du disque système",
-    "planTitle": "Plan de nettoyage",
-    "planDescription": "Le nettoyage intelligent reste la priorité ; le nettoyage des processus est facultatif et nécessite une confirmation",
-    "confirmHint": "Les processus gourmands en arrière-plan vont être fermés. Confirmez avoir enregistré votre travail",
-    "smartPlan": "Plan actuel : Nettoyage intelligent",
     "cleaning": "Nettoyage…",
-    "cleanAction": "Nettoyer maintenant"
+    "cleanAction": "Nettoyer maintenant",
+    "columns": {
+      "processName": "Processus",
+      "memoryUsage": "Mémoire",
+      "suggestion": "Suggestion",
+      "cleanSwitch": "Interrupteur"
+    },
+    "suggestions": {
+      "currentApp": "Application actuelle, conservée",
+      "system": "Processus système, conservé",
+      "highBackground": "Processus d’arrière-plan gourmand, à nettoyer si besoin",
+      "background": "Processus d’arrière-plan, facultatif"
+    },
+    "note": "Le nettoyage intelligent ne ferme pas les applications. L’Explorateur de fichiers et KmasterMgr sont toujours conservés",
+    "selectionSummary": "{count} éléments sélectionnés, libération estimée {size}",
+    "schemeLabel": "Plan de nettoyage",
+    "schemeSmart": "Nettoyage intelligent",
+    "noProcesses": "Aucune application en cours d’exécution",
+    "completed": "{count} éléments nettoyés, {size} de mémoire libérés",
+    "failed": "Échec du nettoyage de la mémoire. Veuillez réessayer"
   },
   "softwareManagement": {
     "title": "Gestion des logiciels",
@@ -4813,7 +4831,11 @@
   "boostBall": {
     "title": "Boule d’accélération",
     "dragHint": "Déplacer la boule d’accélération",
-    "openMain": "Ouvrir la fenêtre principale",
-    "boosting": "Accélération…"
+    "boosting": "Accélération…",
+    "runningToast": "Accélération…",
+    "runningDetail": "Nettoyage de la mémoire, du disque C : et du démarrage",
+    "completedToast": "Accélération terminée, {count} éléments nettoyés",
+    "completedDetail": "{memory} de mémoire et {disk} de disque libérés",
+    "viewResults": "Voir les résultats"
   }
 }

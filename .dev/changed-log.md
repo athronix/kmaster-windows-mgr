@@ -218,3 +218,13 @@
 - 产物：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`（2026-12-24 修复启动死锁后重建），17,311,228 字节，SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`；`KmasterMgr.exe` 44,426,752 字节（ARM64）、`KMasterPrivileged.exe` 5,164,032 字节（ARM64）、`KMasterExplorer.dll` 114,688 字节（ARM64）、`explorer_identity.msix` `ProcessorArchitecture="arm64"`；全部 `NotSigned`。
 - 修复：部署后主界面打不开/托盘弹窗无数据/退出无响应系 `boost_ball_set_visible` 同步命令在 UI 线程创建 WebView 造成主线程死锁；改为异步工作线程（提交 `2083d307` 已 push），重新打包并本地验证主窗口渲染、托盘弹窗数据、悬浮球窗口创建与 `resident_quit` 退出（`exit_code=0`）。
 - 限制：未做真实桌面视觉/交互人工冒烟；未发布 GitHub Release；x64 原生构建/管理员安装冒烟仍待验证。
+
+## CL-020 高保真设计对齐与智能清理重构
+
+- 日期：2026-12-24
+- 类型：feat / ui / refactor / test / docs
+- 状态：已完成（前端门禁/单测/覆盖率、运行时截图验证、ARM64 未签名重建通过）
+- 变更：我的电脑按高保真 01.1 重排并实现 01.2~01.5 加速状态；系统工具隐藏第二行筛选栏并在顶部标签显示待应用/分类数量；桌面悬浮加速球按 06.*/加速后设计实现 56×280 胶囊、盾牌、占比环、速率、CPU/温度、火箭 GIF 点火与左右浮层；内存清理按 02.1 重构并展示运行中应用列表与开关；新增共享 smart-boost-store 并行执行内存清理/深度清理/启动项清理并支持进度/取消/分项结果；新增启动项智能推荐安全规则（仅禁用纯用户应用启动文件夹/计划任务/高级自动运行及更新相关项，保留系统服务/安全/输入法/驱动/系统任务/注册表启动等）；更新 11 个 locale 与 locale chunk 实测预算。
+- 文件：src/pages/overview/index.vue、src/pages/memory-cleanup/、src/pages/boost-ball/index.vue、src/stores/smart-boost-store.ts、src/lib/utils/startup/startup-smart-recommendation.ts、src/layouts/components/md-system-tools-tabs.vue、src/components/custom/md-page-tabs.vue、src-tauri/src/resident/boost_ball.rs、src/assets/images/、scripts/check-build-output.mjs、docs/changes/CL-020-design-alignment/、docs/user-guide.md、docs/product-features.md、.dev/ 索引与台账。
+- 验证：pnpm test 257 文件/2791 用例通过；vitest coverage 通过（Statements 86.01%、Branches 83.81%、Functions 91.71%、Lines 88.01%）；ESLint/Prettier/i18n/style/architecture/source-language/generated-ui/identity/rule-sources 通过；pnpm build:frontend 通过（85 JS chunks/11 locale chunks）；cargo fmt --check 通过；ARM64 release/NSIS 构建通过并在本地运行 release exe 截图验证我的电脑/系统工具/内存清理/悬浮加速球；安装包：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`（2026-12-24 CL-020 重建），18,657,210 字节，SHA-256 `399A77FB30423C37AFE080DFF5A8834E908742539ED462BA8B287B38C7F4B790`；`KmasterMgr.exe` 45,924,864 字节（ARM64）；安装包与二进制未签名（NotSigned）（未签名）。
+- 限制：未执行管理员安装/签名/真实交互清理冒烟；一键加速实际执行会修改宿主状态，未在验证机触发端到端清理；Rust 全量 clippy/test 未在本轮重跑。

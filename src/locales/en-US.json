@@ -305,7 +305,6 @@
     "scanFailedDescription": "No system content was changed. Try the check again; if the issue continues, review the logs in Settings",
     "authorizationPrompt": "KmasterMgr needs administrator permission to run this maintenance task",
     "rescan": "Check Again",
-    "filterCategory": "Filter maintenance categories",
     "executeOne": "Run",
     "executingOne": "Running",
     "retryOne": "Retry",
@@ -342,8 +341,6 @@
       }
     },
     "categories": {
-      "all": "All",
-      "recommended": "Suggested",
       "systemRepair": "System Repair",
       "searchAndInterface": "Search & Interface",
       "network": "Network maintenance"
@@ -501,14 +498,12 @@
     "checking": "Checking settings…",
     "rescan": "Check Again",
     "restorePrevious": "Restore Previous Settings",
-    "filterCategory": "Filter optimization categories",
     "pendingEmpty": {
       "title": "No pending changes",
       "description": "Choose a preset or adjust switches to collect changes here"
     },
     "categories": {
       "pending": "Pending changes",
-      "all": "All",
       "performance": "Performance",
       "productivity": "Productivity",
       "privacy": "Privacy & Distractions",
@@ -1656,6 +1651,9 @@
       "modified": "Configuration modified",
       "diagnostics": "Needs attention",
       "missingTarget": "Missing target"
+    },
+    "smartCleanup": {
+      "action": "Smart cleanup ({count})"
     }
   },
   "common": {
@@ -1798,28 +1796,37 @@
     "rescan": "Scan Again",
     "deviceStatus": "Device status",
     "deviceInfo": "Device info",
-    "deviceName": "Name",
+    "deviceName": "Device name",
     "system": "System",
     "uptime": "Uptime",
     "uptimeFormat": "{days}d {hours}h {minutes}m",
-    "recommendedCleanup": "Recommended cleanup",
-    "checkedAt": "Checked {time}",
     "notScanned": "Not scanned yet",
     "diskSpace": "Disk space",
-    "availableSpace": "Available space",
-    "totalSpace": "{size} total",
-    "usedSpace": "Used {size}",
     "analyzeSpace": "Analyze space",
-    "cleanupRecords": "Cleanup records",
-    "dataRemoved": "Data removed",
-    "cleanupCount": "{count} cleanups",
-    "days7": "7 days",
-    "days30": "30 days",
-    "days90": "90 days",
-    "emptyRecords": "No cleanup records yet",
     "cpuTemperature": "CPU temp",
     "boostTitle": "PC Boost",
-    "boostAction": "Boost now"
+    "boostAction": "Boost now",
+    "boost": {
+      "idleTitle": "Found {count} items to boost",
+      "idleSummary": "Estimated release: {memory} memory and {disk} disk space",
+      "runningTitle": "Boosting",
+      "runningHint": "Cleaning all three items at once",
+      "cancelAction": "Cancel boost",
+      "completedTitle": "Boost complete",
+      "completedSummary": "Cleaned {count} items, freed {memory} memory and {disk} disk space",
+      "boostAgain": "Boost again",
+      "smartHint": "All three use smart cleanup",
+      "memoryScope": "Memory cleanup",
+      "deepScope": "C: deep cleanup",
+      "startupScope": "Startup cleanup",
+      "scopeCount": "{name} {count}"
+    },
+    "startupCard": "Startup items",
+    "startupTotal": "Total startup items",
+    "currentNetwork": "Network",
+    "diskActivity": "Disk I/O",
+    "used": "Used",
+    "totalCapacity": "Total"
   },
   "cleanup": {
     "diskUsageSummary": "{available} available",
@@ -2801,43 +2808,43 @@
     "entries": {
       "system.user-temp": {
         "name": "Old temporary files",
-        "description": "Temporary working files created by the operating system and applications.",
-        "impact": "Files in use are skipped. Applications recreate temporary content when needed."
+        "description": "Temporary working files created by the operating system and applications",
+        "impact": "Files in use are skipped. Applications recreate temporary content when needed"
       },
       "system.darwin-user-cache": {
         "name": "Inactive system cache",
-        "description": "Per-user system cache files not updated for more than seven days.",
-        "impact": "Settings and personal files are kept. macOS recreates cache data when needed."
+        "description": "Per-user system cache files not updated for more than seven days",
+        "impact": "Settings and personal files are kept. macOS recreates cache data when needed"
       },
       "system.old-diagnostic-logs": {
         "name": "Old diagnostic logs",
-        "description": "User-level application logs and crash reports older than seven days.",
-        "impact": "Recent logs remain available, but removed historical diagnostics cannot be used later."
+        "description": "User-level application logs and crash reports older than seven days",
+        "impact": "Recent logs remain available, but removed historical diagnostics cannot be used later"
       },
       "system.quicklook-cache": {
         "name": "Quick Look cache",
-        "description": "Thumbnails and temporary previews generated by Quick Look.",
-        "impact": "Original files are kept. The first new preview may take a moment to regenerate."
+        "description": "Thumbnails and temporary previews generated by Quick Look",
+        "impact": "Original files are kept. The first new preview may take a moment to regenerate"
       },
       "system.help-cache": {
         "name": "System Help cache",
-        "description": "Downloaded content and search data used by macOS Help.",
-        "impact": "Help settings are kept. Help content may load again the next time it is opened."
+        "description": "Downloaded content and search data used by macOS Help",
+        "impact": "Help settings are kept. Help content may load again the next time it is opened"
       },
       "system.geo-services-cache": {
         "name": "Maps and location cache",
-        "description": "Cached geographic data stored by Maps and location services.",
-        "impact": "Location permissions are unchanged. Map data may be downloaded again."
+        "description": "Cached geographic data stored by Maps and location services",
+        "impact": "Location permissions are unchanged. Map data may be downloaded again"
       },
       "system.apple-media-cache": {
         "name": "Apple media services cache",
-        "description": "Temporary data used by the App Store, Music, and other Apple media services.",
-        "impact": "Purchases and media libraries are kept. Content may load again on the next visit."
+        "description": "Temporary data used by the App Store, Music, and other Apple media services",
+        "impact": "Purchases and media libraries are kept. Content may load again on the next visit"
       },
       "system.parsecd-cache": {
         "name": "System suggestions cache",
-        "description": "Temporary indexes generated by the macOS suggestions service.",
-        "impact": "Personal files are kept. macOS rebuilds suggestions indexes as needed."
+        "description": "Temporary indexes generated by the macOS suggestions service",
+        "impact": "Personal files are kept. macOS rebuilds suggestions indexes as needed"
       },
       "system.aerial-video-downloads": {
         "name": "Downloaded aerial videos",
@@ -2851,1258 +2858,1258 @@
       },
       "system.apple-intelligence-cache": {
         "name": "Apple Intelligence cache",
-        "description": "Temporary data generated by local Apple Intelligence services.",
-        "impact": "Models and personal content are kept. Some cache may be regenerated at startup."
+        "description": "Temporary data generated by local Apple Intelligence services",
+        "impact": "Models and personal content are kept. Some cache may be regenerated at startup"
       },
       "system.thumbnail-cache": {
         "name": "File preview cache",
-        "description": "Previews generated while browsing files.",
-        "impact": "Original files are kept. Previews are regenerated when needed."
+        "description": "Previews generated while browsing files",
+        "impact": "Original files are kept. Previews are regenerated when needed"
       },
       "system.directx-shader-cache": {
         "name": "DirectX shader cache",
-        "description": "Compiled DirectX shader cache generated by graphics drivers and applications.",
-        "impact": "Games and application data are kept. Graphics applications may briefly recompile shaders."
+        "description": "Compiled DirectX shader cache generated by graphics drivers and applications",
+        "impact": "Games and application data are kept. Graphics applications may briefly recompile shaders"
       },
       "system.crash-dumps": {
         "name": "Crash dumps",
-        "description": "Diagnostic dump files created when applications crash.",
-        "impact": "Removed dumps can no longer be used to investigate earlier crashes."
+        "description": "Diagnostic dump files created when applications crash",
+        "impact": "Removed dumps can no longer be used to investigate earlier crashes"
       },
       "system.error-reports": {
         "name": "Windows error reports",
-        "description": "Older Windows Error Reporting diagnostics for the current user.",
-        "impact": "Windows continues to work, but removed reports are no longer available for troubleshooting."
+        "description": "Older Windows Error Reporting diagnostics for the current user",
+        "impact": "Windows continues to work, but removed reports are no longer available for troubleshooting"
       },
       "system.stale-partial-downloads": {
         "name": "Stale incomplete downloads",
-        "description": "Incomplete browser and download-manager files that have not changed for more than seven days.",
-        "impact": "Removed downloads cannot be resumed. Recent tasks and completed files are kept."
+        "description": "Incomplete browser and download-manager files that have not changed for more than seven days",
+        "impact": "Removed downloads cannot be resumed. Recent tasks and completed files are kept"
       },
       "app.slack-cache": {
         "name": "Slack cache",
-        "description": "Rebuildable web response, script, and graphics cache generated by Slack.",
-        "impact": "Workspaces, messages, and sign-in state are kept. Close Slack before cleaning."
+        "description": "Rebuildable web response, script, and graphics cache generated by Slack",
+        "impact": "Workspaces, messages, and sign-in state are kept. Close Slack before cleaning"
       },
       "app.lark-renderer-cache": {
         "name": "Lark rendering cache",
-        "description": "Rebuildable web responses, code, GPU, shader, and Service Worker cache generated by Lark.",
-        "impact": "Accounts, messages, downloads, workspaces, browser storage, and sign-in state are kept. Close Lark before cleaning."
+        "description": "Rebuildable web responses, code, GPU, shader, and Service Worker cache generated by Lark",
+        "impact": "Accounts, messages, downloads, workspaces, browser storage, and sign-in state are kept. Close Lark before cleaning"
       },
       "app.wechat-cache": {
         "name": "WeChat application cache",
-        "description": "Rebuildable web, code, GPU, shader, and Service Worker response cache generated by WeChat.",
-        "impact": "Accounts, chats, files, mini-program storage, browser data, and sign-in state are kept. Close WeChat before cleaning."
+        "description": "Rebuildable web, code, GPU, shader, and Service Worker response cache generated by WeChat",
+        "impact": "Accounts, chats, files, mini-program storage, browser data, and sign-in state are kept. Close WeChat before cleaning"
       },
       "app.wecom-cache": {
         "name": "WeCom application cache",
-        "description": "Rebuildable CEF web, code, GPU, shader, component, and Service Worker response cache generated by WeCom.",
-        "impact": "Profiles, messages, mail, documents, downloads, browser data, and sign-in state are kept. Close WeCom before cleaning."
+        "description": "Rebuildable CEF web, code, GPU, shader, component, and Service Worker response cache generated by WeCom",
+        "impact": "Profiles, messages, mail, documents, downloads, browser data, and sign-in state are kept. Close WeCom before cleaning"
       },
       "app.qq-cache": {
         "name": "QQ application cache",
-        "description": "Rebuildable web, code, GPU, shader, and partition rendering cache generated by QQ.",
-        "impact": "Accounts, messages, files, packages, browser data, and sign-in state are kept. Close QQ before cleaning."
+        "description": "Rebuildable web, code, GPU, shader, and partition rendering cache generated by QQ",
+        "impact": "Accounts, messages, files, packages, browser data, and sign-in state are kept. Close QQ before cleaning"
       },
       "app.qq-update-cache": {
         "name": "QQ downloaded updates",
-        "description": "Old downloaded update archives retained after QQ extracted its hot-update bundles.",
-        "impact": "Active and pending versions, accounts, messages, files, and sign-in state are kept. Removed updates may need to be downloaded again."
+        "description": "Old downloaded update archives retained after QQ extracted its hot-update bundles",
+        "impact": "Active and pending versions, accounts, messages, files, and sign-in state are kept. Removed updates may need to be downloaded again"
       },
       "app.ollama-update-cache": {
         "name": "Ollama downloaded updates",
-        "description": "Stale macOS update archives downloaded by Ollama.",
-        "impact": "Models, manifests, settings, accounts, and the installed app are kept. Removed updates may need to be downloaded again."
+        "description": "Stale macOS update archives downloaded by Ollama",
+        "impact": "Models, manifests, settings, accounts, and the installed app are kept. Removed updates may need to be downloaded again"
       },
       "app.parallels-windows-image-cache": {
         "name": "Parallels Windows images",
-        "description": "Old Windows ESD installation images downloaded by Parallels Desktop.",
-        "impact": "Virtual machines, snapshots, configuration, and user files are kept. A removed installer image may need to be downloaded again."
+        "description": "Old Windows ESD installation images downloaded by Parallels Desktop",
+        "impact": "Virtual machines, snapshots, configuration, and user files are kept. A removed installer image may need to be downloaded again"
       },
       "app.ynote-cache": {
         "name": "YNote cache",
-        "description": "Rebuildable interface, diagnostic log, and downloaded update data generated by YNote.",
-        "impact": "Notes, attachments, backups, settings, browser storage, and sign-in state are kept. Close YNote before cleaning."
+        "description": "Rebuildable interface, diagnostic log, and downloaded update data generated by YNote",
+        "impact": "Notes, attachments, backups, settings, browser storage, and sign-in state are kept. Close YNote before cleaning"
       },
       "app.qqlive-rendering-cache": {
         "name": "QQLive interface cache",
-        "description": "Temporary image, icon, web, code, GPU, and shader data generated by QQLive's desktop interface.",
-        "impact": "Runtime components, offline packages, account state, settings, and browser storage are kept. Close QQLive before cleaning."
+        "description": "Temporary image, icon, web, code, GPU, and shader data generated by QQLive's desktop interface",
+        "impact": "Runtime components, offline packages, account state, settings, and browser storage are kept. Close QQLive before cleaning"
       },
       "app.qqlive-update-cache": {
         "name": "Tencent Video downloaded update",
         "description": "Downloaded installer and extracted files for a pending Tencent Video update",
-        "impact": "Keeps the current app, offline videos, account, and watch history. The pending update is canceled, but Tencent Video may automatically download it again on restart."
+        "impact": "Keeps the current app, offline videos, account, and watch history. The pending update is canceled, but Tencent Video may automatically download it again on restart"
       },
       "app.youku-rendering-cache": {
         "name": "Youku interface cache",
         "description": "Regenerable web, code, graphics, and cover image caches from Youku",
-        "impact": "Keeps offline videos, download records, account, and settings. Close Youku first; images may download again."
+        "impact": "Keeps offline videos, download records, account, and settings. Close Youku first; images may download again"
       },
       "app.iqiyi-rendering-cache": {
         "name": "iQIYI interface cache",
         "description": "Temporary interface cache generated by iQIYI",
-        "impact": "Keeps offline videos, download records, account, and settings. Close iQIYI first."
+        "impact": "Keeps offline videos, download records, account, and settings. Close iQIYI first"
       },
       "app.flashvoice-cache": {
         "name": "FlashVoice cache",
-        "description": "Rebuildable WebKit or WebView2 content, code, graphics, component, and diagnostic cache generated by FlashVoice.",
-        "impact": "Speech models, recordings, transcriptions, settings, and application files are kept. Close FlashVoice before cleaning."
+        "description": "Rebuildable WebKit or WebView2 content, code, graphics, component, and diagnostic cache generated by FlashVoice",
+        "impact": "Speech models, recordings, transcriptions, settings, and application files are kept. Close FlashVoice before cleaning"
       },
       "app.utools-rendering-cache": {
         "name": "uTools rendering cache",
-        "description": "Rebuildable web, code, GPU, shader, partition, and diagnostic cache generated by uTools.",
-        "impact": "Clipboard history, plugins, databases, settings, and browser storage are kept. Close uTools before cleaning."
+        "description": "Rebuildable web, code, GPU, shader, partition, and diagnostic cache generated by uTools",
+        "impact": "Clipboard history, plugins, databases, settings, and browser storage are kept. Close uTools before cleaning"
       },
       "app.baidu-netdisk-rendering-cache": {
         "name": "BaiduNetdisk rendering cache",
-        "description": "Rebuildable web, code, GPU, and shader cache generated by the BaiduNetdisk interface.",
-        "impact": "Cloud files, account and transfer databases, sync state, settings, and browser storage are kept. Close BaiduNetdisk before cleaning."
+        "description": "Rebuildable web, code, GPU, and shader cache generated by the BaiduNetdisk interface",
+        "impact": "Cloud files, account and transfer databases, sync state, settings, and browser storage are kept. Close BaiduNetdisk before cleaning"
       },
       "app.manus-rendering-cache": {
         "name": "Manus rendering cache",
-        "description": "Rebuildable web, code, GPU, shader, and dictionary cache generated by Manus.",
-        "impact": "Tasks, local files, credentials, settings, cookies, and browser storage are kept. Close Manus before cleaning."
+        "description": "Rebuildable web, code, GPU, shader, and dictionary cache generated by Manus",
+        "impact": "Tasks, local files, credentials, settings, cookies, and browser storage are kept. Close Manus before cleaning"
       },
       "app.manus-update-cache": {
         "name": "Manus downloaded update",
-        "description": "Downloaded desktop update packages and pending update metadata cached by Manus.",
-        "impact": "Tasks, local files, credentials, settings, and the installed application are kept. The update may need to be downloaded again."
+        "description": "Downloaded desktop update packages and pending update metadata cached by Manus",
+        "impact": "Tasks, local files, credentials, settings, and the installed application are kept. The update may need to be downloaded again"
       },
       "app.workbuddy-rendering-cache": {
         "name": "WorkBuddy rendering cache",
-        "description": "Rebuildable web, code, GPU, shader, and partition cache generated by WorkBuddy.",
-        "impact": "Tasks, projects, artifacts, databases, skills, connectors, runtimes, settings, and browser state are kept. Close WorkBuddy before cleaning."
+        "description": "Rebuildable web, code, GPU, shader, and partition cache generated by WorkBuddy",
+        "impact": "Tasks, projects, artifacts, databases, skills, connectors, runtimes, settings, and browser state are kept. Close WorkBuddy before cleaning"
       },
       "app.clash-verge-diagnostic-cache": {
         "name": "Clash Verge diagnostic logs",
-        "description": "Diagnostic log data generated by Clash Verge.",
-        "impact": "Profiles, proxy configuration, runtime components, GeoIP data, and browser storage are kept. Close Clash Verge before cleaning."
+        "description": "Diagnostic log data generated by Clash Verge",
+        "impact": "Profiles, proxy configuration, runtime components, GeoIP data, and browser storage are kept. Close Clash Verge before cleaning"
       },
       "app.youdao-translation-cache": {
         "name": "Youdao translation cache",
-        "description": "Temporary translation, image, WebKit, and crash data generated by Youdao Dictionary.",
-        "impact": "Dictionaries, history, documents, preferences, and account state are kept. Close Youdao Dictionary before cleaning."
+        "description": "Temporary translation, image, WebKit, and crash data generated by Youdao Dictionary",
+        "impact": "Dictionaries, history, documents, preferences, and account state are kept. Close Youdao Dictionary before cleaning"
       },
       "app.gitmind-rendering-cache": {
         "name": "GitMind rendering cache",
-        "description": "Rebuildable Electron and WebView2 content, code, GPU, shader, component, and diagnostic cache generated by GitMind.",
-        "impact": "Mind maps, credentials, history, settings, browser storage, and update packages are kept. Close GitMind before cleaning."
+        "description": "Rebuildable Electron and WebView2 content, code, GPU, shader, component, and diagnostic cache generated by GitMind",
+        "impact": "Mind maps, credentials, history, settings, browser storage, and update packages are kept. Close GitMind before cleaning"
       },
       "app.whatsapp-rendering-cache": {
         "name": "WhatsApp rendering cache",
-        "description": "Rebuildable WebView2 content, code, GPU, shader, component, dictionary, and response cache generated by WhatsApp.",
-        "impact": "Accounts, messages, credentials, settings, history, network state, and browser storage are kept. Close WhatsApp before cleaning."
+        "description": "Rebuildable WebView2 content, code, GPU, shader, component, dictionary, and response cache generated by WhatsApp",
+        "impact": "Accounts, messages, credentials, settings, history, network state, and browser storage are kept. Close WhatsApp before cleaning"
       },
       "app.electron-updater-cache": {
         "name": "Electron application update cache",
-        "description": "Downloaded update installers retained by GoWhisper, WeFlow, and GitMind.",
-        "impact": "Applications and their data are kept. Removed update packages may be downloaded again; close the affected applications first."
+        "description": "Downloaded update installers retained by GoWhisper, WeFlow, and GitMind",
+        "impact": "Applications and their data are kept. Removed update packages may be downloaded again; close the affected applications first"
       },
       "app.lobsterai-update-cache": {
         "name": "LobsterAI update cache",
-        "description": "Downloaded automatic-update disk images retained by LobsterAI.",
-        "impact": "Skills, integrations, local databases, and settings are kept. A removed update may be downloaded again."
+        "description": "Downloaded automatic-update disk images retained by LobsterAI",
+        "impact": "Skills, integrations, local databases, and settings are kept. A removed update may be downloaded again"
       },
       "app.qwenwork-cache": {
         "name": "QwenWork rendering cache",
-        "description": "Rebuildable web, code, GPU, partition, and diagnostic cache generated by QwenWork.",
-        "impact": "Accounts, conversations, workspaces, generated files, and awareness memory are kept. Close QwenWork first."
+        "description": "Rebuildable web, code, GPU, partition, and diagnostic cache generated by QwenWork",
+        "impact": "Accounts, conversations, workspaces, generated files, and awareness memory are kept. Close QwenWork first"
       },
       "app.zenaion-cache": {
         "name": "ZenAion cache",
-        "description": "Rebuildable metadata, log, web, code, GPU, shader, and component cache generated by ZenAion.",
-        "impact": "Identity, accounts, memory, skills, agent state, settings, and browser storage are kept. Close ZenAion and its agent host first."
+        "description": "Rebuildable metadata, log, web, code, GPU, shader, and component cache generated by ZenAion",
+        "impact": "Identity, accounts, memory, skills, agent state, settings, and browser storage are kept. Close ZenAion and its agent host first"
       },
       "app.xmind-rendering-cache": {
         "name": "Xmind rendering cache",
-        "description": "Rebuildable web, code, GPU, shader, and crash-report cache generated by Xmind.",
-        "impact": "Mind maps, document-recovery cache, settings, cookies, and sign-in state are kept. Close Xmind first."
+        "description": "Rebuildable web, code, GPU, shader, and crash-report cache generated by Xmind",
+        "impact": "Mind maps, document-recovery cache, settings, cookies, and sign-in state are kept. Close Xmind first"
       },
       "app.dingtalk-content-cache": {
         "name": "DingTalk content cache",
-        "description": "Cached mini apps, temporary images, cards, themes, and web resources classified as disposable by DingTalk.",
-        "impact": "Chats, databases, downloaded files, settings, and accounts are kept. Cached content may be downloaded again after DingTalk restarts."
+        "description": "Cached mini apps, temporary images, cards, themes, and web resources classified as disposable by DingTalk",
+        "impact": "Chats, databases, downloaded files, settings, and accounts are kept. Cached content may be downloaded again after DingTalk restarts"
       },
       "app.tencent-meeting-cache": {
         "name": "Tencent Meeting cache",
-        "description": "Rebuildable network-response, web code, graphics, shader, and diagnostic-log cache generated by Tencent Meeting.",
-        "impact": "Accounts, meetings, recordings, downloads, models, dynamic resources, databases, preferences, HSTS, and browser storage are kept. Close Tencent Meeting before cleaning."
+        "description": "Rebuildable network-response, web code, graphics, shader, and diagnostic-log cache generated by Tencent Meeting",
+        "impact": "Accounts, meetings, recordings, downloads, models, dynamic resources, databases, preferences, HSTS, and browser storage are kept. Close Tencent Meeting before cleaning"
       },
       "app.tencent-lemon-cache": {
         "name": "Tencent Lemon cache",
-        "description": "Rebuildable networking and remote-configuration cache generated by Tencent Lemon, its status monitor, and updater.",
-        "impact": "Cleanup history, scan databases, settings, monitor state, HTTP data, logs, and launch configuration are kept. Close Tencent Lemon and its monitor before cleaning."
+        "description": "Rebuildable networking and remote-configuration cache generated by Tencent Lemon, its status monitor, and updater",
+        "impact": "Cleanup history, scan databases, settings, monitor state, HTTP data, logs, and launch configuration are kept. Close Tencent Lemon and its monitor before cleaning"
       },
       "app.thunder-cache": {
         "name": "Thunder application cache",
-        "description": "Rebuildable network-response, temporary-file, diagnostic, and system networking cache generated by Thunder.",
-        "impact": "Download tasks, downloaded files, cloud-drive databases, accounts, uploads, preferences, and browser storage are kept. Close Thunder before cleaning."
+        "description": "Rebuildable network-response, temporary-file, diagnostic, and system networking cache generated by Thunder",
+        "impact": "Download tasks, downloaded files, cloud-drive databases, accounts, uploads, preferences, and browser storage are kept. Close Thunder before cleaning"
       },
       "app.sogou-input-cache": {
         "name": "Sogou Input cache",
-        "description": "Web-response and code cache generated by the Sogou Input interface.",
-        "impact": "User dictionaries, personalization, backups, settings, models, components, updates, and browser storage are kept. Close related Sogou Input processes before cleaning."
+        "description": "Web-response and code cache generated by the Sogou Input interface",
+        "impact": "User dictionaries, personalization, backups, settings, models, components, updates, and browser storage are kept. Close related Sogou Input processes before cleaning"
       },
       "app.wps-cache": {
         "name": "WPS Office application cache",
-        "description": "Rebuildable application, system networking, and temporary-file cache generated by WPS Office.",
-        "impact": "Documents, recovery data, templates, cloud files, accounts, preferences, and browser storage are kept. Close WPS Office before cleaning."
+        "description": "Rebuildable application, system networking, and temporary-file cache generated by WPS Office",
+        "impact": "Documents, recovery data, templates, cloud files, accounts, preferences, and browser storage are kept. Close WPS Office before cleaning"
       },
       "app.wps-rendering-cache": {
         "name": "WPS Office rendering cache",
-        "description": "Rebuildable network-response and code cache generated by WPS Office web interfaces.",
-        "impact": "Documents, recovery data, cloud files, accounts, cookies, databases, and persistent browser state are kept. Close WPS Office before cleaning."
+        "description": "Rebuildable network-response and code cache generated by WPS Office web interfaces",
+        "impact": "Documents, recovery data, cloud files, accounts, cookies, databases, and persistent browser state are kept. Close WPS Office before cleaning"
       },
       "app.wps-diagnostic-cache": {
         "name": "WPS Office diagnostic logs",
-        "description": "Application, renderer, cloud-service, workspace, and crash diagnostics generated by WPS Office.",
-        "impact": "Documents, recovery data, templates, cloud files, accounts, and settings are kept. Removed logs cannot be used for later troubleshooting."
+        "description": "Application, renderer, cloud-service, workspace, and crash diagnostics generated by WPS Office",
+        "impact": "Documents, recovery data, templates, cloud files, accounts, and settings are kept. Removed logs cannot be used for later troubleshooting"
       },
       "app.wechat-rendering-cache": {
         "name": "Weixin rendering cache",
-        "description": "Rebuildable web, code, GPU, and shader cache generated by Weixin and WeChat renderer profiles.",
-        "impact": "Accounts, messages, files, history, cookies, and sign-in state are kept. Close Weixin or WeChat first."
+        "description": "Rebuildable web, code, GPU, and shader cache generated by Weixin and WeChat renderer profiles",
+        "impact": "Accounts, messages, files, history, cookies, and sign-in state are kept. Close Weixin or WeChat first"
       },
       "app.qq-rendering-cache": {
         "name": "QQ rendering cache",
-        "description": "Temporary web, code, graphics, log, and crash-report data generated by QQ for Windows.",
-        "impact": "Accounts, messages, files, settings, browser storage, and updater support are kept. Close QQ before cleaning."
+        "description": "Temporary web, code, graphics, log, and crash-report data generated by QQ for Windows",
+        "impact": "Accounts, messages, files, settings, browser storage, and updater support are kept. Close QQ before cleaning"
       },
       "app.wecom-diagnostic-cache": {
         "name": "WeCom diagnostic logs",
-        "description": "Encrypted diagnostic, network, calling, framework, and installer logs generated by WeCom.",
-        "impact": "Accounts, messages, applets, settings, and application data are kept. Close WeCom before cleaning."
+        "description": "Encrypted diagnostic, network, calling, framework, and installer logs generated by WeCom",
+        "impact": "Accounts, messages, applets, settings, and application data are kept. Close WeCom before cleaning"
       },
       "app.vesktop-cache": {
         "name": "Vesktop cache",
-        "description": "Web response and code caches used by Vesktop.",
-        "impact": "Quit Vesktop first. Sign-in, settings and themes are kept."
+        "description": "Web response and code caches used by Vesktop",
+        "impact": "Quit Vesktop first. Sign-in, settings and themes are kept"
       },
       "app.discord-cache": {
         "name": "Discord cache",
-        "description": "Rebuildable web response, script, and graphics cache generated by Discord.",
-        "impact": "Accounts, chats, and sign-in state are kept. Close Discord before cleaning."
+        "description": "Rebuildable web response, script, and graphics cache generated by Discord",
+        "impact": "Accounts, chats, and sign-in state are kept. Close Discord before cleaning"
       },
       "app.signal-cache": {
         "name": "Signal cache",
-        "description": "Rebuildable code, graphics, dictionary, log, and crash-report cache generated by Signal Desktop.",
-        "impact": "Accounts, messages, attachments, encrypted databases, settings, and sign-in state are kept. Close Signal before cleaning."
+        "description": "Rebuildable code, graphics, dictionary, log, and crash-report cache generated by Signal Desktop",
+        "impact": "Accounts, messages, attachments, encrypted databases, settings, and sign-in state are kept. Close Signal before cleaning"
       },
       "app.postman-cache": {
         "name": "Postman rendering cache",
-        "description": "Rebuildable web, script, GPU, and partition rendering cache generated by Postman.",
-        "impact": "Workspaces, requests, environments, cookies, and sign-in state are kept. Close Postman before cleaning."
+        "description": "Rebuildable web, script, GPU, and partition rendering cache generated by Postman",
+        "impact": "Workspaces, requests, environments, cookies, and sign-in state are kept. Close Postman before cleaning"
       },
       "app.notion-cache": {
         "name": "Notion rendering cache",
-        "description": "Rebuildable web, script, GPU, dictionary, log, and partition rendering cache generated by Notion.",
-        "impact": "Pages, offline content, accounts, cookies, databases, settings, and sign-in state are kept. Close Notion before cleaning."
+        "description": "Rebuildable web, script, GPU, dictionary, log, and partition rendering cache generated by Notion",
+        "impact": "Pages, offline content, accounts, cookies, databases, settings, and sign-in state are kept. Close Notion before cleaning"
       },
       "app.notion-service-worker-cache": {
         "name": "Notion web response cache",
-        "description": "Service Worker response cache stored in Notion renderer partitions.",
-        "impact": "Page records and account data are kept. Resources may need to be downloaded online again before offline use. Close Notion before cleaning."
+        "description": "Service Worker response cache stored in Notion renderer partitions",
+        "impact": "Page records and account data are kept. Resources may need to be downloaded online again before offline use. Close Notion before cleaning"
       },
       "app.netease-music-playback-cache": {
         "name": "NetEase Music playback cache",
         "description": "Temporary audio cached during online playback",
-        "impact": "Downloaded songs, playlists, and account data are retained. Playback may require reloading; close NetEase Music first."
+        "impact": "Downloaded songs, playlists, and account data are retained. Playback may require reloading; close NetEase Music first"
       },
       "app.netease-cloud-music-cache": {
         "name": "NetEase Cloud Music cache",
-        "description": "Rebuildable web, script, GPU, and diagnostic-log cache generated by NetEase Cloud Music.",
-        "impact": "Music downloads, the audio cache, library data, playlists, accounts, cookies, and settings are kept. Close NetEase Cloud Music before cleaning."
+        "description": "Rebuildable web, script, GPU, and diagnostic-log cache generated by NetEase Cloud Music",
+        "impact": "Music downloads, the audio cache, library data, playlists, accounts, cookies, and settings are kept. Close NetEase Cloud Music before cleaning"
       },
       "app.zoom-cache": {
         "name": "Zoom cache",
-        "description": "Temporary files saved by Zoom.",
-        "impact": "Recordings, chat files, and settings are kept. Close Zoom before cleaning."
+        "description": "Temporary files saved by Zoom",
+        "impact": "Recordings, chat files, and settings are kept. Close Zoom before cleaning"
       },
       "app.teams-cache": {
         "name": "Microsoft Teams cache",
-        "description": "Rebuildable web and graphics cache used by new and classic Microsoft Teams.",
-        "impact": "Chats, accounts, and downloaded files are kept. Close Teams before cleaning."
+        "description": "Rebuildable web and graphics cache used by new and classic Microsoft Teams",
+        "impact": "Chats, accounts, and downloaded files are kept. Close Teams before cleaning"
       },
       "app.chatgpt-cache": {
         "name": "ChatGPT / Codex cache",
-        "description": "Rebuildable rendering and diagnostic data saved by the ChatGPT and Codex desktop app.",
-        "impact": "Conversations, projects, credentials, browser state, and sign-in state are kept. Close ChatGPT and Codex before cleaning."
+        "description": "Rebuildable rendering and diagnostic data saved by the ChatGPT and Codex desktop app",
+        "impact": "Conversations, projects, credentials, browser state, and sign-in state are kept. Close ChatGPT and Codex before cleaning"
       },
       "app.codex-diagnostic-cache": {
         "name": "Older Codex crash reports",
-        "description": "Pending Codex crash reports not modified for 7 days.",
-        "impact": "Conversations, projects, credentials, settings, and recent reports are kept. Close Codex and ChatGPT before cleaning."
+        "description": "Pending Codex crash reports not modified for 7 days",
+        "impact": "Conversations, projects, credentials, settings, and recent reports are kept. Close Codex and ChatGPT before cleaning"
       },
       "app.claude-cache": {
         "name": "Claude cache",
-        "description": "Rebuildable web, code, GPU, shader, dictionary, and partition cache generated by Claude Desktop.",
-        "impact": "Sessions, credentials, local-agent work, configuration, browser storage, logs, and extensions are kept. Close Claude before cleaning."
+        "description": "Rebuildable web, code, GPU, shader, dictionary, and partition cache generated by Claude Desktop",
+        "impact": "Sessions, credentials, local-agent work, configuration, browser storage, logs, and extensions are kept. Close Claude before cleaning"
       },
       "app.lm-studio-cache": {
         "name": "LM Studio cache",
-        "description": "Rebuildable content generated in the standard macOS cache directory by LM Studio.",
-        "impact": "Models, chats, and legacy data directories are kept. Close LM Studio before cleaning."
+        "description": "Rebuildable content generated in the standard macOS cache directory by LM Studio",
+        "impact": "Models, chats, and legacy data directories are kept. Close LM Studio before cleaning"
       },
       "app.figma-cache": {
         "name": "Figma cache",
-        "description": "Rebuildable web, script, and graphics cache generated by the Figma desktop app.",
-        "impact": "Local drafts and design files are kept. Close Figma before cleaning."
+        "description": "Rebuildable web, script, and graphics cache generated by the Figma desktop app",
+        "impact": "Local drafts and design files are kept. Close Figma before cleaning"
       },
       "app.adobe-media-cache": {
         "name": "Adobe media cache",
-        "description": "Media analysis and preview cache generated by Adobe creative applications.",
-        "impact": "Project media and presets are kept. Media may be analyzed again when projects reopen."
+        "description": "Media analysis and preview cache generated by Adobe creative applications",
+        "impact": "Project media and presets are kept. Media may be analyzed again when projects reopen"
       },
       "app.office-cache": {
         "name": "Microsoft Office cache",
-        "description": "Standard application cache generated by Word, Excel, and PowerPoint.",
-        "impact": "Documents, AutoRecover data, and cloud content are kept. Close Office apps before cleaning."
+        "description": "Standard application cache generated by Word, Excel, and PowerPoint",
+        "impact": "Documents, AutoRecover data, and cloud content are kept. Close Office apps before cleaning"
       },
       "app.media-cache": {
         "name": "Media application cache",
-        "description": "Standard system cache generated by music, podcast, and video applications.",
-        "impact": "Libraries, offline content, and media files are kept. Close related apps before cleaning."
+        "description": "Standard system cache generated by music, podcast, and video applications",
+        "impact": "Libraries, offline content, and media files are kept. Close related apps before cleaning"
       },
       "app.media-analysis-cache": {
         "name": "Media analysis cache",
-        "description": "Cache and temporary files generated by sandboxed photo and media analysis services.",
-        "impact": "Photos and videos are kept. Background analysis may recreate some data."
+        "description": "Cache and temporary files generated by sandboxed photo and media analysis services",
+        "impact": "Photos and videos are kept. Background analysis may recreate some data"
       },
       "app.core-device-cache": {
         "name": "Apple device support cache",
-        "description": "Local cache generated by Apple device connection services.",
-        "impact": "Device backups are kept. Cache may be rebuilt when a device reconnects."
+        "description": "Local cache generated by Apple device connection services",
+        "impact": "Device backups are kept. Cache may be rebuilt when a device reconnects"
       },
       "app.wallpaper-agent-cache": {
         "name": "Wallpaper cache",
-        "description": "Runtime cache generated by the sandboxed wallpaper service.",
-        "impact": "Wallpaper files, settings, and preview covers are kept."
+        "description": "Runtime cache generated by the sandboxed wallpaper service",
+        "impact": "Wallpaper files, settings, and preview covers are kept"
       },
       "app.google-updater-cache": {
         "name": "Google updater cache",
-        "description": "Downloaded extension updates and temporary installation files from Google Updater.",
-        "impact": "Applications are not uninstalled. Update content may be downloaded again."
+        "description": "Downloaded extension updates and temporary installation files from Google Updater",
+        "impact": "Applications are not uninstalled. Update content may be downloaded again"
       },
       "app.electron-cache": {
         "name": "Desktop app cache",
-        "description": "Temporary display data and logs from common desktop apps.",
-        "impact": "Accounts, sessions, databases, and local documents are kept. Close related apps first."
+        "description": "Temporary display data and logs from common desktop apps",
+        "impact": "Accounts, sessions, databases, and local documents are kept. Close related apps first"
       },
       "app.telegram-temporary-cache": {
         "name": "Telegram temporary files",
-        "description": "Temporary notification images, tray icons, calendar exports, and crash dumps created by Telegram Desktop.",
-        "impact": "Telegram must be fully closed. Accounts, chats, downloaded media, settings, and emoji resources are kept."
+        "description": "Temporary notification images, tray icons, calendar exports, and crash dumps created by Telegram Desktop",
+        "impact": "Telegram must be fully closed. Accounts, chats, downloaded media, settings, and emoji resources are kept"
       },
       "app.vlc-cache": {
         "name": "VLC artwork and crash cache",
-        "description": "Cached cover artwork and crash dumps created by VLC media player.",
-        "impact": "VLC must be closed. Preferences, playlists, media-library data, and media files are kept; artwork may be extracted or downloaded again."
+        "description": "Cached cover artwork and crash dumps created by VLC media player",
+        "impact": "VLC must be closed. Preferences, playlists, media-library data, and media files are kept; artwork may be extracted or downloaded again"
       },
       "app.ea-rendering-cache": {
         "name": "EA app rendering cache",
-        "description": "Temporary browser and QML compilation caches used by the EA app interface.",
-        "impact": "The EA app must be closed. Accounts, installed games, downloads, offline state, and browser storage are kept; the interface cache rebuilds."
+        "description": "Temporary browser and QML compilation caches used by the EA app interface",
+        "impact": "The EA app must be closed. Accounts, installed games, downloads, offline state, and browser storage are kept; the interface cache rebuilds"
       },
       "app.steam-rendering-cache": {
         "name": "Steam interface rendering cache",
-        "description": "Temporary web, code, GPU, and shader data used by Steam's Chromium interface.",
-        "impact": "Steam must be fully closed. Accounts, cookies, history, settings, installed games, downloads, and game shader caches are kept; interface content may be downloaded or compiled again."
+        "description": "Temporary web, code, GPU, and shader data used by Steam's Chromium interface",
+        "impact": "Steam must be fully closed. Accounts, cookies, history, settings, installed games, downloads, and game shader caches are kept; interface content may be downloaded or compiled again"
       },
       "app.battlenet-cache": {
         "name": "Battle.net cache",
-        "description": "Downloaded launcher content, temporary Blizzard files, and renderer caches used by Battle.net.",
-        "impact": "Battle.net and its Agent must be closed. Accounts, browser sessions, launcher settings, installed games, downloads, and patch state are kept; interface content may be downloaded again."
+        "description": "Downloaded launcher content, temporary Blizzard files, and renderer caches used by Battle.net",
+        "impact": "Battle.net and its Agent must be closed. Accounts, browser sessions, launcher settings, installed games, downloads, and patch state are kept; interface content may be downloaded again"
       },
       "app.spotify-rendering-cache": {
         "name": "Spotify rendering cache",
-        "description": "Temporary web, code, GPU, and shader data generated by Spotify's desktop interface.",
-        "impact": "Spotify must be closed. Accounts, history, settings, streamed-media storage, offline downloads, and application files are kept; interface content may be downloaded or compiled again."
+        "description": "Temporary web, code, GPU, and shader data generated by Spotify's desktop interface",
+        "impact": "Spotify must be closed. Accounts, history, settings, streamed-media storage, offline downloads, and application files are kept; interface content may be downloaded or compiled again"
       },
       "app.dropbox-rendering-cache": {
         "name": "Dropbox interface cache",
-        "description": "Temporary web, code, GPU, and shader data generated by Dropbox's desktop interface.",
-        "impact": "Dropbox must be closed. Accounts, synchronized files, browser storage, sessions, settings, and Dropbox's sync recovery cache are kept; interface content may be rebuilt."
+        "description": "Temporary web, code, GPU, and shader data generated by Dropbox's desktop interface",
+        "impact": "Dropbox must be closed. Accounts, synchronized files, browser storage, sessions, settings, and Dropbox's sync recovery cache are kept; interface content may be rebuilt"
       },
       "app.game-launcher-cache": {
         "name": "Game launcher cache",
-        "description": "Disposable storefront and web cache generated by supported game launchers.",
-        "impact": "The related launcher must be closed. Accounts, installed games, downloads, manifests, patch state, and installer packages are kept; storefront content may be downloaded again."
+        "description": "Disposable storefront and web cache generated by supported game launchers",
+        "impact": "The related launcher must be closed. Accounts, installed games, downloads, manifests, patch state, and installer packages are kept; storefront content may be downloaded again"
       },
       "container.docker-desktop-rendering-cache": {
         "name": "Docker Desktop interface cache",
-        "description": "Temporary web, code, GPU, and shader data generated by the Docker Desktop dashboard.",
-        "impact": "Docker Desktop must be closed. Images, containers, volumes, build cache, settings, projects, diagnostics, logs, and VM disks are kept; dashboard content may be rebuilt."
+        "description": "Temporary web, code, GPU, and shader data generated by the Docker Desktop dashboard",
+        "impact": "Docker Desktop must be closed. Images, containers, volumes, build cache, settings, projects, diagnostics, logs, and VM disks are kept; dashboard content may be rebuilt"
       },
       "container.docker-desktop-diagnostic-cache": {
         "name": "Docker Desktop old logs",
-        "description": "Host and virtual-machine diagnostic logs older than seven days.",
-        "impact": "Close Docker Desktop first. Images, containers, volumes, build cache, settings, projects, VM disks, and recent diagnostics are kept."
+        "description": "Host and virtual-machine diagnostic logs older than seven days",
+        "impact": "Close Docker Desktop first. Images, containers, volumes, build cache, settings, projects, VM disks, and recent diagnostics are kept"
       },
       "app.douyin-live-updater-cache": {
         "name": "Douyin Live Companion update cache",
-        "description": "Old installer packages downloaded by Douyin Live Companion.",
-        "impact": "The app and live-stream content are kept. Update packages are downloaded again when needed."
+        "description": "Old installer packages downloaded by Douyin Live Companion",
+        "impact": "The app and live-stream content are kept. Update packages are downloaded again when needed"
       },
       "app.wechat-diagnostic-cache": {
         "name": "WeChat logs and temporary cache",
-        "description": "Diagnostic logs and temporary display data generated by WeChat. On macOS, only log files older than 7 days are cleaned.",
-        "impact": "Messages, accounts, plug-ins, and user files are kept. Close WeChat before cleaning."
+        "description": "Diagnostic logs and temporary display data generated by WeChat. On macOS, only log files older than 7 days are cleaned",
+        "impact": "Messages, accounts, plug-ins, and user files are kept. Close WeChat before cleaning"
       },
       "browser.chrome-cache": {
         "name": "Chrome cache",
-        "description": "Temporary web, code, GPU, and shader data generated by Chrome.",
-        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first."
+        "description": "Temporary web, code, GPU, and shader data generated by Chrome",
+        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first"
       },
       "browser.uc-cache": {
         "name": "UC Browser cache",
-        "description": "Temporary web, code, GPU, shader, and downloaded component-package data saved by UC Browser.",
-        "impact": "Passwords, cookies, history, extensions, bookmarks, downloads, and sessions are kept. Close UC Browser first; cache data is rebuilt or downloaded again as needed."
+        "description": "Temporary web, code, GPU, shader, and downloaded component-package data saved by UC Browser",
+        "impact": "Passwords, cookies, history, extensions, bookmarks, downloads, and sessions are kept. Close UC Browser first; cache data is rebuilt or downloaded again as needed"
       },
       "browser.360-speed-cache": {
         "name": "360 Extreme Browser cache",
-        "description": "Temporary web, code, GPU, shader, and downloaded component-package data saved by 360 Extreme Browser.",
-        "impact": "Passwords, cookies, history, extensions, bookmarks, downloads, and sessions are kept. Close 360 Extreme Browser first; cache data is rebuilt or downloaded again as needed."
+        "description": "Temporary web, code, GPU, shader, and downloaded component-package data saved by 360 Extreme Browser",
+        "impact": "Passwords, cookies, history, extensions, bookmarks, downloads, and sessions are kept. Close 360 Extreme Browser first; cache data is rebuilt or downloaded again as needed"
       },
       "browser.sogou-cache": {
         "name": "Sogou Explorer cache",
-        "description": "Temporary web, code, GPU, Dawn, and shader data saved by Sogou Explorer.",
-        "impact": "Passwords, cookies, history, extensions, bookmarks, downloads, and sessions are kept. Close Sogou Explorer first; cache data is rebuilt as needed."
+        "description": "Temporary web, code, GPU, Dawn, and shader data saved by Sogou Explorer",
+        "impact": "Passwords, cookies, history, extensions, bookmarks, downloads, and sessions are kept. Close Sogou Explorer first; cache data is rebuilt as needed"
       },
       "browser.360-safe-cache": {
         "name": "360 Safe Browser cache",
-        "description": "Temporary web, code, GPU, Dawn, and shader data saved by 360 Safe Browser.",
-        "impact": "Passwords, cookies, history, extensions, bookmarks, downloads, and sessions are kept. Close 360 Safe Browser first; cache data is rebuilt as needed."
+        "description": "Temporary web, code, GPU, Dawn, and shader data saved by 360 Safe Browser",
+        "impact": "Passwords, cookies, history, extensions, bookmarks, downloads, and sessions are kept. Close 360 Safe Browser first; cache data is rebuilt as needed"
       },
       "browser.2345-cache": {
         "name": "2345 Browser cache",
-        "description": "Temporary web, code, GPU, Dawn, and shader data saved by 2345 Browser.",
-        "impact": "Passwords, cookies, history, extensions, bookmarks, downloads, and sessions are kept. Close 2345 Browser first; cache data is rebuilt as needed."
+        "description": "Temporary web, code, GPU, Dawn, and shader data saved by 2345 Browser",
+        "impact": "Passwords, cookies, history, extensions, bookmarks, downloads, and sessions are kept. Close 2345 Browser first; cache data is rebuilt as needed"
       },
       "browser.edge-cache": {
         "name": "Edge cache",
-        "description": "Temporary website and startup files saved by Edge.",
-        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first."
+        "description": "Temporary website and startup files saved by Edge",
+        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first"
       },
       "browser.edge-offline-cache": {
         "name": "Edge offline cache",
-        "description": "Website data saved by Edge for faster or offline use.",
-        "impact": "Passwords, history, and bookmarks are kept. Some sites may download offline content again."
+        "description": "Website data saved by Edge for faster or offline use",
+        "impact": "Passwords, history, and bookmarks are kept. Some sites may download offline content again"
       },
       "browser.chrome-offline-cache": {
         "name": "Chrome offline cache",
-        "description": "Website data saved by Chrome for faster or offline use.",
-        "impact": "Passwords, history, and bookmarks are kept. Some sites may download offline content again."
+        "description": "Website data saved by Chrome for faster or offline use",
+        "impact": "Passwords, history, and bookmarks are kept. Some sites may download offline content again"
       },
       "browser.brave-origin-cache": {
         "name": "Brave Origin cache",
-        "description": "Temporary website and startup files saved by standalone Brave Origin.",
-        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first."
+        "description": "Temporary website and startup files saved by standalone Brave Origin",
+        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first"
       },
       "browser.brave-cache": {
         "name": "Brave cache",
-        "description": "Temporary website and startup files saved by Brave.",
-        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first."
+        "description": "Temporary website and startup files saved by Brave",
+        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first"
       },
       "browser.arc-cache": {
         "name": "Arc cache",
-        "description": "Temporary website and startup files saved by Arc.",
-        "impact": "Spaces, passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first."
+        "description": "Temporary website and startup files saved by Arc",
+        "impact": "Spaces, passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first"
       },
       "browser.vivaldi-cache": {
         "name": "Vivaldi cache",
-        "description": "Temporary website and startup files saved by Vivaldi.",
-        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first."
+        "description": "Temporary website and startup files saved by Vivaldi",
+        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first"
       },
       "browser.chromium-cache": {
         "name": "Chromium cache",
-        "description": "Temporary website and startup files saved by Chromium.",
-        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first."
+        "description": "Temporary website and startup files saved by Chromium",
+        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first"
       },
       "browser.firefox-cache": {
         "name": "Firefox cache",
-        "description": "Temporary website and startup files saved by Firefox.",
-        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first."
+        "description": "Temporary website and startup files saved by Firefox",
+        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first"
       },
       "browser.opera-cache": {
         "name": "Opera cache",
-        "description": "Temporary website and startup files saved by Opera.",
-        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first."
+        "description": "Temporary website and startup files saved by Opera",
+        "impact": "Passwords, cookies, history, extensions, and bookmarks are kept. Close the browser first"
       },
       "dev.xcode-derived-data": {
         "name": "Xcode derived data",
-        "description": "Xcode DerivedData, indexes, and intermediate build output.",
-        "impact": "Source code is kept. The next build and indexing pass may take longer."
+        "description": "Xcode DerivedData, indexes, and intermediate build output",
+        "impact": "Source code is kept. The next build and indexing pass may take longer"
       },
       "dev.xcode-auxiliary-cache": {
         "name": "Xcode documentation and device logs",
-        "description": "Xcode documentation indexes and iOS or watchOS device logs older than fourteen days.",
-        "impact": "Source code and archives are kept. Documentation indexes may be regenerated later."
+        "description": "Xcode documentation indexes and iOS or watchOS device logs older than fourteen days",
+        "impact": "Source code and archives are kept. Documentation indexes may be regenerated later"
       },
       "special.xcode-device-support": {
         "name": "Xcode DeviceSupport",
-        "description": "System support files prepared by Xcode for physical-device debugging.",
-        "impact": "Xcode needs to prepare support again when debugging the matching system version."
+        "description": "System support files prepared by Xcode for physical-device debugging",
+        "impact": "Xcode needs to prepare support again when debugging the matching system version"
       },
       "special.xcode-simulator-runtime": {
         "name": "Simulator runtimes",
-        "description": "iOS, watchOS, tvOS, and visionOS simulator runtimes installed by Xcode.",
-        "impact": "Simulators for removed system versions stop working until the runtime is downloaded again in Xcode."
+        "description": "iOS, watchOS, tvOS, and visionOS simulator runtimes installed by Xcode",
+        "impact": "Simulators for removed system versions stop working until the runtime is downloaded again in Xcode"
       },
       "special.xcode-archives": {
         "name": "Xcode application archives",
-        "description": "Xcode Archives used for distribution, export, and crash symbolication.",
-        "impact": "Shown for review only and never added to cleanup. Manage archives in Xcode Organizer after confirming they are no longer needed."
+        "description": "Xcode Archives used for distribution, export, and crash symbolication",
+        "impact": "Shown for review only and never added to cleanup. Manage archives in Xcode Organizer after confirming they are no longer needed"
       },
       "special.additional-user-caches": {
         "name": "Additional user caches",
-        "description": "Other app caches that are not listed separately.",
-        "impact": "Not selected by default. Caches in use or that cannot be checked safely are skipped. Apps may recreate them later."
+        "description": "Other app caches that are not listed separately",
+        "impact": "Not selected by default. Caches in use or that cannot be checked safely are skipped. Apps may recreate them later"
       },
       "dev.npm-cache": {
         "name": "npm download cache",
-        "description": "Downloaded packages saved by npm.",
-        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again."
+        "description": "Downloaded packages saved by npm",
+        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again"
       },
       "dev.npx-cache": {
         "name": "npx temporary tools",
-        "description": "Packages temporarily downloaded and executed by npx.",
-        "impact": "Project dependencies are kept. npx may download the tools again."
+        "description": "Packages temporarily downloaded and executed by npx",
+        "impact": "Project dependencies are kept. npx may download the tools again"
       },
       "dev.node-gyp-cache": {
         "name": "node-gyp build cache",
-        "description": "Headers and temporary build cache used to compile native Node.js modules.",
-        "impact": "Source code is kept. Required headers may be downloaded again."
+        "description": "Headers and temporary build cache used to compile native Node.js modules",
+        "impact": "Source code is kept. Required headers may be downloaded again"
       },
       "dev.pnpm-cache": {
         "name": "pnpm store cache",
-        "description": "Downloaded packages saved by pnpm.",
-        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again."
+        "description": "Downloaded packages saved by pnpm",
+        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again"
       },
       "dev.yarn-cache": {
         "name": "Yarn download cache",
-        "description": "Downloaded packages saved by Yarn.",
-        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again."
+        "description": "Downloaded packages saved by Yarn",
+        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again"
       },
       "dev.pip-cache": {
         "name": "pip download cache",
-        "description": "Downloaded packages saved by pip.",
-        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again."
+        "description": "Downloaded packages saved by pip",
+        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again"
       },
       "dev.python-cache": {
         "name": "Python package cache",
-        "description": "Downloaded packages and analysis data saved by Python development tools.",
-        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again."
+        "description": "Downloaded packages and analysis data saved by Python development tools",
+        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again"
       },
       "dev.pyinstaller-cache": {
         "name": "PyInstaller binary cache",
-        "description": "Processed binary copies saved by PyInstaller for later builds.",
-        "impact": "Projects, spec files, and build output are kept. Later builds may need to process binaries again."
+        "description": "Processed binary copies saved by PyInstaller for later builds",
+        "impact": "Projects, spec files, and build output are kept. Later builds may need to process binaries again"
       },
       "dev.python-tooling-cache": {
         "name": "Python tooling cache",
-        "description": "Package and installer cache saved by Poetry and pyenv-win.",
-        "impact": "Virtual environments and installed interpreters are kept. Dependencies may be downloaded again."
+        "description": "Package and installer cache saved by Poetry and pyenv-win",
+        "impact": "Virtual environments and installed interpreters are kept. Dependencies may be downloaded again"
       },
       "dev.uv-cache": {
         "name": "uv cache",
-        "description": "Downloaded and built packages saved by uv.",
-        "impact": "Projects, virtual environments, and managed Python installations are kept. Packages may be downloaded or built again."
+        "description": "Downloaded and built packages saved by uv",
+        "impact": "Projects, virtual environments, and managed Python installations are kept. Packages may be downloaded or built again"
       },
       "dev.dart-analysis-cache": {
         "name": "Dart analysis cache",
-        "description": "Cached analysis results generated by Dart and Flutter tools.",
-        "impact": "Projects and SDKs are kept. Editors and analysis tools may need to rebuild their indexes."
+        "description": "Cached analysis results generated by Dart and Flutter tools",
+        "impact": "Projects and SDKs are kept. Editors and analysis tools may need to rebuild their indexes"
       },
       "dev.node-tooling-cache": {
         "name": "Node.js tooling cache",
-        "description": "Toolchain cache downloaded by Corepack, nvm, Bun, node-gyp, and Electron.",
-        "impact": "Project dependencies are kept. Runtimes or native build resources may be downloaded again."
+        "description": "Toolchain cache downloaded by Corepack, nvm, Bun, node-gyp, and Electron",
+        "impact": "Project dependencies are kept. Runtimes or native build resources may be downloaded again"
       },
       "dev.cargo-cache": {
         "name": "Cargo package cache",
-        "description": "Downloaded packages saved by Cargo.",
-        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again."
+        "description": "Downloaded packages saved by Cargo",
+        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again"
       },
       "dev.cargo-extracted-sources": {
         "name": "Cargo extracted source cache",
-        "description": "Crate source trees extracted by Cargo for local builds.",
-        "impact": "Projects and downloaded crate archives are kept. Cargo may extract or download sources again."
+        "description": "Crate source trees extracted by Cargo for local builds",
+        "impact": "Projects and downloaded crate archives are kept. Cargo may extract or download sources again"
       },
       "dev.go-cache": {
         "name": "Go build cache",
-        "description": "Local Go build output and downloaded module cache.",
-        "impact": "Source code is kept. Later builds may recompile code or download modules."
+        "description": "Local Go build output and downloaded module cache",
+        "impact": "Source code is kept. Later builds may recompile code or download modules"
       },
       "dev.go-module-cache": {
         "name": "Go module cache",
-        "description": "Downloaded packages saved by Go modules.",
-        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again."
+        "description": "Downloaded packages saved by Go modules",
+        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again"
       },
       "dev.homebrew-cache": {
         "name": "Homebrew download cache",
-        "description": "Downloaded packages saved by Homebrew.",
-        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again."
+        "description": "Downloaded packages saved by Homebrew",
+        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again"
       },
       "dev.cocoapods-cache": {
         "name": "CocoaPods cache",
-        "description": "Downloaded packages saved by CocoaPods.",
-        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again."
+        "description": "Downloaded packages saved by CocoaPods",
+        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again"
       },
       "dev.swiftpm-cache": {
         "name": "Swift Package Manager cache",
-        "description": "Downloaded packages saved by Swift Package Manager.",
-        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again."
+        "description": "Downloaded packages saved by Swift Package Manager",
+        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again"
       },
       "dev.vscode-cache": {
         "name": "Visual Studio Code cache",
-        "description": "Temporary display and compiled-code data, downloaded extension packages, and crash reports from Visual Studio Code.",
-        "impact": "Projects, settings, installed extensions, workspace state, accounts, and backups are kept. Close Visual Studio Code first; some data may be rebuilt or downloaded again."
+        "description": "Temporary display and compiled-code data, downloaded extension packages, and crash reports from Visual Studio Code",
+        "impact": "Projects, settings, installed extensions, workspace state, accounts, and backups are kept. Close Visual Studio Code first; some data may be rebuilt or downloaded again"
       },
       "dev.editor-cache": {
         "name": "Code editor cache",
-        "description": "Temporary search, display, and log data from code editors.",
-        "impact": "Projects, settings, and extensions are kept. Close the related applications first."
+        "description": "Temporary search, display, and log data from code editors",
+        "impact": "Projects, settings, and extensions are kept. Close the related applications first"
       },
       "dev.qoder-rendering-cache": {
         "name": "Qoder rendering cache",
-        "description": "Generated code, extension package, web, GPU, shader, and diagnostic cache from Qoder editions.",
-        "impact": "Projects, settings, extensions, backups, workspace state, and sign-in state are kept. Close both Qoder editions first."
+        "description": "Generated code, extension package, web, GPU, shader, and diagnostic cache from Qoder editions",
+        "impact": "Projects, settings, extensions, backups, workspace state, and sign-in state are kept. Close both Qoder editions first"
       },
       "browser.zen-cache": {
         "name": "Zen cache",
-        "description": "Web page and startup caches created by Zen.",
-        "impact": "Pages and startup data are rebuilt as needed; browsing data is preserved."
+        "description": "Web page and startup caches created by Zen",
+        "impact": "Pages and startup data are rebuilt as needed; browsing data is preserved"
       },
       "browser.helium-cache": {
         "name": "Helium cache",
-        "description": "Web page, script, and GPU caches created by Helium.",
-        "impact": "Pages and graphics caches are rebuilt as needed; browsing data is preserved."
+        "description": "Web page, script, and GPU caches created by Helium",
+        "impact": "Pages and graphics caches are rebuilt as needed; browsing data is preserved"
       },
       "dev.puppeteer-cache": {
         "name": "Puppeteer browser downloads",
-        "description": "Chrome and Firefox runtimes downloaded by Puppeteer.",
-        "impact": "Download compatible browsers again before running automation; unavailable offline."
+        "description": "Chrome and Firefox runtimes downloaded by Puppeteer",
+        "impact": "Download compatible browsers again before running automation; unavailable offline"
       },
       "dev.electron-builder-cache": {
         "name": "electron-builder cache",
-        "description": "Build tools downloaded by electron-builder.",
-        "impact": "Later builds may need to download tools again; offline builds may fail."
+        "description": "Build tools downloaded by electron-builder",
+        "impact": "Later builds may need to download tools again; offline builds may fail"
       },
       "dev.browser-automation-cache": {
         "name": "Browser automation cache",
-        "description": "Browser runtimes downloaded by Playwright, Cypress, and Selenium.",
-        "impact": "Test tools must download browsers again and may be unavailable while offline."
+        "description": "Browser runtimes downloaded by Playwright, Cypress, and Selenium",
+        "impact": "Test tools must download browsers again and may be unavailable while offline"
       },
       "dev.visual-studio-cache": {
         "name": "Visual Studio cache",
-        "description": "Temporary search, display, and log data from Visual Studio.",
-        "impact": "Projects, settings, and extensions are kept. Close the related applications first."
+        "description": "Temporary search, display, and log data from Visual Studio",
+        "impact": "Projects, settings, and extensions are kept. Close the related applications first"
       },
       "dev.jetbrains-cache": {
         "name": "JetBrains IDE cache",
-        "description": "Temporary search, display, and log data from JetBrains IDEs and Android Studio.",
-        "impact": "Projects, settings, and extensions are kept. Close the related applications first."
+        "description": "Temporary search, display, and log data from JetBrains IDEs and Android Studio",
+        "impact": "Projects, settings, and extensions are kept. Close the related applications first"
       },
       "dev.android-cache": {
         "name": "Android SDK cache",
-        "description": "Temporary downloads and extraction cache created by Android SDK Manager.",
-        "impact": "Installed SDKs, emulators, and projects are kept. Components may be downloaded again."
+        "description": "Temporary downloads and extraction cache created by Android SDK Manager",
+        "impact": "Installed SDKs, emulators, and projects are kept. Components may be downloaded again"
       },
       "dev.android-user-cache": {
         "name": "Android user cache",
-        "description": "Rebuildable user cache generated by Android development tools.",
-        "impact": "Projects, SDKs, and emulators are kept. Development tools recreate required data."
+        "description": "Rebuildable user cache generated by Android development tools",
+        "impact": "Projects, SDKs, and emulators are kept. Development tools recreate required data"
       },
       "dev.package-manager-cache": {
         "name": "Package manager cache",
-        "description": "Downloaded packages saved by Composer, Deno, and vcpkg.",
-        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again."
+        "description": "Downloaded packages saved by Composer, Deno, and vcpkg",
+        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again"
       },
       "dev.nuget-cache": {
         "name": "NuGet package and request cache",
-        "description": "Downloaded packages and HTTP responses saved by NuGet.",
-        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again."
+        "description": "Downloaded packages and HTTP responses saved by NuGet",
+        "impact": "Projects and installed dependencies are kept. Packages may be downloaded again"
       },
       "dev.qclaw-compile-cache": {
         "name": "QClaw compile cache",
-        "description": "Compiled module cache generated by QClaw's Node.js runtime.",
-        "impact": "Workspaces, memory, plugins, and settings are kept. Close QClaw first; startup may be slower while the cache is rebuilt."
+        "description": "Compiled module cache generated by QClaw's Node.js runtime",
+        "impact": "Workspaces, memory, plugins, and settings are kept. Close QClaw first; startup may be slower while the cache is rebuilt"
       },
       "dev.maven-cache": {
         "name": "Maven package cache",
-        "description": "Downloaded and locally installed artifacts in the Maven local repository.",
-        "impact": "Projects and Maven settings are kept. Local-only artifacts must be rebuilt or installed again."
+        "description": "Downloaded and locally installed artifacts in the Maven local repository",
+        "impact": "Projects and Maven settings are kept. Local-only artifacts must be rebuilt or installed again"
       },
       "dev.gradle-cache": {
         "name": "Gradle cache",
-        "description": "Downloaded dependencies, Wrapper distributions, build caches, and temporary files saved by Gradle.",
-        "impact": "Projects, Gradle settings, and installed JDKs are kept. Close Gradle and Java first; supporting data may be downloaded or generated again."
+        "description": "Downloaded dependencies, Wrapper distributions, build caches, and temporary files saved by Gradle",
+        "impact": "Projects, Gradle settings, and installed JDKs are kept. Close Gradle and Java first; supporting data may be downloaded or generated again"
       },
       "dev.user-tool-cache": {
         "name": "Developer tool cache",
-        "description": "Rebuildable cache generated by command-line developer tools.",
-        "impact": "Projects and installed tools are kept. Supporting data may be downloaded again."
+        "description": "Rebuildable cache generated by command-line developer tools",
+        "impact": "Projects and installed tools are kept. Supporting data may be downloaded again"
       },
       "dev.build-accelerator-cache": {
         "name": "Build accelerator cache",
-        "description": "Local compilation artifacts generated by build acceleration tools.",
-        "impact": "Source code is kept. Later builds may recompile previously cached work."
+        "description": "Local compilation artifacts generated by build acceleration tools",
+        "impact": "Source code is kept. Later builds may recompile previously cached work"
       },
       "dev.sccache-cache": {
         "name": "sccache compilation cache",
-        "description": "Rebuildable compiler artifacts cached by sccache for Rust, C/C++, and other builds.",
-        "impact": "Source code and tool settings are kept. Later builds may recompile cached work."
+        "description": "Rebuildable compiler artifacts cached by sccache for Rust, C/C++, and other builds",
+        "impact": "Source code and tool settings are kept. Later builds may recompile cached work"
       },
       "dev.jvm-tooling-cache": {
         "name": "JVM tooling cache",
-        "description": "Indexes, downloads, and temporary data generated by JVM development tools.",
-        "impact": "Projects and JDK installations are kept. Tooling data may be rebuilt or downloaded again."
+        "description": "Indexes, downloads, and temporary data generated by JVM development tools",
+        "impact": "Projects and JDK installations are kept. Tooling data may be rebuilt or downloaded again"
       },
       "ai.huggingface-xet-cache": {
         "name": "Hugging Face download cache",
-        "description": "Temporary files used to speed up Hugging Face downloads and uploads.",
-        "impact": "Models, datasets, and unfinished uploads are kept. Future transfers may download these files again."
+        "description": "Temporary files used to speed up Hugging Face downloads and uploads",
+        "impact": "Models, datasets, and unfinished uploads are kept. Future transfers may download these files again"
       },
       "ai.claude-code-cache": {
         "name": "Claude Code release notes cache",
-        "description": "Cached changelog downloaded by Claude Code.",
-        "impact": "Conversations, prompt history, plugins, downloads, and settings are kept. Release notes can be downloaded again."
+        "description": "Cached changelog downloaded by Claude Code",
+        "impact": "Conversations, prompt history, plugins, downloads, and settings are kept. Release notes can be downloaded again"
       },
       "special.ai-model-hugging-face": {
         "name": "Hugging Face local models",
-        "description": "Model weights and snapshots downloaded by Hugging Face Hub.",
-        "impact": "Only models you explicitly select are removed. Apps must download them again before use."
+        "description": "Model weights and snapshots downloaded by Hugging Face Hub",
+        "impact": "Only models you explicitly select are removed. Apps must download them again before use"
       },
       "special.ai-model-whisper": {
         "name": "Whisper speech models",
-        "description": "Speech-recognition model weights downloaded by OpenAI Whisper.",
-        "impact": "Only models you explicitly select are removed. Transcription downloads them again when needed."
+        "description": "Speech-recognition model weights downloaded by OpenAI Whisper",
+        "impact": "Only models you explicitly select are removed. Transcription downloads them again when needed"
       },
       "special.ai-model-pytorch": {
         "name": "PyTorch Hub models",
-        "description": "Model checkpoints and weight files downloaded by PyTorch Hub.",
-        "impact": "Only checkpoints you explicitly select are removed. Apps may download them again on the next run."
+        "description": "Model checkpoints and weight files downloaded by PyTorch Hub",
+        "impact": "Only checkpoints you explicitly select are removed. Apps may download them again on the next run"
       },
       "special.ai-cache-pytorch-hub-repositories": {
         "name": "PyTorch Hub repository cache",
-        "description": "Model-definition repositories downloaded by PyTorch Hub when loading pretrained models.",
-        "impact": "Only repository caches you explicitly select are removed. Checkpoints are kept, and related model code must be downloaded again."
+        "description": "Model-definition repositories downloaded by PyTorch Hub when loading pretrained models",
+        "impact": "Only repository caches you explicitly select are removed. Checkpoints are kept, and related model code must be downloaded again"
       },
       "special.ai-model-modelscope": {
         "name": "ModelScope local models",
-        "description": "Model repositories downloaded by ModelScope SDK, FunASR, Qwen, and related frameworks.",
-        "impact": "Only selected models are removed. Datasets and training output are kept, and models must be downloaded again."
+        "description": "Model repositories downloaded by ModelScope SDK, FunASR, Qwen, and related frameworks",
+        "impact": "Only selected models are removed. Datasets and training output are kept, and models must be downloaded again"
       },
       "special.ai-model-keras": {
         "name": "Keras pretrained models",
-        "description": "Pretrained weights downloaded automatically by Keras Applications.",
-        "impact": "Only selected weights are removed. Keras datasets are kept, and weights must be downloaded again."
+        "description": "Pretrained weights downloaded automatically by Keras Applications",
+        "impact": "Only selected weights are removed. Keras datasets are kept, and weights must be downloaded again"
       },
       "special.ai-model-openai-clip": {
         "name": "OpenAI CLIP vision models",
-        "description": "Image-text model weights downloaded automatically by OpenAI CLIP.",
-        "impact": "Only selected models are removed. CLIP must download them again before the next use."
+        "description": "Image-text model weights downloaded automatically by OpenAI CLIP",
+        "impact": "Only selected models are removed. CLIP must download them again before the next use"
       },
       "special.ai-model-tensorflow-hub": {
         "name": "TensorFlow Hub models",
-        "description": "Model modules downloaded and extracted locally by TensorFlow Hub.",
-        "impact": "Only selected modules are removed. Apps must download and extract them again on the next run."
+        "description": "Model modules downloaded and extracted locally by TensorFlow Hub",
+        "impact": "Only selected modules are removed. Apps must download and extract them again on the next run"
       },
       "special.ai-model-lm-studio": {
         "name": "LM Studio local models",
-        "description": "Large language models and quantized weights stored by LM Studio.",
-        "impact": "Close LM Studio first. Only selected models are removed, and they must be downloaded again."
+        "description": "Large language models and quantized weights stored by LM Studio",
+        "impact": "Close LM Studio first. Only selected models are removed, and they must be downloaded again"
       },
       "special.ai-model-ollama": {
         "name": "Ollama local model library",
-        "description": "Files that make up downloaded Ollama models.",
-        "impact": "Ollama shares files between models, so the selected library is removed as a whole. Close Ollama first. Models must be downloaded again."
+        "description": "Files that make up downloaded Ollama models",
+        "impact": "Ollama shares files between models, so the selected library is removed as a whole. Close Ollama first. Models must be downloaded again"
       },
       "special.ai-model-coqui-tts": {
         "name": "Coqui TTS speech models",
-        "description": "Text-to-speech and vocoder models downloaded by Coqui TTS.",
-        "impact": "Only models you explicitly select are removed. Speech synthesis downloads them again when needed."
+        "description": "Text-to-speech and vocoder models downloaded by Coqui TTS",
+        "impact": "Only models you explicitly select are removed. Speech synthesis downloads them again when needed"
       },
       "special.ai-model-gpt4all": {
         "name": "GPT4All local models",
-        "description": "GGUF language models saved in GPT4All's default download directory.",
-        "impact": "Close GPT4All first. Only selected models are removed; chats and LocalDocs are kept."
+        "description": "GGUF language models saved in GPT4All's default download directory",
+        "impact": "Close GPT4All first. Only selected models are removed; chats and LocalDocs are kept"
       },
       "special.ai-model-comfyui": {
         "name": "ComfyUI local models",
-        "description": "Model weights and complete model packages used by ComfyUI installations and shared or custom model folders.",
-        "impact": "Permanently removes selected models; running tasks and other apps using shared models may be affected. Files that cannot be deleted due to use or permissions are skipped. Back up custom weights. Inputs, outputs and workflows are kept."
+        "description": "Model weights and complete model packages used by ComfyUI installations and shared or custom model folders",
+        "impact": "Permanently removes selected models; running tasks and other apps using shared models may be affected. Files that cannot be deleted due to use or permissions are skipped. Back up custom weights. Inputs, outputs and workflows are kept"
       },
       "special.ai-model-jan": {
         "name": "Jan local models",
-        "description": "Local models managed inside the Jan data folder.",
-        "impact": "Close Jan first. Only selected models are removed; conversations, assistants, settings, and logs are kept."
+        "description": "Local models managed inside the Jan data folder",
+        "impact": "Close Jan first. Only selected models are removed; conversations, assistants, settings, and logs are kept"
       },
       "project.rust-build-artifacts": {
         "name": "Rust build artifacts",
-        "description": "Cargo target output and cross-compilation cache.",
-        "impact": "Source and Cargo configuration are kept. The next build recompiles targets."
+        "description": "Cargo target output and cross-compilation cache",
+        "impact": "Source and Cargo configuration are kept. The next build recompiles targets"
       },
       "project.node-build-artifacts": {
         "name": "Node.js build artifacts",
-        "description": "Dependency folders and framework build caches in Node.js projects.",
-        "impact": "Source and lockfiles are kept. Dependencies and caches must be restored."
+        "description": "Dependency folders and framework build caches in Node.js projects",
+        "impact": "Source and lockfiles are kept. Dependencies and caches must be restored"
       },
       "project.react-native-build-artifacts": {
         "name": "React Native build artifacts",
-        "description": "Android, iOS, Expo, and Metro caches in React Native projects.",
-        "impact": "Project source is kept. Mobile builds regenerate these caches."
+        "description": "Android, iOS, Expo, and Metro caches in React Native projects",
+        "impact": "Project source is kept. Mobile builds regenerate these caches"
       },
       "project.python-build-artifacts": {
         "name": "Python build artifacts",
-        "description": "Test, type-checking, and bytecode caches in Python projects.",
-        "impact": "Source and virtual environments are kept. Tools regenerate their caches."
+        "description": "Test, type-checking, and bytecode caches in Python projects",
+        "impact": "Source and virtual environments are kept. Tools regenerate their caches"
       },
       "project.maven-build-artifacts": {
         "name": "Maven build artifacts",
-        "description": "Compiled output under Maven project target folders.",
-        "impact": "Source and pom.xml are kept. The next build recompiles the project."
+        "description": "Compiled output under Maven project target folders",
+        "impact": "Source and pom.xml are kept. The next build recompiles the project"
       },
       "project.gradle-build-artifacts": {
         "name": "Gradle build artifacts",
-        "description": "Gradle build output and project-local cache.",
-        "impact": "Source and build scripts are kept. The next build regenerates the output."
+        "description": "Gradle build output and project-local cache",
+        "impact": "Source and build scripts are kept. The next build regenerates the output"
       },
       "project.sbt-build-artifacts": {
         "name": "SBT build artifacts",
-        "description": "Compiled output under SBT target folders.",
-        "impact": "Scala source and build definitions are kept. The next build recompiles targets."
+        "description": "Compiled output under SBT target folders",
+        "impact": "Scala source and build definitions are kept. The next build recompiles targets"
       },
       "project.dotnet-build-artifacts": {
         "name": ".NET build artifacts",
-        "description": "Compiled bin and obj folders in .NET projects.",
-        "impact": "Project files and source are kept. The next build recompiles the project."
+        "description": "Compiled bin and obj folders in .NET projects",
+        "impact": "Project files and source are kept. The next build recompiles the project"
       },
       "project.swift-build-artifacts": {
         "name": "Swift build artifacts",
-        "description": "The .build folder generated by Swift Package Manager.",
-        "impact": "Package.swift and source are kept. Dependencies and targets rebuild."
+        "description": "The .build folder generated by Swift Package Manager",
+        "impact": "Package.swift and source are kept. Dependencies and targets rebuild"
       },
       "project.flutter-build-artifacts": {
         "name": "Flutter build artifacts",
-        "description": "Build output and tool caches in Flutter and Dart projects.",
-        "impact": "Project source is kept. Flutter regenerates the removed folders."
+        "description": "Build output and tool caches in Flutter and Dart projects",
+        "impact": "Project source is kept. Flutter regenerates the removed folders"
       },
       "project.cmake-build-artifacts": {
         "name": "CMake build artifacts",
-        "description": "Common out-of-source build folders in CMake projects.",
-        "impact": "CMakeLists.txt and source are kept. The project must be configured and built again."
+        "description": "Common out-of-source build folders in CMake projects",
+        "impact": "CMakeLists.txt and source are kept. The project must be configured and built again"
       },
       "project.zig-build-artifacts": {
         "name": "Zig build artifacts",
-        "description": "Local compilation caches in Zig projects.",
-        "impact": "build.zig and source are kept. The next build recompiles targets."
+        "description": "Local compilation caches in Zig projects",
+        "impact": "build.zig and source are kept. The next build recompiles targets"
       },
       "project.godot-build-artifacts": {
         "name": "Godot build artifacts",
-        "description": "Imported data and editor cache generated by Godot.",
-        "impact": "Project assets and settings are kept. Godot imports resources again."
+        "description": "Imported data and editor cache generated by Godot",
+        "impact": "Project assets and settings are kept. Godot imports resources again"
       },
       "project.elixir-build-artifacts": {
         "name": "Elixir build artifacts",
-        "description": "Mix output and language-service caches.",
-        "impact": "Elixir source and mix.exs are kept. Tools regenerate their caches."
+        "description": "Mix output and language-service caches",
+        "impact": "Elixir source and mix.exs are kept. Tools regenerate their caches"
       },
       "project.terraform-build-artifacts": {
         "name": "Terraform working directory",
-        "description": "Providers and modules downloaded into Terraform project working folders.",
-        "impact": "Configuration, state, and lockfiles are kept. Initialization may download dependencies again."
+        "description": "Providers and modules downloaded into Terraform project working folders",
+        "impact": "Configuration, state, and lockfiles are kept. Initialization may download dependencies again"
       },
       "project.unity-build-artifacts": {
         "name": "Unity build artifacts",
-        "description": "Unity Library, Temp, Obj, and diagnostic folders.",
-        "impact": "Assets and ProjectSettings are kept. Reimporting a project can take time."
+        "description": "Unity Library, Temp, Obj, and diagnostic folders",
+        "impact": "Assets and ProjectSettings are kept. Reimporting a project can take time"
       },
       "project.unreal-build-artifacts": {
         "name": "Unreal build artifacts",
-        "description": "Binaries, intermediate output, and derived-data cache in Unreal projects.",
-        "impact": "Project content and configuration are kept. Unreal regenerates the output."
+        "description": "Binaries, intermediate output, and derived-data cache in Unreal projects",
+        "impact": "Project content and configuration are kept. Unreal regenerates the output"
       },
       "project.cocoapods-build-artifacts": {
         "name": "CocoaPods project dependencies",
-        "description": "The Pods folder installed from a project Podfile.",
-        "impact": "Source, Podfile, and lockfile are kept. Dependencies must be installed again."
+        "description": "The Pods folder installed from a project Podfile",
+        "impact": "Source, Podfile, and lockfile are kept. Dependencies must be installed again"
       },
       "project.haskell-build-artifacts": {
         "name": "Haskell build artifacts",
-        "description": "Local Stack and Cabal build folders.",
-        "impact": "Haskell source and project configuration are kept. The next build recompiles targets."
+        "description": "Local Stack and Cabal build folders",
+        "impact": "Haskell source and project configuration are kept. The next build recompiles targets"
       },
       "project.composer-build-artifacts": {
         "name": "Composer project dependencies",
-        "description": "Dependencies installed by PHP Composer.",
-        "impact": "Source files, composer.json, and lock files are kept. Dependencies need to be installed again."
+        "description": "Dependencies installed by PHP Composer",
+        "impact": "Source files, composer.json, and lock files are kept. Dependencies need to be installed again"
       },
       "project.jupyter-build-artifacts": {
         "name": "Jupyter notebook checkpoints",
-        "description": "Automatic checkpoint folders generated beside Jupyter notebooks.",
-        "impact": "Notebooks are kept. Jupyter recreates checkpoints as you continue editing."
+        "description": "Automatic checkpoint folders generated beside Jupyter notebooks",
+        "impact": "Notebooks are kept. Jupyter recreates checkpoints as you continue editing"
       },
       "project.pixi-build-artifacts": {
         "name": "Pixi project environment",
-        "description": "The local environment created for a Pixi project.",
-        "impact": "Source files, pixi.toml, and lock files are kept. The environment needs to be restored."
+        "description": "The local environment created for a Pixi project",
+        "impact": "Source files, pixi.toml, and lock files are kept. The environment needs to be restored"
       },
       "special.docker-build-cache": {
         "name": "Docker build cache",
-        "description": "Build cache that Docker reports as unused and not shared with an image.",
-        "impact": "Images, containers, networks, and volumes are kept. Later builds may download or regenerate cache."
+        "description": "Build cache that Docker reports as unused and not shared with an image",
+        "impact": "Images, containers, networks, and volumes are kept. Later builds may download or regenerate cache"
       },
       "special.conda-cache": {
         "name": "Conda download cache",
-        "description": "Downloaded packages and temporary data reported by Conda.",
-        "impact": "Environments and installed packages are kept. Conda may download these files again."
+        "description": "Downloaded packages and temporary data reported by Conda",
+        "impact": "Environments and installed packages are kept. Conda may download these files again"
       },
       "special.codex-archived-sessions": {
         "name": "Older Codex archived sessions",
-        "description": "Codex conversation archives not modified for 30 days.",
-        "impact": "Only selected archived sessions are permanently removed. They cannot be reopened or recovered."
+        "description": "Codex conversation archives not modified for 30 days",
+        "impact": "Only selected archived sessions are permanently removed. They cannot be reopened or recovered"
       },
       "special.rust-toolchains": {
         "name": "Additional Rust toolchains",
-        "description": "Installed Rust versions not required by the default, active, override, or discovered project configuration.",
-        "impact": "Only selected versions are uninstalled through rustup. Projects that still need them must download them again."
+        "description": "Installed Rust versions not required by the default, active, override, or discovered project configuration",
+        "impact": "Only selected versions are uninstalled through rustup. Projects that still need them must download them again"
       },
       "special.dropbox-cache": {
         "name": "Dropbox temporary cache",
-        "description": "Temporary upload, download, and recovery files discovered from Dropbox account locations.",
-        "impact": "Dropbox must be fully closed. Synced files and account settings are kept; temporary files may be recreated."
+        "description": "Temporary upload, download, and recovery files discovered from Dropbox account locations",
+        "impact": "Dropbox must be fully closed. Synced files and account settings are kept; temporary files may be recreated"
       },
       "special.qqlive-offline-videos": {
         "name": "Tencent Video offline downloads",
         "description": "Downloaded offline videos and their download records",
-        "impact": "Permanently removes all completed offline videos. They must be downloaded again; account and watch history remain."
+        "impact": "Permanently removes all completed offline videos. They must be downloaded again; account and watch history remain"
       },
       "special.youku-offline-videos": {
         "name": "Youku offline downloads",
         "description": "Downloaded offline videos and their download tasks",
-        "impact": "Permanently removes all completed offline videos. They must be downloaded again; account and watch history remain."
+        "impact": "Permanently removes all completed offline videos. They must be downloaded again; account and watch history remain"
       },
       "special.iqiyi-offline-videos": {
         "name": "iQIYI offline downloads",
         "description": "Downloaded offline videos and their download records",
-        "impact": "Permanently removes all completed offline videos. They must be downloaded again; account and watch history remain."
+        "impact": "Permanently removes all completed offline videos. They must be downloaded again; account and watch history remain"
       },
       "special.qqlive-playback-cache": {
         "name": "Tencent Video playback cache",
         "description": "Temporary HLS playback fragments outside recorded offline downloads",
-        "impact": "Videos may need to buffer again. Sign-in and recorded offline downloads remain. Not selected by default."
+        "impact": "Videos may need to buffer again. Sign-in and recorded offline downloads remain. Not selected by default"
       },
       "special.youku-playback-cache": {
         "name": "Youku playback cache",
         "description": "Temporary playback data in Youku's cache directory",
-        "impact": "Videos may need to buffer again. Sign-in and offline downloads remain. Not selected by default."
+        "impact": "Videos may need to buffer again. Sign-in and offline downloads remain. Not selected by default"
       },
       "special.iqiyi-playback-cache": {
         "name": "iQIYI playback cache",
         "description": "Temporary playback and ad cache outside offline downloads",
-        "impact": "Videos may need to buffer again. Sign-in and offline downloads remain. Not selected by default."
+        "impact": "Videos may need to buffer again. Sign-in and offline downloads remain. Not selected by default"
       },
       "special.windows-recycle-bin": {
         "name": "Recycle Bin",
-        "description": "All items in the current account's Windows Recycle Bin.",
-        "impact": "Files and folders cannot be restored from the Recycle Bin after it is emptied. This item is never selected by default."
+        "description": "All items in the current account's Windows Recycle Bin",
+        "impact": "Files and folders cannot be restored from the Recycle Bin after it is emptied. This item is never selected by default"
       },
       "special.windows-system-temp": {
         "name": "System temporary files",
-        "description": "Clean SystemTemp files older than 7 days.",
-        "impact": "Keeps recent files and skips files that cannot be deleted. Administrator access may be required."
+        "description": "Clean SystemTemp files older than 7 days",
+        "impact": "Keeps recent files and skips files that cannot be deleted. Administrator access may be required"
       },
       "special.windows-system-logs": {
         "name": "Windows log files",
-        "description": "Setup, upgrade, and diagnostic logs older than three days under Panther, Logs, and System32\\LogFiles in the Windows directory.",
-        "impact": "Only fixed Windows log locations and log types are included. Files in use or unavailable to your account are skipped. Windows trace backups in WMI\\RtBackup are preserved."
+        "description": "Setup, upgrade, and diagnostic logs older than three days under Panther, Logs, and System32\\LogFiles in the Windows directory",
+        "impact": "Only fixed Windows log locations and log types are included. Files in use or unavailable to your account are skipped. Windows trace backups in WMI\\RtBackup are preserved"
       },
       "special.windows-internet-cache": {
         "name": "Internet temporary files",
-        "description": "Temporary internet data that Windows reports as removable.",
-        "impact": "Saved passwords and browsing history are kept. Some pages may load again."
+        "description": "Temporary internet data that Windows reports as removable",
+        "impact": "Saved passwords and browsing history are kept. Some pages may load again"
       },
       "special.windows-delivery-optimization": {
         "name": "Delivery Optimization files",
-        "description": "Update delivery cache that Windows no longer needs.",
-        "impact": "Installed updates are kept. Windows may download update data again."
+        "description": "Update delivery cache that Windows no longer needs",
+        "impact": "Installed updates are kept. Windows may download update data again"
       },
       "special.windows-defender-cache": {
         "name": "Microsoft Defender cache",
-        "description": "Temporary Defender data that Windows reports as removable.",
-        "impact": "Protection settings, quarantine, and current security definitions are kept."
+        "description": "Temporary Defender data that Windows reports as removable",
+        "impact": "Protection settings, quarantine, and current security definitions are kept"
       },
       "special.windows-update-cleanup": {
         "name": "Windows Update cleanup",
-        "description": "Superseded update files that Windows reports as removable.",
-        "impact": "Installed updates remain active. Removing old update files may limit rollback options."
+        "description": "Superseded update files that Windows reports as removable",
+        "impact": "Installed updates remain active. Removing old update files may limit rollback options"
       },
       "special.windows-previous-installations": {
         "name": "Previous Windows installation",
-        "description": "The Windows.old data kept after upgrading to a newer version of Windows.",
-        "impact": "Cleanup permanently removes the previous installation and prevents returning to the earlier Windows version."
+        "description": "The Windows.old data kept after upgrading to a newer version of Windows",
+        "impact": "Cleanup permanently removes the previous installation and prevents returning to the earlier Windows version"
       },
       "special.macos-universal-binaries": {
         "name": "Universal binaries",
-        "description": "Extra Intel or Apple silicon code included in compatible Mac apps.",
-        "impact": "Keeps the code needed by this Mac and checks each app before and after cleanup. Apps that are running or cannot be changed safely are skipped. Reinstall or update an app to restore support for both processor types."
+        "description": "Extra Intel or Apple silicon code included in compatible Mac apps",
+        "impact": "Keeps the code needed by this Mac and checks each app before and after cleanup. Apps that are running or cannot be changed safely are skipped. Reinstall or update an app to restore support for both processor types"
       },
       "app.apple-mail-cache": {
         "name": "Apple Mail cache",
-        "description": "Temporary cache created by Mail.",
-        "impact": "Messages, attachments, and account settings are kept. Close Mail first."
+        "description": "Temporary cache created by Mail",
+        "impact": "Messages, attachments, and account settings are kept. Close Mail first"
       },
       "app.blender-cache": {
         "name": "Blender preview cache",
-        "description": "Thumbnails and render previews generated by Blender.",
-        "impact": "Projects and saved renders are kept. Close Blender first."
+        "description": "Thumbnails and render previews generated by Blender",
+        "impact": "Projects and saved renders are kept. Close Blender first"
       },
       "app.cargo-cache": {
         "name": "Cargo download cache",
-        "description": "Downloaded crate sources and Git repository cache.",
-        "impact": "Toolchains and projects are kept. Later builds may download files again."
+        "description": "Downloaded crate sources and Git repository cache",
+        "impact": "Toolchains and projects are kept. Later builds may download files again"
       },
       "app.chrome-cache": {
         "name": "Chrome rendering cache",
-        "description": "Web and graphics rendering caches generated by Chrome.",
-        "impact": "Bookmarks, passwords, and history are kept. Close Chrome first."
+        "description": "Web and graphics rendering caches generated by Chrome",
+        "impact": "Bookmarks, passwords, and history are kept. Close Chrome first"
       },
       "app.dingtalk-diagnostic-cache": {
         "name": "DingTalk logs and image cache",
-        "description": "DingTalk diagnostic logs and temporary image cache.",
-        "impact": "Chats, downloads, and account data are kept. Close DingTalk first."
+        "description": "DingTalk diagnostic logs and temporary image cache",
+        "impact": "Chats, downloads, and account data are kept. Close DingTalk first"
       },
       "app.docker-build-cache": {
         "name": "Docker build cache",
-        "description": "Intermediate build layers cached by BuildKit.",
-        "impact": "Running containers and pushed images are unaffected. Later builds may repeat work."
+        "description": "Intermediate build layers cached by BuildKit",
+        "impact": "Running containers and pushed images are unaffected. Later builds may repeat work"
       },
       "app.electron-productivity-cache": {
         "name": "Electron app rendering cache",
-        "description": "Rendering caches and logs from Notion, Obsidian, Insomnia, and GitHub Desktop.",
-        "impact": "Documents, workspaces, sign-in data, and settings are kept. Close these apps first."
+        "description": "Rendering caches and logs from Notion, Obsidian, Insomnia, and GitHub Desktop",
+        "impact": "Documents, workspaces, sign-in data, and settings are kept. Close these apps first"
       },
       "app.firefox-cache": {
         "name": "Firefox network cache",
-        "description": "Web and startup caches generated by Firefox.",
-        "impact": "Bookmarks, passwords, and history are kept. Close Firefox first."
+        "description": "Web and startup caches generated by Firefox",
+        "impact": "Bookmarks, passwords, and history are kept. Close Firefox first"
       },
       "app.gimp-cache": {
         "name": "GIMP preview cache",
-        "description": "Brush, palette, and pattern previews generated by GIMP.",
-        "impact": "Images and tool settings are kept. Close GIMP first."
+        "description": "Brush, palette, and pattern previews generated by GIMP",
+        "impact": "Images and tool settings are kept. Close GIMP first"
       },
       "app.gradle-cache": {
         "name": "Gradle build cache",
-        "description": "Cached Gradle transforms and build results.",
-        "impact": "Downloaded dependencies and projects are kept. Later builds may repeat work."
+        "description": "Cached Gradle transforms and build results",
+        "impact": "Downloaded dependencies and projects are kept. Later builds may repeat work"
       },
       "app.gtk-doc-cache": {
         "name": "GTK documentation cache",
-        "description": "Documentation cache generated by GTK-Doc.",
-        "impact": "Source files are kept. Documentation can be generated again."
+        "description": "Documentation cache generated by GTK-Doc",
+        "impact": "Source files are kept. Documentation can be generated again"
       },
       "app.iwork-cache": {
         "name": "iWork app cache",
-        "description": "Temporary caches from Pages, Numbers, and Keynote.",
-        "impact": "Documents, templates, and autosaved data are kept. Close these apps first."
+        "description": "Temporary caches from Pages, Numbers, and Keynote",
+        "impact": "Documents, templates, and autosaved data are kept. Close these apps first"
       },
       "app.jetbrains-cache": {
         "name": "JetBrains IDE cache",
-        "description": "Index, network, and build caches from JetBrains IDEs.",
-        "impact": "Projects, settings, and plugins are kept. Close the IDEs first."
+        "description": "Index, network, and build caches from JetBrains IDEs",
+        "impact": "Projects, settings, and plugins are kept. Close the IDEs first"
       },
       "app.maven-cache": {
         "name": "Old Maven dependencies",
-        "description": "Dependencies not used recently in Maven's local repository.",
-        "impact": "Projects and settings are kept. Later builds may download dependencies again."
+        "description": "Dependencies not used recently in Maven's local repository",
+        "impact": "Projects and settings are kept. Later builds may download dependencies again"
       },
       "app.minecraft-cache": {
         "name": "Old Minecraft logs",
-        "description": "Old Minecraft logs and crash reports.",
-        "impact": "Game versions and mods are kept. Close Minecraft first."
+        "description": "Old Minecraft logs and crash reports",
+        "impact": "Game versions and mods are kept. Close Minecraft first"
       },
       "app.npm-cache": {
         "name": "npm download cache",
-        "description": "Downloaded package archives cached by npm.",
-        "impact": "Projects and node_modules are kept. Later installs may download packages again."
+        "description": "Downloaded package archives cached by npm",
+        "impact": "Projects and node_modules are kept. Later installs may download packages again"
       },
       "app.obs-diagnostic-cache": {
         "name": "Old OBS diagnostics",
-        "description": "OBS logs and profiling data older than 14 days.",
-        "impact": "Recordings, scenes, and settings are kept. Close OBS first."
+        "description": "OBS logs and profiling data older than 14 days",
+        "impact": "Recordings, scenes, and settings are kept. Close OBS first"
       },
       "app.outlook-cache": {
         "name": "Outlook cache",
-        "description": "Temporary cache created by Outlook.",
-        "impact": "Mail, attachments, and account data are kept. Close Outlook first."
+        "description": "Temporary cache created by Outlook",
+        "impact": "Mail, attachments, and account data are kept. Close Outlook first"
       },
       "app.pip-cache": {
         "name": "pip download cache",
-        "description": "Wheel and source packages cached by pip.",
-        "impact": "Installed packages and virtual environments are kept. Later installs may download again."
+        "description": "Wheel and source packages cached by pip",
+        "impact": "Installed packages and virtual environments are kept. Later installs may download again"
       },
       "app.spotify-cache": {
         "name": "Spotify playback cache",
-        "description": "Streaming and playback cache generated by Spotify.",
-        "impact": "Playlists, offline songs, and account data are kept. Close Spotify first."
+        "description": "Streaming and playback cache generated by Spotify",
+        "impact": "Playlists, offline songs, and account data are kept. Close Spotify first"
       },
       "app.teams-msix-cache": {
         "name": "Teams rendering cache",
-        "description": "Web and graphics rendering caches from the new Teams app.",
-        "impact": "Chats, downloads, and sign-in data are kept. Close Teams first."
+        "description": "Web and graphics rendering caches from the new Teams app",
+        "impact": "Chats, downloads, and sign-in data are kept. Close Teams first"
       },
       "app.telegram-cache": {
         "name": "Telegram cache",
-        "description": "Temporary cache created by Telegram.",
-        "impact": "Messages, downloaded media, and account data are kept. Close Telegram first."
+        "description": "Temporary cache created by Telegram",
+        "impact": "Messages, downloaded media, and account data are kept. Close Telegram first"
       },
       "app.thunderbird-cache": {
         "name": "Thunderbird cache",
-        "description": "Temporary cache created by Thunderbird.",
-        "impact": "Mail, profiles, and sign-in data are kept. Close Thunderbird first."
+        "description": "Temporary cache created by Thunderbird",
+        "impact": "Mail, profiles, and sign-in data are kept. Close Thunderbird first"
       },
       "app.vscode-cache": {
         "name": "VS Code rendering cache",
-        "description": "Rendering, graphics, and extension package caches from VS Code.",
-        "impact": "Settings, extensions, and workspaces are kept. Close VS Code first."
+        "description": "Rendering, graphics, and extension package caches from VS Code",
+        "impact": "Settings, extensions, and workspaces are kept. Close VS Code first"
       },
       "app.whatsapp-cache": {
         "name": "WhatsApp cache",
-        "description": "Temporary cache created by WhatsApp.",
-        "impact": "Messages, attachments, and account data are kept. Close WhatsApp first."
+        "description": "Temporary cache created by WhatsApp",
+        "impact": "Messages, attachments, and account data are kept. Close WhatsApp first"
       },
       "app.wine-prefix-cache": {
         "name": "Wine temporary files",
-        "description": "Windows temporary files inside the Wine prefix.",
-        "impact": "Installed apps and settings are kept. Files in use are skipped."
+        "description": "Windows temporary files inside the Wine prefix",
+        "impact": "Installed apps and settings are kept. Files in use are skipped"
       },
       "app.yarn-cache": {
         "name": "Yarn download cache",
-        "description": "Packages downloaded by Yarn.",
-        "impact": "Projects and node_modules are kept. Later installs may download packages again."
+        "description": "Packages downloaded by Yarn",
+        "impact": "Projects and node_modules are kept. Later installs may download packages again"
       },
       "app.zoom-diagnostic-cache": {
         "name": "Old Zoom logs",
-        "description": "Zoom diagnostic logs older than 14 days.",
-        "impact": "Recordings, chat files, and downloads are kept. Close Zoom first."
+        "description": "Zoom diagnostic logs older than 14 days",
+        "impact": "Recordings, chat files, and downloads are kept. Close Zoom first"
       },
       "browser.duckduckgo-cache": {
         "name": "DuckDuckGo rendering cache",
-        "description": "Web and graphics rendering caches from DuckDuckGo Browser.",
-        "impact": "Bookmarks, history, passwords, and sign-in data are kept. Close the browser first."
+        "description": "Web and graphics rendering caches from DuckDuckGo Browser",
+        "impact": "Bookmarks, history, passwords, and sign-in data are kept. Close the browser first"
       },
       "browser.gecko-family-cache": {
         "name": "Gecko app cache",
-        "description": "Network and startup caches from Floorp, LibreWolf, Waterfox, and Thunderbird.",
-        "impact": "Bookmarks, mail, and profiles are kept. Close these apps first."
+        "description": "Network and startup caches from Floorp, LibreWolf, Waterfox, and Thunderbird",
+        "impact": "Bookmarks, mail, and profiles are kept. Close these apps first"
       },
       "dev.bun-cache": {
         "name": "Bun package cache",
-        "description": "Packages downloaded by Bun.",
-        "impact": "Projects and Bun settings are kept. Later installs may download packages again."
+        "description": "Packages downloaded by Bun",
+        "impact": "Projects and Bun settings are kept. Later installs may download packages again"
       },
       "dev.ccache-cache": {
         "name": "ccache compilation cache",
-        "description": "Rebuildable compilation results stored by ccache.",
-        "impact": "Source code and ccache settings are kept. Later builds may recompile."
+        "description": "Rebuildable compilation results stored by ccache",
+        "impact": "Source code and ccache settings are kept. Later builds may recompile"
       },
       "dev.composer-cache": {
         "name": "Composer cache",
-        "description": "Packages and repository metadata downloaded by Composer.",
-        "impact": "Projects, credentials, and configuration are kept. Data may be downloaded again."
+        "description": "Packages and repository metadata downloaded by Composer",
+        "impact": "Projects, credentials, and configuration are kept. Data may be downloaded again"
       },
       "dev.copilot-cli-cache": {
         "name": "GitHub Copilot CLI cache",
-        "description": "Copilot CLI marketplace and update cache.",
-        "impact": "Settings and session history are kept. Close Copilot CLI first."
+        "description": "Copilot CLI marketplace and update cache",
+        "impact": "Settings and session history are kept. Close Copilot CLI first"
       },
       "dev.deno-cache": {
         "name": "Deno dependency cache",
-        "description": "Dependencies and compiled files cached by Deno.",
-        "impact": "Projects and settings are kept. Later runs may download or compile again."
+        "description": "Dependencies and compiled files cached by Deno",
+        "impact": "Projects and settings are kept. Later runs may download or compile again"
       },
       "dev.hex-cache": {
         "name": "Hex package cache",
-        "description": "Packages downloaded by Hex.",
-        "impact": "Credentials and settings are kept. Stop Mix tasks first."
+        "description": "Packages downloaded by Hex",
+        "impact": "Credentials and settings are kept. Stop Mix tasks first"
       },
       "dev.mise-cache": {
         "name": "mise cache",
-        "description": "Temporary metadata cached by mise.",
-        "impact": "Installed tools and settings are kept. Close mise first."
+        "description": "Temporary metadata cached by mise",
+        "impact": "Installed tools and settings are kept. Close mise first"
       },
       "dev.rubygems-cache": {
         "name": "RubyGems download cache",
-        "description": "Downloaded .gem package archives.",
-        "impact": "Installed gems are kept. Stop Ruby tools first."
+        "description": "Downloaded .gem package archives",
+        "impact": "Installed gems are kept. Stop Ruby tools first"
       },
       "dev.xcode-simulator-cache": {
         "name": "Xcode simulator cache",
-        "description": "Caches and temporary files generated by CoreSimulator.",
-        "impact": "Simulator devices, runtimes, and app data are kept. Close Xcode and Simulator first."
+        "description": "Caches and temporary files generated by CoreSimulator",
+        "impact": "Simulator devices, runtimes, and app data are kept. Close Xcode and Simulator first"
       },
       "project.autoconf-cache": {
         "name": "Autoconf cache",
-        "description": "Generated autom4te.cache files in projects.",
-        "impact": "Source files are kept. The cache is rebuilt when configuring the project."
+        "description": "Generated autom4te.cache files in projects",
+        "impact": "Source files are kept. The cache is rebuilt when configuring the project"
       },
       "project.clojure-cli-cache": {
         "name": "Clojure CLI cache",
-        "description": "Generated .cpcache files in projects.",
-        "impact": "Source files are kept. The cache is rebuilt on the next run."
+        "description": "Generated .cpcache files in projects",
+        "impact": "Source files are kept. The cache is rebuilt on the next run"
       },
       "project.dune-build-artifacts": {
         "name": "Dune build artifacts",
-        "description": "The _build directory in Dune projects.",
-        "impact": "Source files are kept. The next build regenerates these files."
+        "description": "The _build directory in Dune projects",
+        "impact": "Source files are kept. The next build regenerates these files"
       },
       "project.leiningen-build-artifacts": {
         "name": "Leiningen build artifacts",
-        "description": "The target directory in Leiningen projects.",
-        "impact": "Source files are kept. The next build regenerates these files."
+        "description": "The target directory in Leiningen projects",
+        "impact": "Source files are kept. The next build regenerates these files"
       },
       "project.meson-build-artifacts": {
         "name": "Meson build artifacts",
-        "description": "The builddir directory in Meson projects.",
-        "impact": "Source files are kept. The next build regenerates these files."
+        "description": "The builddir directory in Meson projects",
+        "impact": "Source files are kept. The next build regenerates these files"
       },
       "project.mill-build-artifacts": {
         "name": "Mill build artifacts",
-        "description": "The out directory in Mill projects.",
-        "impact": "Source files are kept. The next build regenerates these files."
+        "description": "The out directory in Mill projects",
+        "impact": "Source files are kept. The next build regenerates these files"
       },
       "project.pants-workdir": {
         "name": "Pants work directory",
-        "description": "The .pants.d work directory in Pants projects.",
-        "impact": "Source files are kept. The next build regenerates these files."
+        "description": "The .pants.d work directory in Pants projects",
+        "impact": "Source files are kept. The next build regenerates these files"
       },
       "project.rails-cache": {
         "name": "Rails cache",
-        "description": "The tmp/cache directory in Rails projects.",
-        "impact": "Source files are kept. Rails regenerates the cache as needed."
+        "description": "The tmp/cache directory in Rails projects",
+        "impact": "Source files are kept. Rails regenerates the cache as needed"
       },
       "project.rebar-build-artifacts": {
         "name": "Rebar3 build artifacts",
-        "description": "The _build directory in Rebar3 projects.",
-        "impact": "Source files are kept. The next build regenerates these files."
+        "description": "The _build directory in Rebar3 projects",
+        "impact": "Source files are kept. The next build regenerates these files"
       },
       "system.dns-cache": {
         "name": "DNS lookup cache",
-        "description": "Temporary name-service lookup cache.",
-        "impact": "Network settings are kept. Later lookups refresh the results."
+        "description": "Temporary name-service lookup cache",
+        "impact": "Network settings are kept. Later lookups refresh the results"
       },
       "system.font-cache": {
         "name": "Font cache",
-        "description": "Fontconfig and glyph rendering caches.",
-        "impact": "Installed fonts are kept. The cache may rebuild on first use."
+        "description": "Fontconfig and glyph rendering caches",
+        "impact": "Installed fonts are kept. The cache may rebuild on first use"
       },
       "system.gtk-icon-cache": {
         "name": "GTK icon cache",
-        "description": "Icon previews generated by GTK.",
-        "impact": "Installed icon themes are kept. The cache rebuilds when needed."
+        "description": "Icon previews generated by GTK",
+        "impact": "Installed icon themes are kept. The cache rebuilds when needed"
       }
     },
     "actionMessages": {
@@ -4789,16 +4796,27 @@
     "usageTitle": "Memory usage {percent}",
     "smartBadge": "Smart cleanup recommended",
     "description": "Smart cleanup only trims memory and is safe and reversible. Enable the option below to also end selected high-usage background processes; save your work first",
-    "metricsLabel": "Memory metrics",
-    "unknown": "Unavailable",
-    "cpuHint": "CPU usage",
-    "diskHint": "System disk usage",
-    "planTitle": "Cleanup plan",
-    "planDescription": "Smart cleanup keeps the system responsive; process cleanup is optional and requires confirmation",
-    "confirmHint": "High-usage background processes will be ended. Make sure your work is saved",
-    "smartPlan": "Current plan: Smart cleanup",
     "cleaning": "Cleaning…",
-    "cleanAction": "Clean now"
+    "cleanAction": "Clean now",
+    "columns": {
+      "processName": "Process",
+      "memoryUsage": "Memory",
+      "suggestion": "Suggestion",
+      "cleanSwitch": "Clean switch"
+    },
+    "suggestions": {
+      "currentApp": "Current app, kept",
+      "system": "System process, kept",
+      "highBackground": "High-memory background process, clean if needed",
+      "background": "Background process, optional"
+    },
+    "note": "Smart cleanup does not close apps. File Explorer and KmasterMgr are always kept",
+    "selectionSummary": "Selected {count} items, estimated release {size}",
+    "schemeLabel": "Cleanup plan",
+    "schemeSmart": "Smart cleanup",
+    "noProcesses": "No running applications",
+    "completed": "Cleaned {count} items, freed {size} memory",
+    "failed": "Memory cleanup failed. Please try again"
   },
   "softwareManagement": {
     "title": "Software Manager",
@@ -4813,7 +4831,11 @@
   "boostBall": {
     "title": "Desktop Boost Ball",
     "dragHint": "Drag desktop boost ball",
-    "openMain": "Open main window",
-    "boosting": "Boosting…"
+    "boosting": "Boosting…",
+    "runningToast": "Boosting…",
+    "runningDetail": "Cleaning memory, C: disk and startup items",
+    "completedToast": "Boost complete, cleaned {count} items",
+    "completedDetail": "Freed {memory} memory and {disk} disk space",
+    "viewResults": "View results"
   }
 }

@@ -8,7 +8,6 @@ import MdCatalogList from '@/components/custom/md-catalog-list.vue';
 import MdCatalogListItem from '@/components/custom/md-catalog-list-item.vue';
 import MdAiAction from '@/layouts/components/md-ai-action.vue';
 import { systemOptimizationAiContext } from './system-optimization-ai-context';
-import MdCategoryFilter from '@/components/custom/md-category-filter.vue';
 import MdEmptyState from '@/components/custom/md-empty-state.vue';
 import MdIconAction from '@/components/custom/md-icon-action.vue';
 import MdOperationProgress from '@/components/custom/md-operation-progress.vue';
@@ -17,7 +16,6 @@ import MdAiWorkspace from '@/layouts/components/md-ai-workspace.vue';
 import { useAiStore } from '@/stores/ai-store';
 import MdPageShell from '@/components/custom/md-page-shell.vue';
 import MdSystemToolsTabs from '@/layouts/components/md-system-tools-tabs.vue';
-import MdResultFilterToolbar from '@/components/custom/md-result-filter-toolbar.vue';
 import MdResultWorkspace from '@/components/custom/md-result-workspace.vue';
 import MdStatusBadge from '@/components/custom/md-status-badge.vue';
 import MdSwitch from '@/components/custom/md-switch.vue';
@@ -34,6 +32,7 @@ import {
   systemOptimizationPendingChanges,
   type SystemOptimizationMode,
 } from '@/lib/utils/system-settings/system-settings-mode';
+import { useAppStore } from '@/stores/app-store';
 import { useSystemSettingsStore } from '@/stores/system-settings-store';
 
 import MdSystemSettingRiskDialog from './components/md-system-setting-risk-dialog.vue';
@@ -44,6 +43,7 @@ const { t, locale } = useI18n({ useScope: 'global' });
 const settingTooltipClass = 'max-w-[min(24rem,var(--reka-tooltip-content-available-width))] text-wrap leading-relaxed';
 const aiStore = useAiStore();
 const store = useSystemSettingsStore();
+const appStore = useAppStore();
 const props = defineProps<{ category?: string }>();
 const executionRequested = ref(false);
 type OptimizationCategoryFilter = 'pending' | 'all' | SystemSettingCategory;
@@ -97,25 +97,6 @@ const visibleItems = computed(() =>
     return true;
   })
 );
-const categoryOptions = computed(() => [
-  {
-    value: 'pending',
-    label: t('systemOptimization.categories.pending'),
-    count: changeCount.value,
-  },
-  {
-    value: 'all',
-    label: t('systemOptimization.categories.all'),
-    count: availableItems.value.length,
-  },
-  ...categories
-    .map(category => ({
-      value: category,
-      label: t(`systemOptimization.categories.${category}`),
-      count: availableItems.value.filter(item => item.category === category).length,
-    }))
-    .filter(option => option.count > 0),
-]);
 const itemById = computed(() => new Map(availableItems.value.map(item => [item.settingId, item])));
 const pendingRequiresElevation = computed(() =>
   pendingChanges.value.some(change => itemById.value.get(change.settingId)?.requiresElevation === true)
@@ -223,6 +204,7 @@ function updateMode(value: unknown) {
 function updateCategory(value: string) {
   if (value !== 'pending' && value !== 'all' && !categories.includes(value as SystemSettingCategory)) return;
   activeCategory.value = value as OptimizationCategoryFilter;
+  if (value !== 'all') appStore.setSystemToolCategory(value as 'pending' | SystemSettingCategory);
   optimizationScroll.value?.scrollTo({ top: 0 });
 }
 
@@ -337,18 +319,6 @@ watch(
     </template>
 
     <MdResultWorkspace v-if="store.catalog">
-      <template #header>
-        <MdResultFilterToolbar>
-          <MdCategoryFilter
-            :model-value="activeCategory"
-            :options="categoryOptions"
-            :disabled="busy"
-            :accessibility-label="t('systemOptimization.filterCategory')"
-            @update:model-value="updateCategory"
-          />
-        </MdResultFilterToolbar>
-      </template>
-
       <MdCatalogList ref="optimizationScroll">
         <MdEmptyState
           v-if="!visibleItems.length"

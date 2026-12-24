@@ -1,7 +1,7 @@
 # 用户意图台账（自动生成，请勿手改；源：intent-ledger.json）
 
-- 生成时间：2026-12-24T10:09:32+08:00
-- 条目统计：总 27 / enable 27 / disable 0
+- 生成时间：2026-12-24T12:24:54+08:00
+- 条目统计：总 33 / enable 33 / disable 0
 
 | ID | 意图名称 | 分类 | 来源 | 状态 | 纳入文档 | 实现 |
 |---|---|---|---|---|---|---|
@@ -32,6 +32,12 @@
 | INT-0025 | 打包 ARM64 安装包 | 项目需求/部署需求 | user | enable | — | done |
 | INT-0026 | 修复部署后启动死锁导致主界面/托盘/退出无响应 | 项目需求/功能需求 | user | enable | — | done |
 | INT-0027 | 编译前先提交并 push 一版 | 规范/开发规范 | user | enable | — | done |
+| INT-0028 | 我的电脑页严格对齐高保真01.1布局 | 项目需求/界面需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-020-design-alignment/INVESTIGATION.md<br>docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md<br>docs/changes/CL-020-design-alignment/TEST-PLAN.md | done |
+| INT-0029 | 系统工具隐藏第二行标签栏并显示计数 | 项目需求/界面需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-020-design-alignment/INVESTIGATION.md<br>docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md<br>docs/changes/CL-020-design-alignment/TEST-PLAN.md | done |
+| INT-0030 | 桌面悬浮球严格按06.*与加速后设计 | 项目需求/界面需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-020-design-alignment/INVESTIGATION.md<br>docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md<br>docs/changes/CL-020-design-alignment/TEST-PLAN.md | done |
+| INT-0031 | 内存清理标签页按02.1设计实现 | 项目需求/界面需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-020-design-alignment/INVESTIGATION.md<br>docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md<br>docs/changes/CL-020-design-alignment/TEST-PLAN.md | done |
+| INT-0032 | 一键加速并行执行三项智能清理 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-020-design-alignment/INVESTIGATION.md<br>docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md<br>docs/changes/CL-020-design-alignment/TEST-PLAN.md | done |
+| INT-0033 | 启动项智能推荐安全方案规则 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-020-design-alignment/INVESTIGATION.md<br>docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md<br>docs/changes/CL-020-design-alignment/TEST-PLAN.md | done |
 
 ## 明细
 
@@ -201,6 +207,7 @@
 - 打开应用卸载页面如果没有缓存数据就自动扫描...
 - 产品名称改为“虚拟机管家”...
 - 代码、包名、文件、文件名中的"Mangodisk"...都改为 "KmasterMgr"」
+- 关联：INT-0028(supplemented_by)、INT-0029(supplemented_by)、INT-0031(supplemented_by)
 - 纳入文档：docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md
 - 实现：done — 已完成实现与验证（PRG-0016，Vitest 255 文件/2784 用例、Rust 全量测试通过）。
 
@@ -220,7 +227,7 @@
 - 打开应用卸载页面如果没有缓存数据就自动扫描...
 - 产品名称改为“虚拟机管家”...
 - 代码、包名、文件、文件名中的"Mangodisk"...都改为 "KmasterMgr"」
-- 关联：INT-0026(supplemented_by)
+- 关联：INT-0026(supplemented_by)、INT-0030(refined_by)、INT-0032(supplemented_by)
 - 纳入文档：docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md
 - 实现：done — 已完成实现与验证（PRG-0016，Vitest 255 文件/2784 用例、Rust 全量测试通过）。
 
@@ -286,3 +293,51 @@
 - 关联：INT-0026(supplements)
 - 纳入文档：—
 - 实现：done — 已提交 2083d307 并 push 到 origin/main。
+
+### INT-0028 我的电脑页严格对齐高保真01.1布局
+- 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
+- 内容：“我的电脑”页面 UI 布局与格调严格按照 docs/ui-design/高保真 01.1 设计实现：顶部电脑加速主视觉，下方设备状态、设备信息、启动项、磁盘空间 2×2 卡片；并参考 01.2~01.5 实现一键加速点击前、进行中（进度/取消）、收尾与完成状态。
+- 原文：「我的电脑 页面 ui layout 和格调 要 严格按照 设计进行 "01.1-我的电脑.png"」 「我的电脑/一键加速 整个点击前、中后的 卡片设计 可以参考 这5张设计 "01.{1-5}-我的电脑*.png"」
+- 关联：INT-0021(supplements)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
+- 实现：done — 已按 01.1 重排 overview 页面并实现 01.2~01.5 加速状态；高保真布局经本地运行时截图比对。
+
+### INT-0029 系统工具隐藏第二行标签栏并显示计数
+- 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
+- 内容：系统工具页面第一行标签栏已完整覆盖所有分类，不再显示第二行标签/筛选栏；将第二行页标签中的数量显示到第一行对应标签中。
+- 原文：「系统工具 页面的 第1行标签页bar里的标签已经完整了，不再用显示第2行标签bar了，但建议将第二行页标签中数字显示再第一行对应的标签中。」
+- 关联：INT-0021(supplements)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
+- 实现：done — MdPageTabs 支持计数；MdSystemToolsTabs 汇总优化待应用/分类与维护分类数量显示在顶部标签；移除两页第二行分类筛选栏。
+
+### INT-0030 桌面悬浮球严格按06.*与加速后设计
+- 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
+- 内容：桌面悬浮加速球严格按照 docs/ui-design/高保真 06.*.png 与 加速后.png 设计实现（56×280 深色竖版组件：盾牌拖拽、内存占比环、上下行速率、CPU/温度、火箭点火动效与加速浮层）。
+- 原文：「桌面悬浮球的设计应该严格按照设计进行 "{06.*.png，加速后.png}"，加速球指的是桌面上的这个显示组件」
+- 关联：INT-0022(refines)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
+- 实现：done — 已实现 56×280 boost-ball 窗口、设计组件样式、火箭 GIF 点火、左右浮层与展开/收起命令；本地运行时截图比对。
+
+### INT-0031 内存清理标签页按02.1设计实现
+- 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
+- 内容：清理加速→内存清理标签页严格按照 docs/ui-design/高保真 02.1 设计实现：摘要条（占用率/说明/智能清理推荐）、进程名称/内存占用/清理建议/清理开关列表、说明条与底栏（已选择数量/预计释放/清理方案/立即清理）。
+- 原文：「内存清理标签页的设计 "02.1-清理加速-·-内存清理.png"」
+- 关联：INT-0021(supplements)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
+- 实现：done — 已重写 memory-cleanup 页面为 02.1 布局，基于运行中应用内存列表生成可切换进程行，保留 Web 面板 W 入口，立即清理执行正常退出请求与内存整理；运行时截图比对。
+
+### INT-0032 一键加速并行执行三项智能清理
+- 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：点击一键加速时并行执行内存清理、C 盘深度清理与启动项清理，并以“智能推荐”安全清理方案直接执行，支持进度、取消与完成分项结果；概览页与桌面悬浮球共用该工作流。
+- 原文：「其中的逻辑为，点击一键加速就是 并行进行 （内存清理、深度清理、启动项清理）并以“智能推荐“ 的安全清理方案直接执行」
+- 关联：INT-0022(supplements)、INT-0033(depends_on)、INT-0033(supplemented_by)、INT-0033(depends_on)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
+- 实现：done — 新增 smart-boost-store 通过 Promise.allSettled 并行执行内存释放、标准清理推荐规则执行与启动项推荐禁用；提供进度/取消/分项结果并接入 overview 与 boost-ball。
+
+### INT-0033 启动项智能推荐安全方案规则
+- 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：启动项清理的“智能推荐”安全清理方案：禁用纯用户应用的启动文件夹、计划任务、高级自动运行及更新相关启动项；保留系统服务、安全防护、输入法、驱动、系统计划任务、注册表启动等系统/受保护启动项。
+- 原文：「启动项清理 的 "智能推荐" 安全清理方案就是 disable 纯用户应用（计划任务、启动文件夹、高级自动运行类型的启动项，与update相关的启动项）的启动项，保留涉及到系统服务、安全防护、输入法、驱动相关、系统计划任务的启动项（系统项，服务、注册表启动等启动项 ）」
+- 关联：INT-0032(supplements)、INT-0032(depended_on_by)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
+- 实现：done — 新增 startup-smart-recommendation 纯函数规则与单测，接入 smart-boost-store 和启动项页“智能推荐清理”按钮。

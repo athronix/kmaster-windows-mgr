@@ -156,16 +156,18 @@ const localeChunkLimitOverrides = new Map([
   // locale margins to 32 raw / 16 gzip bytes while keeping application limits fixed.
   // Navigation refresh, memory cleanup, software manager and floating boost ball
   // labels extend only the measured per-locale margins; application budgets stay fixed.
-  ['fr-fr', { bytes: 348160, gzipBytes: 70080 }],
-  ['de-de', { bytes: 337184, gzipBytes: 70528 }],
-  ['es-es', { bytes: 339072, gzipBytes: 68256 }],
-  ['pt-br', { bytes: 332448, gzipBytes: 67232 }],
-  ['ko-kr', { bytes: 331808, gzipBytes: 66768 }],
-  ['ja-jp', { bytes: 362528, gzipBytes: 69520 }],
-  ['ru-ru', { bytes: 437184, gzipBytes: 78432 }],
-  ['zh-cn', { bytes: 311296, gzipBytes: 64432 }],
-  ['zh-tw', { bytes: 311296, gzipBytes: 64992 }],
-  ['tr-tr', { bytes: 326176, gzipBytes: 66080 }],
+  // CL-020 high-fidelity overview, memory cleanup, boost ball and smart startup copy
+  // are measured per locale and rounded to 32 raw / 16 gzip bytes; application budgets stay fixed.
+  ['fr-fr', { bytes: 349664, gzipBytes: 70384 }],
+  ['de-de', { bytes: 338752, gzipBytes: 70864 }],
+  ['es-es', { bytes: 340512, gzipBytes: 68544 }],
+  ['pt-br', { bytes: 333536, gzipBytes: 67504 }],
+  ['ko-kr', { bytes: 332768, gzipBytes: 67104 }],
+  ['ja-jp', { bytes: 362752, gzipBytes: 69856 }],
+  ['ru-ru', { bytes: 438464, gzipBytes: 78704 }],
+  ['zh-cn', { bytes: 311296, gzipBytes: 64688 }],
+  ['zh-tw', { bytes: 311296, gzipBytes: 65280 }],
+  ['tr-tr', { bytes: 327360, gzipBytes: 66336 }],
 ]);
 
 function fail(message) {

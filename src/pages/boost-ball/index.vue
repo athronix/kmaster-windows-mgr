@@ -1,61 +1,75 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import rocketGif from '@/assets/images/boost-ball-rocket.gif';
+import MdBoostShieldIcon from '@/components/icons/md-boost-shield-icon.vue';
 import MdIcon from '@/components/icons/md-icon.vue';
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
-import { readBoostSnapshot, runBoost, type BoostMonitorSnapshot } from '@/lib/services/boost/boost-service';
-import { BoostBallService } from '@/lib/services/boost/boost-ball-service';
 import { LoggerService } from '@/lib/services/diagnostics/logger-service';
+import { ResidentService } from '@/lib/services/resident/resident-service';
+import { ByteSizeService } from '@/lib/services/settings/byte-size-service';
+import { BoostBallService } from '@/lib/services/boost/boost-ball-service';
+import { cachedMetricValue } from '@/lib/utils/system-resources/metric-reading';
+import { useSmartBoostStore } from '@/stores/smart-boost-store';
+import { useTrayPanelStore } from '@/stores/tray-panel-store';
 
 const { t } = useI18n({ useScope: 'global' });
-const snapshot = ref<BoostMonitorSnapshot | null>(null);
-const running = ref(false);
-const message = ref('');
-let timer: ReturnType<typeof setInterval> | undefined;
-let messageTimer: ReturnType<typeof setTimeout> | undefined;
+const smartBoostStore = useSmartBoostStore();
+const trayStore = useTrayPanelStore();
+
+const showResultToast = ref(false);
+let resultTimer: ReturnType<typeof setTimeout> | undefined;
+let stopReading: (() => void) | null = null;
 let disposed = false;
 
+const reading = computed(() => trayStore.reading);
 const memoryPercent = computed(() => {
-  const value = snapshot.value?.memoryPercent;
-  return typeof value === 'number' && Number.isFinite(value) ? Math.round(value) : null;
+  const memory = cachedMetricValue(reading.value.memory, reading.value.observedAtMs)?.memory;
+  return memory ? Math.min(100, Math.max(0, Math.round(memory.usedPercent))) : 0;
 });
 const cpuPercent = computed(() => {
-  const value = snapshot.value?.cpuPercent;
+  const value = cachedMetricValue(reading.value.cpu, reading.value.observedAtMs)?.usedPercent;
   return typeof value === 'number' && Number.isFinite(value) ? Math.round(value) : null;
 });
+const cpuTemperature = computed(() => {
+  const value = cachedMetricValue(reading.value.cpuTemperature, reading.value.observedAtMs)?.celsius;
+  return typeof value === 'number' && Number.isFinite(value) ? Math.round(value) : null;
+});
+const networkRates = computed(() => {
+  const value = cachedMetricValue(reading.value.network, reading.value.observedAtMs);
+  return {
+    download: rateParts(value?.receivedBytesPerSecond ?? null),
+    upload: rateParts(value?.transmittedBytesPerSecond ?? null),
+  };
+});
+const running = computed(() => smartBoostStore.status === 'running');
+const toasting = computed(() => running.value || showResultToast.value);
+const result = computed(() => smartBoostStore.result);
 
-async function refresh() {
-  try {
-    const next = await readBoostSnapshot();
-    if (!disposed) snapshot.value = next;
-  } catch (error) {
-    LoggerService.warn('boost-ball', 'snapshot_refresh_failed', { error });
+const formattedMemory = computed(() => ByteSizeService.diskCapacity(result.value?.memoryFreedBytes ?? 0));
+const formattedDisk = computed(() => ByteSizeService.diskCapacity(result.value?.deepFreedBytes ?? 0));
+
+function rateParts(bytesPerSecond: number | null): { value: string; unit: string } {
+  if (bytesPerSecond === null || !Number.isFinite(bytesPerSecond) || bytesPerSecond < 0) {
+    return { value: '0.0', unit: 'K/s' };
   }
+  const kilobytes = bytesPerSecond / 1024;
+  if (kilobytes >= 1024) {
+    const megabytes = kilobytes / 1024;
+    return { value: megabytes >= 100 ? megabytes.toFixed(0) : megabytes.toFixed(1), unit: 'M/s' };
+  }
+  return { value: kilobytes >= 100 ? kilobytes.toFixed(0) : kilobytes.toFixed(1), unit: 'K/s' };
 }
 
 async function boost() {
   if (running.value) return;
-  running.value = true;
-  message.value = '';
-  try {
-    const outcome = await runBoost({ memoryRelease: true, processCleanup: false });
-    const freed = outcome.totalObservedReductionBytes;
-    const status = t(`boost.result.${outcome.status}`);
-    const freedText =
-      typeof freed === 'number' && freed > 0 ? t('boost.result.freed', { mb: (freed / 1048576).toFixed(1) }) : '';
-    message.value = freedText ? `${status} · ${freedText}` : status;
-    await refresh();
-  } catch (error) {
-    LoggerService.warn('boost-ball', 'boost_failed', { error });
-    message.value = t('boost.result.failed');
-  } finally {
-    running.value = false;
-    if (messageTimer) clearTimeout(messageTimer);
-    messageTimer = setTimeout(() => {
-      if (!disposed) message.value = '';
-    }, 4200);
+  showResultToast.value = false;
+  if (resultTimer) {
+    clearTimeout(resultTimer);
+    resultTimer = undefined;
   }
+  await smartBoostStore.run();
 }
 
 function startDrag(event: MouseEvent) {
@@ -66,48 +80,134 @@ function startDrag(event: MouseEvent) {
 }
 
 function openMain() {
+  void BoostBallService.setExpanded(false).catch(() => undefined);
   void BoostBallService.openMain().catch(error => LoggerService.warn('boost-ball', 'open_main_failed', { error }));
 }
 
+async function connectReading() {
+  if (disposed || stopReading) return;
+  try {
+    const stop = await ResidentService.onReading(value => {
+      if (!disposed) trayStore.accept(value);
+    });
+    if (disposed) stop();
+    else stopReading = stop;
+  } catch (error) {
+    LoggerService.warn('boost-ball', 'subscribe_failed', { error });
+  }
+}
+
+watch(
+  () => smartBoostStore.status,
+  (status, previous) => {
+    if (status === 'completed' && previous === 'running') {
+      showResultToast.value = true;
+      if (resultTimer) clearTimeout(resultTimer);
+      resultTimer = setTimeout(() => {
+        showResultToast.value = false;
+        resultTimer = undefined;
+      }, 6000);
+    }
+    if (status === 'cancelled' || status === 'failed') {
+      showResultToast.value = false;
+    }
+  }
+);
+
+watch(
+  toasting,
+  expanded => {
+    void BoostBallService.setExpanded(expanded).catch(error =>
+      LoggerService.warn('boost-ball', 'layout_expand_failed', { error })
+    );
+  },
+  { immediate: true }
+);
+
 onMounted(() => {
-  void refresh();
-  timer = setInterval(() => void refresh(), 3000);
+  void connectReading();
+  void trayStore.load();
 });
 
 onBeforeUnmount(() => {
   disposed = true;
-  if (timer) clearInterval(timer);
-  if (messageTimer) clearTimeout(messageTimer);
+  stopReading?.();
+  stopReading = null;
+  if (resultTimer) clearTimeout(resultTimer);
+  void BoostBallService.setExpanded(false).catch(() => undefined);
 });
 </script>
 
 <template>
-  <main class="boost-ball-shell" :aria-label="t('boostBall.title')">
-    <div class="boost-ball" :class="{ running }">
-      <button type="button" class="drag-grip" :aria-label="t('boostBall.dragHint')" @mousedown="startDrag">
-        <MdIcon :name="ICON_NAMES.grip" :size="14" />
-      </button>
-      <button
-        type="button"
-        class="ball-button"
-        :disabled="running"
-        :aria-label="t('boost.action')"
-        :aria-busy="running"
-        @click="boost"
-      >
-        <span class="ball-ring" aria-hidden="true" />
-        <span class="ball-label">{{ t('boost.memory') }}</span>
-        <strong class="ball-value">{{ memoryPercent === null ? '—' : `${memoryPercent}%` }}</strong>
-        <span class="ball-action">{{ running ? t('boostBall.boosting') : t('boost.action') }}</span>
-      </button>
-      <div class="ball-meta">
-        <span>{{ t('boost.cpu') }} {{ cpuPercent === null ? '—' : `${cpuPercent}%` }}</span>
-        <button type="button" class="main-button" :aria-label="t('boostBall.openMain')" @click="openMain">
-          <MdIcon :name="ICON_NAMES.home" :size="12" />
-        </button>
-      </div>
+  <main class="boost-ball-shell" :class="{ expanded: toasting }" :aria-label="t('boostBall.title')">
+    <div class="toast-anchor" aria-live="polite">
+      <transition name="toast-fade">
+        <section v-if="toasting" class="boost-toast" role="status">
+          <template v-if="running">
+            <strong>{{ t('boostBall.runningToast') }}</strong>
+            <p>{{ t('boostBall.runningDetail') }}</p>
+          </template>
+          <template v-else-if="result">
+            <strong>{{ t('boostBall.completedToast', { count: result.totalItems }) }}</strong>
+            <p>{{ t('boostBall.completedDetail', { memory: formattedMemory, disk: formattedDisk }) }}</p>
+            <button type="button" class="toast-link" @click="openMain">
+              {{ t('boostBall.viewResults') }}
+              <MdIcon :name="ICON_NAMES.chevronRight" :size="12" />
+            </button>
+          </template>
+        </section>
+      </transition>
     </div>
-    <p v-if="message" class="ball-message" role="status">{{ message }}</p>
+
+    <button
+      type="button"
+      class="boost-ball"
+      :class="{ running }"
+      :aria-label="running ? t('boostBall.boosting') : t('boostBall.title')"
+      :aria-busy="running"
+      @click="boost"
+    >
+      <span
+        class="shield-drag"
+        role="button"
+        tabindex="0"
+        :aria-label="t('boostBall.dragHint')"
+        @mousedown.stop.prevent="startDrag"
+        @click.stop
+      >
+        <MdBoostShieldIcon :size="24" />
+      </span>
+
+      <span class="memory-ring" :style="{ '--memory-percent': memoryPercent }" aria-hidden="true">
+        <template v-if="!running">
+          <strong class="memory-value">{{ memoryPercent }}</strong>
+          <span class="memory-percent">%</span>
+        </template>
+        <img v-else class="rocket-gif" :src="rocketGif" alt="" draggable="false" />
+      </span>
+
+      <span class="rate rate--download" aria-hidden="true">
+        <span class="rate-arrow"><MdIcon :name="ICON_NAMES.arrowDown" :size="14" /></span>
+        <strong class="rate-value">{{ networkRates.download.value }}</strong>
+        <span class="rate-unit">{{ networkRates.download.unit }}</span>
+      </span>
+      <span class="rate rate--upload" aria-hidden="true">
+        <span class="rate-arrow"><MdIcon :name="ICON_NAMES.arrowUp" :size="14" /></span>
+        <strong class="rate-value">{{ networkRates.upload.value }}</strong>
+        <span class="rate-unit">{{ networkRates.upload.unit }}</span>
+      </span>
+
+      <span class="divider" aria-hidden="true" />
+      <span class="cpu-badge" aria-hidden="true">CPU</span>
+      <span class="cpu-row" aria-hidden="true">
+        <strong>{{ cpuPercent === null ? '—' : cpuPercent }}</strong>
+        <span class="unit">%</span>
+      </span>
+      <span class="temperature-row" aria-hidden="true">
+        <strong>{{ cpuTemperature === null ? '—' : cpuTemperature }}</strong>
+        <span class="unit">°C</span>
+      </span>
+    </button>
   </main>
 </template>
 
@@ -119,191 +219,307 @@ onBeforeUnmount(() => {
 :global(html.boost-ball-document #app) {
   width: 100%;
   height: 100%;
+  min-width: 0;
   margin: 0;
   overflow: hidden;
   background: transparent;
 }
 
 .boost-ball-shell {
+  position: relative;
   display: flex;
   width: 100%;
   height: 100%;
   align-items: center;
   justify-content: flex-end;
-  flex-direction: column;
-  padding: 4px;
-  box-sizing: border-box;
-  color: var(--foreground);
+  overflow: hidden;
+  background: transparent;
   font-family: inherit;
+  user-select: none;
+}
+
+.toast-anchor {
+  position: absolute;
+  top: 84px;
+  right: 72px;
+  width: 252px;
+  pointer-events: none;
+}
+
+.boost-toast {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 8px 24px var(--shadow-subtle);
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+
+.boost-toast strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.boost-toast p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.toast-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 2px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--control-primary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.toast-fade-enter-active,
+.toast-fade-leave-active {
+  transition: opacity 160ms ease;
+}
+
+.toast-fade-enter-from,
+.toast-fade-leave-to {
+  opacity: 0;
 }
 
 .boost-ball {
   position: relative;
-  display: flex;
-  width: 92px;
-  align-items: center;
-  flex-direction: column;
-  gap: 4px;
-  border: 1px solid color-mix(in srgb, var(--control-primary) 34%, transparent);
-  border-radius: 18px;
-  padding: 14px 6px 8px;
-  background: color-mix(in srgb, var(--card) 92%, transparent);
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--foreground) 24%, transparent);
-  backdrop-filter: blur(14px);
+  display: block;
+  width: 56px;
+  height: 280px;
+  flex: none;
+  border: 0;
+  border-radius: 11px 11px 28px 28px;
+  padding: 0;
+  background: linear-gradient(
+    180deg,
+    var(--boost-ball-surface-top) 0%,
+    var(--boost-ball-surface-mid) 50%,
+    var(--boost-ball-surface-bottom) 100%
+  );
+  box-shadow: 0 4px 12px var(--boost-ball-shadow);
+  color: var(--boost-ball-text);
+  cursor: pointer;
+  transition: filter 140ms ease;
 }
 
-.drag-grip {
+.boost-ball:hover {
+  filter: brightness(1.04);
+}
+
+.boost-ball:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.shield-drag {
   position: absolute;
-  top: 2px;
-  left: 50%;
+  top: 11px;
+  left: 16px;
   display: grid;
-  width: 44px;
-  height: 12px;
-  transform: translateX(-50%);
+  width: 24px;
+  height: 26px;
   place-items: center;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--muted-foreground);
+  color: var(--boost-ball-shield);
   cursor: grab;
 }
 
-.ball-button {
-  position: relative;
-  display: flex;
-  width: 78px;
-  height: 110px;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 2px;
-  border: 0;
-  border-radius: 16px;
-  padding: 0;
-  background: transparent;
-  color: var(--foreground);
-  cursor: pointer;
+.shield-drag:active {
+  cursor: grabbing;
 }
 
-.ball-ring {
+.memory-ring {
   position: absolute;
-  width: 68px;
-  height: 68px;
+  overflow: visible;
+  top: 51px;
+  left: 3px;
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  border: 1.6px solid var(--boost-ball-ring-track);
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--primary-foreground) 42%, transparent), transparent 42%),
-    conic-gradient(
-      from 220deg,
-      var(--control-primary) 0deg,
-      var(--control-primary) 240deg,
-      color-mix(in srgb, var(--control-primary) 22%, transparent) 240deg 360deg
-    );
-  filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--control-primary) 36%, transparent));
-  transition: transform 0.18s ease;
+  background: conic-gradient(
+    var(--boost-ball-ring-arc) calc(var(--memory-percent, 0) * 1%),
+    var(--boost-ball-ring-core) 0
+  );
+  box-sizing: border-box;
 }
 
-.ball-button:hover .ball-ring {
-  transform: scale(1.03);
+.rocket-gif {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  pointer-events: none;
 }
 
-.ball-button:active .ball-ring {
-  transform: scale(0.97);
-}
-
-.ball-button:disabled {
-  cursor: progress;
-}
-
-.ball-label,
-.ball-value,
-.ball-action {
-  position: relative;
-  z-index: 1;
-}
-
-.ball-label {
-  color: var(--primary-foreground);
-  font-size: 9px;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-.ball-value {
-  color: var(--primary-foreground);
-  font-size: 18px;
+.memory-value {
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  width: 25px;
+  color: var(--boost-ball-text);
+  font-size: 22px;
   font-weight: 700;
-  line-height: 1.1;
   font-variant-numeric: tabular-nums;
+  line-height: 28px;
+  text-align: right;
 }
 
-.ball-action {
-  margin-top: 4px;
-  border-radius: 999px;
-  padding: 2px 8px;
-  background: var(--control-primary);
-  color: var(--control-primary-foreground);
+.memory-percent {
+  position: absolute;
+  top: 19px;
+  left: 33px;
+  color: var(--boost-ball-text-soft);
   font-size: 10px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 15px;
 }
 
-.boost-ball.running .ball-ring {
-  animation: boost-ball-pulse 1.1s ease-in-out infinite;
+.rate {
+  position: absolute;
+  left: 0;
+  width: 56px;
+  height: 34px;
 }
 
-.ball-meta {
-  display: flex;
-  width: 78px;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--muted-foreground);
-  font-size: 9px;
+.rate--download {
+  top: 111px;
+}
+
+.rate--upload {
+  top: 152px;
+}
+
+.rate-arrow {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  display: grid;
+  width: 15px;
+  height: 19px;
+  place-items: center;
+}
+
+.rate--download .rate-arrow {
+  color: var(--boost-ball-download);
+}
+
+.rate--upload .rate-arrow {
+  color: var(--boost-ball-upload);
+}
+
+.rate-value {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  width: 36px;
+  color: var(--boost-ball-text);
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+  text-align: center;
+}
+
+.rate-unit {
+  position: absolute;
+  top: 18px;
+  right: 6px;
+  width: 36px;
+  color: var(--boost-ball-text-dim);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 14px;
+  text-align: center;
+}
+
+.divider {
+  position: absolute;
+  bottom: 85px;
+  left: 11px;
+  width: 34px;
+  height: 1px;
+  background: var(--boost-ball-divider);
+}
+
+.cpu-badge {
+  position: absolute;
+  bottom: 63px;
+  left: 11px;
+  width: 34px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--boost-ball-cpu-surface);
+  color: var(--boost-ball-cpu-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+
+.cpu-row,
+.temperature-row {
+  position: absolute;
+  left: 0;
+  display: inline-flex;
+  width: 56px;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px;
   font-variant-numeric: tabular-nums;
 }
 
-.main-button {
-  display: grid;
-  width: 20px;
-  height: 20px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  padding: 0;
-  background: var(--surface-muted-subtle);
-  color: var(--muted-foreground);
-  cursor: pointer;
+.cpu-row {
+  bottom: 36px;
 }
 
-.main-button:hover {
-  color: var(--primary-text);
+.temperature-row {
+  bottom: 12px;
 }
 
-.ball-message {
-  max-width: 96px;
-  margin: 2px 0 0;
-  border-radius: 8px;
-  padding: 3px 6px;
-  background: var(--card);
-  color: var(--foreground);
-  font-size: 9px;
-  line-height: 1.3;
-  text-align: center;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--foreground) 18%, transparent);
+.cpu-row strong {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
 }
 
-@keyframes boost-ball-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--control-primary) 48%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 0 8px transparent;
-  }
+.temperature-row strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .boost-ball.running .ball-ring {
-    animation: none;
-  }
+.cpu-row .unit {
+  color: var(--boost-ball-text-soft);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.temperature-row .unit {
+  color: var(--boost-ball-text-soft);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 17px;
 }
 </style>

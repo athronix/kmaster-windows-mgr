@@ -2,6 +2,7 @@
 export interface PageTabItem {
   id: string;
   label: string;
+  count?: number;
   disabled?: boolean;
   note?: string;
 }
@@ -33,7 +34,8 @@ function select(item: PageTabItem) {
       :disabled="item.disabled"
       @click="select(item)"
     >
-      {{ item.label }}
+      <span>{{ item.label }}</span>
+      <span v-if="item.count !== undefined" class="page-tab-count">{{ item.count }}</span>
     </button>
     <span v-if="$slots.note" class="page-tabs-note"><slot name="note" /></span>
   </div>
@@ -51,9 +53,12 @@ function select(item: PageTabItem) {
 
 .page-tab {
   position: relative;
+  display: inline-flex;
   height: 44px;
+  align-items: center;
+  gap: 5px;
   border: 0;
-  padding: 0 16px;
+  padding: 0 12px;
   background: transparent;
   color: var(--muted-foreground);
   font-size: 13px;
@@ -74,13 +79,24 @@ function select(item: PageTabItem) {
 
 .page-tab.active::after {
   position: absolute;
-  right: 16px;
+  right: 12px;
   bottom: 0;
-  left: 16px;
+  left: 12px;
   height: 2px;
   border-radius: 999px;
   background: var(--control-primary);
   content: '';
+}
+
+.page-tab-count {
+  color: color-mix(in srgb, currentColor 72%, transparent);
+  font-size: 10px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-tab.active .page-tab-count {
+  color: inherit;
 }
 
 .page-tab.disabled {

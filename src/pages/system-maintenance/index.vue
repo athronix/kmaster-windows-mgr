@@ -6,7 +6,6 @@ import { toast } from 'vue-sonner';
 import MdAiAction from '@/layouts/components/md-ai-action.vue';
 import { systemMaintenanceAiContext } from './system-maintenance-ai-context';
 import { maintenanceFailureFeedback } from './system-maintenance-feedback';
-import MdCategoryFilter from '@/components/custom/md-category-filter.vue';
 import MdCatalogList from '@/components/custom/md-catalog-list.vue';
 import MdCatalogListItem from '@/components/custom/md-catalog-list-item.vue';
 import MdConfirmDialog from '@/components/custom/md-confirm-dialog.vue';
@@ -17,7 +16,6 @@ import MdAiWorkspace from '@/layouts/components/md-ai-workspace.vue';
 import { useAiStore } from '@/stores/ai-store';
 import MdPageShell from '@/components/custom/md-page-shell.vue';
 import MdSystemToolsTabs from '@/layouts/components/md-system-tools-tabs.vue';
-import MdResultFilterToolbar from '@/components/custom/md-result-filter-toolbar.vue';
 import MdResultWorkspace from '@/components/custom/md-result-workspace.vue';
 import MdSpinner from '@/components/custom/md-spinner.vue';
 import MdIcon from '@/components/icons/md-icon.vue';
@@ -72,26 +70,6 @@ const visibleItems = computed(() =>
 const pendingExecutionItem = computed(
   () => store.catalog?.items.find(item => item.taskId === pendingExecutionId.value) ?? null
 );
-const categoryOptions = computed(() => [
-  {
-    value: 'all',
-    label: t('systemMaintenance.categories.all'),
-    count: store.catalog?.summary.itemCount ?? 0,
-  },
-  {
-    value: 'recommended',
-    label: t('systemMaintenance.categories.recommended'),
-    count: store.catalog?.summary.recommendedCount ?? 0,
-  },
-  ...categories
-    .map(category => ({
-      value: category,
-      label: t(`systemMaintenance.categories.${category}`),
-      count: store.catalog?.items.filter(item => item.category === category).length ?? 0,
-    }))
-    .filter(option => option.count > 0),
-]);
-
 watch(
   () => store.lastResult,
   result => {
@@ -153,12 +131,6 @@ function statusLabel(item: SystemMaintenanceItem): string {
     return t(`systemMaintenance.diagnostics.${item.diagnostic}`);
   }
   return t(`systemMaintenance.statuses.${item.status}`);
-}
-
-function updateCategory(value: string) {
-  if (value !== 'all' && value !== 'recommended' && !categories.includes(value as SystemMaintenanceCategory)) return;
-  activeCategory.value = value as MaintenanceFilter;
-  maintenanceScroll.value?.scrollTo({ top: 0 });
 }
 
 function requestExecution(item: SystemMaintenanceItem) {
@@ -293,18 +265,6 @@ watch(
     </template>
 
     <MdResultWorkspace v-if="store.catalog">
-      <template #header>
-        <MdResultFilterToolbar>
-          <MdCategoryFilter
-            :model-value="activeCategory"
-            :options="categoryOptions"
-            :disabled="store.scanning"
-            :accessibility-label="t('systemMaintenance.filterCategory')"
-            @update:model-value="updateCategory"
-          />
-        </MdResultFilterToolbar>
-      </template>
-
       <MdCatalogList ref="maintenanceScroll">
         <MdEmptyState
           v-if="!visibleItems.length"

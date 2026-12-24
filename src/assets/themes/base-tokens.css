@@ -12,6 +12,31 @@
   /* Primary controls, chart bars, and progress fills use a fixed brand blue independent from panel accents. */
   --control-primary: #004de5;
   --control-primary-foreground: #ffffff;
+
+  /* High-fidelity design accents for the overview and desktop boost ball. */
+  --overview-metric-cpu: #2578ff;
+  --overview-metric-gpu: #16b37a;
+  --overview-metric-memory: #8b5cf6;
+  --overview-metric-temperature: #ff9d3c;
+  --overview-startup-enabled: #327cff;
+  --overview-startup-disabled: #b4c8ef;
+  --overview-startup-leftover: #ffad55;
+  --boost-ball-surface-top: #30353e;
+  --boost-ball-surface-mid: #252b36;
+  --boost-ball-surface-bottom: #303342;
+  --boost-ball-shadow: rgb(16 30 62 / 24%);
+  --boost-ball-shield: #d7dde5;
+  --boost-ball-ring-track: #424956;
+  --boost-ball-ring-arc: #c7ccd3;
+  --boost-ball-ring-core: #242a36;
+  --boost-ball-text: #f5f8ff;
+  --boost-ball-text-soft: #d7e0e8;
+  --boost-ball-text-dim: #bbc5d1;
+  --boost-ball-download: #60cdff;
+  --boost-ball-upload: #32e9b7;
+  --boost-ball-divider: #444c59;
+  --boost-ball-cpu-surface: #25434b;
+  --boost-ball-cpu-text: #59e6d7;
   /* Secondary brand accents own selected-tab markers and overview cleanup artwork surfaces. */
   --brand-secondary: var(--primary);
   --selection-indicator: var(--brand-secondary);

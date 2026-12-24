@@ -14,12 +14,7 @@ import type { ApplicationCloseMode } from '@/lib/models/applications/application
 import type { DirectoryEntryInfo } from '@/lib/models/storage/analysis';
 import type { DuplicateFileEntry, DuplicateScanLocation } from '@/lib/models/storage/duplicate-file';
 import type { LargeFileEntry, LargeFileScanMode } from '@/lib/models/storage/large-file';
-import {
-  CLEANUP_OPERATION_IDS,
-  CLEANUP_SCAN_SCOPE_MODES,
-  STANDARD_CLEANUP_SCAN_SCOPE,
-  type CleanupScanScope,
-} from '@/lib/models/cleanup/cleanup';
+import { CLEANUP_OPERATION_IDS, CLEANUP_SCAN_SCOPE_MODES, type CleanupScanScope } from '@/lib/models/cleanup/cleanup';
 import {
   createSidebarLayoutState,
   isPageAvailableOnPlatform,
@@ -659,10 +654,6 @@ async function openDuplicateFileEntry(scanId: number, path: string) {
   await executeFileManagerAction(() => FileManagerService.openDuplicateFileEntry(scanId, path));
 }
 
-function scanOverviewCleanup() {
-  return scanCleanup(STANDARD_CLEANUP_SCAN_SCOPE);
-}
-
 async function scanCleanup(scanScope: CleanupScanScope) {
   cleanupOrchestrating.value = true;
   try {
@@ -778,7 +769,6 @@ async function cancelDeepCleanup() {
           :disk="store.disk"
           :disks="store.disks"
           @navigate="navigate"
-          @scan-cleanup="scanOverviewCleanup"
         />
         <MemoryCleanupPage v-else-if="store.currentPage === PAGE_IDS.memoryCleanup" />
         <SystemOptimizationPage

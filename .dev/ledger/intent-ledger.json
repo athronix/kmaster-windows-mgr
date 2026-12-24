@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-24T10:09:31+08:00",
+  "updated_at": "2026-12-24T12:24:52+08:00",
   "meta": {
-    "next_intent_seq": 28,
+    "next_intent_seq": 34,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -42,9 +42,10 @@
       "IN-20261224-093533-0001",
       "IN-20261224-093611-0002",
       "IN-20261224-093928-0003",
-      "IN-20261224-100135-0004"
+      "IN-20261224-100135-0004",
+      "IN-20261224-110731-0005"
     ],
-    "last_processed_at": "2026-12-24T10:03:13+08:00"
+    "last_processed_at": "2026-12-24T12:24:52+08:00"
   },
   "intents": [
     {
@@ -875,42 +876,17 @@
       "source_quotes": [
         "主要是UI要完善一下（参见ui设计， docs/ui-design/高保真 （figma设计，高效使用figma设计参考figma-design skill)， 主要是参考，功能导航和布局，页面设计、UI风格、图标、 色调，但设计并不完整，仅ui和交互设计示意参考，并非要照搬，没有设计到的部分，暂时不用改动或自行完善，除非需要更新适配。 ）：\n- 功能分类与导航有所调整...\n- 原先左栏中的“一键加速” ui模块 去掉， 变身为 桌面 “悬浮加速球”...\n- 各个页面的字号、间隔、 图标、 色调、layout 和设计样例尽可能保持一致\n- 当前ui设计里没有设计到的 ui及交互 设计 仍保留原样...\n- 功能没有削减，仅仅是路径、展现和交互有所调整...\n- 托盘弹窗设计基本保持不变...\n- 设置 变为设置中心...\n- 左栏多出\"AI管家\"导航（虚化，暂时不实现）\n- \"应用管理\"/{应用市场，应用分类，应用更新} 标签页暂时虚化不实现...\n- 打开应用卸载页面如果没有缓存数据就自动扫描...\n- 产品名称改为“虚拟机管家”...\n- 代码、包名、文件、文件名中的\"Mangodisk\"...都改为 \"KmasterMgr\""
       ],
-      "related_intents": [],
-      "status": "enable",
-      "superseded_by": [],
-      "supersedes": [],
-      "incorporation_docs": [
-        "docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md"
-      ],
-      "implementation": {
-        "status": "done",
-        "note": "已完成实现与验证（PRG-0016，Vitest 255 文件/2784 用例、Rust 全量测试通过）。",
-        "docs": [
-          "docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md",
-          "docs/user-guide.md",
-          "docs/product-features.md"
-        ]
-      },
-      "source_job_id": "JOB-20261223-182745-0009-I",
-      "created_at": "2026-12-23T18:55:07+08:00",
-      "updated_at": "2026-12-23T20:05:48+08:00"
-    },
-    {
-      "id": "INT-0022",
-      "name": "新增桌面悬浮加速球与设置隐藏开关",
-      "timestamp": "2026-12-23T18:27:45+08:00",
-      "content": "将原左侧一键加速模块改为桌面悬浮加速球（默认显示、可拖动、可执行内存加速并打开主界面），在设置中心增加“隐藏桌面悬浮加速球”开关并持久化。",
-      "category": "项目需求/界面需求",
-      "source": "user",
-      "source_input_ids": [
-        "IN-20261223-182745-0009"
-      ],
-      "source_quotes": [
-        "主要是UI要完善一下（参见ui设计， docs/ui-design/高保真 （figma设计，高效使用figma设计参考figma-design skill)， 主要是参考，功能导航和布局，页面设计、UI风格、图标、 色调，但设计并不完整，仅ui和交互设计示意参考，并非要照搬，没有设计到的部分，暂时不用改动或自行完善，除非需要更新适配。 ）：\n- 功能分类与导航有所调整...\n- 原先左栏中的“一键加速” ui模块 去掉， 变身为 桌面 “悬浮加速球”...\n- 各个页面的字号、间隔、 图标、 色调、layout 和设计样例尽可能保持一致\n- 当前ui设计里没有设计到的 ui及交互 设计 仍保留原样...\n- 功能没有削减，仅仅是路径、展现和交互有所调整...\n- 托盘弹窗设计基本保持不变...\n- 设置 变为设置中心...\n- 左栏多出\"AI管家\"导航（虚化，暂时不实现）\n- \"应用管理\"/{应用市场，应用分类，应用更新} 标签页暂时虚化不实现...\n- 打开应用卸载页面如果没有缓存数据就自动扫描...\n- 产品名称改为“虚拟机管家”...\n- 代码、包名、文件、文件名中的\"Mangodisk\"...都改为 \"KmasterMgr\""
-      ],
       "related_intents": [
         {
-          "id": "INT-0026",
+          "id": "INT-0028",
+          "relation": "supplemented_by"
+        },
+        {
+          "id": "INT-0029",
+          "relation": "supplemented_by"
+        },
+        {
+          "id": "INT-0031",
           "relation": "supplemented_by"
         }
       ],
@@ -931,7 +907,53 @@
       },
       "source_job_id": "JOB-20261223-182745-0009-I",
       "created_at": "2026-12-23T18:55:07+08:00",
-      "updated_at": "2026-12-24T10:03:12+08:00"
+      "updated_at": "2026-12-24T12:24:49+08:00"
+    },
+    {
+      "id": "INT-0022",
+      "name": "新增桌面悬浮加速球与设置隐藏开关",
+      "timestamp": "2026-12-23T18:27:45+08:00",
+      "content": "将原左侧一键加速模块改为桌面悬浮加速球（默认显示、可拖动、可执行内存加速并打开主界面），在设置中心增加“隐藏桌面悬浮加速球”开关并持久化。",
+      "category": "项目需求/界面需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261223-182745-0009"
+      ],
+      "source_quotes": [
+        "主要是UI要完善一下（参见ui设计， docs/ui-design/高保真 （figma设计，高效使用figma设计参考figma-design skill)， 主要是参考，功能导航和布局，页面设计、UI风格、图标、 色调，但设计并不完整，仅ui和交互设计示意参考，并非要照搬，没有设计到的部分，暂时不用改动或自行完善，除非需要更新适配。 ）：\n- 功能分类与导航有所调整...\n- 原先左栏中的“一键加速” ui模块 去掉， 变身为 桌面 “悬浮加速球”...\n- 各个页面的字号、间隔、 图标、 色调、layout 和设计样例尽可能保持一致\n- 当前ui设计里没有设计到的 ui及交互 设计 仍保留原样...\n- 功能没有削减，仅仅是路径、展现和交互有所调整...\n- 托盘弹窗设计基本保持不变...\n- 设置 变为设置中心...\n- 左栏多出\"AI管家\"导航（虚化，暂时不实现）\n- \"应用管理\"/{应用市场，应用分类，应用更新} 标签页暂时虚化不实现...\n- 打开应用卸载页面如果没有缓存数据就自动扫描...\n- 产品名称改为“虚拟机管家”...\n- 代码、包名、文件、文件名中的\"Mangodisk\"...都改为 \"KmasterMgr\""
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0026",
+          "relation": "supplemented_by"
+        },
+        {
+          "id": "INT-0030",
+          "relation": "refined_by"
+        },
+        {
+          "id": "INT-0032",
+          "relation": "supplemented_by"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "已完成实现与验证（PRG-0016，Vitest 255 文件/2784 用例、Rust 全量测试通过）。",
+        "docs": [
+          "docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md",
+          "docs/user-guide.md",
+          "docs/product-features.md"
+        ]
+      },
+      "source_job_id": "JOB-20261223-182745-0009-I",
+      "created_at": "2026-12-23T18:55:07+08:00",
+      "updated_at": "2026-12-24T12:24:49+08:00"
     },
     {
       "id": "INT-0023",
@@ -1117,6 +1139,276 @@
       "source_job_id": "JOB-20261224-100135-0004-I",
       "created_at": "2026-12-24T10:03:12+08:00",
       "updated_at": "2026-12-24T10:03:12+08:00"
+    },
+    {
+      "id": "INT-0028",
+      "timestamp": "2026-12-24T11:07:31+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-110731-0005"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-020-design-alignment/INVESTIGATION.md",
+        "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-020-design-alignment/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-110731-0005-I",
+      "created_at": "2026-12-24T12:24:49+08:00",
+      "updated_at": "2026-12-24T12:24:49+08:00",
+      "name": "我的电脑页严格对齐高保真01.1布局",
+      "content": "“我的电脑”页面 UI 布局与格调严格按照 docs/ui-design/高保真 01.1 设计实现：顶部电脑加速主视觉，下方设备状态、设备信息、启动项、磁盘空间 2×2 卡片；并参考 01.2~01.5 实现一键加速点击前、进行中（进度/取消）、收尾与完成状态。",
+      "category": "项目需求/界面需求",
+      "source_quotes": [
+        "我的电脑 页面 ui layout 和格调 要 严格按照 设计进行 \"01.1-我的电脑.png\"",
+        "我的电脑/一键加速 整个点击前、中后的 卡片设计 可以参考 这5张设计 \"01.{1-5}-我的电脑*.png\""
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0021",
+          "relation": "supplements"
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "已按 01.1 重排 overview 页面并实现 01.2~01.5 加速状态；高保真布局经本地运行时截图比对。",
+        "docs": [
+          "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
+          "docs/changes/CL-020-design-alignment/TEST-PLAN.md",
+          "docs/user-guide.md",
+          "docs/product-features.md"
+        ]
+      }
+    },
+    {
+      "id": "INT-0029",
+      "timestamp": "2026-12-24T11:07:31+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-110731-0005"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-020-design-alignment/INVESTIGATION.md",
+        "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-020-design-alignment/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-110731-0005-I",
+      "created_at": "2026-12-24T12:24:49+08:00",
+      "updated_at": "2026-12-24T12:24:49+08:00",
+      "name": "系统工具隐藏第二行标签栏并显示计数",
+      "content": "系统工具页面第一行标签栏已完整覆盖所有分类，不再显示第二行标签/筛选栏；将第二行页标签中的数量显示到第一行对应标签中。",
+      "category": "项目需求/界面需求",
+      "source_quotes": [
+        "系统工具 页面的 第1行标签页bar里的标签已经完整了，不再用显示第2行标签bar了，但建议将第二行页标签中数字显示再第一行对应的标签中。"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0021",
+          "relation": "supplements"
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "MdPageTabs 支持计数；MdSystemToolsTabs 汇总优化待应用/分类与维护分类数量显示在顶部标签；移除两页第二行分类筛选栏。",
+        "docs": [
+          "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
+          "docs/user-guide.md"
+        ]
+      }
+    },
+    {
+      "id": "INT-0030",
+      "timestamp": "2026-12-24T11:07:31+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-110731-0005"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-020-design-alignment/INVESTIGATION.md",
+        "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-020-design-alignment/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-110731-0005-I",
+      "created_at": "2026-12-24T12:24:49+08:00",
+      "updated_at": "2026-12-24T12:24:49+08:00",
+      "name": "桌面悬浮球严格按06.*与加速后设计",
+      "content": "桌面悬浮加速球严格按照 docs/ui-design/高保真 06.*.png 与 加速后.png 设计实现（56×280 深色竖版组件：盾牌拖拽、内存占比环、上下行速率、CPU/温度、火箭点火动效与加速浮层）。",
+      "category": "项目需求/界面需求",
+      "source_quotes": [
+        "桌面悬浮球的设计应该严格按照设计进行 \"{06.*.png，加速后.png}\"，加速球指的是桌面上的这个显示组件"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0022",
+          "relation": "refines"
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "已实现 56×280 boost-ball 窗口、设计组件样式、火箭 GIF 点火、左右浮层与展开/收起命令；本地运行时截图比对。",
+        "docs": [
+          "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
+          "docs/changes/CL-020-design-alignment/TEST-PLAN.md",
+          "docs/user-guide.md"
+        ]
+      }
+    },
+    {
+      "id": "INT-0031",
+      "timestamp": "2026-12-24T11:07:31+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-110731-0005"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-020-design-alignment/INVESTIGATION.md",
+        "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-020-design-alignment/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-110731-0005-I",
+      "created_at": "2026-12-24T12:24:49+08:00",
+      "updated_at": "2026-12-24T12:24:49+08:00",
+      "name": "内存清理标签页按02.1设计实现",
+      "content": "清理加速→内存清理标签页严格按照 docs/ui-design/高保真 02.1 设计实现：摘要条（占用率/说明/智能清理推荐）、进程名称/内存占用/清理建议/清理开关列表、说明条与底栏（已选择数量/预计释放/清理方案/立即清理）。",
+      "category": "项目需求/界面需求",
+      "source_quotes": [
+        "内存清理标签页的设计 \"02.1-清理加速-·-内存清理.png\""
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0021",
+          "relation": "supplements"
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "已重写 memory-cleanup 页面为 02.1 布局，基于运行中应用内存列表生成可切换进程行，保留 Web 面板 W 入口，立即清理执行正常退出请求与内存整理；运行时截图比对。",
+        "docs": [
+          "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
+          "docs/changes/CL-020-design-alignment/TEST-PLAN.md",
+          "docs/user-guide.md"
+        ]
+      }
+    },
+    {
+      "id": "INT-0032",
+      "timestamp": "2026-12-24T11:07:31+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-110731-0005"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-020-design-alignment/INVESTIGATION.md",
+        "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-020-design-alignment/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-110731-0005-I",
+      "created_at": "2026-12-24T12:24:49+08:00",
+      "updated_at": "2026-12-24T12:24:49+08:00",
+      "name": "一键加速并行执行三项智能清理",
+      "content": "点击一键加速时并行执行内存清理、C 盘深度清理与启动项清理，并以“智能推荐”安全清理方案直接执行，支持进度、取消与完成分项结果；概览页与桌面悬浮球共用该工作流。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "其中的逻辑为，点击一键加速就是 并行进行 （内存清理、深度清理、启动项清理）并以“智能推荐“ 的安全清理方案直接执行"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0022",
+          "relation": "supplements"
+        },
+        {
+          "id": "INT-0033",
+          "relation": "depends_on"
+        },
+        {
+          "id": "INT-0033",
+          "relation": "supplemented_by"
+        },
+        {
+          "id": "INT-0033",
+          "relation": "depends_on"
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "新增 smart-boost-store 通过 Promise.allSettled 并行执行内存释放、标准清理推荐规则执行与启动项推荐禁用；提供进度/取消/分项结果并接入 overview 与 boost-ball。",
+        "docs": [
+          "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
+          "docs/user-guide.md",
+          "docs/product-features.md"
+        ]
+      }
+    },
+    {
+      "id": "INT-0033",
+      "timestamp": "2026-12-24T11:07:31+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-110731-0005"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-020-design-alignment/INVESTIGATION.md",
+        "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-020-design-alignment/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-110731-0005-I",
+      "created_at": "2026-12-24T12:24:49+08:00",
+      "updated_at": "2026-12-24T12:24:49+08:00",
+      "name": "启动项智能推荐安全方案规则",
+      "content": "启动项清理的“智能推荐”安全清理方案：禁用纯用户应用的启动文件夹、计划任务、高级自动运行及更新相关启动项；保留系统服务、安全防护、输入法、驱动、系统计划任务、注册表启动等系统/受保护启动项。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "启动项清理 的 \"智能推荐\" 安全清理方案就是 disable 纯用户应用（计划任务、启动文件夹、高级自动运行类型的启动项，与update相关的启动项）的启动项，保留涉及到系统服务、安全防护、输入法、驱动相关、系统计划任务的启动项（系统项，服务、注册表启动等启动项 ）"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0032",
+          "relation": "supplements"
+        },
+        {
+          "id": "INT-0032",
+          "relation": "depended_on_by"
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "新增 startup-smart-recommendation 纯函数规则与单测，接入 smart-boost-store 和启动项页“智能推荐清理”按钮。",
+        "docs": [
+          "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
+          "docs/changes/CL-020-design-alignment/TEST-PLAN.md",
+          "docs/user-guide.md",
+          "docs/product-features.md"
+        ]
+      }
     }
   ]
 }

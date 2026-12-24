@@ -305,7 +305,6 @@
     "scanFailedDescription": "Es wurde kein Systeminhalt geändert. Versuchen Sie es erneut. Wenn das Problem weiterhin besteht, überprüfen Sie die Protokolle in den Einstellungen",
     "authorizationPrompt": "KmasterMgr benötigt Administratorrechte, um diese Wartungsaufgabe auszuführen",
     "rescan": "Überprüfen Sie es erneut",
-    "filterCategory": "Wartungskategorien filtern",
     "executeOne": "Ausführen",
     "executingOne": "Laufen",
     "retryOne": "Erneut versuchen",
@@ -342,8 +341,6 @@
       }
     },
     "categories": {
-      "all": "Alle",
-      "recommended": "Empfohlen",
       "systemRepair": "Systemreparatur",
       "searchAndInterface": "Suche und Schnittstelle",
       "network": "Netzwerkwartsung"
@@ -501,14 +498,12 @@
     "checking": "Einstellungen prüfen…",
     "rescan": "Überprüfen Sie es erneut",
     "restorePrevious": "Vorherige Einstellungen wiederherstellen",
-    "filterCategory": "Optimierungskategorien filtern",
     "pendingEmpty": {
       "title": "Keine ausstehenden Änderungen",
       "description": "Wählen Sie hier eine Voreinstellung oder passen Sie Schalter an, um Änderungen zu erfassen"
     },
     "categories": {
       "pending": "Ausstehende Änderungen",
-      "all": "Alle",
       "performance": "Leistung",
       "productivity": "Produktivität",
       "privacy": "Privatsphäre und Ablenkungen",
@@ -1656,6 +1651,9 @@
       "modified": "Konfiguration geändert",
       "diagnostics": "Benötigt Aufmerksamkeit",
       "missingTarget": "Ziel nicht gefunden"
+    },
+    "smartCleanup": {
+      "action": "Intelligente Bereinigung ({count})"
     }
   },
   "common": {
@@ -1798,28 +1796,37 @@
     "rescan": "Erneut scannen",
     "deviceStatus": "Gerätestatus",
     "deviceInfo": "Geräteinformationen",
-    "deviceName": "Name",
+    "deviceName": "Gerätename",
     "system": "System",
     "uptime": "Laufzeit",
     "uptimeFormat": "{days}T {hours}Std {minutes}Min",
-    "recommendedCleanup": "Empfohlene Bereinigung",
-    "checkedAt": "Geprüft am {time}",
     "notScanned": "Noch nicht geprüft",
     "diskSpace": "Speicherplatz",
-    "availableSpace": "Verfügbarer Speicher",
-    "totalSpace": "{size} gesamt",
-    "usedSpace": "Belegt {size}",
     "analyzeSpace": "Speicher analysieren",
-    "cleanupRecords": "Bereinigungsverlauf",
-    "dataRemoved": "Entfernte Daten",
-    "cleanupCount": "{count} Bereinigungen",
-    "days7": "7 Tage",
-    "days30": "30 Tage",
-    "days90": "90 Tage",
-    "emptyRecords": "Noch keine Bereinigungen",
     "cpuTemperature": "CPU-Temp",
     "boostTitle": "PC-Beschleunigung",
-    "boostAction": "Jetzt beschleunigen"
+    "boostAction": "Jetzt beschleunigen",
+    "boost": {
+      "idleTitle": "{count} Elemente können beschleunigt werden",
+      "idleSummary": "Geschätzte Freigabe: {memory} Arbeitsspeicher und {disk} Speicherplatz",
+      "runningTitle": "Wird beschleunigt",
+      "runningHint": "Alle drei Elemente werden gleichzeitig bereinigt",
+      "cancelAction": "Beschleunigung abbrechen",
+      "completedTitle": "Beschleunigung abgeschlossen",
+      "completedSummary": "{count} Elemente bereinigt, {memory} Arbeitsspeicher und {disk} Speicherplatz freigegeben",
+      "boostAgain": "Erneut beschleunigen",
+      "smartHint": "Alle drei nutzen die intelligente Bereinigung",
+      "memoryScope": "Arbeitsspeicher bereinigen",
+      "deepScope": "C: gründlich bereinigen",
+      "startupScope": "Autostart bereinigen",
+      "scopeCount": "{name} {count}"
+    },
+    "startupCard": "Autostart",
+    "startupTotal": "Autostart gesamt",
+    "currentNetwork": "Netzwerk",
+    "diskActivity": "Datenträger-E/A",
+    "used": "Belegt",
+    "totalCapacity": "Gesamt"
   },
   "cleanup": {
     "diskUsageSummary": "{available} verfügbar",
@@ -3076,8 +3083,8 @@
       },
       "app.vesktop-cache": {
         "name": "Vesktop-Cache",
-        "description": "Webantwort- und Code-Caches von Vesktop.",
-        "impact": "Vesktop vorher beenden. Anmeldung, Einstellungen und Designs bleiben erhalten."
+        "description": "Webantwort- und Code-Caches von Vesktop",
+        "impact": "Vesktop vorher beenden. Anmeldung, Einstellungen und Designs bleiben erhalten"
       },
       "app.discord-cache": {
         "name": "Discord-Cache",
@@ -3107,7 +3114,7 @@
       "app.netease-music-playback-cache": {
         "name": "NetEase Music Wiedergabecache",
         "description": "Zwischengespeicherte Audiodaten der Onlinewiedergabe",
-        "impact": "Downloads, Wiedergabelisten und Kontodaten bleiben erhalten. Die Wiedergabe muss Daten eventuell erneut laden. NetEase Music zuerst schließen."
+        "impact": "Downloads, Wiedergabelisten und Kontodaten bleiben erhalten. Die Wiedergabe muss Daten eventuell erneut laden. NetEase Music zuerst schließen"
       },
       "app.netease-cloud-music-cache": {
         "name": "NetEase Cloud Music-Cache",
@@ -3471,23 +3478,23 @@
       },
       "browser.zen-cache": {
         "name": "Zen-Cache",
-        "description": "Von Zen erstellte Webseiten- und Start-Caches.",
-        "impact": "Die Caches werden bei Bedarf neu erstellt; Browserdaten bleiben erhalten."
+        "description": "Von Zen erstellte Webseiten- und Start-Caches",
+        "impact": "Die Caches werden bei Bedarf neu erstellt; Browserdaten bleiben erhalten"
       },
       "browser.helium-cache": {
         "name": "Helium-Cache",
-        "description": "Von Helium erstellte Webseiten-, Skript- und Grafik-Caches.",
-        "impact": "Die Caches werden bei Bedarf neu erstellt; Browserdaten bleiben erhalten."
+        "description": "Von Helium erstellte Webseiten-, Skript- und Grafik-Caches",
+        "impact": "Die Caches werden bei Bedarf neu erstellt; Browserdaten bleiben erhalten"
       },
       "dev.puppeteer-cache": {
         "name": "Puppeteer-Browserdownloads",
-        "description": "Von Puppeteer heruntergeladene Chrome- und Firefox-Laufzeiten.",
-        "impact": "Für die Automatisierung müssen kompatible Browser erneut heruntergeladen werden; offline nicht möglich."
+        "description": "Von Puppeteer heruntergeladene Chrome- und Firefox-Laufzeiten",
+        "impact": "Für die Automatisierung müssen kompatible Browser erneut heruntergeladen werden; offline nicht möglich"
       },
       "dev.electron-builder-cache": {
         "name": "electron-builder-Cache",
-        "description": "Von electron-builder heruntergeladene Build-Werkzeuge.",
-        "impact": "Spätere Builds müssen Werkzeuge eventuell erneut herunterladen; Offline-Builds können fehlschlagen."
+        "description": "Von electron-builder heruntergeladene Build-Werkzeuge",
+        "impact": "Spätere Builds müssen Werkzeuge eventuell erneut herunterladen; Offline-Builds können fehlschlagen"
       },
       "dev.browser-automation-cache": {
         "name": "Browser-Automatisierungs-Cache",
@@ -3631,8 +3638,8 @@
       },
       "special.ai-model-comfyui": {
         "name": "Lokale ComfyUI-Modelle",
-        "description": "Modellgewichte und vollständige Modellpakete in ComfyUI-Installationen sowie gemeinsamen und eigenen Modellordnern.",
-        "impact": "Entfernt nur ausgewählte Modelle dauerhaft; laufende Aufgaben und andere Apps mit gemeinsam genutzten Modellen können betroffen sein. Bei Nutzung oder fehlenden Rechten nicht löschbare Dateien werden übersprungen. Eigene Gewichte sichern. Eingaben, Ausgaben und Workflows bleiben erhalten."
+        "description": "Modellgewichte und vollständige Modellpakete in ComfyUI-Installationen sowie gemeinsamen und eigenen Modellordnern",
+        "impact": "Entfernt nur ausgewählte Modelle dauerhaft; laufende Aufgaben und andere Apps mit gemeinsam genutzten Modellen können betroffen sein. Bei Nutzung oder fehlenden Rechten nicht löschbare Dateien werden übersprungen. Eigene Gewichte sichern. Eingaben, Ausgaben und Workflows bleiben erhalten"
       },
       "special.ai-model-jan": {
         "name": "Lokale Jan-Modelle",
@@ -3811,8 +3818,8 @@
       },
       "special.windows-system-temp": {
         "name": "Temporäre Systemdateien",
-        "description": "SystemTemp-Dateien bereinigen, die älter als 7 Tage sind.",
-        "impact": "Neue Dateien bleiben erhalten. Nicht löschbare Dateien werden übersprungen. Möglicherweise sind Administratorrechte nötig."
+        "description": "SystemTemp-Dateien bereinigen, die älter als 7 Tage sind",
+        "impact": "Neue Dateien bleiben erhalten. Nicht löschbare Dateien werden übersprungen. Möglicherweise sind Administratorrechte nötig"
       },
       "special.windows-system-logs": {
         "name": "Windows-Protokolldateien",
@@ -4789,16 +4796,27 @@
     "usageTitle": "Speicherauslastung {percent}",
     "smartBadge": "Intelligente Reinigung empfohlen",
     "description": "Die intelligente Reinigung leert nur den Arbeitsspeicher und ist sicher. Aktivieren Sie die Option unten, um auch ausgewählte Hintergrundprozesse zu beenden. Speichern Sie zuerst",
-    "metricsLabel": "Speicherwerte",
-    "unknown": "Nicht verfügbar",
-    "cpuHint": "CPU-Auslastung",
-    "diskHint": "Systemdatenträger",
-    "planTitle": "Reinigungsplan",
-    "planDescription": "Intelligente Reinigung bleibt standardmäßig; Prozessbereinigung ist optional und wird bestätigt",
-    "confirmHint": "Hintergrundprozesse mit hoher Nutzung werden beendet. Bitte Arbeit gespeichert haben",
-    "smartPlan": "Aktueller Plan: Intelligente Reinigung",
     "cleaning": "Reinigung läuft…",
-    "cleanAction": "Jetzt reinigen"
+    "cleanAction": "Jetzt reinigen",
+    "columns": {
+      "processName": "Prozess",
+      "memoryUsage": "Speicherbedarf",
+      "suggestion": "Empfehlung",
+      "cleanSwitch": "Bereinigungsschalter"
+    },
+    "suggestions": {
+      "currentApp": "Aktuelle App, wird behalten",
+      "system": "Systemprozess, wird behalten",
+      "highBackground": "Hintergrundprozess mit hohem Speicherbedarf, bei Bedarf bereinigen",
+      "background": "Hintergrundprozess, optional"
+    },
+    "note": "Die intelligente Bereinigung schließt keine Apps. Datei-Explorer und KmasterMgr werden immer behalten",
+    "selectionSummary": "{count} Elemente ausgewählt, geschätzte Freigabe {size}",
+    "schemeLabel": "Bereinigungsplan",
+    "schemeSmart": "Intelligente Bereinigung",
+    "noProcesses": "Keine laufenden Anwendungen",
+    "completed": "{count} Elemente bereinigt, {size} Arbeitsspeicher freigegeben",
+    "failed": "Bereinigung des Arbeitsspeichers fehlgeschlagen. Bitte erneut versuchen"
   },
   "softwareManagement": {
     "title": "Softwareverwaltung",
@@ -4813,7 +4831,11 @@
   "boostBall": {
     "title": "Desktop-Beschleunigungskugel",
     "dragHint": "Beschleunigungskugel ziehen",
-    "openMain": "Hauptfenster öffnen",
-    "boosting": "Beschleunige…"
+    "boosting": "Beschleunige…",
+    "runningToast": "Wird beschleunigt…",
+    "runningDetail": "Arbeitsspeicher, C: und Autostart werden bereinigt",
+    "completedToast": "Beschleunigung abgeschlossen, {count} Elemente bereinigt",
+    "completedDetail": "{memory} Arbeitsspeicher und {disk} Speicherplatz freigegeben",
+    "viewResults": "Ergebnisse anzeigen"
   }
 }

@@ -330,6 +330,14 @@ pub async fn boost_ball_set_visible(app: tauri::AppHandle, visible: bool) -> Com
 }
 
 #[tauri::command]
+pub async fn boost_ball_set_expanded(app: tauri::AppHandle, expanded: bool) -> CommandResult<()> {
+    into_command_result(
+        "boost_ball_set_expanded",
+        resident::boost_ball::set_expanded(&app, expanded),
+    )
+}
+
+#[tauri::command]
 pub async fn boost_ball_open_main(app: tauri::AppHandle) -> CommandResult<()> {
     into_command_result(
         "boost_ball_open_main",

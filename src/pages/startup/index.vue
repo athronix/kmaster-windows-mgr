@@ -49,6 +49,7 @@ import {
   type WindowsStartupTool,
 } from '@/lib/services/startup/windows-startup-tool-service';
 import * as RenderBatchUtils from '@/lib/utils/presentation/render-batch';
+import { recommendedStartupDisableItemIds } from '@/lib/utils/startup/startup-smart-recommendation';
 
 import { startupAiContext } from './startup-ai-context';
 import MdStartupRow from './components/md-startup-row.vue';
@@ -162,6 +163,7 @@ const changeBusy = computed(
 );
 const pendingChangeItemIds = computed(() => queuedStartupItemIds(changeWorkflow.value));
 const changeQueueBusy = computed(() => changeBusy.value || pendingChangeItemIds.value.size > 0);
+const smartRecommendedIds = computed(() => recommendedStartupDisableItemIds(props.catalog));
 const backgroundTasksNeedPermission = computed(() =>
   needsBackgroundTaskPermission(isMacOs, props.catalog?.coverage ?? [])
 );
@@ -377,6 +379,11 @@ function requestStartupRemoval(group: StartupOwnerGroup) {
   );
 }
 
+function requestSmartCleanup() {
+  if (!smartRecommendedIds.value.length) return;
+  requestChange([...smartRecommendedIds.value], 'disabled');
+}
+
 function requestGroupChange(group: StartupOwnerGroup) {
   const itemIds = manageableArtifacts(group).map(artifact => artifact.itemId);
   requestChange(itemIds, groupDesiredState(group), itemIds.length > 1);
@@ -525,6 +532,15 @@ watch(
     <template #tabs><MdCleanupTabs /></template>
     <template #overlay><MdAiWorkspace module="startup" /></template>
     <template v-if="catalog && !scanning" #actions>
+      <Button
+        variant="outline"
+        type="button"
+        :disabled="changeQueueBusy || !smartRecommendedIds.length"
+        @click="requestSmartCleanup"
+      >
+        <MdIcon :name="ICON_NAMES.sparkles" :size="16" />
+        {{ t('startup.smartCleanup.action', { count: smartRecommendedIds.length }) }}
+      </Button>
       <Button variant="outline" type="button" :disabled="changeQueueBusy" @click="emit('scan')">
         <MdIcon :name="ICON_NAMES.refresh" :size="16" />
         {{ t('startup.rescan') }}

@@ -1,7 +1,7 @@
 # 项目任务进展台账（自动生成，请勿手改；源：progress-ledger.json）
 
-- 生成时间：2026-12-24T10:09:32+08:00
-- 最近审计：2026-12-24T10:01:35+08:00（job=JOB-20261224-093533-0001-P，input=IN-20261224-100135-0004）
+- 生成时间：2026-12-24T12:24:54+08:00
+- 最近审计：2026-12-24T11:07:31+08:00（job=JOB-20261224-110731-0005-P，input=IN-20261224-110731-0005）
 
 ## 任务树
 - **ROOT** 项目根
@@ -85,6 +85,7 @@
 | PRG-0015 | 合并 docs/ui-design/高保真 高保真设计导出 | done | DES.5 | INT-0020 | docs/README.md<br>.dev/docs-index.md<br>.dev/plan-action-tree-list.md |
 | PRG-0016 | CL-019 UI导航重构与KmasterMgr命名清理 | done | IMP.5 | INT-0021,INT-0022,INT-0023,INT-0024 | .dev/docs-index.md<br>.dev/plan-action-tree-list.md<br>.dev/tasks-status-context.md<br>docs/changes/CL-019-ui-navigation-refactor/INVESTIGATION.md<br>docs/changes/CL-019-ui-navigation-refactor/TECHNICAL-SOLUTION.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md |
 | PRG-0017 | 修复启动主线程死锁并推送修复提交 | done | IMP.5 | INT-0026,INT-0027 | .dev/changed-log.md<br>.dev/changing-log.md<br>.dev/project-dev-status.md<br>.dev/tasks-status-context.md<br>.dev/plan-action-tree-list.md<br>docs/test-report.md<br>docs/deployment-operations.md<br>docs/handover.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md |
+| PRG-0018 | 验证修复版ARM64包并提交运行时回归记录 | done | TST.4 | INT-0025,INT-0026,INT-0027 | docs/test-report.md<br>docs/handover.md<br>docs/deployment-operations.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md<br>.dev/changed-log.md<br>.dev/changing-log.md<br>.dev/project-dev-status.md<br>.dev/tasks-status-context.md |
 
 ## 进展明细
 
@@ -188,3 +189,9 @@
 - 描述：排查部署后主界面打不开、托盘弹窗无数据且退出无响应的故障，通过 WebView2 DevTools 确认前端已加载但 Tauri 命令未响应，定位为 boost_ball_set_visible 同步命令在 UI 线程创建悬浮球 WebView 造成事件循环死锁；将命令改为 async + run_blocking 工作线程执行，提交 2083d307 并 push 到 origin/main；清理磁盘后重建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（17,311,228 字节，SHA-256 BB6B0952...5DBDE）；本地运行 release exe 验证主窗口“虚拟机管家”渲染概览、托盘弹窗显示 CPU/应用数据、boost-ball 窗口创建可见、resident_quit 后 application_exit_requested exit_code=0 且进程全部退出。
 - 文件：src-tauri/src/commands/resident.rs、src-tauri/src/resident/boost_ball.rs
 - 同步文档：.dev/changed-log.md、.dev/changing-log.md、.dev/project-dev-status.md、.dev/tasks-status-context.md、.dev/plan-action-tree-list.md、docs/test-report.md、docs/deployment-operations.md、docs/handover.md、docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md
+
+### PRG-0018 验证修复版ARM64包并提交运行时回归记录
+- 时间：2026-12-24T12:24:49+08:00｜状态：done｜节点：TST.4｜意图：INT-0025, INT-0026, INT-0027
+- 描述：在本地 ARM64 运行修复版 release exe 完成运行时回归：主窗口“虚拟机管家”渲染概览、托盘弹窗显示 CPU/应用数据、boost-ball 窗口创建可见、调用 resident_quit 后日志记录 application_exit_requested exit_code=0 且进程全部退出；更新安装包校验值（17,311,228 字节，SHA-256 BB6B0952...5DBDE）及 CL-019/CL-020 相关文档，提交 303d15df 记录结果。
+- 文件：src-tauri/src/commands/resident.rs、docs/test-report.md、docs/handover.md、docs/deployment-operations.md、.dev/ledger/intent-ledger.json
+- 同步文档：docs/test-report.md、docs/handover.md、docs/deployment-operations.md、docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md、.dev/changed-log.md、.dev/changing-log.md、.dev/project-dev-status.md、.dev/tasks-status-context.md

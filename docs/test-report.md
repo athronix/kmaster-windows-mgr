@@ -95,3 +95,10 @@
 - ARM64 未签名安装包（2026-12-24 修复启动死锁重建）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，17,311,228 字节，SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`；`KmasterMgr.exe` 44,426,752 字节（ARM64）、`KMasterPrivileged.exe` 5,164,032 字节（ARM64）、`KMasterExplorer.dll` 114,688 字节（ARM64）、`explorer_identity.msix` `ProcessorArchitecture="arm64"`；二进制与安装包均 `NotSigned`。
 - 启动死锁修复运行时回归（2026-12-24，本地 ARM64 虚拟机，release 构建目录运行）：主窗口“虚拟机管家”标题出现并渲染概览内容（设备状态、磁盘空间等），托盘弹窗显示 CPU 利用率与应用数据，悬浮球窗口 `boost-ball` 成功创建并可见；调用 `resident_quit` 后日志记录 `application_exit_requested exit_code=0` 且全部 KmasterMgr 进程退出。修复提交 `2083d307`（`boost_ball_set_visible` 改为异步工作线程创建窗口）。
 - 限制：未做真实桌面视觉/交互人工冒烟（悬浮球拖动/透明窗口、AI 与软件管理虚化占位、页面标签切换视觉）；未重新发布 GitHub Release 或执行管理员安装冒烟。
+
+### CL-020 高保真设计对齐与智能清理重构（2026-12-24）
+
+- 前端：`pnpm test` 257 个文件 / 2791 个用例通过（含新增启动项智能推荐、内存清理行分类、内存释放估算单测）；`vitest run --coverage` 通过阈值（Statements 86.01%、Branches 83.81%、Functions 91.71%、Lines 88.01%）；ESLint/Prettier/i18n/style/architecture/source-language/generated-ui/identity/rule-sources 通过；`pnpm build:frontend` 通过（85 JS chunks / 11 locale chunks，locale chunk 预算按实测更新）。
+- 运行时（本地 ARM64 release exe + WebView2 DevTools）：我的电脑 01.1 布局与遮罩主视觉/2×2 卡片正常，扫描完成后可加速项数量与预计释放更新；系统工具顶部标签显示对应数量且无第二行筛选栏；内存清理 02.1 布局与运行中应用列表/建议/开关/底栏正常；桌面悬浮球 56×280 深色胶囊（盾牌、占比环、上下行速率、CPU/温度）正常渲染。
+- 产物：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`（2026-12-24 CL-020 重建），18,657,210 字节，SHA-256 `399A77FB30423C37AFE080DFF5A8834E908742539ED462BA8B287B38C7F4B790`；`KmasterMgr.exe` 45,924,864 字节（ARM64）；安装包与二进制未签名（NotSigned）（未签名）。
+- 限制：未触发一键加速的真实清理执行（会修改宿主清理与启动项配置）；未执行签名、管理员安装/升级/卸载、x64 构建与真实桌面交互冒烟；本轮 Rust 改动仅 boost-ball 窗口尺寸/展开命令，release 编译与 fmt 通过，未重跑 Rust 全量 clippy/test。

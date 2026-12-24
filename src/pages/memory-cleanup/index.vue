@@ -1,70 +1,121 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { toast } from 'vue-sonner';
 
 import MdPageShell from '@/components/custom/md-page-shell.vue';
+import MdSwitch from '@/components/custom/md-switch.vue';
 import MdTooltip from '@/components/custom/md-tooltip.vue';
 import MdIcon from '@/components/icons/md-icon.vue';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import MdCleanupTabs from '@/layouts/components/md-cleanup-tabs.vue';
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
-import {
-  readBoostSnapshot,
-  runBoost,
-  type BoostLevel,
-  type BoostMonitorSnapshot,
-} from '@/lib/services/boost/boost-service';
-import { LinkService } from '@/lib/services/shell/link-service';
+import type { ResidentReading } from '@/lib/models/resident/resident';
+import type { ApplicationMemory } from '@/lib/models/system-resources/system-resources';
+import { LoggerService } from '@/lib/services/diagnostics/logger-service';
+import { ResidentService } from '@/lib/services/resident/resident-service';
 import { ByteSizeService } from '@/lib/services/settings/byte-size-service';
+import { LinkService } from '@/lib/services/shell/link-service';
 import { readWebPanelStatus, setWebPanelEnabled } from '@/lib/services/web-panel/web-panel-service';
 import type { WebPanelStatus } from '@/lib/services/web-panel/web-panel-service';
+import { cachedMetricValue } from '@/lib/utils/system-resources/metric-reading';
+import { estimateMemoryReclaimableBytes } from '@/lib/utils/system-resources/memory-release-estimate';
+import { useTrayPanelStore } from '@/stores/tray-panel-store';
+
+import { memoryCleanupRows, type MemoryCleanupRow } from './memory-cleanup-view';
 
 const { t } = useI18n({ useScope: 'global' });
-const snapshot = ref<BoostMonitorSnapshot | null>(null);
+const trayStore = useTrayPanelStore();
+
 const running = ref(false);
-const message = ref('');
-const processCleanup = ref(false);
-const confirmingCleanup = ref(false);
 const webPanel = ref<WebPanelStatus | null>(null);
 const webBusy = ref(false);
-let timer: ReturnType<typeof setInterval> | undefined;
+const selectedIds = ref<string[]>([]);
+const applications = ref<ApplicationMemory[]>([]);
+let stopReading: (() => void) | null = null;
+let connecting = false;
 let disposed = false;
 
-const memoryPercent = computed(() => formatPercent(snapshot.value?.memoryPercent ?? null));
-const cpuPercent = computed(() => formatPercent(snapshot.value?.cpuPercent ?? null));
-const diskPercent = computed(() => formatPercent(snapshot.value?.systemDiskPercent ?? null));
-const memoryLevel = computed<BoostLevel>(() => snapshot.value?.memoryLevel ?? 'unknown');
-const memoryDetail = computed(() => {
-  const current = snapshot.value;
-  if (!current || current.memoryUsedBytes === null || current.memoryTotalBytes === null) return '';
-  return `${ByteSizeService.memory(current.memoryUsedBytes)} / ${ByteSizeService.memory(current.memoryTotalBytes)}`;
+const reading = computed(() => trayStore.reading);
+const memoryOverview = computed(
+  () => cachedMetricValue(reading.value.memory, reading.value.observedAtMs)?.memory ?? null
+);
+const memoryPercent = computed(() => formatPercent(memoryOverview.value?.usedPercent ?? null));
+const rows = computed(() => memoryCleanupRows(applications.value));
+const selectedRows = computed(() => rows.value.filter(row => row.selectable && selectedIds.value.includes(row.id)));
+const selectedCount = computed(() => 1 + selectedRows.value.length);
+const estimatedBytes = computed(() => {
+  const trimEstimate = estimateMemoryReclaimableBytes(memoryOverview.value?.usedBytes ?? null);
+  return trimEstimate + selectedRows.value.reduce((total, row) => total + (row.usedBytes ?? 0), 0);
 });
-const networkText = computed(() => {
-  const current = snapshot.value;
-  if (!current || current.networkReceivedBytesPerSecond === null) return '—';
-  return `${ByteSizeService.bytes(current.networkReceivedBytesPerSecond)}/s ↓ · ${ByteSizeService.bytes(
-    current.networkTransmittedBytesPerSecond ?? 0
-  )}/s ↑`;
-});
+const selectionText = computed(() =>
+  t('memoryCleanup.selectionSummary', {
+    count: selectedCount.value,
+    size: ByteSizeService.diskCapacity(estimatedBytes.value),
+  })
+);
 
 function formatPercent(value: number | null): string {
   return value === null || !Number.isFinite(value) ? '—' : `${Math.round(value)}%`;
 }
 
-async function refresh() {
+function formatMemory(bytes: number | null): string {
+  return bytes === null ? '—' : ByteSizeService.memory(bytes);
+}
+
+function suggestionText(row: MemoryCleanupRow): string {
+  if (row.suggestion === 'currentApp') return t('memoryCleanup.suggestions.currentApp');
+  if (row.suggestion === 'system') return t('memoryCleanup.suggestions.system');
+  if (row.suggestion === 'highBackground') return t('memoryCleanup.suggestions.highBackground');
+  return t('memoryCleanup.suggestions.background');
+}
+
+function acceptReading(value: ResidentReading) {
+  if (disposed) return;
+  trayStore.accept(value);
+  const apps = value.memoryProcesses.value?.applications;
+  if (apps) applications.value = apps;
+}
+
+async function refreshApplications() {
   try {
-    const next = await readBoostSnapshot();
-    if (!disposed) snapshot.value = next;
-  } catch {
-    if (!disposed) snapshot.value = null;
+    const value = await ResidentService.reading();
+    if (!disposed) acceptReading(value);
+  } catch (error) {
+    LoggerService.warn('memory_cleanup', 'memory_cleanup_applications_failed', { error });
   }
 }
 
-async function refreshWebPanel() {
+function setSelected(row: MemoryCleanupRow, selected: boolean) {
+  if (!row.selectable || running.value) return;
+  const ids = new Set(selectedIds.value);
+  if (selected) ids.add(row.id);
+  else ids.delete(row.id);
+  selectedIds.value = [...ids];
+}
+
+async function cleanMemory() {
+  if (running.value) return;
+  running.value = true;
+  const apps = selectedRows.value;
   try {
-    const next = await readWebPanelStatus();
-    if (!disposed) webPanel.value = next;
-  } catch {
-    if (!disposed) webPanel.value = null;
+    if (apps.length) {
+      await Promise.allSettled(apps.map(app => ResidentService.quitApplication(app.id)));
+    }
+    const result = await ResidentService.releaseMemory();
+    selectedIds.value = [];
+    await refreshApplications();
+    toast.success(
+      t('memoryCleanup.completed', {
+        count: 1 + apps.length,
+        size: ByteSizeService.diskCapacity(result.observedReductionBytes ?? 0),
+      })
+    );
+  } catch (error) {
+    LoggerService.warn('memory_cleanup', 'memory_cleanup_failed', { error });
+    toast.error(t('memoryCleanup.failed'));
+  } finally {
+    running.value = false;
   }
 }
 
@@ -79,145 +130,140 @@ async function openWebPanel() {
     }
     if (!status.accessUrl) throw new Error('web panel URL unavailable');
     await LinkService.open(status.accessUrl);
-  } catch {
-    message.value = t('boost.result.failed');
+  } catch (error) {
+    LoggerService.warn('memory_cleanup', 'web_panel_open_failed', { error });
+    toast.error(t('boost.result.failed'));
   } finally {
     webBusy.value = false;
   }
 }
 
-function toggleProcessCleanup() {
-  confirmingCleanup.value = false;
-}
-
-function setProcessCleanup(event: Event) {
-  processCleanup.value = (event.target as HTMLInputElement).checked;
-  toggleProcessCleanup();
-}
-
-async function accelerate() {
-  if (running.value) return;
-  if (processCleanup.value && !confirmingCleanup.value) {
-    confirmingCleanup.value = true;
-    return;
-  }
-  confirmingCleanup.value = false;
-  running.value = true;
-  message.value = '';
+async function refreshWebPanel() {
   try {
-    const outcome = await runBoost({ memoryRelease: true, processCleanup: processCleanup.value });
-    if (outcome.monitor) snapshot.value = outcome.monitor;
-    const cleaned = outcome.steps
-      .filter(step => step.kind === 'processCleanup')
-      .reduce((sum, step) => sum + (step.processedCount ?? 0), 0);
-    const freed = outcome.totalObservedReductionBytes;
-    const parts = [t(`boost.result.${outcome.status}`)];
-    if (typeof freed === 'number' && freed > 0) {
-      parts.push(t('boost.result.freed', { mb: (freed / 1048576).toFixed(1) }));
-    }
-    if (cleaned > 0) parts.push(t('boost.result.cleaned', { count: cleaned }));
-    message.value = parts.join(' · ');
+    const status = await readWebPanelStatus();
+    if (!disposed) webPanel.value = status;
   } catch {
-    message.value = t('boost.result.failed');
-  } finally {
-    running.value = false;
-    await refresh();
-    window.setTimeout(() => void refresh(), 1200);
+    if (!disposed) webPanel.value = null;
   }
 }
 
-function cancelCleanup() {
-  confirmingCleanup.value = false;
+async function connectReading() {
+  if (disposed || stopReading || connecting) return;
+  connecting = true;
+  try {
+    const stop = await ResidentService.onReading(value => acceptReading(value));
+    if (disposed) stop();
+    else stopReading = stop;
+  } catch (error) {
+    LoggerService.warn('memory_cleanup', 'memory_cleanup_subscribe_failed', { error });
+  } finally {
+    connecting = false;
+  }
+}
+
+function disconnectReading() {
+  stopReading?.();
+  stopReading = null;
 }
 
 onMounted(() => {
-  void refresh();
+  void connectReading();
+  void refreshApplications();
   void refreshWebPanel();
-  timer = setInterval(() => void refresh(), 2000);
 });
+
+onActivated(() => {
+  void connectReading();
+  void refreshApplications();
+});
+
+onDeactivated(disconnectReading);
 
 onBeforeUnmount(() => {
   disposed = true;
-  if (timer) clearInterval(timer);
+  disconnectReading();
 });
 </script>
 
 <template>
   <MdPageShell class="@container/memory-cleanup" content-mode="workspace" :title="t('navigation.cleanupHub')">
     <template #tabs><MdCleanupTabs /></template>
-    <div class="memory-cleanup-page">
-      <section class="memory-hero" :class="`level-${memoryLevel}`">
-        <div class="hero-icon" aria-hidden="true">
+    <div class="memory-panel">
+      <section class="memory-summary">
+        <span class="summary-icon" aria-hidden="true">
           <MdIcon :name="ICON_NAMES.memory" :size="26" />
-        </div>
-        <div class="hero-copy">
-          <div class="hero-title-line">
-            <h2>{{ t('memoryCleanup.usageTitle', { percent: memoryPercent }) }}</h2>
-            <span class="hero-badge">{{ t('memoryCleanup.smartBadge') }}</span>
-          </div>
+        </span>
+        <div class="summary-copy">
+          <h2>{{ t('memoryCleanup.usageTitle', { percent: memoryPercent }) }}</h2>
           <p>{{ t('memoryCleanup.description') }}</p>
         </div>
-        <MdTooltip :text="t('boost.web')">
-          <button
-            type="button"
-            class="hero-action"
-            :disabled="webBusy"
-            :aria-label="t('boost.web')"
-            @click="openWebPanel"
-          >
-            W
-          </button>
-        </MdTooltip>
-      </section>
-
-      <section class="memory-metrics" :aria-label="t('memoryCleanup.metricsLabel')">
-        <div class="metric-card">
-          <span class="metric-label">{{ t('boost.memory') }}</span>
-          <strong>{{ memoryPercent }}</strong>
-          <small>{{ memoryDetail || t('memoryCleanup.unknown') }}</small>
-        </div>
-        <div class="metric-card">
-          <span class="metric-label">{{ t('boost.cpu') }}</span>
-          <strong>{{ cpuPercent }}</strong>
-          <small>{{ t('memoryCleanup.cpuHint') }}</small>
-        </div>
-        <div class="metric-card">
-          <span class="metric-label">{{ t('boost.disk') }}</span>
-          <strong>{{ diskPercent }}</strong>
-          <small>{{ t('memoryCleanup.diskHint') }}</small>
-        </div>
-        <div class="metric-card metric-card--wide">
-          <span class="metric-label">{{ t('systemStatus.network') }}</span>
-          <strong class="network-value">{{ networkText }}</strong>
+        <div class="summary-actions">
+          <span class="summary-badge">{{ t('memoryCleanup.smartBadge') }}</span>
+          <MdTooltip :text="t('boost.web')">
+            <button
+              type="button"
+              class="web-panel-button"
+              :class="{ active: webPanel?.enabled }"
+              :disabled="webBusy"
+              :aria-label="t('boost.web')"
+              @click="openWebPanel"
+            >
+              W
+            </button>
+          </MdTooltip>
         </div>
       </section>
 
-      <section class="memory-plan-panel">
-        <div class="plan-description">
-          <h3>{{ t('memoryCleanup.planTitle') }}</h3>
-          <p>{{ t('memoryCleanup.planDescription') }}</p>
+      <div class="process-table">
+        <div class="table-head" role="row">
+          <span>{{ t('memoryCleanup.columns.processName') }}</span>
+          <span>{{ t('memoryCleanup.columns.memoryUsage') }}</span>
+          <span>{{ t('memoryCleanup.columns.suggestion') }}</span>
+          <span>{{ t('memoryCleanup.columns.cleanSwitch') }}</span>
         </div>
-        <label class="plan-option">
-          <input type="checkbox" :checked="processCleanup" :disabled="running" @change="setProcessCleanup" />
-          <span>
-            <strong>{{ t('boost.advanced') }}</strong>
-            <small>{{ t('boost.cleanupWarning') }}</small>
-          </span>
-        </label>
-        <div v-if="confirmingCleanup" class="confirm-bar" role="alert">
-          <span>{{ t('memoryCleanup.confirmHint') }}</span>
-          <button type="button" class="confirm-button" @click="accelerate">{{ t('boost.confirm') }}</button>
-          <button type="button" class="ghost-button" @click="cancelCleanup">{{ t('boost.cancel') }}</button>
+        <div class="table-body">
+          <div v-for="row in rows" :key="row.id" class="process-row" role="row">
+            <div class="process-name">
+              <span class="process-icon" aria-hidden="true">
+                <MdIcon :name="ICON_NAMES.process" :size="18" />
+              </span>
+              <strong>{{ row.name }}</strong>
+            </div>
+            <span class="process-memory">{{ formatMemory(row.usedBytes) }}</span>
+            <span class="process-suggestion">{{ suggestionText(row) }}</span>
+            <span class="process-switch">
+              <MdSwitch
+                v-if="row.selectable"
+                :model-value="selectedIds.includes(row.id)"
+                :disabled="running"
+                :aria-label="row.name"
+                @update:model-value="setSelected(row, $event)"
+              />
+              <span v-else aria-hidden="true">—</span>
+            </span>
+          </div>
+          <div v-if="!rows.length" class="table-empty">{{ t('memoryCleanup.noProcesses') }}</div>
         </div>
-        <div class="plan-actions">
-          <span class="plan-selection">{{ t('memoryCleanup.smartPlan') }}</span>
-          <span v-if="message" class="plan-message" role="status">{{ message }}</span>
-          <button type="button" class="boost-button" :disabled="running" :aria-busy="running" @click="accelerate">
-            <MdIcon :name="ICON_NAMES.sparkles" :size="16" />
+        <div class="memory-note">{{ t('memoryCleanup.note') }}</div>
+      </div>
+
+      <footer class="memory-footer">
+        <span class="selection-text">{{ selectionText }}</span>
+        <div class="cleanup-actions">
+          <span class="scheme-label">{{ t('memoryCleanup.schemeLabel') }}</span>
+          <Select model-value="smart" :disabled="running">
+            <SelectTrigger class="scheme-select" :aria-label="t('memoryCleanup.schemeLabel')">
+              <SelectValue>{{ t('memoryCleanup.schemeSmart') }}</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="smart">{{ t('memoryCleanup.schemeSmart') }}</SelectItem>
+            </SelectContent>
+          </Select>
+          <button type="button" class="clean-button" :disabled="running" :aria-busy="running" @click="cleanMemory">
             {{ running ? t('memoryCleanup.cleaning') : t('memoryCleanup.cleanAction') }}
           </button>
         </div>
-      </section>
+      </footer>
     </div>
   </MdPageShell>
 </template>
@@ -225,220 +271,301 @@ onBeforeUnmount(() => {
 <style scoped>
 @reference "@assets/main.css";
 
-.memory-cleanup-page {
+.memory-panel {
   display: flex;
   min-height: 0;
   flex: 1;
   flex-direction: column;
-  gap: 14px;
-  overflow-y: auto;
-  padding-bottom: 8px;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0 24px 16px;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-sizing: border-box;
 }
-.memory-hero {
+
+.memory-summary {
   display: flex;
+  min-height: 104px;
+  flex: none;
   align-items: center;
   gap: 16px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 18px 20px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--control-primary) 8%, var(--card)), var(--card));
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--control-primary) 7%, var(--card));
+  box-sizing: border-box;
 }
-.hero-icon {
-  display: grid;
-  width: 52px;
-  height: 52px;
+
+.summary-icon {
+  display: inline-grid;
+  width: 48px;
+  height: 48px;
   flex: none;
   place-items: center;
-  border-radius: 14px;
+  border-radius: 13px;
   background: var(--control-primary);
-  color: var(--control-primary-foreground);
+  color: var(--primary-foreground);
 }
-.hero-copy {
+
+.summary-copy {
   min-width: 0;
   flex: 1;
+  padding: 6px 0;
 }
-.hero-title-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-.hero-title-line h2 {
+
+.summary-copy h2 {
   margin: 0;
   font-size: 20px;
   font-weight: 600;
+  line-height: 28px;
 }
-.hero-copy p {
-  margin: 6px 0 0;
+
+.summary-copy p {
+  margin: 5px 0 0;
   color: var(--muted-foreground);
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 22px;
 }
-.hero-badge {
-  border-radius: 6px;
-  padding: 2px 8px;
-  background: color-mix(in srgb, var(--success) 14%, transparent);
+
+.summary-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-badge {
+  border-radius: 5px;
+  padding: 2px 13px;
+  background: color-mix(in srgb, var(--success) 16%, var(--card));
   color: var(--success-foreground);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
 }
-.hero-action {
+
+.web-panel-button {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--control-primary) 34%, var(--border));
+  border-radius: 6px;
+  padding: 0;
+  background: transparent;
+  color: var(--control-primary);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.web-panel-button:hover:not(:disabled),
+.web-panel-button.active {
+  background: color-mix(in srgb, var(--control-primary) 10%, transparent);
+}
+
+.web-panel-button:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+.process-table {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 1px;
+  overflow-y: auto;
+}
+
+.table-head,
+.process-row {
   display: grid;
+  grid-template-columns: minmax(200px, 336fr) minmax(100px, 164fr) minmax(160px, 332fr) minmax(88px, 88fr);
+  align-items: center;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.table-head {
+  min-height: 44px;
+  flex: none;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--control-primary) 4%, var(--card));
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.process-row {
+  min-height: 88px;
+  flex: none;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.process-name {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.process-name strong {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.process-icon {
+  display: inline-grid;
   width: 32px;
   height: 32px;
   flex: none;
   place-items: center;
-  border: 1px solid var(--control-primary);
-  border-radius: 8px;
-  background: transparent;
+  border-radius: 9px;
+  background: var(--surface-primary-subtle);
   color: var(--control-primary);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
 }
-.hero-action.active,
-.hero-action:hover {
-  background: color-mix(in srgb, var(--control-primary) 12%, transparent);
-}
-.memory-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-.metric-card {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 4px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px 16px;
-  background: var(--card);
-}
-.metric-label {
-  color: var(--muted-foreground);
-  font-size: 12px;
-}
-.metric-card strong {
-  font-size: 22px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.metric-card small {
+
+.process-memory,
+.process-suggestion {
   overflow: hidden;
   color: var(--muted-foreground);
-  font-size: 11px;
+  font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.network-value {
-  font-size: 14px !important;
-  line-height: 1.7;
-}
-.memory-plan-panel {
+
+.process-switch {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 18px 20px;
-  background: var(--card);
-}
-.plan-description h3 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-}
-.plan-description p {
-  margin: 4px 0 0;
-  color: var(--muted-foreground);
-  font-size: 12px;
-}
-.plan-option {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  border-radius: 10px;
-  padding: 12px;
-  background: var(--surface-muted-subtle);
-  cursor: pointer;
-}
-.plan-option input {
-  margin-top: 2px;
-}
-.plan-option span {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.plan-option strong {
-  font-size: 13px;
-  font-weight: 600;
-}
-.plan-option small {
-  color: var(--muted-foreground);
-  font-size: 11px;
-  line-height: 1.5;
-}
-.confirm-bar,
-.plan-actions {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-}
-.confirm-bar {
-  border-radius: 8px;
-  padding: 8px 10px;
-  background: color-mix(in srgb, var(--warning) 14%, transparent);
-  color: var(--warning-foreground);
-  font-size: 12px;
-}
-.plan-selection {
   color: var(--muted-foreground);
-  font-size: 12px;
 }
-.plan-message {
+
+.table-empty {
+  display: grid;
+  min-height: 200px;
   flex: 1;
-  min-width: 180px;
-  color: var(--primary-text);
-  font-size: 12px;
-}
-.boost-button,
-.confirm-button,
-.ghost-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: 8px;
-  padding: 7px 14px;
+  place-items: center;
+  color: var(--muted-foreground);
   font-size: 13px;
-  font-weight: 600;
+}
+
+.memory-note {
+  display: flex;
+  min-height: 48px;
+  flex: none;
+  align-items: center;
+  border-radius: 6px;
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--control-primary) 4%, var(--card));
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.memory-footer {
+  display: flex;
+  min-height: 72px;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+}
+
+.selection-text {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cleanup-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.scheme-label {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.scheme-select {
+  width: 238px;
+  height: 36px;
+}
+
+.clean-button {
+  min-width: 112px;
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 18px;
+  background: var(--control-primary);
+  color: var(--control-primary-foreground);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
+  transition: filter 140ms ease;
 }
-.boost-button {
-  margin-left: auto;
-  border: 1px solid var(--control-primary);
-  background: var(--control-primary);
-  color: var(--control-primary-foreground);
+
+.clean-button:hover:not(:disabled) {
+  filter: brightness(1.05);
 }
-.boost-button:disabled {
-  opacity: 0.65;
+
+.clean-button:disabled {
   cursor: progress;
+  opacity: 0.68;
 }
-.confirm-button {
-  border: 1px solid var(--control-primary);
-  background: var(--control-primary);
-  color: var(--control-primary-foreground);
+
+.clean-button:focus-visible,
+.web-panel-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
-.ghost-button {
-  border: 1px solid var(--border);
-  background: transparent;
-  color: inherit;
+
+@container (max-width: 720px) {
+  .table-head,
+  .process-row {
+    grid-template-columns: minmax(150px, 1.4fr) minmax(80px, 0.7fr) minmax(120px, 1.2fr) 64px;
+  }
+
+  .memory-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cleanup-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
 }
-@media (max-width: 900px) {
-  .memory-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+@container (max-width: 520px) {
+  .table-head {
+    display: none;
+  }
+
+  .process-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding-block: 12px;
+  }
+
+  .process-suggestion {
+    grid-column: 1 / 2;
+  }
+
+  .process-switch {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    justify-content: flex-end;
   }
 }
 </style>

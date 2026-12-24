@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261224-110731-0005-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-24T11:07:31+08:00",
+  "input_id": "IN-20261224-110731-0005",
+  "input_ts": "2026-12-24T11:07:31+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-24T12:24:52+08:00",
+  "summary": "记录 CL-020 六项高保真设计对齐与智能清理/启动项推荐意图 INT-0028~INT-0033"
+}

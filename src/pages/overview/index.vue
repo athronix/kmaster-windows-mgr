@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import { computed, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue';
+import { computed, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import heroImage from '@/assets/images/overview-boost-hero.png';
 import MdCopyButton from '@/components/custom/md-copy-button.vue';
 import MdPageShell from '@/components/custom/md-page-shell.vue';
 import MdTooltip from '@/components/custom/md-tooltip.vue';
 import MdIcon from '@/components/icons/md-icon.vue';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { DeviceOverviewInfo } from '@/lib/models/system-resources/device-overview';
-import { ICON_NAMES, type IconName } from '@/lib/models/presentation/ui';
+import { ICON_NAMES } from '@/lib/models/presentation/ui';
 import { PAGE_IDS, type PageId } from '@/lib/models/shell/application-shell';
 import type { VolumeInfo } from '@/lib/models/storage/volume';
 import { LOG_DOMAINS, LOG_EVENTS } from '@/lib/models/diagnostics/telemetry';
+import { STANDARD_CLEANUP_SCAN_SCOPE } from '@/lib/models/cleanup/cleanup';
 import { DeviceOverviewService } from '@/lib/services/system-resources/device-overview-service';
 import { LoggerService } from '@/lib/services/diagnostics/logger-service';
 import { FormatService } from '@/lib/services/presentation/format-service';
@@ -19,11 +20,15 @@ import { ResidentService } from '@/lib/services/resident/resident-service';
 import { ByteSizeService } from '@/lib/services/settings/byte-size-service';
 import { cachedMetricValue } from '@/lib/utils/system-resources/metric-reading';
 import { cpuIdentityLabel } from '@/lib/utils/system-resources/cpu-identity-label';
+import { estimateMemoryReclaimableBytes } from '@/lib/utils/system-resources/memory-release-estimate';
+import { defaultSelectedRuleIds, recommendedBytes } from '@/lib/utils/cleanup/cleanup-rule-selection';
+import { recommendedStartupDisableItemIds } from '@/lib/utils/startup/startup-smart-recommendation';
+import { canManageStartupArtifact, isLeftoverStartupArtifact } from '@/pages/startup/startup-view';
 import { useAppStore } from '@/stores/app-store';
 import { useCleanupStore } from '@/stores/cleanup-store';
-import { useHistoryStore } from '@/stores/history-store';
+import { useSmartBoostStore } from '@/stores/smart-boost-store';
+import { useStartupStore } from '@/stores/startup-store';
 import { useTrayPanelStore } from '@/stores/tray-panel-store';
-import { cleanupHistory, OVERVIEW_HISTORY_RANGES, type OverviewHistoryRange } from './overview-history';
 
 const props = defineProps<{
   disk: VolumeInfo | null;
@@ -32,84 +37,36 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   navigate: [page: PageId];
-  scanCleanup: [];
 }>();
 
-const { t, locale } = useI18n({ useScope: 'global' });
+const { t } = useI18n({ useScope: 'global' });
 const appStore = useAppStore();
 const cleanupStore = useCleanupStore();
-const historyStore = useHistoryStore();
+const smartBoostStore = useSmartBoostStore();
+const startupStore = useStartupStore();
 const trayStore = useTrayPanelStore();
 
 const deviceInfo = ref<DeviceOverviewInfo | null>(null);
 const deviceInfoLoading = ref(false);
-const selectedMountPoint = ref(props.disk?.mountPoint ?? '');
-const selectedDays = ref<OverviewHistoryRange>(30);
-const activeRecordsTab = ref<'cleanup' | 'disk'>('cleanup');
 let stopReading: (() => void) | null = null;
 let connecting = false;
 let disposed = false;
 
 const reading = computed(() => trayStore.reading);
-const cleanupBusy = computed(() => cleanupStore.loading || cleanupStore.closingApplications);
-const recommendedBytes = computed(() => (cleanupStore.scan ? cleanupStore.selectedBytes : null));
-const cleanupScanTime = computed(() =>
-  cleanupStore.scan ? FormatService.dateTime(cleanupStore.scan.scannedAtMs, locale.value) : ''
+const memory = computed(() => cachedMetricValue(reading.value.memory, reading.value.observedAtMs)?.memory ?? null);
+const cpuPercent = computed(
+  () => cachedMetricValue(reading.value.cpu, reading.value.observedAtMs)?.usedPercent ?? null
 );
-const cleanupDiskName = computed(() => cleanupStore.scan?.disk.name ?? '');
-
-const selectedDisk = computed<VolumeInfo | null>(() => {
-  const disks = props.disks;
-  const selected = disks.find(disk => disk.mountPoint === selectedMountPoint.value);
-  if (selected) return selected;
-  if (props.disk) return props.disk;
-  return disks[0] ?? null;
-});
-
-watch(
-  () => [props.disk?.mountPoint, props.disks.map(disk => disk.mountPoint).join('|')],
-  () => {
-    if (!selectedDisk.value) return;
-    if (selectedMountPoint.value !== selectedDisk.value.mountPoint) {
-      selectedMountPoint.value = selectedDisk.value.mountPoint;
-    }
-  },
-  { immediate: true }
+const memoryPercent = computed(() => memory.value?.usedPercent ?? null);
+const gpuPercent = computed(
+  () => cachedMetricValue(reading.value.gpu, reading.value.observedAtMs)?.usedPercent ?? null
 );
-
-const selectedDiskModel = computed({
-  get: () => selectedDisk.value?.mountPoint ?? '',
-  set: (value: string) => {
-    selectedMountPoint.value = value;
-  },
-});
-
-const diskUsedPercent = computed(() => {
-  const disk = selectedDisk.value;
-  if (!disk || disk.totalBytes <= 0) return 0;
-  return Math.min(100, Math.max(0, (disk.usedBytes / disk.totalBytes) * 100));
-});
-
-const cpuPercent = computed(() => {
-  const readingValue = cachedMetricValue(reading.value.cpu, reading.value.observedAtMs);
-  return readingValue?.usedPercent ?? null;
-});
-const memoryPercent = computed(() => {
-  const memory = cachedMetricValue(reading.value.memory, reading.value.observedAtMs)?.memory;
-  return memory?.usedPercent ?? null;
-});
-const gpuPercent = computed(() => {
-  const gpu = cachedMetricValue(reading.value.gpu, reading.value.observedAtMs);
-  return gpu?.usedPercent ?? null;
-});
-const cpuTemperature = computed(() => {
-  const value = cachedMetricValue(reading.value.cpuTemperature, reading.value.observedAtMs);
-  return value?.celsius ?? null;
-});
+const cpuTemperature = computed(
+  () => cachedMetricValue(reading.value.cpuTemperature, reading.value.observedAtMs)?.celsius ?? null
+);
 
 interface StatusMetric {
-  key: 'cpu' | 'memory' | 'gpu' | 'temperature';
-  icon: IconName;
+  key: 'cpu' | 'gpu' | 'memory' | 'temperature';
   label: string;
   percent: number | null;
   value: string;
@@ -118,28 +75,24 @@ interface StatusMetric {
 const statusMetrics = computed<StatusMetric[]>(() => [
   {
     key: 'cpu',
-    icon: ICON_NAMES.cpu,
     label: t('systemStatus.cpu'),
     percent: cpuPercent.value,
     value: percentText(cpuPercent.value),
   },
   {
-    key: 'memory',
-    icon: ICON_NAMES.memory,
-    label: t('systemStatus.memory'),
-    percent: memoryPercent.value,
-    value: percentText(memoryPercent.value),
-  },
-  {
     key: 'gpu',
-    icon: ICON_NAMES.windowsApplication,
     label: t('systemStatus.gpu'),
     percent: gpuPercent.value,
     value: percentText(gpuPercent.value),
   },
   {
+    key: 'memory',
+    label: t('systemStatus.memory'),
+    percent: memoryPercent.value,
+    value: percentText(memoryPercent.value),
+  },
+  {
     key: 'temperature',
-    icon: ICON_NAMES.thermometer,
     label: t('overview.cpuTemperature'),
     percent: cpuTemperature.value === null ? null : Math.min(100, Math.max(0, cpuTemperature.value)),
     value: cpuTemperature.value === null ? '—' : `${Math.round(cpuTemperature.value)}°C`,
@@ -149,9 +102,8 @@ const statusMetrics = computed<StatusMetric[]>(() => [
 const networkValues = computed(() => {
   const value = cachedMetricValue(reading.value.network, reading.value.observedAtMs);
   return {
-    label: value?.interface.name ?? t('systemStatus.network'),
-    upload: formatRate(value?.transmittedBytesPerSecond ?? null),
     download: formatRate(value?.receivedBytesPerSecond ?? null),
+    upload: formatRate(value?.transmittedBytesPerSecond ?? null),
   };
 });
 
@@ -164,10 +116,7 @@ const diskValues = computed(() => {
 });
 
 const deviceCpu = computed(() => cpuIdentityLabel(reading.value.cpuIdentity) || '—');
-const deviceMemory = computed(() => {
-  const memory = cachedMetricValue(reading.value.memory, reading.value.observedAtMs)?.memory;
-  return memory ? ByteSizeService.memory(memory.totalBytes) : '—';
-});
+const deviceMemory = computed(() => (memory.value ? ByteSizeService.memory(memory.value.totalBytes) : '—'));
 const deviceGpu = computed(
   () =>
     cachedMetricValue(reading.value.gpu, reading.value.observedAtMs)?.adapterName ??
@@ -193,41 +142,78 @@ const deviceInfoText = computed(() =>
   ].join('\n')
 );
 
-const historySummary = computed(() =>
-  cleanupHistory(historyStore.records, {
-    nowMs: Date.now(),
-    days: selectedDays.value,
-    timeZone: FormatService.timeZone(locale.value),
-  })
-);
-const historyMaxBytes = computed(() =>
-  Math.max(0, ...historySummary.value.buckets.map(bucket => bucket.releasedBytes))
-);
-const historyBars = computed(() =>
-  historySummary.value.buckets.map(bucket => ({
-    ...bucket,
-    heightPercent: historyMaxBytes.value > 0 ? Math.max(4, (bucket.releasedBytes / historyMaxBytes.value) * 100) : 4,
-  }))
-);
-const historyDateLabels = computed(() => {
-  const buckets = historySummary.value.buckets;
-  if (!buckets.length) return [];
-  if (buckets.length === 1) return [FormatService.monthDay(buckets[0].timestampMs, locale.value)];
-  if (buckets.length === 2) {
-    return buckets.map(bucket => FormatService.monthDay(bucket.timestampMs, locale.value));
-  }
-  return [
-    FormatService.monthDay(buckets[0].timestampMs, locale.value),
-    FormatService.monthDay(buckets[Math.floor((buckets.length - 1) / 2)].timestampMs, locale.value),
-    FormatService.monthDay(buckets[buckets.length - 1].timestampMs, locale.value),
-  ];
+const selectedDisk = computed<VolumeInfo | null>(() => props.disk ?? props.disks[0] ?? null);
+const diskUsedPercent = computed(() => {
+  const disk = selectedDisk.value;
+  if (!disk || disk.totalBytes <= 0) return 0;
+  return Math.min(100, Math.max(0, (disk.usedBytes / disk.totalBytes) * 100));
 });
 
-const historyYAxis = computed(() => {
-  const max = historyMaxBytes.value;
-  if (max <= 0) return ['0 B', '0 B', '0 B'];
-  return [ByteSizeService.bytes(max), ByteSizeService.bytes(max / 2), '0 B'];
+const startupStats = computed(() => {
+  const artifacts = startupStore.catalog?.artifacts ?? [];
+  const leftover = artifacts.filter(isLeftoverStartupArtifact).length;
+  const manageable = artifacts.filter(
+    artifact => canManageStartupArtifact(artifact) && !isLeftoverStartupArtifact(artifact)
+  );
+  const enabled = manageable.filter(artifact => artifact.configuredState === 'enabled').length;
+  const disabled = manageable.filter(artifact => artifact.configuredState === 'disabled').length;
+  const total = enabled + disabled + leftover;
+  const share = (value: number) => (total > 0 ? `${(value / total) * 100}%` : '0%');
+  return {
+    total,
+    enabled,
+    disabled,
+    leftover,
+    enabledStop: share(enabled),
+    disabledStop: share(enabled + disabled),
+  };
 });
+
+const deepCleanupStats = computed(() => {
+  const scan = cleanupStore.scan;
+  if (!scan) return { count: 0, bytes: 0 };
+  return {
+    count: defaultSelectedRuleIds(scan.rules).length,
+    bytes: recommendedBytes(scan.rules),
+  };
+});
+
+const startupRecommendedCount = computed(() => recommendedStartupDisableItemIds(startupStore.catalog).length);
+
+const discovered = computed(() => {
+  const memoryItems = 1;
+  const memoryBytes = estimateMemoryReclaimableBytes(memory.value?.usedBytes ?? null);
+  return {
+    memoryItems,
+    memoryBytes,
+    deepItems: deepCleanupStats.value.count,
+    deepBytes: deepCleanupStats.value.bytes,
+    startupItems: startupRecommendedCount.value,
+    total: memoryItems + deepCleanupStats.value.count + startupRecommendedCount.value,
+  };
+});
+
+const boostResult = computed(() => smartBoostStore.result);
+const boostStatus = computed(() => smartBoostStore.status);
+const boostRunning = computed(() => boostStatus.value === 'running');
+const boostCompleted = computed(() => boostStatus.value === 'completed' && boostResult.value !== null);
+
+const completedSummary = computed(() => {
+  const result = boostResult.value;
+  if (!result) return '';
+  return t('overview.boost.completedSummary', {
+    count: result.totalItems,
+    memory: ByteSizeService.diskCapacity(result.memoryFreedBytes ?? 0),
+    disk: ByteSizeService.diskCapacity(result.deepFreedBytes),
+  });
+});
+
+const idleSummary = computed(() =>
+  t('overview.boost.idleSummary', {
+    memory: ByteSizeService.diskCapacity(discovered.value.memoryBytes),
+    disk: ByteSizeService.diskCapacity(discovered.value.deepBytes),
+  })
+);
 
 function percentText(value: number | null): string {
   return value === null ? '—' : `${Math.round(value)}%`;
@@ -246,19 +232,8 @@ function formatUptime(seconds: number | null): string {
   return t('overview.uptimeFormat', { days, hours, minutes });
 }
 
-function rangeLabel(days: OverviewHistoryRange): string {
-  if (days === 7) return t('overview.days7');
-  if (days === 30) return t('overview.days30');
-  return t('overview.days90');
-}
-
 function openPage(page: PageId) {
   emit('navigate', page);
-}
-
-function requestCleanupScan() {
-  if (cleanupBusy.value) return;
-  emit('scanCleanup');
 }
 
 async function openSystemStatus() {
@@ -308,14 +283,42 @@ function disconnectReading() {
   stopReading = null;
 }
 
+function startDiscovery() {
+  if (smartBoostStore.status === 'running') return;
+  if (!cleanupStore.scan && !cleanupStore.loading) {
+    void cleanupStore.scanCandidates(STANDARD_CLEANUP_SCAN_SCOPE);
+  }
+  if (!startupStore.catalog && !startupStore.scanning) {
+    void startupStore.scan();
+  }
+}
+
+async function startBoost() {
+  if (boostRunning.value) return;
+  await smartBoostStore.run();
+}
+
+async function cancelBoost() {
+  await smartBoostStore.cancel();
+}
+
 onMounted(() => {
   void connectReading();
   void loadDeviceInfo();
+  void trayStore.load();
+  startDiscovery();
 });
 
 onActivated(() => {
   void connectReading();
   void trayStore.load();
+  if (!deviceInfo.value) void loadDeviceInfo();
+  if (!cleanupStore.scan && !cleanupStore.loading) {
+    void cleanupStore.scanCandidates(STANDARD_CLEANUP_SCAN_SCOPE);
+  }
+  if (!startupStore.catalog && !startupStore.scanning) {
+    void startupStore.scan();
+  }
 });
 
 onDeactivated(disconnectReading);
@@ -329,156 +332,298 @@ onBeforeUnmount(() => {
 <template>
   <MdPageShell content-width="wide" :title="t('navigation.overview')">
     <div class="overview-page">
-      <section class="overview-card overview-status" :aria-label="t('overview.deviceStatus')">
-        <header class="card-heading">
-          <h2>{{ t('overview.deviceStatus') }}</h2>
-          <MdTooltip :text="t('systemStatus.details')">
-            <button type="button" class="icon-button" :aria-label="t('systemStatus.details')" @click="openSystemStatus">
-              <MdIcon :name="ICON_NAMES.external" :size="16" />
-            </button>
-          </MdTooltip>
-        </header>
-
-        <div class="status-metrics">
-          <div v-for="metric in statusMetrics" :key="metric.key" class="status-metric">
-            <span class="status-metric-label">
-              <MdIcon :name="metric.icon" :size="14" />
-              {{ metric.label }}
-            </span>
-            <strong class="status-metric-value">{{ metric.value }}</strong>
-            <span class="status-track" aria-hidden="true">
-              <i :style="{ width: `${metric.percent ?? 0}%` }" />
-            </span>
-          </div>
-        </div>
-
-        <div class="activity-list">
-          <div class="activity-row">
-            <span class="activity-label">
-              <MdIcon :name="ICON_NAMES.network" :size="15" />
-              {{ networkValues.label }}
-            </span>
-            <span class="activity-values">
-              <span>
-                <small>{{ t('systemStatus.upload') }}</small>
-                <strong>{{ networkValues.upload }}</strong>
+      <section
+        class="overview-hero"
+        :class="{ 'is-running': boostRunning, 'is-completed': boostCompleted }"
+        :aria-label="t('overview.boostTitle')"
+      >
+        <img class="hero-art" :src="heroImage" alt="" aria-hidden="true" />
+        <div class="hero-content">
+          <template v-if="boostCompleted && boostResult">
+            <div class="hero-heading">
+              <span class="hero-check" aria-hidden="true">
+                <MdIcon :name="ICON_NAMES.check" :size="22" />
               </span>
-              <span>
-                <small>{{ t('systemStatus.download') }}</small>
-                <strong>{{ networkValues.download }}</strong>
-              </span>
-            </span>
-          </div>
-          <div class="activity-row">
-            <span class="activity-label">
-              <MdIcon :name="ICON_NAMES.hardDrive" :size="15" />
-              {{ t('systemStatus.disk') }}
-            </span>
-            <span class="activity-values">
-              <span>
-                <small>{{ t('systemStatus.read') }}</small>
-                <strong>{{ diskValues.read }}</strong>
-              </span>
-              <span>
-                <small>{{ t('systemStatus.write') }}</small>
-                <strong>{{ diskValues.write }}</strong>
-              </span>
-            </span>
-          </div>
-        </div>
-      </section>
+              <h2>{{ t('overview.boost.completedTitle') }}</h2>
+            </div>
+            <p class="hero-summary">{{ completedSummary }}</p>
+            <ul class="hero-scopes">
+              <li>
+                <span class="scope-icon"><MdIcon :name="ICON_NAMES.memory" :size="18" /></span>
+                {{
+                  t('overview.boost.scopeCount', {
+                    name: t('overview.boost.memoryScope'),
+                    count: boostResult.memoryItems,
+                  })
+                }}
+              </li>
+              <li>
+                <span class="scope-icon"><MdIcon :name="ICON_NAMES.deepCleanup" :size="18" /></span>
+                {{
+                  t('overview.boost.scopeCount', {
+                    name: t('overview.boost.deepScope'),
+                    count: boostResult.deepItems,
+                  })
+                }}
+              </li>
+              <li>
+                <span class="scope-icon"><MdIcon :name="ICON_NAMES.startup" :size="18" /></span>
+                {{
+                  t('overview.boost.scopeCount', {
+                    name: t('overview.boost.startupScope'),
+                    count: boostResult.startupItems,
+                  })
+                }}
+              </li>
+            </ul>
+            <div class="hero-actions">
+              <button type="button" class="boost-button" :disabled="boostRunning" @click="startBoost">
+                <MdIcon :name="ICON_NAMES.systemOptimization" :size="22" />
+                {{ t('overview.boost.boostAgain') }}
+              </button>
+            </div>
+          </template>
 
-      <section class="overview-card overview-info" :aria-label="t('overview.deviceInfo')">
-        <header class="card-heading">
-          <h2>{{ t('overview.deviceInfo') }}</h2>
-          <MdCopyButton :text="deviceInfoText" :active="!deviceInfoLoading" />
-        </header>
-        <dl class="info-grid">
-          <dt>{{ t('overview.deviceName') }}</dt>
-          <dd>{{ deviceName }}</dd>
-          <dt>{{ t('systemStatus.cpu') }}</dt>
-          <dd>{{ deviceCpu }}</dd>
-          <dt>{{ t('systemStatus.memory') }}</dt>
-          <dd>{{ deviceMemory }}</dd>
-          <dt>{{ t('systemStatus.gpu') }}</dt>
-          <dd>{{ deviceGpu }}</dd>
-          <dt>{{ t('overview.system') }}</dt>
-          <dd>{{ deviceSystem }}</dd>
-          <dt>{{ t('overview.uptime') }}</dt>
-          <dd>{{ deviceUptime }}</dd>
-        </dl>
-      </section>
-
-      <section class="overview-card overview-cleanup" :aria-label="t('overview.boostTitle')">
-        <header class="card-heading">
-          <h2>{{ t('overview.boostTitle') }}</h2>
-        </header>
-        <div class="cleanup-body">
-          <div class="cleanup-copy">
-            <span class="muted-label">{{ t('overview.recommendedCleanup') }}</span>
-            <strong class="large-value">
-              {{ recommendedBytes === null ? '—' : ByteSizeService.diskCapacity(recommendedBytes) }}
-            </strong>
-            <span class="cleanup-meta">
-              <template v-if="cleanupStore.scan">
-                {{ cleanupDiskName }} · {{ t('overview.checkedAt', { time: cleanupScanTime }) }}
-              </template>
-              <template v-else>
-                {{ t('overview.notScanned') }}
-              </template>
-            </span>
-          </div>
-          <div class="cleanup-illustration" aria-hidden="true">
-            <MdIcon :name="ICON_NAMES.deepCleanup" :size="54" />
-          </div>
-        </div>
-        <div class="card-actions">
-          <button type="button" class="text-action" @click="openPage(PAGE_IDS.memoryCleanup)">
-            {{ t('overview.boostAction') }}
-            <MdIcon :name="ICON_NAMES.chevronRight" :size="15" />
-          </button>
-          <MdTooltip :text="t('overview.rescan')">
-            <button
-              type="button"
-              class="icon-button"
-              :aria-label="t('overview.rescan')"
-              :disabled="cleanupBusy"
-              @click="requestCleanupScan"
+          <template v-else-if="boostRunning">
+            <div class="hero-heading hero-heading--running">
+              <h2>{{ t('overview.boost.runningTitle') }}</h2>
+              <strong class="hero-percent">{{ smartBoostStore.progress }}%</strong>
+            </div>
+            <div
+              class="hero-progress"
+              role="progressbar"
+              :aria-label="t('overview.boost.runningTitle')"
+              :aria-valuenow="smartBoostStore.progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
             >
-              <MdIcon :name="ICON_NAMES.refresh" :size="16" :class="{ 'icon-spin': cleanupBusy }" />
-            </button>
-          </MdTooltip>
+              <i :style="{ width: `${smartBoostStore.progress}%` }" />
+              <span class="hero-progress-knob" :style="{ left: `${smartBoostStore.progress}%` }" aria-hidden="true" />
+            </div>
+            <ul class="hero-scopes">
+              <li>
+                <span class="scope-icon"><MdIcon :name="ICON_NAMES.memory" :size="18" /></span>
+                {{ t('overview.boost.memoryScope') }}
+              </li>
+              <li>
+                <span class="scope-icon"><MdIcon :name="ICON_NAMES.deepCleanup" :size="18" /></span>
+                {{ t('overview.boost.deepScope') }}
+              </li>
+              <li>
+                <span class="scope-icon"><MdIcon :name="ICON_NAMES.startup" :size="18" /></span>
+                {{ t('overview.boost.startupScope') }}
+              </li>
+            </ul>
+            <div class="hero-actions">
+              <button type="button" class="boost-button boost-button--cancel" @click="cancelBoost">
+                {{ t('overview.boost.cancelAction') }}
+              </button>
+              <span class="hero-hint">{{ t('overview.boost.runningHint') }}</span>
+            </div>
+          </template>
+
+          <template v-else>
+            <h2 class="hero-title">{{ t('overview.boost.idleTitle', { count: discovered.total }) }}</h2>
+            <p class="hero-summary">{{ idleSummary }}</p>
+            <ul class="hero-scopes">
+              <li>
+                <span class="scope-icon"><MdIcon :name="ICON_NAMES.memory" :size="18" /></span>
+                {{ t('overview.boost.memoryScope') }}
+              </li>
+              <li>
+                <span class="scope-icon"><MdIcon :name="ICON_NAMES.deepCleanup" :size="18" /></span>
+                {{ t('overview.boost.deepScope') }}
+              </li>
+              <li>
+                <span class="scope-icon"><MdIcon :name="ICON_NAMES.startup" :size="18" /></span>
+                {{ t('overview.boost.startupScope') }}
+              </li>
+            </ul>
+            <div class="hero-actions">
+              <button type="button" class="boost-button" :disabled="boostRunning" @click="startBoost">
+                <MdIcon :name="ICON_NAMES.systemOptimization" :size="22" />
+                {{ t('overview.boostAction') }}
+              </button>
+              <span class="hero-hint">{{ t('overview.boost.smartHint') }}</span>
+            </div>
+          </template>
         </div>
       </section>
 
-      <section class="overview-card overview-disk" :aria-label="t('overview.diskSpace')">
-        <header class="card-heading">
-          <h2>{{ t('overview.diskSpace') }}</h2>
-          <Select v-model="selectedDiskModel" :disabled="!props.disks.length">
-            <SelectTrigger size="sm" class="volume-select" :aria-label="t('systemStatus.volume')">
-              <span class="volume-select-label">
-                <MdIcon :name="ICON_NAMES.hardDrive" :size="15" />
-                <SelectValue :placeholder="t('systemStatus.volume')" />
+      <div class="overview-grid">
+        <section class="overview-card" :aria-label="t('overview.deviceStatus')">
+          <header class="card-heading">
+            <span class="card-title">
+              <span class="card-icon" aria-hidden="true"><MdIcon :name="ICON_NAMES.cpu" :size="18" /></span>
+              <h2>{{ t('overview.deviceStatus') }}</h2>
+            </span>
+            <MdTooltip :text="t('systemStatus.details')">
+              <button
+                type="button"
+                class="icon-button"
+                :aria-label="t('systemStatus.details')"
+                @click="openSystemStatus"
+              >
+                <MdIcon :name="ICON_NAMES.external" :size="17" />
+              </button>
+            </MdTooltip>
+          </header>
+
+          <div class="status-metrics">
+            <div
+              v-for="metric in statusMetrics"
+              :key="metric.key"
+              class="status-metric"
+              :class="`metric-${metric.key}`"
+            >
+              <span class="status-metric-label">{{ metric.label }}</span>
+              <strong class="status-metric-value">{{ metric.value }}</strong>
+              <span class="status-track" aria-hidden="true">
+                <i :style="{ width: `${metric.percent ?? 0}%` }" />
               </span>
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem v-for="volume in props.disks" :key="volume.mountPoint" :value="volume.mountPoint">
-                {{ volume.name }}
-              </SelectItem>
-            </SelectContent>
-          </Select>
-        </header>
-        <div class="disk-body">
-          <span class="muted-label">{{ t('overview.availableSpace') }}</span>
-          <strong class="large-value">
-            {{ selectedDisk ? ByteSizeService.diskCapacity(selectedDisk.availableBytes) : '—' }}
-          </strong>
-          <div v-if="selectedDisk" class="disk-usage">
-            <div class="disk-usage-labels">
-              <span>{{
-                t('overview.totalSpace', { size: ByteSizeService.diskCapacity(selectedDisk.totalBytes) })
-              }}</span>
-              <span>{{ t('overview.usedSpace', { size: ByteSizeService.diskCapacity(selectedDisk.usedBytes) }) }}</span>
+            </div>
+          </div>
+
+          <div class="activity-list">
+            <div class="activity-row">
+              <span class="activity-label">
+                <MdIcon :name="ICON_NAMES.network" :size="16" />
+                {{ t('overview.currentNetwork') }}
+              </span>
+              <span class="activity-values">
+                <span
+                  >{{ t('systemStatus.download') }}<strong>{{ networkValues.download }}</strong></span
+                >
+                <span
+                  >{{ t('systemStatus.upload') }}<strong>{{ networkValues.upload }}</strong></span
+                >
+              </span>
+            </div>
+            <div class="activity-row">
+              <span class="activity-label">
+                <MdIcon :name="ICON_NAMES.hardDrive" :size="16" />
+                {{ t('overview.diskActivity') }}
+              </span>
+              <span class="activity-values">
+                <span
+                  >{{ t('systemStatus.read') }}<strong>{{ diskValues.read }}</strong></span
+                >
+                <span
+                  >{{ t('systemStatus.write') }}<strong>{{ diskValues.write }}</strong></span
+                >
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section class="overview-card" :aria-label="t('overview.deviceInfo')">
+          <header class="card-heading">
+            <span class="card-title">
+              <span class="card-icon" aria-hidden="true"><MdIcon :name="ICON_NAMES.home" :size="18" /></span>
+              <h2>{{ t('overview.deviceInfo') }}</h2>
+            </span>
+            <MdCopyButton :text="deviceInfoText" :active="!deviceInfoLoading" />
+          </header>
+          <dl class="device-info">
+            <div class="info-cell">
+              <dt>{{ t('overview.deviceName') }}</dt>
+              <dd>{{ deviceName }}</dd>
+            </div>
+            <div class="info-cell">
+              <dt>{{ t('systemStatus.memory') }}</dt>
+              <dd>{{ deviceMemory }}</dd>
+            </div>
+            <div class="info-cell">
+              <dt>{{ t('systemStatus.cpu') }}</dt>
+              <dd>{{ deviceCpu }}</dd>
+            </div>
+            <div class="info-cell">
+              <dt>{{ t('systemStatus.gpu') }}</dt>
+              <dd>{{ deviceGpu }}</dd>
+            </div>
+            <div class="info-cell info-cell--wide">
+              <dt>{{ t('overview.system') }}</dt>
+              <dd>{{ deviceSystem }}</dd>
+            </div>
+            <div class="info-cell info-cell--wide">
+              <dt>{{ t('overview.uptime') }}</dt>
+              <dd>{{ deviceUptime }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="overview-card" :aria-label="t('overview.startupCard')">
+          <header class="card-heading">
+            <span class="card-title">
+              <span class="card-icon" aria-hidden="true"><MdIcon :name="ICON_NAMES.startup" :size="18" /></span>
+              <h2>{{ t('overview.startupCard') }}</h2>
+            </span>
+            <MdTooltip :text="t('overview.startupCard')">
+              <button
+                type="button"
+                class="icon-button"
+                :aria-label="t('overview.startupCard')"
+                @click="openPage(PAGE_IDS.startup)"
+              >
+                <MdIcon :name="ICON_NAMES.external" :size="17" />
+              </button>
+            </MdTooltip>
+          </header>
+          <div class="startup-overview">
+            <div
+              class="startup-donut"
+              :style="{
+                '--startup-enabled-stop': startupStats.enabledStop,
+                '--startup-disabled-stop': startupStats.disabledStop,
+              }"
+            >
+              <strong>{{ FormatService.integer(startupStats.total) }}</strong>
+              <span>{{ t('overview.startupTotal') }}</span>
+            </div>
+            <ul class="startup-legend">
+              <li>
+                <span class="legend-dot legend-enabled" aria-hidden="true" />
+                <span>{{ t('startup.filters.enabled') }}</span>
+                <strong>{{ t('startup.itemCount', { count: startupStats.enabled }, startupStats.enabled) }}</strong>
+              </li>
+              <li>
+                <span class="legend-dot legend-disabled" aria-hidden="true" />
+                <span>{{ t('startup.filters.disabled') }}</span>
+                <strong>{{ t('startup.itemCount', { count: startupStats.disabled }, startupStats.disabled) }}</strong>
+              </li>
+              <li>
+                <span class="legend-dot legend-leftover" aria-hidden="true" />
+                <span>{{ t('startup.filters.leftover') }}</span>
+                <strong>{{ t('startup.itemCount', { count: startupStats.leftover }, startupStats.leftover) }}</strong>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="overview-card" :aria-label="t('overview.diskSpace')">
+          <header class="card-heading">
+            <span class="card-title">
+              <span class="card-icon" aria-hidden="true"><MdIcon :name="ICON_NAMES.hardDrive" :size="18" /></span>
+              <h2>{{ t('overview.diskSpace') }}</h2>
+            </span>
+            <MdTooltip :text="t('overview.analyzeSpace')">
+              <button
+                type="button"
+                class="icon-button"
+                :aria-label="t('overview.analyzeSpace')"
+                @click="openPage(PAGE_IDS.analysis)"
+              >
+                <MdIcon :name="ICON_NAMES.external" :size="17" />
+              </button>
+            </MdTooltip>
+          </header>
+          <template v-if="selectedDisk">
+            <div class="disk-heading">
+              <span class="disk-name">
+                <strong>{{ selectedDisk.name }}</strong>
+                <span class="system-badge">{{ t('systemStatus.systemDisk') }}</span>
+              </span>
+              <strong class="disk-percent">{{ diskUsedPercent.toFixed(1) }}%</strong>
             </div>
             <div
               class="disk-track"
@@ -490,122 +635,24 @@ onBeforeUnmount(() => {
             >
               <i :style="{ width: `${diskUsedPercent}%` }" />
             </div>
-          </div>
-        </div>
-        <div class="card-actions card-actions--end">
-          <button type="button" class="text-action" @click="openPage(PAGE_IDS.analysis)">
-            {{ t('overview.analyzeSpace') }}
-            <MdIcon :name="ICON_NAMES.chevronRight" :size="15" />
-          </button>
-        </div>
-      </section>
-
-      <section class="overview-card overview-records" :aria-label="t('overview.cleanupRecords')">
-        <header class="records-heading">
-          <div class="records-tabs" role="tablist" :aria-label="t('overview.cleanupRecords')">
-            <button
-              type="button"
-              role="tab"
-              :aria-selected="activeRecordsTab === 'cleanup'"
-              :class="{ active: activeRecordsTab === 'cleanup' }"
-              @click="activeRecordsTab = 'cleanup'"
-            >
-              {{ t('overview.cleanupRecords') }}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              :aria-selected="activeRecordsTab === 'disk'"
-              :class="{ active: activeRecordsTab === 'disk' }"
-              @click="activeRecordsTab = 'disk'"
-            >
-              {{ t('overview.diskSpace') }}
-            </button>
-          </div>
-          <div v-if="activeRecordsTab === 'cleanup'" class="records-ranges">
-            <button
-              v-for="days in OVERVIEW_HISTORY_RANGES"
-              :key="days"
-              type="button"
-              class="range-button"
-              :class="{ active: selectedDays === days }"
-              :aria-pressed="selectedDays === days"
-              @click="selectedDays = days"
-            >
-              {{ rangeLabel(days) }}
-            </button>
-            <button type="button" class="history-link" @click="openPage(PAGE_IDS.history)">
-              {{ t('navigation.history') }}
-              <MdIcon :name="ICON_NAMES.chevronRight" :size="14" />
-            </button>
-          </div>
-        </header>
-
-        <template v-if="activeRecordsTab === 'cleanup'">
-          <div class="records-summary">
-            <span>{{ t('overview.dataRemoved') }}</span>
-            <strong class="large-value">
-              {{ ByteSizeService.diskCapacity(historySummary.totalReleasedBytes) }}
-            </strong>
-            <span class="muted-label">
-              {{ t('overview.cleanupCount', { count: FormatService.integer(historySummary.cleanupCount) }) }}
-            </span>
-          </div>
-
-          <div v-if="historyBars.length" class="history-chart">
-            <div class="history-axis">
-              <span v-for="(label, index) in historyYAxis" :key="index">{{ label }}</span>
-            </div>
-            <div class="history-plot">
-              <div class="history-grid" aria-hidden="true"><span /><span /><span /></div>
-              <div class="history-bars">
-                <MdTooltip
-                  v-for="bar in historyBars"
-                  :key="bar.dateKey"
-                  :text="`${FormatService.monthDay(bar.timestampMs, locale)} · ${ByteSizeService.bytes(bar.releasedBytes)}`"
-                >
-                  <span
-                    class="history-bar"
-                    role="img"
-                    :aria-label="`${FormatService.monthDay(bar.timestampMs, locale)} · ${ByteSizeService.bytes(bar.releasedBytes)}`"
-                    :style="{ height: `${bar.heightPercent}%` }"
-                  />
-                </MdTooltip>
+            <div class="disk-summary">
+              <div>
+                <span>{{ t('overview.used') }}</span>
+                <strong>{{ ByteSizeService.diskCapacity(selectedDisk.usedBytes) }}</strong>
+              </div>
+              <div>
+                <span>{{ t('systemStatus.available') }}</span>
+                <strong>{{ ByteSizeService.diskCapacity(selectedDisk.availableBytes) }}</strong>
+              </div>
+              <div>
+                <span>{{ t('overview.totalCapacity') }}</span>
+                <strong>{{ ByteSizeService.diskCapacity(selectedDisk.totalBytes) }}</strong>
               </div>
             </div>
-            <div class="history-dates">
-              <span v-for="(label, index) in historyDateLabels" :key="`${label}-${index}`">{{ label }}</span>
-            </div>
-          </div>
-          <div v-else class="records-empty">{{ t('overview.emptyRecords') }}</div>
-        </template>
-
-        <template v-else>
-          <div class="records-summary">
-            <span>{{ t('overview.availableSpace') }}</span>
-            <strong class="large-value">
-              {{ selectedDisk ? ByteSizeService.diskCapacity(selectedDisk.availableBytes) : '—' }}
-            </strong>
-            <span class="muted-label">{{ selectedDisk?.name ?? '' }}</span>
-          </div>
-          <div v-if="selectedDisk" class="disk-history-visual">
-            <div class="disk-history-track">
-              <i :style="{ width: `${diskUsedPercent}%` }" />
-            </div>
-            <div class="disk-history-legend">
-              <span>{{
-                t('overview.totalSpace', { size: ByteSizeService.diskCapacity(selectedDisk.totalBytes) })
-              }}</span>
-              <span>{{ t('overview.usedSpace', { size: ByteSizeService.diskCapacity(selectedDisk.usedBytes) }) }}</span>
-              <span
-                >{{ t('overview.availableSpace') }}:
-                {{ ByteSizeService.diskCapacity(selectedDisk.availableBytes) }}</span
-              >
-            </div>
-          </div>
-          <div v-else class="records-empty">{{ t('overview.notScanned') }}</div>
-        </template>
-      </section>
+          </template>
+          <div v-else class="card-empty">{{ t('overview.notScanned') }}</div>
+        </section>
+      </div>
     </div>
   </MdPageShell>
 </template>
@@ -614,46 +661,279 @@ onBeforeUnmount(() => {
 @reference "@assets/main.css";
 
 .overview-page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: stretch;
-  gap: 14px;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
   padding-bottom: 8px;
 }
 
+.overview-hero {
+  position: relative;
+  min-height: 244px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--control-primary) 16%, var(--border));
+  border-radius: 16px;
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--control-primary) 12%, var(--card)) 0%,
+    color-mix(in srgb, var(--control-primary) 5%, var(--card)) 52%,
+    var(--card) 100%
+  );
+  box-shadow: 0 6px 18px var(--shadow-subtle);
+}
+
+.hero-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 59%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 26%, black 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 26%, black 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 244px;
+  max-width: 560px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 36px;
+  box-sizing: border-box;
+}
+
+.hero-title {
+  margin: 0;
+  color: var(--card-foreground);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 38px;
+  letter-spacing: -0.01em;
+}
+
+.hero-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-heading h2 {
+  margin: 0;
+  color: var(--card-foreground);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 38px;
+}
+
+.hero-heading--running {
+  max-width: 460px;
+  justify-content: space-between;
+}
+
+.hero-percent {
+  color: var(--control-primary);
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 36px;
+}
+
+.hero-check {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--success);
+  color: var(--primary-foreground);
+}
+
+.hero-summary {
+  margin: 4px 0 0;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.hero-progress {
+  position: relative;
+  max-width: 460px;
+  height: 8px;
+  margin: 16px 0 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--control-primary) 14%, var(--muted));
+}
+
+.hero-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--control-primary);
+  transition: width 200ms ease;
+}
+
+.hero-progress-knob {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--control-primary);
+  border-radius: 50%;
+  background: var(--card);
+  box-sizing: border-box;
+  transition: left 200ms ease;
+}
+
+.hero-scopes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: color-mix(in srgb, var(--card-foreground) 78%, var(--control-primary));
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.hero-scopes li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.scope-icon {
+  display: inline-grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  color: var(--control-primary);
+}
+
+.hero-actions {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 24px;
+  margin-top: 18px;
+}
+
+.boost-button {
+  display: inline-flex;
+  min-width: 164px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 20px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--control-primary) 82%, var(--primary-foreground)) 0%,
+    var(--control-primary) 100%
+  );
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--control-primary) 22%, transparent);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    filter 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.boost-button:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.boost-button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.boost-button--cancel {
+  min-width: 128px;
+  border: 1px solid color-mix(in srgb, var(--control-primary) 55%, var(--border));
+  background: var(--card);
+  box-shadow: none;
+  color: var(--control-primary);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.hero-hint {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
 .overview-card {
-  @apply rounded-xl border border-border bg-card text-card-foreground shadow-sm;
   display: flex;
   min-width: 0;
+  min-height: 202px;
   flex-direction: column;
   gap: 12px;
-  padding: 16px 18px;
-}
-
-.overview-cleanup {
-  grid-column: 1 / -1;
-}
-
-.overview-records {
-  grid-column: 1 / -1;
-  min-height: 300px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 17px 22px 16px;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 6px 20px var(--shadow-subtle);
+  box-sizing: border-box;
 }
 
 .card-heading {
   display: flex;
-  min-height: 28px;
+  min-height: 32px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.card-heading h2,
-.records-heading h2 {
+.card-title {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-icon {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  place-items: center;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--control-primary) 12%, transparent);
+  color: var(--control-primary);
+}
+
+.card-heading h2 {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  line-height: 24px;
 }
 
 .icon-button {
@@ -673,21 +953,13 @@ onBeforeUnmount(() => {
     color 140ms ease;
 }
 
-.icon-button:hover:not(:disabled) {
+.icon-button:hover {
   background: var(--surface-muted-subtle);
   color: var(--foreground);
 }
 
-.icon-button:disabled {
-  cursor: default;
-  opacity: 0.5;
-}
-
 .icon-button:focus-visible,
-.text-action:focus-visible,
-.records-tabs button:focus-visible,
-.range-button:focus-visible,
-.history-link:focus-visible {
+.boost-button:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
@@ -696,50 +968,36 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
-  padding: 4px 0 14px;
-  border-bottom: 1px solid var(--border);
 }
 
 .status-metric {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 5px;
-  padding-inline: 12px;
-  border-left: 1px solid var(--border);
-}
-
-.status-metric:first-child {
-  border-left: 0;
-  padding-inline-start: 0;
+  gap: 4px;
 }
 
 .status-metric-label {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 5px;
   color: var(--muted-foreground);
-  font-size: 11px;
-  font-weight: 500;
-  white-space: nowrap;
+  font-size: 12px;
+  line-height: 20px;
 }
 
 .status-metric-value {
-  color: var(--primary-text);
-  font-size: 24px;
-  font-variant-numeric: tabular-nums;
+  color: var(--card-foreground);
+  font-size: 20px;
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 28px;
 }
 
 .status-track {
   display: block;
-  width: 100%;
-  height: 4px;
+  width: 94px;
+  max-width: 100%;
+  height: 5px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: 3px;
   background: var(--muted);
 }
 
@@ -747,197 +1005,260 @@ onBeforeUnmount(() => {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--control-primary);
+  background: var(--overview-metric-cpu);
   transition: width 220ms ease;
+}
+
+.metric-cpu .status-track i {
+  background: var(--overview-metric-cpu);
+}
+
+.metric-gpu .status-track i {
+  background: var(--overview-metric-gpu);
+}
+
+.metric-memory .status-track i {
+  background: var(--overview-metric-memory);
+}
+
+.metric-temperature .status-track i {
+  background: var(--overview-metric-temperature);
 }
 
 .activity-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  margin-top: 2px;
+  border-top: 1px solid var(--border);
+  padding-top: 2px;
 }
 
 .activity-row {
   display: flex;
   min-width: 0;
+  height: 30px;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 21px;
 }
 
 .activity-label {
   display: inline-flex;
-  min-width: 0;
+  width: 133px;
+  flex: none;
   align-items: center;
-  gap: 7px;
-  overflow: hidden;
+  gap: 8px;
   color: var(--muted-foreground);
-  font-size: 12px;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .activity-values {
   display: flex;
-  flex: none;
+  min-width: 0;
+  flex: 1;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
 .activity-values span {
   display: inline-flex;
+  min-width: 0;
   align-items: baseline;
-  gap: 5px;
+  gap: 6px;
+  color: var(--card-foreground);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.activity-values small {
-  color: var(--muted-foreground);
-  font-size: 11px;
+.activity-values span:first-child {
+  width: 150px;
 }
 
 .activity-values strong {
-  color: var(--card-foreground);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
+  font-weight: 400;
 }
 
-.info-grid {
+.device-info {
   display: grid;
-  grid-template-columns: minmax(86px, auto) minmax(0, 1fr);
-  gap: 8px 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 0;
   margin: 0;
 }
 
-.info-grid dt {
-  color: var(--muted-foreground);
-  font-size: 12px;
-}
-
-.info-grid dd {
-  min-width: 0;
-  margin: 0;
-  overflow-wrap: anywhere;
-  color: var(--card-foreground);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.cleanup-body {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.cleanup-copy,
-.disk-body {
+.info-cell {
   display: flex;
   min-width: 0;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.muted-label {
-  color: var(--muted-foreground);
-  font-size: 12px;
-}
-
-.large-value {
-  color: var(--primary-text);
-  font-size: 28px;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.cleanup-meta {
-  overflow-wrap: anywhere;
-  color: var(--muted-foreground);
-  font-size: 11px;
-}
-
-.cleanup-illustration {
-  display: grid;
-  width: 92px;
-  height: 92px;
-  flex: none;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--cleanup-icon-foreground);
-  background: var(--cleanup-icon-surface);
-}
-
-.card-actions {
-  display: flex;
-  min-height: 30px;
+  min-height: 23px;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
+  font-size: 13px;
+  line-height: 21px;
 }
 
-.card-actions--end {
-  justify-content: flex-end;
+.info-cell--wide {
+  grid-column: 1 / -1;
 }
 
-.text-action {
-  display: inline-flex;
-  min-height: 28px;
-  align-items: center;
-  gap: 3px;
-  border: 0;
-  border-radius: 6px;
-  padding: 3px 5px;
-  background: transparent;
-  color: var(--primary-text);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 550;
-  cursor: pointer;
-  transition: background-color 140ms ease;
+.info-cell dt {
+  width: 60px;
+  flex: none;
+  color: var(--muted-foreground);
 }
 
-.text-action:hover {
-  background: var(--surface-primary-subtle);
-}
-
-.volume-select {
-  max-width: 220px;
-}
-
-.volume-select-label {
-  display: inline-flex;
+.info-cell dd {
   min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--card-foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.startup-overview {
+  display: flex;
+  min-height: 138px;
   align-items: center;
-  gap: 6px;
+  gap: 32px;
 }
 
-.disk-usage {
+.startup-donut {
+  position: relative;
   display: flex;
+  width: 112px;
+  height: 112px;
+  flex: none;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 8px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--overview-startup-enabled) 0 var(--startup-enabled-stop, 0%),
+    var(--overview-startup-disabled) var(--startup-enabled-stop, 0%) var(--startup-disabled-stop, 0%),
+    var(--overview-startup-leftover) var(--startup-disabled-stop, 0%) 100%
+  );
+  color: var(--card-foreground);
+  text-align: center;
 }
 
-.disk-usage-labels {
+.startup-donut::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--card);
+  content: '';
+  opacity: 0.86;
+}
+
+.startup-donut strong,
+.startup-donut span {
+  position: relative;
+  z-index: 1;
+}
+
+.startup-donut strong {
+  font-size: 25px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 33px;
+}
+
+.startup-donut span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.startup-legend {
   display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.startup-legend li {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+
+.startup-legend li strong {
+  margin-left: auto;
+  color: var(--card-foreground);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.legend-enabled {
+  background: var(--overview-startup-enabled);
+}
+
+.legend-disabled {
+  background: var(--overview-startup-disabled);
+}
+
+.legend-leftover {
+  background: var(--overview-startup-leftover);
+}
+
+.disk-heading {
+  display: flex;
+  min-height: 44px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: var(--muted-foreground);
-  font-size: 11px;
+}
+
+.disk-name {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.disk-name strong {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.system-badge {
+  border-radius: 5px;
+  padding: 2px 9px;
+  background: var(--surface-primary-subtle);
+  color: var(--control-primary);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.disk-percent {
+  color: var(--control-primary);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 32px;
 }
 
 .disk-track {
   display: block;
   width: 100%;
-  height: 8px;
+  height: 12px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--muted);
 }
 
@@ -949,264 +1270,83 @@ onBeforeUnmount(() => {
   transition: width 220ms ease;
 }
 
-.records-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.disk-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  flex-wrap: wrap;
+  margin-top: 10px;
 }
 
-.records-tabs {
+.disk-summary div {
   display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.records-tabs button {
-  position: relative;
-  min-height: 34px;
-  border: 0;
-  padding: 4px 0;
-  background: transparent;
-  color: var(--muted-foreground);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.records-tabs button:hover {
-  color: var(--foreground);
-}
-
-.records-tabs button.active {
-  color: var(--foreground);
-  font-weight: 600;
-}
-
-.records-tabs button.active::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--selection-indicator);
-  content: '';
-}
-
-.records-ranges {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-wrap: wrap;
-}
-
-.range-button {
-  min-height: 28px;
-  border: 0;
-  border-radius: 6px;
-  padding: 3px 8px;
-  background: transparent;
-  color: var(--muted-foreground);
-  font: inherit;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.range-button:hover {
-  background: var(--surface-muted-subtle);
-  color: var(--foreground);
-}
-
-.range-button.active {
-  color: var(--primary-text);
-  font-weight: 600;
-  background: var(--surface-primary-subtle);
-}
-
-.history-link {
-  display: inline-flex;
-  min-height: 28px;
-  align-items: center;
+  min-width: 0;
+  flex-direction: column;
   gap: 2px;
-  border: 0;
-  border-radius: 6px;
-  padding: 3px 5px;
-  background: transparent;
-  color: var(--primary-text);
-  font: inherit;
-  font-size: 11px;
-  cursor: pointer;
 }
 
-.history-link:hover {
-  background: var(--surface-primary-subtle);
-}
-
-.records-summary {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
+.disk-summary span {
   color: var(--muted-foreground);
   font-size: 12px;
+  line-height: 20px;
 }
 
-.records-summary .large-value {
-  font-size: 20px;
-}
-
-.history-chart {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: minmax(140px, 1fr) auto;
-  column-gap: 12px;
-  row-gap: 6px;
-  min-height: 0;
-  flex: 1;
-  padding-top: 4px;
-}
-
-.history-axis {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-block: 2px;
-  color: var(--muted-foreground);
-  font-size: 10px;
+.disk-summary strong {
+  color: var(--card-foreground);
+  font-size: 13px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  text-align: right;
-  white-space: nowrap;
+  line-height: 23px;
 }
 
-.history-plot {
-  position: relative;
-  min-height: 140px;
-}
-
-.history-grid {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.history-grid span {
-  display: block;
-  height: 1px;
-  background: var(--border);
-  opacity: 0.7;
-}
-
-.history-bars {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(3px, 0.7vw, 12px);
-  padding-inline: 4px;
-}
-
-.history-bar {
-  display: block;
-  min-width: 4px;
-  flex: 1 1 0;
-  max-width: 44px;
-  border-radius: 4px 4px 2px 2px;
-  background: var(--control-primary);
-  transition: height 220ms ease;
-}
-
-.history-dates {
-  grid-column: 2;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  color: var(--muted-foreground);
-  font-size: 10px;
-  white-space: nowrap;
-}
-
-.history-dates span:nth-child(2) {
-  margin-inline: auto;
-}
-
-.records-empty {
+.card-empty {
   display: grid;
-  min-height: 160px;
+  min-height: 120px;
   flex: 1;
   place-items: center;
   color: var(--muted-foreground);
   font-size: 12px;
-  text-align: center;
-}
-
-.disk-history-visual {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-  min-height: 160px;
-}
-
-.disk-history-track {
-  width: 100%;
-  height: 18px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--muted);
-}
-
-.disk-history-track i {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--control-primary);
-}
-
-.disk-history-legend {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  color: var(--muted-foreground);
-  font-size: 11px;
 }
 
 @container (max-width: 820px) {
-  .overview-page {
+  .overview-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .overview-records {
-    grid-column: auto;
+  .hero-art {
+    opacity: 0.35;
   }
 }
 
-@container (max-width: 520px) {
+@container (max-width: 560px) {
+  .hero-content {
+    padding: 20px;
+  }
+
   .status-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 12px;
   }
 
-  .status-metric:nth-child(3) {
-    border-left: 0;
-    padding-inline-start: 0;
-  }
-
   .activity-row {
+    height: auto;
+    min-height: 30px;
     align-items: flex-start;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
   }
 
-  .cleanup-illustration {
-    display: none;
+  .activity-values {
+    width: 100%;
+    padding-left: 24px;
+    box-sizing: border-box;
+  }
+
+  .device-info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .startup-overview {
+    gap: 16px;
   }
 }
 </style>

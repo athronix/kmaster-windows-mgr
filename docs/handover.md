@@ -40,6 +40,7 @@
 | CL-017 | x64 / ARM64 双架构发布适配 | 已完成 ARM64 原生包构建（未签名；x64 原生构建/安装冒烟待验证） | `explorer/build.rs`、`installer.nsi`、`package.json`、CI 矩阵、`docs/changes/CL-017-dual-arch-release/` |
 | CL-018 | 合并远端分支 feat/ui-primary-color-004de5 | 已完成 | 概览页/API、特权服务加速路由、虚拟机管家/KmasterMgr 更名、`docs/ui-design/高保真/`、`docs/changes/CL-018-merge-branch-overview-ui/` |
 | CL-019 | UI/导航重构、悬浮加速球、应用卸载缓存、Mangodisk→KmasterMgr 命名清理 | 已完成 | `md-sidebar.vue`、`memory-cleanup`、`boost-ball` 窗口、`application-store` 1 天缓存、crate/包/目录重命名、`docs/changes/CL-019-ui-navigation-refactor/` |
+| CL-020 | 高保真设计对齐与智能清理重构（我的电脑/系统工具/悬浮球/内存清理/并行一键加速/启动项智能推荐） | 已完成 | `overview`、`boost-ball`、`memory-cleanup`、`smart-boost-store`、`startup-smart-recommendation`、`docs/changes/CL-020-design-alignment/` |
 
 ### 当前发布状态
 - GitHub Release v1.0.0：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.0>
@@ -53,6 +54,7 @@
   - 大小 18,640,998 字节；SHA-256 `742D1CBB3101ED3E7BB2E4E98D81339ACFE0BC71627401E18E1D0562F03E467D`
   - 本地副本：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe` 与 `dist-installer/kmaster-windows-manager.exe`（若本机存在）
 - 双架构（CL-017）：发布目标为 `x86_64-pc-windows-msvc` 与 `aarch64-pc-windows-msvc`。本机已补齐 ARM64 工具链并完成原生 ARM64 构建；x64 目标仍缺 x64 MSVC/SDK 与 Rust x64 target，未执行构建；所有产物未签名且未生成更新签名产物；管理员安装/升级/卸载、服务注册、WebView2 检测与真实 Explorer 任务栏冒烟未执行。后续按新品牌名 `KmasterMgr` 构建的产物使用 `KmasterMgr-1.0.0-<arch>-setup.exe` 命名。
+- CL-020 本地产物（尚未上传 GitHub Release）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，18,657,210 字节，SHA-256 `399A77FB30423C37AFE080DFF5A8834E908742539ED462BA8B287B38C7F4B790`，未签名；
 - CL-019 本地产物（尚未上传 GitHub Release）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`（2026-12-24 修复启动死锁后重建），大小 17,311,228 字节，SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`；`KmasterMgr.exe` 44,426,752 字节、`KMasterPrivileged.exe` 5,164,032 字节、`KMasterExplorer.dll` 114,688 字节均为 ARM64，`explorer_identity.msix` 为 `arm64`；未签名。已本地运行验证主窗口渲染、托盘弹窗数据与退出（`exit_code=0`）。
 
 ### 当前验证基线

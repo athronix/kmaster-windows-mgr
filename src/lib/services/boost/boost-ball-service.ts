@@ -6,6 +6,10 @@ export class BoostBallService {
     return invoke<void>('boost_ball_set_visible', { visible });
   }
 
+  static setExpanded(expanded: boolean): Promise<void> {
+    return invoke<void>('boost_ball_set_expanded', { expanded });
+  }
+
   static openMain(): Promise<void> {
     return invoke<void>('boost_ball_open_main');
   }

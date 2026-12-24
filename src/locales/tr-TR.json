@@ -305,7 +305,6 @@
     "scanFailedDescription": "Sistem içeriği değiştirilmedi. Yeniden kontrol edin; sorun sürerse Ayarlar'daki günlükleri inceleyin",
     "authorizationPrompt": "KmasterMgr bu bakım görevini çalıştırmak için yönetici iznine ihtiyaç duyuyor",
     "rescan": "Yeniden kontrol et",
-    "filterCategory": "Bakım kategorilerini filtrele",
     "executeOne": "Çalıştır",
     "executingOne": "Çalışıyor",
     "retryOne": "Tekrar dene",
@@ -342,8 +341,6 @@
       }
     },
     "categories": {
-      "all": "Tümü",
-      "recommended": "Önerilen",
       "systemRepair": "Sistem onarımı",
       "searchAndInterface": "Arama ve arayüz",
       "network": "Ağ bakımı"
@@ -501,14 +498,12 @@
     "checking": "Ayarlar kontrol ediliyor…",
     "rescan": "Yeniden kontrol et",
     "restorePrevious": "Önceki ayarları geri yükle",
-    "filterCategory": "İyileştirme kategorilerini filtrele",
     "pendingEmpty": {
       "title": "Bekleyen değişiklik yok",
       "description": "Değişiklikleri burada toplamak için bir hazır profil seçin veya anahtarları ayarlayın"
     },
     "categories": {
       "pending": "Bekleyen değişiklikler",
-      "all": "Tümü",
       "performance": "Performans",
       "productivity": "Verimlilik",
       "privacy": "Gizlilik ve dikkat dağıtıcılar",
@@ -1656,6 +1651,9 @@
       "modified": "Yapılandırmanın değiştirilme tarihi",
       "diagnostics": "Kontrol edilmesi gerekenler",
       "missingTarget": "Hedef eksik"
+    },
+    "smartCleanup": {
+      "action": "Akıllı temizleme ({count})"
     }
   },
   "common": {
@@ -1798,28 +1796,37 @@
     "rescan": "Tekrar Tara",
     "deviceStatus": "Cihaz durumu",
     "deviceInfo": "Cihaz bilgisi",
-    "deviceName": "Ad",
+    "deviceName": "Cihaz adı",
     "system": "Sistem",
     "uptime": "Çalışma süresi",
     "uptimeFormat": "{days}g {hours}sa {minutes}dk",
-    "recommendedCleanup": "Önerilen temizlik",
-    "checkedAt": "Kontrol: {time}",
     "notScanned": "Henüz taranmadı",
     "diskSpace": "Disk alanı",
-    "availableSpace": "Kullanılabilir alan",
-    "totalSpace": "Toplam {size}",
-    "usedSpace": "Kullanılan {size}",
     "analyzeSpace": "Alanı analiz et",
-    "cleanupRecords": "Temizlik kayıtları",
-    "dataRemoved": "Kaldırılan veri",
-    "cleanupCount": "{count} temizlik",
-    "days7": "7 gün",
-    "days30": "30 gün",
-    "days90": "90 gün",
-    "emptyRecords": "Henüz temizlik kaydı yok",
     "cpuTemperature": "CPU sıcaklığı",
     "boostTitle": "PC Hızlandır",
-    "boostAction": "Şimdi hızlandır"
+    "boostAction": "Şimdi hızlandır",
+    "boost": {
+      "idleTitle": "Hızlandırılabilecek {count} öğe bulundu",
+      "idleSummary": "Tahmini kazanım: {memory} bellek ve {disk} disk alanı",
+      "runningTitle": "Hızlandırılıyor",
+      "runningHint": "Üç öğe aynı anda temizleniyor",
+      "cancelAction": "Hızlandırmayı iptal et",
+      "completedTitle": "Hızlandırma tamamlandı",
+      "completedSummary": "{count} öğe temizlendi, {memory} bellek ve {disk} disk alanı kazanıldı",
+      "boostAgain": "Tekrar hızlandır",
+      "smartHint": "Üçü de akıllı temizleme kullanır",
+      "memoryScope": "Bellek temizleme",
+      "deepScope": "C: derin temizleme",
+      "startupScope": "Başlangıç temizleme",
+      "scopeCount": "{name} {count}"
+    },
+    "startupCard": "Başlangıç öğeleri",
+    "startupTotal": "Toplam başlangıç öğesi",
+    "currentNetwork": "Ağ",
+    "diskActivity": "Disk G/Ç",
+    "used": "Kullanılan",
+    "totalCapacity": "Toplam"
   },
   "cleanup": {
     "diskUsageSummary": "{available} kullanılabilir",
@@ -2801,43 +2808,43 @@
     "entries": {
       "system.user-temp": {
         "name": "Eski geçici dosyalar",
-        "description": "İşletim sistemi ve uygulamalar tarafından oluşturulan geçici çalışma dosyaları.",
-        "impact": "Kullanımda olan dosyalar atlanır. Uygulamalar gerektiğinde geçici içeriği yeniden oluşturur."
+        "description": "İşletim sistemi ve uygulamalar tarafından oluşturulan geçici çalışma dosyaları",
+        "impact": "Kullanımda olan dosyalar atlanır. Uygulamalar gerektiğinde geçici içeriği yeniden oluşturur"
       },
       "system.darwin-user-cache": {
         "name": "Etkin olmayan sistem önbelleği",
-        "description": "Yedi günden uzun süredir güncellenmemiş kullanıcı bazlı sistem önbellek dosyaları.",
-        "impact": "Ayarlar ve kişisel dosyalar korunur. macOS gerektiğinde önbellek verilerini yeniden oluşturur."
+        "description": "Yedi günden uzun süredir güncellenmemiş kullanıcı bazlı sistem önbellek dosyaları",
+        "impact": "Ayarlar ve kişisel dosyalar korunur. macOS gerektiğinde önbellek verilerini yeniden oluşturur"
       },
       "system.old-diagnostic-logs": {
         "name": "Eski tanılama günlükleri",
-        "description": "Yedi günden eski kullanıcı düzeyindeki uygulama günlükleri ve çökme raporları.",
-        "impact": "Yakın tarihli günlükler korunur ancak kaldırılan eski tanılama verileri daha sonra kullanılamaz."
+        "description": "Yedi günden eski kullanıcı düzeyindeki uygulama günlükleri ve çökme raporları",
+        "impact": "Yakın tarihli günlükler korunur ancak kaldırılan eski tanılama verileri daha sonra kullanılamaz"
       },
       "system.quicklook-cache": {
         "name": "Quick Look önbelleği",
-        "description": "Quick Look tarafından oluşturulan küçük resimler ve geçici önizlemeler.",
-        "impact": "Orijinal dosyalar korunur. İlk yeni önizlemenin oluşturulması biraz zaman alabilir."
+        "description": "Quick Look tarafından oluşturulan küçük resimler ve geçici önizlemeler",
+        "impact": "Orijinal dosyalar korunur. İlk yeni önizlemenin oluşturulması biraz zaman alabilir"
       },
       "system.help-cache": {
         "name": "Sistem Yardım önbelleği",
-        "description": "macOS Yardım tarafından kullanılan indirilen içerikler ve arama verileri.",
-        "impact": "Yardım ayarları korunur. Yardım içeriği bir sonraki açılışta yeniden yüklenebilir."
+        "description": "macOS Yardım tarafından kullanılan indirilen içerikler ve arama verileri",
+        "impact": "Yardım ayarları korunur. Yardım içeriği bir sonraki açılışta yeniden yüklenebilir"
       },
       "system.geo-services-cache": {
         "name": "Harita ve konum önbelleği",
-        "description": "Haritalar ve konum servisleri tarafından saklanan önbelleğe alınmış coğrafi veriler.",
-        "impact": "Konum izinları değişmez. Harita verileri yeniden indirilebilir."
+        "description": "Haritalar ve konum servisleri tarafından saklanan önbelleğe alınmış coğrafi veriler",
+        "impact": "Konum izinları değişmez. Harita verileri yeniden indirilebilir"
       },
       "system.apple-media-cache": {
         "name": "Apple medya servisleri önbelleği",
-        "description": "App Store, Müzik ve diğer Apple medya servisleri tarafından kullanılan geçici veriler.",
-        "impact": "Satın alımlar ve medya arşivleri korunur. İçerik bir sonraki kullanımda yeniden yüklenebilir."
+        "description": "App Store, Müzik ve diğer Apple medya servisleri tarafından kullanılan geçici veriler",
+        "impact": "Satın alımlar ve medya arşivleri korunur. İçerik bir sonraki kullanımda yeniden yüklenebilir"
       },
       "system.parsecd-cache": {
         "name": "Sistem önerileri önbelleği",
-        "description": "macOS öneri servisi tarafından oluşturulan geçici indeksler.",
-        "impact": "Kişisel dosyalar korunur. macOS gerektiğinde öneri indekslerini yeniden oluşturur."
+        "description": "macOS öneri servisi tarafından oluşturulan geçici indeksler",
+        "impact": "Kişisel dosyalar korunur. macOS gerektiğinde öneri indekslerini yeniden oluşturur"
       },
       "system.aerial-video-downloads": {
         "name": "İndirilen hava çekimi videoları",
@@ -2851,8 +2858,8 @@
       },
       "system.apple-intelligence-cache": {
         "name": "Apple Intelligence önbelleği",
-        "description": "Yerel Apple Intelligence servisleri tarafından oluşturulan geçici veriler.",
-        "impact": "Modeller ve kişisel içerikler korunur. Bazı önbellek verileri başlangıçta yeniden oluşturulabilir."
+        "description": "Yerel Apple Intelligence servisleri tarafından oluşturulan geçici veriler",
+        "impact": "Modeller ve kişisel içerikler korunur. Bazı önbellek verileri başlangıçta yeniden oluşturulabilir"
       },
       "system.thumbnail-cache": {
         "name": "Dosya önizleme önbelleği",
@@ -2861,28 +2868,28 @@
       },
       "system.directx-shader-cache": {
         "name": "DirectX gölgelendirici önbelleği",
-        "description": "Grafik sürücüleri ve uygulamalar tarafından oluşturulan derlenmiş DirectX gölgelendirici önbelleği.",
-        "impact": "Oyunlar ve uygulama verileri korunur. Grafik uygulamaları gölgelendiricileri kısa süreliğine yeniden derleyebilir."
+        "description": "Grafik sürücüleri ve uygulamalar tarafından oluşturulan derlenmiş DirectX gölgelendirici önbelleği",
+        "impact": "Oyunlar ve uygulama verileri korunur. Grafik uygulamaları gölgelendiricileri kısa süreliğine yeniden derleyebilir"
       },
       "system.crash-dumps": {
         "name": "Çökme dökümleri",
-        "description": "Uygulamalar çöktüğünde oluşturulan tanılama döküm dosyaları.",
-        "impact": "Silinen dökümler daha önceki çökmeleri incelemek için kullanılamaz."
+        "description": "Uygulamalar çöktüğünde oluşturulan tanılama döküm dosyaları",
+        "impact": "Silinen dökümler daha önceki çökmeleri incelemek için kullanılamaz"
       },
       "system.error-reports": {
         "name": "Windows hata raporları",
         "description": "Geçerli kullanıcının eski Windows Hata Raporlama tanılama verileri",
-        "impact": "Windows çalışmaya devam eder ancak kaldırılan raporlar artık sorun giderme amacıyla kullanılamaz."
+        "impact": "Windows çalışmaya devam eder ancak kaldırılan raporlar artık sorun giderme amacıyla kullanılamaz"
       },
       "system.stale-partial-downloads": {
         "name": "Eski tamamlanmamış indirmeler",
-        "description": "Yedi günden uzun süredir değişmemiş, tarayıcı veya indirme yöneticilerine ait tamamlanmamış dosyalar.",
-        "impact": "Kaldırılan indirmeler devam ettirilemez. Yakın tarihli görevler ve tamamlanmış dosyalar korunur."
+        "description": "Yedi günden uzun süredir değişmemiş, tarayıcı veya indirme yöneticilerine ait tamamlanmamış dosyalar",
+        "impact": "Kaldırılan indirmeler devam ettirilemez. Yakın tarihli görevler ve tamamlanmış dosyalar korunur"
       },
       "app.slack-cache": {
         "name": "Slack önbelleği",
-        "description": "Slack tarafından oluşturulan yeniden oluşturulabilir web yanıtı, betik ve grafik önbelleği.",
-        "impact": "Çalışma alanları, mesajlar ve oturum durumu korunur. Temizlemeden önce Slack'i kapatın."
+        "description": "Slack tarafından oluşturulan yeniden oluşturulabilir web yanıtı, betik ve grafik önbelleği",
+        "impact": "Çalışma alanları, mesajlar ve oturum durumu korunur. Temizlemeden önce Slack'i kapatın"
       },
       "app.lark-renderer-cache": {
         "name": "Lark görüntüleme önbelleği",
@@ -3076,13 +3083,13 @@
       },
       "app.vesktop-cache": {
         "name": "Vesktop önbelleği",
-        "description": "Vesktop'un web yanıtı ve kod önbellekleri.",
-        "impact": "Önce Vesktop'u kapatın. Oturum, ayarlar ve temalar korunur."
+        "description": "Vesktop'un web yanıtı ve kod önbellekleri",
+        "impact": "Önce Vesktop'u kapatın. Oturum, ayarlar ve temalar korunur"
       },
       "app.discord-cache": {
         "name": "Discord önbelleği",
-        "description": "Discord tarafından oluşturulan yeniden oluşturulabilir web yanıtı, betik ve grafik önbelleği.",
-        "impact": "Hesaplar, sohbetler ve oturum durumu korunur. Temizlemeden önce Discord'u kapatın."
+        "description": "Discord tarafından oluşturulan yeniden oluşturulabilir web yanıtı, betik ve grafik önbelleği",
+        "impact": "Hesaplar, sohbetler ve oturum durumu korunur. Temizlemeden önce Discord'u kapatın"
       },
       "app.signal-cache": {
         "name": "Signal önbelleği",
@@ -3107,7 +3114,7 @@
       "app.netease-music-playback-cache": {
         "name": "NetEase Music oynatma önbelleği",
         "description": "Çevrim içi oynatma sırasında kaydedilen geçici ses verileri",
-        "impact": "İndirilen şarkılar, çalma listeleri ve hesap verileri korunur. Oynatma için sesin yeniden yüklenmesi gerekebilir. Önce NetEase Music uygulamasını kapatın."
+        "impact": "İndirilen şarkılar, çalma listeleri ve hesap verileri korunur. Oynatma için sesin yeniden yüklenmesi gerekebilir. Önce NetEase Music uygulamasını kapatın"
       },
       "app.netease-cloud-music-cache": {
         "name": "NetEase Cloud Music önbelleği",
@@ -3116,13 +3123,13 @@
       },
       "app.zoom-cache": {
         "name": "Zoom önbelleği",
-        "description": "Zoom tarafından kaydedilen geçici dosyalar.",
-        "impact": "Kayıtlar, sohbet dosyaları ve ayarlar korunur. Temizlemeden önce Zoom'u kapatın."
+        "description": "Zoom tarafından kaydedilen geçici dosyalar",
+        "impact": "Kayıtlar, sohbet dosyaları ve ayarlar korunur. Temizlemeden önce Zoom'u kapatın"
       },
       "app.teams-cache": {
         "name": "Microsoft Teams önbelleği",
-        "description": "Yeni ve klasik Microsoft Teams tarafından kullanılan yeniden oluşturulabilir web ve grafik önbelleği.",
-        "impact": "Sohbetler, hesaplar ve indirilen dosyalar korunur. Temizlemeden önce Teams'i kapatın."
+        "description": "Yeni ve klasik Microsoft Teams tarafından kullanılan yeniden oluşturulabilir web ve grafik önbelleği",
+        "impact": "Sohbetler, hesaplar ve indirilen dosyalar korunur. Temizlemeden önce Teams'i kapatın"
       },
       "app.chatgpt-cache": {
         "name": "ChatGPT / Codex önbelleği",
@@ -3141,53 +3148,53 @@
       },
       "app.lm-studio-cache": {
         "name": "LM Studio önbelleği",
-        "description": "LM Studio tarafından standart macOS önbellek dizininde oluşturulan yeniden oluşturulabilir içerik.",
-        "impact": "Modeller, sohbetler ve eski veri dizinleri korunur. Temizlemeden önce LM Studio'yu kapatın."
+        "description": "LM Studio tarafından standart macOS önbellek dizininde oluşturulan yeniden oluşturulabilir içerik",
+        "impact": "Modeller, sohbetler ve eski veri dizinleri korunur. Temizlemeden önce LM Studio'yu kapatın"
       },
       "app.figma-cache": {
         "name": "Figma önbelleği",
-        "description": "Figma masaüstü uygulaması tarafından oluşturulan yeniden oluşturulabilir web, betik ve grafik önbelleği.",
-        "impact": "Yerel taslaklar ve tasarım dosyaları korunur. Temizlemeden önce Figma'yı kapatın."
+        "description": "Figma masaüstü uygulaması tarafından oluşturulan yeniden oluşturulabilir web, betik ve grafik önbelleği",
+        "impact": "Yerel taslaklar ve tasarım dosyaları korunur. Temizlemeden önce Figma'yı kapatın"
       },
       "app.adobe-media-cache": {
         "name": "Adobe medya önbelleği",
-        "description": "Adobe Creative uygulamaları tarafından oluşturulan medya analizi ve önizleme önbelleği.",
-        "impact": "Proje medyaları ve hazır ayarlar korunur. Projeler yeniden açıldığında medya tekrar analiz edilebilir."
+        "description": "Adobe Creative uygulamaları tarafından oluşturulan medya analizi ve önizleme önbelleği",
+        "impact": "Proje medyaları ve hazır ayarlar korunur. Projeler yeniden açıldığında medya tekrar analiz edilebilir"
       },
       "app.office-cache": {
         "name": "Microsoft Office önbelleği",
-        "description": "Word, Excel ve PowerPoint tarafından oluşturulan standart uygulama önbelleği.",
-        "impact": "Belgeler, Otomatik Kurtarma verileri ve bulut içeriği korunur. Temizlemeden önce Office uygulamalarını kapatın."
+        "description": "Word, Excel ve PowerPoint tarafından oluşturulan standart uygulama önbelleği",
+        "impact": "Belgeler, Otomatik Kurtarma verileri ve bulut içeriği korunur. Temizlemeden önce Office uygulamalarını kapatın"
       },
       "app.media-cache": {
         "name": "Medya uygulaması önbelleği",
-        "description": "Müzik, podcast ve video uygulamaları tarafından oluşturulan standart sistem önbelleği.",
-        "impact": "Kitaplıklar, çevrimdışı içerikler ve medya dosyaları korunur. Temizlemeden önce ilgili uygulamaları kapatın."
+        "description": "Müzik, podcast ve video uygulamaları tarafından oluşturulan standart sistem önbelleği",
+        "impact": "Kitaplıklar, çevrimdışı içerikler ve medya dosyaları korunur. Temizlemeden önce ilgili uygulamaları kapatın"
       },
       "app.media-analysis-cache": {
         "name": "Medya analiz önbelleği",
-        "description": "Korumalı alanda çalışan fotoğraf ve medya analiz servisleri tarafından oluşturulan önbellek ve geçici dosyalar.",
-        "impact": "Fotoğraflar ve videolar korunur. Arka plan analizi bazı verileri yeniden oluşturabilir."
+        "description": "Korumalı alanda çalışan fotoğraf ve medya analiz servisleri tarafından oluşturulan önbellek ve geçici dosyalar",
+        "impact": "Fotoğraflar ve videolar korunur. Arka plan analizi bazı verileri yeniden oluşturabilir"
       },
       "app.core-device-cache": {
         "name": "Apple aygıt desteği önbelleği",
-        "description": "Apple aygıt bağlantı servisleri tarafından oluşturulan yerel önbellek.",
-        "impact": "Aygıt yedekleri korunur. Aygıt yeniden bağlandığında önbellek yeniden oluşturulabilir."
+        "description": "Apple aygıt bağlantı servisleri tarafından oluşturulan yerel önbellek",
+        "impact": "Aygıt yedekleri korunur. Aygıt yeniden bağlandığında önbellek yeniden oluşturulabilir"
       },
       "app.wallpaper-agent-cache": {
         "name": "Duvar kâğıdı önbelleği",
-        "description": "Korumalı duvar kâğıdı servisi tarafından oluşturulan çalışma zamanı önbelleği.",
-        "impact": "Duvar kâğıdı dosyaları, ayarlar ve önizleme kapakları korunur."
+        "description": "Korumalı duvar kâğıdı servisi tarafından oluşturulan çalışma zamanı önbelleği",
+        "impact": "Duvar kâğıdı dosyaları, ayarlar ve önizleme kapakları korunur"
       },
       "app.google-updater-cache": {
         "name": "Google güncelleyici önbelleği",
-        "description": "Google Updater tarafından indirilen uzantı güncellemeleri ve geçici yükleme dosyaları.",
-        "impact": "Uygulamalar kaldırılmaz. Güncelleme içeriği yeniden indirilebilir."
+        "description": "Google Updater tarafından indirilen uzantı güncellemeleri ve geçici yükleme dosyaları",
+        "impact": "Uygulamalar kaldırılmaz. Güncelleme içeriği yeniden indirilebilir"
       },
       "app.electron-cache": {
         "name": "Masaüstü uygulaması önbelleği",
-        "description": "Yaygın masaüstü uygulamalarına ait geçici görüntüleme verileri ve günlükler.",
-        "impact": "Hesaplar, oturumlar, veritabanları ve yerel belgeler korunur. Önce ilgili uygulamaları kapatın."
+        "description": "Yaygın masaüstü uygulamalarına ait geçici görüntüleme verileri ve günlükler",
+        "impact": "Hesaplar, oturumlar, veritabanları ve yerel belgeler korunur. Önce ilgili uygulamaları kapatın"
       },
       "app.telegram-temporary-cache": {
         "name": "Telegram geçici dosyaları",
@@ -3241,18 +3248,18 @@
       },
       "app.douyin-live-updater-cache": {
         "name": "Douyin Live Companion güncelleme önbelleği",
-        "description": "Douyin Live Companion tarafından indirilen eski yükleyici paketleri.",
-        "impact": "Uygulama ve canlı yayın içeriği korunur. Güncelleme paketleri gerektiğinde yeniden indirilir."
+        "description": "Douyin Live Companion tarafından indirilen eski yükleyici paketleri",
+        "impact": "Uygulama ve canlı yayın içeriği korunur. Güncelleme paketleri gerektiğinde yeniden indirilir"
       },
       "app.wechat-diagnostic-cache": {
         "name": "WeChat günlükleri ve geçici önbelleği",
         "description": "WeChat'in oluşturduğu tanılama günlükleri ve geçici görüntüleme verileri. macOS'te yalnızca 7 günden eski günlük dosyaları temizlenir",
-        "impact": "Mesajlar, hesaplar, eklentiler ve kullanıcı dosyaları korunur. Temizlemeden önce WeChat'i kapatın."
+        "impact": "Mesajlar, hesaplar, eklentiler ve kullanıcı dosyaları korunur. Temizlemeden önce WeChat'i kapatın"
       },
       "browser.chrome-cache": {
         "name": "Chrome önbelleği",
         "description": "Chrome'un oluşturduğu geçici web, kod, GPU ve gölgelendirici verileri",
-        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın."
+        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın"
       },
       "browser.uc-cache": {
         "name": "UC Browser önbelleği",
@@ -3281,118 +3288,118 @@
       },
       "browser.edge-cache": {
         "name": "Edge önbelleği",
-        "description": "Edge tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları.",
-        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın."
+        "description": "Edge tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları",
+        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın"
       },
       "browser.edge-offline-cache": {
         "name": "Edge çevrimdışı önbelleği",
-        "description": "Daha hızlı veya çevrimdışı kullanım için Edge tarafından kaydedilen web sitesi verileri.",
-        "impact": "Parolalar, geçmiş ve yer imleri korunur. Bazı siteler çevrimdışı içeriği yeniden indirebilir."
+        "description": "Daha hızlı veya çevrimdışı kullanım için Edge tarafından kaydedilen web sitesi verileri",
+        "impact": "Parolalar, geçmiş ve yer imleri korunur. Bazı siteler çevrimdışı içeriği yeniden indirebilir"
       },
       "browser.chrome-offline-cache": {
         "name": "Chrome çevrimdışı önbelleği",
-        "description": "Daha hızlı veya çevrimdışı kullanım için Chrome tarafından kaydedilen web sitesi verileri.",
-        "impact": "Parolalar, geçmiş ve yer imleri korunur. Bazı siteler çevrimdışı içeriği yeniden indirebilir."
+        "description": "Daha hızlı veya çevrimdışı kullanım için Chrome tarafından kaydedilen web sitesi verileri",
+        "impact": "Parolalar, geçmiş ve yer imleri korunur. Bazı siteler çevrimdışı içeriği yeniden indirebilir"
       },
       "browser.brave-origin-cache": {
         "name": "Brave Origin önbelleği",
-        "description": "Bağımsız Brave Origin tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları.",
-        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın."
+        "description": "Bağımsız Brave Origin tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları",
+        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın"
       },
       "browser.brave-cache": {
         "name": "Brave önbelleği",
-        "description": "Brave tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları.",
-        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın."
+        "description": "Brave tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları",
+        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın"
       },
       "browser.arc-cache": {
         "name": "Arc önbelleği",
-        "description": "Arc tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları.",
-        "impact": "Spaces, parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın."
+        "description": "Arc tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları",
+        "impact": "Spaces, parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın"
       },
       "browser.vivaldi-cache": {
         "name": "Vivaldi önbelleği",
-        "description": "Vivaldi tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları.",
-        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın."
+        "description": "Vivaldi tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları",
+        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın"
       },
       "browser.chromium-cache": {
         "name": "Chromium önbelleği",
-        "description": "Chromium tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları.",
-        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın."
+        "description": "Chromium tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları",
+        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın"
       },
       "browser.firefox-cache": {
         "name": "Firefox önbelleği",
-        "description": "Firefox tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları.",
-        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın."
+        "description": "Firefox tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları",
+        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın"
       },
       "browser.opera-cache": {
         "name": "Opera önbelleği",
-        "description": "Opera tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları.",
-        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın."
+        "description": "Opera tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları",
+        "impact": "Parolalar, çerezler, geçmiş, uzantılar ve yer imleri korunur. Önce tarayıcıyı kapatın"
       },
       "dev.xcode-derived-data": {
         "name": "Xcode Derived Data",
-        "description": "Xcode DerivedData, indeksler ve ara derleme çıktıları.",
-        "impact": "Kaynak kod korunur. Bir sonraki derleme ve indeksleme işlemi daha uzun sürebilir."
+        "description": "Xcode DerivedData, indeksler ve ara derleme çıktıları",
+        "impact": "Kaynak kod korunur. Bir sonraki derleme ve indeksleme işlemi daha uzun sürebilir"
       },
       "dev.xcode-auxiliary-cache": {
         "name": "Xcode dokümantasyon ve aygıt günlükleri",
-        "description": "On dört günden eski Xcode dokümantasyon indeksleri ve iOS veya watchOS aygıt günlükleri.",
-        "impact": "Kaynak kod ve arşivler korunur. Dokümantasyon indeksleri daha sonra yeniden oluşturulabilir."
+        "description": "On dört günden eski Xcode dokümantasyon indeksleri ve iOS veya watchOS aygıt günlükleri",
+        "impact": "Kaynak kod ve arşivler korunur. Dokümantasyon indeksleri daha sonra yeniden oluşturulabilir"
       },
       "special.xcode-device-support": {
         "name": "Xcode DeviceSupport",
-        "description": "Xcode tarafından fiziksel aygıtlarda hata ayıklama için hazırlanan sistem destek dosyaları.",
-        "impact": "Eşleşen sistem sürümünde hata ayıklama yapılırken Xcode desteği yeniden hazırlamak zorunda kalır."
+        "description": "Xcode tarafından fiziksel aygıtlarda hata ayıklama için hazırlanan sistem destek dosyaları",
+        "impact": "Eşleşen sistem sürümünde hata ayıklama yapılırken Xcode desteği yeniden hazırlamak zorunda kalır"
       },
       "special.xcode-simulator-runtime": {
         "name": "Simülatör çalışma zamanları",
-        "description": "Xcode tarafından yüklenen iOS, watchOS, tvOS ve visionOS simülatör çalışma zamanları.",
-        "impact": "Kaldırılan sistem sürümlerine ait simülatörler, çalışma zamanı Xcode üzerinden yeniden indirilene kadar çalışmaz."
+        "description": "Xcode tarafından yüklenen iOS, watchOS, tvOS ve visionOS simülatör çalışma zamanları",
+        "impact": "Kaldırılan sistem sürümlerine ait simülatörler, çalışma zamanı Xcode üzerinden yeniden indirilene kadar çalışmaz"
       },
       "special.xcode-archives": {
         "name": "Xcode uygulama arşivleri",
-        "description": "Dağıtım, dışa aktarma ve çökme sembolleştirmesi için kullanılan Xcode Archives.",
-        "impact": "Yalnızca inceleme amacıyla gösterilir ve hiçbir zaman temizleme seçimine eklenmez. Artık gerekmediğinden emin olduktan sonra arşivleri Xcode Organizer üzerinden yönetin."
+        "description": "Dağıtım, dışa aktarma ve çökme sembolleştirmesi için kullanılan Xcode Archives",
+        "impact": "Yalnızca inceleme amacıyla gösterilir ve hiçbir zaman temizleme seçimine eklenmez. Artık gerekmediğinden emin olduktan sonra arşivleri Xcode Organizer üzerinden yönetin"
       },
       "special.additional-user-caches": {
         "name": "Ek kullanıcı önbellekleri",
-        "description": "Ayrı olarak listelenmeyen diğer uygulama önbellekleri.",
-        "impact": "Varsayılan olarak seçilmez. Kullanımda olan veya güvenli şekilde kontrol edilemeyen önbellekler atlanır. Uygulamalar bunları daha sonra yeniden oluşturabilir."
+        "description": "Ayrı olarak listelenmeyen diğer uygulama önbellekleri",
+        "impact": "Varsayılan olarak seçilmez. Kullanımda olan veya güvenli şekilde kontrol edilemeyen önbellekler atlanır. Uygulamalar bunları daha sonra yeniden oluşturabilir"
       },
       "dev.npm-cache": {
         "name": "npm indirme önbelleği",
-        "description": "npm tarafından kaydedilen indirilmiş paketler.",
-        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir."
+        "description": "npm tarafından kaydedilen indirilmiş paketler",
+        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir"
       },
       "dev.npx-cache": {
         "name": "npx geçici araçları",
-        "description": "npx tarafından geçici olarak indirilen ve çalıştırılan paketler.",
-        "impact": "Proje bağımlılıkları korunur. npx araçları yeniden indirebilir."
+        "description": "npx tarafından geçici olarak indirilen ve çalıştırılan paketler",
+        "impact": "Proje bağımlılıkları korunur. npx araçları yeniden indirebilir"
       },
       "dev.node-gyp-cache": {
         "name": "node-gyp derleme önbelleği",
-        "description": "Yerel Node.js modüllerini derlemek için kullanılan başlık dosyaları ve geçici derleme önbelleği.",
-        "impact": "Kaynak kod korunur. Gerekli başlık dosyaları yeniden indirilebilir."
+        "description": "Yerel Node.js modüllerini derlemek için kullanılan başlık dosyaları ve geçici derleme önbelleği",
+        "impact": "Kaynak kod korunur. Gerekli başlık dosyaları yeniden indirilebilir"
       },
       "dev.pnpm-cache": {
         "name": "pnpm store önbelleği",
-        "description": "pnpm tarafından kaydedilen indirilmiş paketler.",
-        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir."
+        "description": "pnpm tarafından kaydedilen indirilmiş paketler",
+        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir"
       },
       "dev.yarn-cache": {
         "name": "Yarn indirme önbelleği",
-        "description": "Yarn tarafından kaydedilen indirilmiş paketler.",
-        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir."
+        "description": "Yarn tarafından kaydedilen indirilmiş paketler",
+        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir"
       },
       "dev.pip-cache": {
         "name": "pip indirme önbelleği",
-        "description": "pip tarafından kaydedilen indirilmiş paketler.",
-        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir."
+        "description": "pip tarafından kaydedilen indirilmiş paketler",
+        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir"
       },
       "dev.python-cache": {
         "name": "Python paket önbelleği",
-        "description": "Python geliştirme araçları tarafından kaydedilen indirilmiş paketler ve analiz verileri.",
-        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir."
+        "description": "Python geliştirme araçları tarafından kaydedilen indirilmiş paketler ve analiz verileri",
+        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir"
       },
       "dev.pyinstaller-cache": {
         "name": "PyInstaller ikili dosya önbelleği",
@@ -3401,58 +3408,58 @@
       },
       "dev.python-tooling-cache": {
         "name": "Python araç önbelleği",
-        "description": "Poetry ve pyenv-win tarafından kaydedilen paket ve yükleyici önbelleği.",
-        "impact": "Sanal ortamlar ve yüklü yorumlayıcılar korunur. Bağımlılıkların yeniden indirilmesi gerekebilir."
+        "description": "Poetry ve pyenv-win tarafından kaydedilen paket ve yükleyici önbelleği",
+        "impact": "Sanal ortamlar ve yüklü yorumlayıcılar korunur. Bağımlılıkların yeniden indirilmesi gerekebilir"
       },
       "dev.uv-cache": {
         "name": "uv önbelleği",
-        "description": "uv tarafından kaydedilen indirilmiş ve derlenmiş paketler.",
-        "impact": "Projeler, sanal ortamlar ve yönetilen Python kurulumları korunur. Paketler yeniden indirilebilir veya derlenebilir."
+        "description": "uv tarafından kaydedilen indirilmiş ve derlenmiş paketler",
+        "impact": "Projeler, sanal ortamlar ve yönetilen Python kurulumları korunur. Paketler yeniden indirilebilir veya derlenebilir"
       },
       "dev.dart-analysis-cache": {
         "name": "Dart analiz önbelleği",
-        "description": "Dart ve Flutter araçları tarafından oluşturulan önbelleğe alınmış analiz sonuçları.",
-        "impact": "Projeler ve SDK'lar korunur. Düzenleyicilerin ve analiz araçlarının indekslerini yeniden oluşturması gerekebilir."
+        "description": "Dart ve Flutter araçları tarafından oluşturulan önbelleğe alınmış analiz sonuçları",
+        "impact": "Projeler ve SDK'lar korunur. Düzenleyicilerin ve analiz araçlarının indekslerini yeniden oluşturması gerekebilir"
       },
       "dev.node-tooling-cache": {
         "name": "Node.js araç önbelleği",
-        "description": "Corepack, nvm, Bun, node-gyp ve Electron tarafından indirilen araç zinciri önbelleği.",
-        "impact": "Proje bağımlılıkları korunur. Çalışma zamanları veya yerel derleme kaynakları yeniden indirilebilir."
+        "description": "Corepack, nvm, Bun, node-gyp ve Electron tarafından indirilen araç zinciri önbelleği",
+        "impact": "Proje bağımlılıkları korunur. Çalışma zamanları veya yerel derleme kaynakları yeniden indirilebilir"
       },
       "dev.cargo-cache": {
         "name": "Cargo paket önbelleği",
-        "description": "Cargo tarafından kaydedilen indirilmiş paketler.",
-        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir."
+        "description": "Cargo tarafından kaydedilen indirilmiş paketler",
+        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir"
       },
       "dev.cargo-extracted-sources": {
         "name": "Cargo çıkarılmış kaynak önbelleği",
-        "description": "Cargo tarafından yerel derlemeler için arşivlerden çıkarılan crate kaynak ağaçları.",
-        "impact": "Projeler ve indirilmiş crate arşivleri korunur. Cargo kaynakları yeniden çıkarabilir veya indirebilir."
+        "description": "Cargo tarafından yerel derlemeler için arşivlerden çıkarılan crate kaynak ağaçları",
+        "impact": "Projeler ve indirilmiş crate arşivleri korunur. Cargo kaynakları yeniden çıkarabilir veya indirebilir"
       },
       "dev.go-cache": {
         "name": "Go derleme önbelleği",
-        "description": "Yerel Go derleme çıktısı ve indirilen modül önbelleği.",
-        "impact": "Kaynak kod korunur. Sonraki derlemelerde kod yeniden derlenebilir veya modüller yeniden indirilebilir."
+        "description": "Yerel Go derleme çıktısı ve indirilen modül önbelleği",
+        "impact": "Kaynak kod korunur. Sonraki derlemelerde kod yeniden derlenebilir veya modüller yeniden indirilebilir"
       },
       "dev.go-module-cache": {
         "name": "Go modül önbelleği",
-        "description": "Go modülleri tarafından kaydedilen indirilmiş paketler.",
-        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir."
+        "description": "Go modülleri tarafından kaydedilen indirilmiş paketler",
+        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir"
       },
       "dev.homebrew-cache": {
         "name": "Homebrew indirme önbelleği",
-        "description": "Homebrew tarafından kaydedilen indirilmiş paketler.",
-        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir."
+        "description": "Homebrew tarafından kaydedilen indirilmiş paketler",
+        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir"
       },
       "dev.cocoapods-cache": {
         "name": "CocoaPods önbelleği",
-        "description": "CocoaPods tarafından kaydedilen indirilmiş paketler.",
-        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir."
+        "description": "CocoaPods tarafından kaydedilen indirilmiş paketler",
+        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir"
       },
       "dev.swiftpm-cache": {
         "name": "Swift Package Manager önbelleği",
-        "description": "Swift Package Manager tarafından kaydedilen indirilmiş paketler.",
-        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir."
+        "description": "Swift Package Manager tarafından kaydedilen indirilmiş paketler",
+        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir"
       },
       "dev.vscode-cache": {
         "name": "Visual Studio Code önbelleği",
@@ -3461,8 +3468,8 @@
       },
       "dev.editor-cache": {
         "name": "Kod düzenleyici önbelleği",
-        "description": "Kod düzenleyicilere ait geçici arama, görüntüleme ve günlük verileri.",
-        "impact": "Projeler, ayarlar ve uzantılar korunur. Önce ilgili uygulamaları kapatın."
+        "description": "Kod düzenleyicilere ait geçici arama, görüntüleme ve günlük verileri",
+        "impact": "Projeler, ayarlar ve uzantılar korunur. Önce ilgili uygulamaları kapatın"
       },
       "dev.qoder-rendering-cache": {
         "name": "Qoder görüntüleme önbelleği",
@@ -3471,68 +3478,68 @@
       },
       "browser.zen-cache": {
         "name": "Zen önbelleği",
-        "description": "Zen tarafından oluşturulan web sayfası ve başlangıç önbellekleri.",
-        "impact": "Gerektiğinde yeniden oluşturulur; tarama verileri korunur."
+        "description": "Zen tarafından oluşturulan web sayfası ve başlangıç önbellekleri",
+        "impact": "Gerektiğinde yeniden oluşturulur; tarama verileri korunur"
       },
       "browser.helium-cache": {
         "name": "Helium önbelleği",
-        "description": "Helium tarafından oluşturulan web sayfası, betik ve grafik önbellekleri.",
-        "impact": "Gerektiğinde yeniden oluşturulur; tarama verileri korunur."
+        "description": "Helium tarafından oluşturulan web sayfası, betik ve grafik önbellekleri",
+        "impact": "Gerektiğinde yeniden oluşturulur; tarama verileri korunur"
       },
       "dev.puppeteer-cache": {
         "name": "Puppeteer tarayıcı indirmeleri",
-        "description": "Puppeteer tarafından indirilen Chrome ve Firefox çalışma zamanları.",
-        "impact": "Otomasyonu çalıştırmadan önce uyumlu tarayıcılar yeniden indirilmelidir; çevrimdışıyken geri yüklenemez."
+        "description": "Puppeteer tarafından indirilen Chrome ve Firefox çalışma zamanları",
+        "impact": "Otomasyonu çalıştırmadan önce uyumlu tarayıcılar yeniden indirilmelidir; çevrimdışıyken geri yüklenemez"
       },
       "dev.electron-builder-cache": {
         "name": "electron-builder önbelleği",
-        "description": "electron-builder tarafından indirilen derleme araçları.",
-        "impact": "Sonraki derlemelerde araçların yeniden indirilmesi gerekebilir; çevrimdışı derlemeler başarısız olabilir."
+        "description": "electron-builder tarafından indirilen derleme araçları",
+        "impact": "Sonraki derlemelerde araçların yeniden indirilmesi gerekebilir; çevrimdışı derlemeler başarısız olabilir"
       },
       "dev.browser-automation-cache": {
         "name": "Tarayıcı otomasyonu önbelleği",
-        "description": "Playwright, Cypress ve Selenium tarafından indirilen tarayıcı çalışma zamanları.",
-        "impact": "Test araçlarının tarayıcıları yeniden indirmesi gerekir ve çevrimdışıyken kullanılamayabilir."
+        "description": "Playwright, Cypress ve Selenium tarafından indirilen tarayıcı çalışma zamanları",
+        "impact": "Test araçlarının tarayıcıları yeniden indirmesi gerekir ve çevrimdışıyken kullanılamayabilir"
       },
       "dev.visual-studio-cache": {
         "name": "Visual Studio önbelleği",
-        "description": "Visual Studio'ya ait geçici arama, görüntüleme ve günlük verileri.",
-        "impact": "Projeler, ayarlar ve uzantılar korunur. Önce ilgili uygulamaları kapatın."
+        "description": "Visual Studio'ya ait geçici arama, görüntüleme ve günlük verileri",
+        "impact": "Projeler, ayarlar ve uzantılar korunur. Önce ilgili uygulamaları kapatın"
       },
       "dev.jetbrains-cache": {
         "name": "JetBrains IDE önbelleği",
-        "description": "JetBrains IDE'leri ve Android Studio'ya ait geçici arama, görüntüleme ve günlük verileri.",
-        "impact": "Projeler, ayarlar ve eklentiler korunur. Önce ilgili uygulamaları kapatın."
+        "description": "JetBrains IDE'leri ve Android Studio'ya ait geçici arama, görüntüleme ve günlük verileri",
+        "impact": "Projeler, ayarlar ve eklentiler korunur. Önce ilgili uygulamaları kapatın"
       },
       "dev.android-cache": {
         "name": "Android SDK önbelleği",
-        "description": "Android SDK Manager tarafından oluşturulan geçici indirme ve çıkarma önbelleği.",
-        "impact": "Yüklü SDK'lar, emülatörler ve projeler korunur. Bileşenlerin yeniden indirilmesi gerekebilir."
+        "description": "Android SDK Manager tarafından oluşturulan geçici indirme ve çıkarma önbelleği",
+        "impact": "Yüklü SDK'lar, emülatörler ve projeler korunur. Bileşenlerin yeniden indirilmesi gerekebilir"
       },
       "dev.android-user-cache": {
         "name": "Android kullanıcı önbelleği",
-        "description": "Android geliştirme araçları tarafından oluşturulan yeniden oluşturulabilir kullanıcı önbelleği.",
-        "impact": "Projeler, SDK'lar ve emülatörler korunur. Geliştirme araçları gerekli verileri yeniden oluşturur."
+        "description": "Android geliştirme araçları tarafından oluşturulan yeniden oluşturulabilir kullanıcı önbelleği",
+        "impact": "Projeler, SDK'lar ve emülatörler korunur. Geliştirme araçları gerekli verileri yeniden oluşturur"
       },
       "dev.package-manager-cache": {
         "name": "Paket yöneticisi önbelleği",
-        "description": "Composer, Deno ve vcpkg tarafından kaydedilen indirilmiş paketler.",
-        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir."
+        "description": "Composer, Deno ve vcpkg tarafından kaydedilen indirilmiş paketler",
+        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir"
       },
       "dev.nuget-cache": {
         "name": "NuGet paket ve istek önbelleği",
-        "description": "NuGet tarafından kaydedilen indirilmiş paketler ve HTTP yanıtları.",
-        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir."
+        "description": "NuGet tarafından kaydedilen indirilmiş paketler ve HTTP yanıtları",
+        "impact": "Projeler ve yüklü bağımlılıklar korunur. Paketlerin yeniden indirilmesi gerekebilir"
       },
       "dev.qclaw-compile-cache": {
         "name": "QClaw derleme önbelleği",
-        "description": "QClaw'ın Node.js çalışma zamanı tarafından oluşturulan derlenmiş modül önbelleği.",
-        "impact": "Çalışma alanları, bellek, eklentiler ve ayarlar korunur. Önce QClaw'ı kapatın; önbellek yeniden oluşturulurken başlangıç daha yavaş olabilir."
+        "description": "QClaw'ın Node.js çalışma zamanı tarafından oluşturulan derlenmiş modül önbelleği",
+        "impact": "Çalışma alanları, bellek, eklentiler ve ayarlar korunur. Önce QClaw'ı kapatın; önbellek yeniden oluşturulurken başlangıç daha yavaş olabilir"
       },
       "dev.maven-cache": {
         "name": "Maven paket önbelleği",
-        "description": "Maven yerel deposundaki indirilmiş ve yerel olarak yüklenmiş yapıtlar.",
-        "impact": "Projeler ve Maven ayarları korunur. Yalnızca yerelde bulunan yapıtların yeniden derlenmesi veya yüklenmesi gerekir."
+        "description": "Maven yerel deposundaki indirilmiş ve yerel olarak yüklenmiş yapıtlar",
+        "impact": "Projeler ve Maven ayarları korunur. Yalnızca yerelde bulunan yapıtların yeniden derlenmesi veya yüklenmesi gerekir"
       },
       "dev.gradle-cache": {
         "name": "Gradle önbelleği",
@@ -3541,28 +3548,28 @@
       },
       "dev.user-tool-cache": {
         "name": "Geliştirici aracı önbelleği",
-        "description": "Komut satırı geliştirici araçları tarafından oluşturulan yeniden oluşturulabilir önbellek.",
-        "impact": "Projeler ve yüklü araçlar korunur. Destek verilerinin yeniden indirilmesi gerekebilir."
+        "description": "Komut satırı geliştirici araçları tarafından oluşturulan yeniden oluşturulabilir önbellek",
+        "impact": "Projeler ve yüklü araçlar korunur. Destek verilerinin yeniden indirilmesi gerekebilir"
       },
       "dev.build-accelerator-cache": {
         "name": "Derleme hızlandırıcı önbelleği",
-        "description": "Derleme hızlandırma araçları tarafından oluşturulan yerel derleme yapıtları.",
-        "impact": "Kaynak kod korunur. Sonraki derlemelerde daha önce önbelleğe alınmış içerik yeniden derlenebilir."
+        "description": "Derleme hızlandırma araçları tarafından oluşturulan yerel derleme yapıtları",
+        "impact": "Kaynak kod korunur. Sonraki derlemelerde daha önce önbelleğe alınmış içerik yeniden derlenebilir"
       },
       "dev.sccache-cache": {
         "name": "sccache derleme önbelleği",
-        "description": "Rust, C/C++ ve diğer derlemeler için sccache tarafından önbelleğe alınan yeniden oluşturulabilir derleyici yapıtları.",
-        "impact": "Kaynak kod ve araç ayarları korunur. Sonraki derlemelerde önbelleğe alınmış içerik yeniden derlenebilir."
+        "description": "Rust, C/C++ ve diğer derlemeler için sccache tarafından önbelleğe alınan yeniden oluşturulabilir derleyici yapıtları",
+        "impact": "Kaynak kod ve araç ayarları korunur. Sonraki derlemelerde önbelleğe alınmış içerik yeniden derlenebilir"
       },
       "dev.jvm-tooling-cache": {
         "name": "JVM araç önbelleği",
-        "description": "JVM geliştirme araçları tarafından oluşturulan indeksler, indirmeler ve geçici veriler.",
-        "impact": "Projeler ve JDK kurulumları korunur. Araç verileri yeniden oluşturulabilir veya indirilebilir."
+        "description": "JVM geliştirme araçları tarafından oluşturulan indeksler, indirmeler ve geçici veriler",
+        "impact": "Projeler ve JDK kurulumları korunur. Araç verileri yeniden oluşturulabilir veya indirilebilir"
       },
       "ai.huggingface-xet-cache": {
         "name": "Hugging Face indirme önbelleği",
-        "description": "Hugging Face indirme ve yüklemelerini hızlandırmak için kullanılan geçici dosyalar.",
-        "impact": "Modeller, veri kümeleri ve tamamlanmamış yüklemeler korunur. Gelecekteki aktarımlar bu dosyaları yeniden indirebilir."
+        "description": "Hugging Face indirme ve yüklemelerini hızlandırmak için kullanılan geçici dosyalar",
+        "impact": "Modeller, veri kümeleri ve tamamlanmamış yüklemeler korunur. Gelecekteki aktarımlar bu dosyaları yeniden indirebilir"
       },
       "ai.claude-code-cache": {
         "name": "Claude Code sürüm notları önbelleği",
@@ -3571,203 +3578,203 @@
       },
       "special.ai-model-hugging-face": {
         "name": "Hugging Face yerel modelleri",
-        "description": "Hugging Face Hub tarafından indirilen model ağırlıkları ve snapshot'lar.",
-        "impact": "Yalnızca açıkça seçtiğiniz modeller kaldırılır. Uygulamaların kullanmadan önce bunları yeniden indirmesi gerekir."
+        "description": "Hugging Face Hub tarafından indirilen model ağırlıkları ve snapshot'lar",
+        "impact": "Yalnızca açıkça seçtiğiniz modeller kaldırılır. Uygulamaların kullanmadan önce bunları yeniden indirmesi gerekir"
       },
       "special.ai-model-whisper": {
         "name": "Whisper konuşma modelleri",
-        "description": "OpenAI Whisper tarafından indirilen konuşma tanıma model ağırlıkları.",
-        "impact": "Yalnızca açıkça seçtiğiniz modeller kaldırılır. Transkripsiyon sırasında gerektiğinde yeniden indirilir."
+        "description": "OpenAI Whisper tarafından indirilen konuşma tanıma model ağırlıkları",
+        "impact": "Yalnızca açıkça seçtiğiniz modeller kaldırılır. Transkripsiyon sırasında gerektiğinde yeniden indirilir"
       },
       "special.ai-model-pytorch": {
         "name": "PyTorch Hub modelleri",
-        "description": "PyTorch Hub tarafından indirilen model checkpoint ve ağırlık dosyaları.",
-        "impact": "Yalnızca açıkça seçtiğiniz checkpoint'ler kaldırılır. Uygulamalar sonraki çalıştırmada bunları yeniden indirebilir."
+        "description": "PyTorch Hub tarafından indirilen model checkpoint ve ağırlık dosyaları",
+        "impact": "Yalnızca açıkça seçtiğiniz checkpoint'ler kaldırılır. Uygulamalar sonraki çalıştırmada bunları yeniden indirebilir"
       },
       "special.ai-cache-pytorch-hub-repositories": {
         "name": "PyTorch Hub depo önbelleği",
-        "description": "Önceden eğitilmiş modeller yüklenirken PyTorch Hub tarafından indirilen model tanım depoları.",
-        "impact": "Yalnızca açıkça seçtiğiniz depo önbellekleri kaldırılır. Checkpoint'ler korunur ve ilgili model kodunun yeniden indirilmesi gerekir."
+        "description": "Önceden eğitilmiş modeller yüklenirken PyTorch Hub tarafından indirilen model tanım depoları",
+        "impact": "Yalnızca açıkça seçtiğiniz depo önbellekleri kaldırılır. Checkpoint'ler korunur ve ilgili model kodunun yeniden indirilmesi gerekir"
       },
       "special.ai-model-modelscope": {
         "name": "ModelScope yerel modelleri",
-        "description": "ModelScope SDK, FunASR, Qwen ve ilgili framework'ler tarafından indirilen model depoları.",
-        "impact": "Yalnızca seçili modeller kaldırılır. Veri kümeleri ve eğitim çıktıları korunur; modellerin yeniden indirilmesi gerekir."
+        "description": "ModelScope SDK, FunASR, Qwen ve ilgili framework'ler tarafından indirilen model depoları",
+        "impact": "Yalnızca seçili modeller kaldırılır. Veri kümeleri ve eğitim çıktıları korunur; modellerin yeniden indirilmesi gerekir"
       },
       "special.ai-model-keras": {
         "name": "Keras önceden eğitilmiş modelleri",
-        "description": "Keras Applications tarafından otomatik olarak indirilen önceden eğitilmiş ağırlıklar.",
-        "impact": "Yalnızca seçili ağırlıklar kaldırılır. Keras veri kümeleri korunur ve ağırlıkların yeniden indirilmesi gerekir."
+        "description": "Keras Applications tarafından otomatik olarak indirilen önceden eğitilmiş ağırlıklar",
+        "impact": "Yalnızca seçili ağırlıklar kaldırılır. Keras veri kümeleri korunur ve ağırlıkların yeniden indirilmesi gerekir"
       },
       "special.ai-model-openai-clip": {
         "name": "OpenAI CLIP görsel modelleri",
-        "description": "OpenAI CLIP tarafından otomatik olarak indirilen görsel-metin model ağırlıkları.",
-        "impact": "Yalnızca seçili modeller kaldırılır. CLIP'in bir sonraki kullanımdan önce bunları yeniden indirmesi gerekir."
+        "description": "OpenAI CLIP tarafından otomatik olarak indirilen görsel-metin model ağırlıkları",
+        "impact": "Yalnızca seçili modeller kaldırılır. CLIP'in bir sonraki kullanımdan önce bunları yeniden indirmesi gerekir"
       },
       "special.ai-model-tensorflow-hub": {
         "name": "TensorFlow Hub modelleri",
-        "description": "TensorFlow Hub tarafından yerel olarak indirilen ve çıkarılan model modülleri.",
-        "impact": "Yalnızca seçili modüller kaldırılır. Uygulamaların sonraki çalıştırmada bunları yeniden indirip çıkarması gerekir."
+        "description": "TensorFlow Hub tarafından yerel olarak indirilen ve çıkarılan model modülleri",
+        "impact": "Yalnızca seçili modüller kaldırılır. Uygulamaların sonraki çalıştırmada bunları yeniden indirip çıkarması gerekir"
       },
       "special.ai-model-lm-studio": {
         "name": "LM Studio yerel modelleri",
-        "description": "LM Studio tarafından saklanan büyük dil modelleri ve kuantize edilmiş ağırlıklar.",
-        "impact": "Önce LM Studio'yu kapatın. Yalnızca seçili modeller kaldırılır ve yeniden indirilmeleri gerekir."
+        "description": "LM Studio tarafından saklanan büyük dil modelleri ve kuantize edilmiş ağırlıklar",
+        "impact": "Önce LM Studio'yu kapatın. Yalnızca seçili modeller kaldırılır ve yeniden indirilmeleri gerekir"
       },
       "special.ai-model-ollama": {
         "name": "Ollama yerel model kitaplığı",
-        "description": "İndirilmiş Ollama modellerini oluşturan dosyalar.",
-        "impact": "Ollama dosyaları modeller arasında paylaştığı için seçili kitaplık bütün olarak kaldırılır. Önce Ollama'yı kapatın. Modellerin yeniden indirilmesi gerekir."
+        "description": "İndirilmiş Ollama modellerini oluşturan dosyalar",
+        "impact": "Ollama dosyaları modeller arasında paylaştığı için seçili kitaplık bütün olarak kaldırılır. Önce Ollama'yı kapatın. Modellerin yeniden indirilmesi gerekir"
       },
       "special.ai-model-coqui-tts": {
         "name": "Coqui TTS konuşma modelleri",
-        "description": "Coqui TTS tarafından indirilen metinden konuşmaya ve vocoder modelleri.",
-        "impact": "Yalnızca açıkça seçtiğiniz modeller kaldırılır. Konuşma sentezi sırasında gerektiğinde yeniden indirilir."
+        "description": "Coqui TTS tarafından indirilen metinden konuşmaya ve vocoder modelleri",
+        "impact": "Yalnızca açıkça seçtiğiniz modeller kaldırılır. Konuşma sentezi sırasında gerektiğinde yeniden indirilir"
       },
       "special.ai-model-gpt4all": {
         "name": "GPT4All yerel modelleri",
-        "description": "GPT4All'ın varsayılan indirme dizininde saklanan GGUF dil modelleri.",
-        "impact": "Önce GPT4All'ı kapatın. Yalnızca seçili modeller kaldırılır; sohbetler ve LocalDocs korunur."
+        "description": "GPT4All'ın varsayılan indirme dizininde saklanan GGUF dil modelleri",
+        "impact": "Önce GPT4All'ı kapatın. Yalnızca seçili modeller kaldırılır; sohbetler ve LocalDocs korunur"
       },
       "special.ai-model-comfyui": {
         "name": "ComfyUI yerel modelleri",
-        "description": "ComfyUI kurulumları ile paylaşılan veya özel model klasörlerindeki ağırlıklar ve tam model paketleri.",
-        "impact": "Yalnızca seçilen modelleri kalıcı olarak siler; çalışan görevler ve ortak modelleri kullanan diğer uygulamalar etkilenebilir. Kullanımda olduğu veya izin verilmediği için silinemeyen dosyalar atlanır. Özel ağırlıkları yedekleyin. Girdiler, çıktılar ve iş akışları korunur."
+        "description": "ComfyUI kurulumları ile paylaşılan veya özel model klasörlerindeki ağırlıklar ve tam model paketleri",
+        "impact": "Yalnızca seçilen modelleri kalıcı olarak siler; çalışan görevler ve ortak modelleri kullanan diğer uygulamalar etkilenebilir. Kullanımda olduğu veya izin verilmediği için silinemeyen dosyalar atlanır. Özel ağırlıkları yedekleyin. Girdiler, çıktılar ve iş akışları korunur"
       },
       "special.ai-model-jan": {
         "name": "Jan yerel modelleri",
-        "description": "Jan veri klasörü içinde yönetilen yerel modeller.",
-        "impact": "Önce Jan'ı kapatın. Yalnızca seçili modeller kaldırılır; konuşmalar, asistanlar, ayarlar ve günlükler korunur."
+        "description": "Jan veri klasörü içinde yönetilen yerel modeller",
+        "impact": "Önce Jan'ı kapatın. Yalnızca seçili modeller kaldırılır; konuşmalar, asistanlar, ayarlar ve günlükler korunur"
       },
       "project.rust-build-artifacts": {
         "name": "Rust derleme artıkları",
-        "description": "Cargo target çıktıları ve çapraz derleme önbelleği.",
-        "impact": "Kaynak kod ve Cargo yapılandırması korunur. Bir sonraki derlemede target'lar yeniden derlenir."
+        "description": "Cargo target çıktıları ve çapraz derleme önbelleği",
+        "impact": "Kaynak kod ve Cargo yapılandırması korunur. Bir sonraki derlemede target'lar yeniden derlenir"
       },
       "project.node-build-artifacts": {
         "name": "Node.js derleme artıkları",
-        "description": "Node.js projelerindeki bağımlılık klasörleri ve framework derleme önbellekleri.",
-        "impact": "Kaynak kod ve lock dosyaları korunur. Bağımlılıkların ve önbelleklerin yeniden oluşturulması gerekir."
+        "description": "Node.js projelerindeki bağımlılık klasörleri ve framework derleme önbellekleri",
+        "impact": "Kaynak kod ve lock dosyaları korunur. Bağımlılıkların ve önbelleklerin yeniden oluşturulması gerekir"
       },
       "project.react-native-build-artifacts": {
         "name": "React Native derleme artıkları",
-        "description": "React Native projelerindeki Android, iOS, Expo ve Metro önbellekleri.",
-        "impact": "Proje kaynak kodu korunur. Mobil derlemeler bu önbellekleri yeniden oluşturur."
+        "description": "React Native projelerindeki Android, iOS, Expo ve Metro önbellekleri",
+        "impact": "Proje kaynak kodu korunur. Mobil derlemeler bu önbellekleri yeniden oluşturur"
       },
       "project.python-build-artifacts": {
         "name": "Python derleme artıkları",
-        "description": "Python projelerindeki test, tip kontrolü ve bytecode önbellekleri.",
-        "impact": "Kaynak kod ve sanal ortamlar korunur. Araçlar önbelleklerini yeniden oluşturur."
+        "description": "Python projelerindeki test, tip kontrolü ve bytecode önbellekleri",
+        "impact": "Kaynak kod ve sanal ortamlar korunur. Araçlar önbelleklerini yeniden oluşturur"
       },
       "project.maven-build-artifacts": {
         "name": "Maven derleme artıkları",
-        "description": "Maven projelerindeki target klasörleri altında bulunan derlenmiş çıktılar.",
-        "impact": "Kaynak kod ve pom.xml korunur. Bir sonraki derlemede proje yeniden derlenir."
+        "description": "Maven projelerindeki target klasörleri altında bulunan derlenmiş çıktılar",
+        "impact": "Kaynak kod ve pom.xml korunur. Bir sonraki derlemede proje yeniden derlenir"
       },
       "project.gradle-build-artifacts": {
         "name": "Gradle derleme artıkları",
-        "description": "Gradle derleme çıktıları ve proje içi önbellek.",
-        "impact": "Kaynak kod ve derleme betikleri korunur. Bir sonraki derleme çıktıları yeniden oluşturur."
+        "description": "Gradle derleme çıktıları ve proje içi önbellek",
+        "impact": "Kaynak kod ve derleme betikleri korunur. Bir sonraki derleme çıktıları yeniden oluşturur"
       },
       "project.sbt-build-artifacts": {
         "name": "SBT derleme artıkları",
-        "description": "SBT target klasörleri altındaki derlenmiş çıktılar.",
-        "impact": "Scala kaynak kodu ve derleme tanımları korunur. Bir sonraki derlemede target'lar yeniden derlenir."
+        "description": "SBT target klasörleri altındaki derlenmiş çıktılar",
+        "impact": "Scala kaynak kodu ve derleme tanımları korunur. Bir sonraki derlemede target'lar yeniden derlenir"
       },
       "project.dotnet-build-artifacts": {
         "name": ".NET derleme artıkları",
-        "description": ".NET projelerindeki derlenmiş bin ve obj klasörleri.",
-        "impact": "Proje dosyaları ve kaynak kod korunur. Bir sonraki derlemede proje yeniden derlenir."
+        "description": ".NET projelerindeki derlenmiş bin ve obj klasörleri",
+        "impact": "Proje dosyaları ve kaynak kod korunur. Bir sonraki derlemede proje yeniden derlenir"
       },
       "project.swift-build-artifacts": {
         "name": "Swift derleme artıkları",
-        "description": "Swift Package Manager tarafından oluşturulan .build klasörü.",
-        "impact": "Package.swift ve kaynak kod korunur. Bağımlılıklar ve target'lar yeniden derlenir."
+        "description": "Swift Package Manager tarafından oluşturulan .build klasörü",
+        "impact": "Package.swift ve kaynak kod korunur. Bağımlılıklar ve target'lar yeniden derlenir"
       },
       "project.flutter-build-artifacts": {
         "name": "Flutter derleme artıkları",
-        "description": "Flutter ve Dart projelerindeki derleme çıktıları ve araç önbellekleri.",
-        "impact": "Proje kaynak kodu korunur. Flutter kaldırılan klasörleri yeniden oluşturur."
+        "description": "Flutter ve Dart projelerindeki derleme çıktıları ve araç önbellekleri",
+        "impact": "Proje kaynak kodu korunur. Flutter kaldırılan klasörleri yeniden oluşturur"
       },
       "project.cmake-build-artifacts": {
         "name": "CMake derleme artıkları",
-        "description": "CMake projelerinde yaygın olarak kullanılan kaynak ağacı dışı derleme klasörleri.",
-        "impact": "CMakeLists.txt ve kaynak kod korunur. Projenin yeniden yapılandırılması ve derlenmesi gerekir."
+        "description": "CMake projelerinde yaygın olarak kullanılan kaynak ağacı dışı derleme klasörleri",
+        "impact": "CMakeLists.txt ve kaynak kod korunur. Projenin yeniden yapılandırılması ve derlenmesi gerekir"
       },
       "project.zig-build-artifacts": {
         "name": "Zig derleme artıkları",
-        "description": "Zig projelerindeki yerel derleme önbellekleri.",
-        "impact": "build.zig ve kaynak kod korunur. Bir sonraki derlemede target'lar yeniden derlenir."
+        "description": "Zig projelerindeki yerel derleme önbellekleri",
+        "impact": "build.zig ve kaynak kod korunur. Bir sonraki derlemede target'lar yeniden derlenir"
       },
       "project.godot-build-artifacts": {
         "name": "Godot derleme artıkları",
-        "description": "Godot tarafından oluşturulan içe aktarılmış veriler ve düzenleyici önbelleği.",
-        "impact": "Proje varlıkları ve ayarları korunur. Godot kaynakları yeniden içe aktarır."
+        "description": "Godot tarafından oluşturulan içe aktarılmış veriler ve düzenleyici önbelleği",
+        "impact": "Proje varlıkları ve ayarları korunur. Godot kaynakları yeniden içe aktarır"
       },
       "project.elixir-build-artifacts": {
         "name": "Elixir derleme artıkları",
-        "description": "Mix çıktıları ve dil sunucusu önbellekleri.",
-        "impact": "Elixir kaynak kodu ve mix.exs korunur. Araçlar önbelleklerini yeniden oluşturur."
+        "description": "Mix çıktıları ve dil sunucusu önbellekleri",
+        "impact": "Elixir kaynak kodu ve mix.exs korunur. Araçlar önbelleklerini yeniden oluşturur"
       },
       "project.terraform-build-artifacts": {
         "name": "Terraform çalışma dizini",
-        "description": "Terraform proje çalışma klasörlerine indirilen provider ve modüller.",
-        "impact": "Yapılandırma, state ve lock dosyaları korunur. Başlatma işlemi bağımlılıkları yeniden indirebilir."
+        "description": "Terraform proje çalışma klasörlerine indirilen provider ve modüller",
+        "impact": "Yapılandırma, state ve lock dosyaları korunur. Başlatma işlemi bağımlılıkları yeniden indirebilir"
       },
       "project.unity-build-artifacts": {
         "name": "Unity derleme artıkları",
-        "description": "Unity Library, Temp, Obj ve tanılama klasörleri.",
-        "impact": "Assets ve ProjectSettings korunur. Bir projenin yeniden içe aktarılması zaman alabilir."
+        "description": "Unity Library, Temp, Obj ve tanılama klasörleri",
+        "impact": "Assets ve ProjectSettings korunur. Bir projenin yeniden içe aktarılması zaman alabilir"
       },
       "project.unreal-build-artifacts": {
         "name": "Unreal derleme artıkları",
-        "description": "Unreal projelerindeki Binaries, ara çıktılar ve derived-data önbelleği.",
-        "impact": "Proje içeriği ve yapılandırması korunur. Unreal çıktıları yeniden oluşturur."
+        "description": "Unreal projelerindeki Binaries, ara çıktılar ve derived-data önbelleği",
+        "impact": "Proje içeriği ve yapılandırması korunur. Unreal çıktıları yeniden oluşturur"
       },
       "project.cocoapods-build-artifacts": {
         "name": "CocoaPods proje bağımlılıkları",
-        "description": "Proje Podfile'ından yüklenen Pods klasörü.",
-        "impact": "Kaynak kod, Podfile ve lock dosyası korunur. Bağımlılıkların yeniden yüklenmesi gerekir."
+        "description": "Proje Podfile'ından yüklenen Pods klasörü",
+        "impact": "Kaynak kod, Podfile ve lock dosyası korunur. Bağımlılıkların yeniden yüklenmesi gerekir"
       },
       "project.haskell-build-artifacts": {
         "name": "Haskell derleme artıkları",
-        "description": "Yerel Stack ve Cabal derleme klasörleri.",
-        "impact": "Haskell kaynak kodu ve proje yapılandırması korunur. Bir sonraki derlemede target'lar yeniden derlenir."
+        "description": "Yerel Stack ve Cabal derleme klasörleri",
+        "impact": "Haskell kaynak kodu ve proje yapılandırması korunur. Bir sonraki derlemede target'lar yeniden derlenir"
       },
       "project.composer-build-artifacts": {
         "name": "Composer proje bağımlılıkları",
-        "description": "PHP Composer tarafından yüklenen bağımlılıklar.",
-        "impact": "Kaynak dosyalar, composer.json ve lock dosyaları korunur. Bağımlılıkların yeniden yüklenmesi gerekir."
+        "description": "PHP Composer tarafından yüklenen bağımlılıklar",
+        "impact": "Kaynak dosyalar, composer.json ve lock dosyaları korunur. Bağımlılıkların yeniden yüklenmesi gerekir"
       },
       "project.jupyter-build-artifacts": {
         "name": "Jupyter notebook checkpoint'leri",
-        "description": "Jupyter notebook dosyalarının yanında otomatik olarak oluşturulan checkpoint klasörleri.",
-        "impact": "Notebook dosyaları korunur. Düzenlemeye devam ettikçe Jupyter checkpoint'leri yeniden oluşturur."
+        "description": "Jupyter notebook dosyalarının yanında otomatik olarak oluşturulan checkpoint klasörleri",
+        "impact": "Notebook dosyaları korunur. Düzenlemeye devam ettikçe Jupyter checkpoint'leri yeniden oluşturur"
       },
       "project.pixi-build-artifacts": {
         "name": "Pixi proje ortamı",
-        "description": "Bir Pixi projesi için oluşturulan yerel ortam.",
-        "impact": "Kaynak dosyalar, pixi.toml ve lock dosyaları korunur. Ortamın yeniden oluşturulması gerekir."
+        "description": "Bir Pixi projesi için oluşturulan yerel ortam",
+        "impact": "Kaynak dosyalar, pixi.toml ve lock dosyaları korunur. Ortamın yeniden oluşturulması gerekir"
       },
       "special.docker-build-cache": {
         "name": "Docker derleme önbelleği",
-        "description": "Docker'ın kullanılmıyor ve herhangi bir image ile paylaşılmıyor olarak bildirdiği derleme önbelleği.",
-        "impact": "Image'lar, konteynerler, ağlar ve volume'ler korunur. Sonraki derlemelerde önbellek yeniden indirilebilir veya oluşturulabilir."
+        "description": "Docker'ın kullanılmıyor ve herhangi bir image ile paylaşılmıyor olarak bildirdiği derleme önbelleği",
+        "impact": "Image'lar, konteynerler, ağlar ve volume'ler korunur. Sonraki derlemelerde önbellek yeniden indirilebilir veya oluşturulabilir"
       },
       "special.conda-cache": {
         "name": "Conda indirme önbelleği",
-        "description": "Conda tarafından bildirilen indirilmiş paketler ve geçici veriler.",
-        "impact": "Ortamlar ve yüklü paketler korunur. Conda bu dosyaları yeniden indirebilir."
+        "description": "Conda tarafından bildirilen indirilmiş paketler ve geçici veriler",
+        "impact": "Ortamlar ve yüklü paketler korunur. Conda bu dosyaları yeniden indirebilir"
       },
       "special.codex-archived-sessions": {
         "name": "Eski Codex arşivlenmiş oturumları",
-        "description": "30 gündür değiştirilmemiş Codex konuşma arşivleri.",
-        "impact": "Yalnızca seçili arşivlenmiş oturumlar kalıcı olarak kaldırılır. Yeniden açılamaz veya geri getirilemez."
+        "description": "30 gündür değiştirilmemiş Codex konuşma arşivleri",
+        "impact": "Yalnızca seçili arşivlenmiş oturumlar kalıcı olarak kaldırılır. Yeniden açılamaz veya geri getirilemez"
       },
       "special.rust-toolchains": {
         "name": "Ek Rust toolchain'leri",
-        "description": "Varsayılan, aktif, override veya algılanmış proje yapılandırması tarafından gerektirilmeyen yüklü Rust sürümleri.",
-        "impact": "Yalnızca seçili sürümler rustup üzerinden kaldırılır. Bunlara hâlâ ihtiyaç duyan projelerin sürümleri yeniden indirmesi gerekir."
+        "description": "Varsayılan, aktif, override veya algılanmış proje yapılandırması tarafından gerektirilmeyen yüklü Rust sürümleri",
+        "impact": "Yalnızca seçili sürümler rustup üzerinden kaldırılır. Bunlara hâlâ ihtiyaç duyan projelerin sürümleri yeniden indirmesi gerekir"
       },
       "special.dropbox-cache": {
         "name": "Dropbox geçici önbelleği",
@@ -3806,38 +3813,38 @@
       },
       "special.windows-recycle-bin": {
         "name": "Geri Dönüşüm Kutusu",
-        "description": "Mevcut hesabın Windows Geri Dönüşüm Kutusu'ndaki tüm öğeler.",
-        "impact": "Geri Dönüşüm Kutusu boşaltıldıktan sonra dosya ve klasörler geri yüklenemez. Bu öğe varsayılan olarak hiçbir zaman seçilmez."
+        "description": "Mevcut hesabın Windows Geri Dönüşüm Kutusu'ndaki tüm öğeler",
+        "impact": "Geri Dönüşüm Kutusu boşaltıldıktan sonra dosya ve klasörler geri yüklenemez. Bu öğe varsayılan olarak hiçbir zaman seçilmez"
       },
       "special.windows-system-temp": {
         "name": "Sistem geçici dosyaları",
-        "description": "SystemTemp içindeki 7 günden eski dosyaları temizler.",
-        "impact": "Yeni dosyaları korur ve silinemeyen dosyaları atlar. Yönetici izni gerekebilir."
+        "description": "SystemTemp içindeki 7 günden eski dosyaları temizler",
+        "impact": "Yeni dosyaları korur ve silinemeyen dosyaları atlar. Yönetici izni gerekebilir"
       },
       "special.windows-system-logs": {
         "name": "Windows günlük dosyaları",
-        "description": "Windows dizinindeki Panther, Logs ve System32\\LogFiles altında bulunan üç günden eski kurulum, yükseltme ve tanılama günlükleri.",
-        "impact": "Yalnızca sabit Windows günlük konumları ve desteklenen günlük türleri dahil edilir. Kullanımda olan veya hesabınızın erişemediği dosyalar atlanır. WMI\\RtBackup konumundaki Windows izleme yedekleri korunur."
+        "description": "Windows dizinindeki Panther, Logs ve System32\\LogFiles altında bulunan üç günden eski kurulum, yükseltme ve tanılama günlükleri",
+        "impact": "Yalnızca sabit Windows günlük konumları ve desteklenen günlük türleri dahil edilir. Kullanımda olan veya hesabınızın erişemediği dosyalar atlanır. WMI\\RtBackup konumundaki Windows izleme yedekleri korunur"
       },
       "special.windows-internet-cache": {
         "name": "Geçici internet dosyaları",
-        "description": "Windows'un kaldırılabilir olarak bildirdiği geçici internet verileri.",
-        "impact": "Kaydedilmiş parolalar ve tarama geçmişi korunur. Bazı sayfalar yeniden yüklenebilir."
+        "description": "Windows'un kaldırılabilir olarak bildirdiği geçici internet verileri",
+        "impact": "Kaydedilmiş parolalar ve tarama geçmişi korunur. Bazı sayfalar yeniden yüklenebilir"
       },
       "special.windows-delivery-optimization": {
         "name": "Teslim İyileştirme dosyaları",
-        "description": "Windows'un artık ihtiyaç duymadığı güncelleme dağıtım önbelleği.",
-        "impact": "Yüklü güncellemeler korunur. Windows güncelleme verilerini yeniden indirebilir."
+        "description": "Windows'un artık ihtiyaç duymadığı güncelleme dağıtım önbelleği",
+        "impact": "Yüklü güncellemeler korunur. Windows güncelleme verilerini yeniden indirebilir"
       },
       "special.windows-defender-cache": {
         "name": "Microsoft Defender önbelleği",
-        "description": "Windows'un kaldırılabilir olarak bildirdiği geçici Defender verileri.",
-        "impact": "Koruma ayarları, karantina ve mevcut güvenlik tanımları korunur."
+        "description": "Windows'un kaldırılabilir olarak bildirdiği geçici Defender verileri",
+        "impact": "Koruma ayarları, karantina ve mevcut güvenlik tanımları korunur"
       },
       "special.windows-update-cleanup": {
         "name": "Windows Update temizliği",
-        "description": "Windows'un kaldırılabilir olarak bildirdiği, yerini daha yeni sürümlerin aldığı güncelleme dosyaları.",
-        "impact": "Yüklü güncellemeler etkin kalır. Eski güncelleme dosyalarının kaldırılması geri alma seçeneklerini sınırlayabilir."
+        "description": "Windows'un kaldırılabilir olarak bildirdiği, yerini daha yeni sürümlerin aldığı güncelleme dosyaları",
+        "impact": "Yüklü güncellemeler etkin kalır. Eski güncelleme dosyalarının kaldırılması geri alma seçeneklerini sınırlayabilir"
       },
       "special.windows-previous-installations": {
         "name": "Önceki Windows kurulumu",
@@ -3846,8 +3853,8 @@
       },
       "special.macos-universal-binaries": {
         "name": "Universal binary'ler",
-        "description": "Uyumlu Mac uygulamalarında bulunan ek Intel veya Apple silicon kodları.",
-        "impact": "Bu Mac'in ihtiyaç duyduğu kod korunur ve her uygulama temizlik öncesinde ve sonrasında kontrol edilir. Çalışan veya güvenli şekilde değiştirilemeyen uygulamalar atlanır. Her iki işlemci mimarisine yönelik desteği geri yüklemek için uygulamayı yeniden yükleyin veya güncelleyin."
+        "description": "Uyumlu Mac uygulamalarında bulunan ek Intel veya Apple silicon kodları",
+        "impact": "Bu Mac'in ihtiyaç duyduğu kod korunur ve her uygulama temizlik öncesinde ve sonrasında kontrol edilir. Çalışan veya güvenli şekilde değiştirilemeyen uygulamalar atlanır. Her iki işlemci mimarisine yönelik desteği geri yüklemek için uygulamayı yeniden yükleyin veya güncelleyin"
       },
       "app.apple-mail-cache": {
         "name": "Apple Mail önbelleği",
@@ -4789,16 +4796,27 @@
     "usageTitle": "Bellek kullanımı {percent}",
     "smartBadge": "Akıllı temizlik önerilir",
     "description": "Akıllı temizlik yalnızca belleği boşaltır; güvenli ve geri alınabilirdir. Arka plandaki yüksek kullanımlı süreçleri sonlandırmak için aşağıdaki seçeneği açın; önce çalışmanızı kaydedin",
-    "metricsLabel": "Bellek ölçümleri",
-    "unknown": "Kullanılamıyor",
-    "cpuHint": "CPU kullanımı",
-    "diskHint": "Sistem diski kullanımı",
-    "planTitle": "Temizlik planı",
-    "planDescription": "Akıllı temizlik önceliklidir; süreç temizliği isteğe bağlıdır ve onay gerektirir",
-    "confirmHint": "Arka plandaki yüksek kullanımlı süreçler sonlandırılacak. Çalışmanızın kaydedildiğini onaylayın",
-    "smartPlan": "Geçerli plan: Akıllı temizlik",
     "cleaning": "Temizleniyor…",
-    "cleanAction": "Şimdi temizle"
+    "cleanAction": "Şimdi temizle",
+    "columns": {
+      "processName": "Süreç adı",
+      "memoryUsage": "Bellek kullanımı",
+      "suggestion": "Öneri",
+      "cleanSwitch": "Temizleme anahtarı"
+    },
+    "suggestions": {
+      "currentApp": "Geçerli uygulama, korunur",
+      "system": "Sistem süreci, korunur",
+      "highBackground": "Yüksek bellekli arka plan süreci, gerekirse temizle",
+      "background": "Arka plan süreci, isteğe bağlı"
+    },
+    "note": "Akıllı temizleme uygulamaları kapatmaz. Dosya Gezgini ve KmasterMgr her zaman korunur",
+    "selectionSummary": "{count} öğe seçildi, tahmini kazanım {size}",
+    "schemeLabel": "Temizleme planı",
+    "schemeSmart": "Akıllı temizleme",
+    "noProcesses": "Çalışan uygulama yok",
+    "completed": "{count} öğe temizlendi, {size} bellek kazanıldı",
+    "failed": "Bellek temizleme başarısız. Lütfen tekrar deneyin"
   },
   "softwareManagement": {
     "title": "Yazılım Yönetimi",
@@ -4813,7 +4831,11 @@
   "boostBall": {
     "title": "Masaüstü Hızlandırma Topu",
     "dragHint": "Hızlandırma topunu sürükle",
-    "openMain": "Ana pencereyi aç",
-    "boosting": "Hızlandırılıyor…"
+    "boosting": "Hızlandırılıyor…",
+    "runningToast": "Hızlandırılıyor…",
+    "runningDetail": "Bellek, C: diski ve başlangıç öğeleri temizleniyor",
+    "completedToast": "Hızlandırma tamamlandı, {count} öğe temizlendi",
+    "completedDetail": "{memory} bellek ve {disk} disk alanı kazanıldı",
+    "viewResults": "Sonuçları görüntüle"
   }
 }

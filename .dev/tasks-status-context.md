@@ -1,7 +1,7 @@
 # Tasks Status Context
 
-- 最后更新：2026-12-23
-- 当前执行节点：T20（已完成）；CL-001 ~ CL-019 与 T18~T20 已完成
+- 最后更新：2026-12-24
+- 当前执行节点：T21（已完成）；CL-001 ~ CL-020 与 T18~T21 已完成
 
 ## 任务状态
 
@@ -29,6 +29,7 @@
 | T18 | t-018 | completed | 补齐 ARM64 工具链并修复门禁问题；`pnpm check` 全通过（Vitest 253 文件/2777 用例、Rust 全量测试）；ARM64 release helper/KMaster.exe/Explorer DLL/msix 均为 ARM64，NSIS 安装包 17,286,567 字节 SHA-256 `94491AAA...8A5EC99` 已构建发布；未签名，x64 与管理员冒烟待验证 |
 | T19 | t-019 | completed | 合并远端分支 `feat/ui-primary-color-004de5`（UI 配色/概览页/概览 API/特权服务加速路由/产品更名 KmasterMgr）并同步 f94e259d 与高保真设计导出 a6f48769；前端门禁、rustfmt/Clippy/check 通过（`rust:test` 遗留断言已修复并将在 CL-019 全量复验） |
 | T20 | t-020 | completed | CL-019 导航重构/标签页/悬浮加速球/应用卸载缓存/产品命名清理完成；前端 255 文件/2784 用例、Rust 全量测试通过；启动死锁修复（2083d307）后重建 ARM64 未签名安装包 17,311,228 字节 SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`，本地运行时回归通过（主窗口/托盘数据/退出） |
+| T21 | t-021 | completed | CL-020 高保真设计对齐：我的电脑 01.1/一键加速状态、系统工具顶部标签计数并隐藏第二行、悬浮加速球 06.* 设计、内存清理 02.1、共享 smart-boost-store 并行智能加速、启动项智能推荐安全规则；pnpm test 257 文件/2791 用例、coverage 阈值、ESLint/Prettier/i18n/style/architecture/build:frontend 通过；运行时截图验证通过；ARM64 未签名安装包 18,657,210 字节 SHA-256 `399A77FB...F4B790` 已构建 |
 
 ## 检查点
 
