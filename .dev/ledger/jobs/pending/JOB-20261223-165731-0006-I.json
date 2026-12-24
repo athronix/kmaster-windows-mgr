@@ -1,0 +1,13 @@
+{
+  "job_id": "JOB-20261223-165731-0006-I",
+  "task": "intent",
+  "status": "pending",
+  "created_at": "2026-12-23T16:57:31+08:00",
+  "input_id": "IN-20261223-165731-0006",
+  "input_ts": "2026-12-23T16:57:31+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d82494b6bffeilUcWSIMKxwWWE",
+  "transcript_path": "D:\\Users\\towyq\\Documents\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d82494b6bffeilUcWSIMKxwWWE.jsonl",
+  "project_dir": "D:\\Users\\towyq\\Documents\\Projects\\kmaster-windows-mgr",
+  "attempts": 0
+}

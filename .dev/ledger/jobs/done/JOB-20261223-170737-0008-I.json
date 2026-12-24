@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261223-170737-0008-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-23T17:07:37+08:00",
+  "input_id": "IN-20261223-170737-0008",
+  "input_ts": "2026-12-23T17:07:37+08:00",
+  "kind_hint": "interjection_or_approval",
+  "session_id": "ses_d82494b6bffeilUcWSIMKxwWWE",
+  "transcript_path": "D:\\Users\\towyq\\Documents\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d82494b6bffeilUcWSIMKxwWWE.jsonl",
+  "project_dir": "D:\\Users\\towyq\\Documents\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-23T17:15:00+08:00",
+  "summary": "已记录 figma-design skill 意图并同步交接文档"
+}

@@ -124,7 +124,11 @@
 - 默认加速只整理内存工作集，CPU 百分比不一定下降；进程清理为 opt-in 且必须确认。
 - 工具输出中 token 类字符串可能被环境脱敏为占位符；写文档时使用 `<token>` 占位，避免误把示例写死。
 
-### 5.6 台账/文档流程
+### 5.6 Figma 设计协作
+- 高保真设计导出位于 `docs/ui-design/高保真/`：`pages/` 提供按画板拆分的截图、规格与 metadata；`parsed/` 为 `.fig` 离线解析结果；`html/` 为 `fig2html` 离线重建页面；`README.md` 记录目录结构与渲染方式。
+- 设计工具链已沉淀为可复用 skill `figma-design`（`https://github.com/athronix/figma-design`，v1.0.0），覆盖 Figma MCP、fig2design、fig2html、openfig-cli、kiwi-schema 等工具选择、quota 受限时先导出 `.fig` 再离线解析的流程，以及输出目录说明。
+
+### 5.7 台账/文档流程
 - 本仓库要求严格 DDD/plan-first：每次变更更新 `docs/changes/CL-xxx` 与 `.dev` 六索引；本次已用 `session-backfill` 补录全部历史输入意图与进展台账。
 - 任何提交前检查 `git status --short`，不要误提交 `dist-installer/`、`.dev/ledger/transcripts/`、生成的额外图标、临时构建日志等未跟踪文件（除非明确要求）。
 - 未明确要求不要 `git push`；发布/推送前确认用户授权。
