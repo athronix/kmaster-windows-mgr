@@ -1,7 +1,7 @@
 # 用户意图台账（自动生成，请勿手改；源：intent-ledger.json）
 
-- 生成时间：2026-12-24T18:57:15+08:00
-- 条目统计：总 45 / enable 45 / disable 0
+- 生成时间：2026-12-24T19:48:06+08:00
+- 条目统计：总 48 / enable 48 / disable 0
 
 | ID | 意图名称 | 分类 | 来源 | 状态 | 纳入文档 | 实现 |
 |---|---|---|---|---|---|---|
@@ -46,10 +46,13 @@
 | INT-0039 | 内存清理页移除 W 图标并修复开关响应 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
 | INT-0040 | 内存清理方案两套预定义与用户自定义切换 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
 | INT-0041 | 主题颜色“经典芒果”改名为“经典” | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
-| INT-0042 | 深度清理关闭应用提示与高权限执行 | 项目需求/功能需求 | user | enable | docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | partial |
-| INT-0043 | 启动项清理预置方案 | 项目需求/功能需求 | user | enable | docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | partial |
-| INT-0044 | 待应用启动配置项标签页 | 项目需求/功能需求 | user | enable | docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | partial |
-| INT-0045 | 软件管理标签栏移除暂未开放提示 | 项目需求/功能需求 | user | enable | docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | partial |
+| INT-0042 | 深度清理关闭应用提示与高权限执行 | 项目需求/功能需求 | user | enable | docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | done |
+| INT-0043 | 启动项清理预置方案 | 项目需求/功能需求 | user | enable | docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | done |
+| INT-0044 | 待应用启动配置项标签页 | 项目需求/功能需求 | user | enable | docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | done |
+| INT-0045 | 软件管理标签栏移除暂未开放提示 | 项目需求/功能需求 | user | enable | docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | done |
+| INT-0046 | 移除 Windows 托盘指标图标 | 项目需求/界面需求 | user | enable | docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md<br>docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md<br>docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | done |
+| INT-0047 | 悬浮托盘图标直接显示托盘弹窗 | 项目需求/界面需求 | user | enable | docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md<br>docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md<br>docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | done |
+| INT-0048 | CL-023 完善后提交 push 并打包发布新版本 | 项目需求/部署需求 | user | enable | docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md<br>docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md<br>docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | done |
 
 ## 明细
 
@@ -286,7 +289,7 @@
 - 时间：2026-12-23T19:18:50+08:00｜分类：项目需求/部署需求｜来源：user｜状态：enable
 - 内容：在 CL-019 UI/导航重构与命名清理完成后，重新构建并打包原生 Windows ARM64 安装包（内部未签名构建，发布说明需标注未签名限制）。
 - 原文：「要打包一个arm64 的安装包出来」
-- 关联：INT-0024(depends_on)
+- 关联：INT-0024(depends_on)、INT-0048(supplemented_by)
 - 纳入文档：—
 - 实现：done — 已构建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（2026-12-24 修复启动死锁后重建，17,311,228 字节，SHA-256 BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE）；KmasterMgr.exe 44,426,752 字节/helper/Explorer DLL/msix 均 ARM64。
 
@@ -294,7 +297,7 @@
 - 时间：2026-12-24T09:35:33+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
 - 内容：修复部署后打开应用时主界面打不开、托盘弹窗没有数据（托盘指标可显示）、托盘弹窗 Quit 与右键托盘“退出”均无响应的启动阻塞缺陷，确保主界面、托盘弹窗数据与退出功能恢复正常。
 - 原文：「部署完成后打开应用，主界面打不开，托盘弹窗没有数据，托盘指标可以显示」 「点击托盘弹窗quit也退不出来」 「右键托盘图标，点击 “退出” 也没响应」
-- 关联：INT-0022(supplements)、INT-0027(supplemented_by)
+- 关联：INT-0022(supplements)、INT-0027(supplemented_by)、INT-0046(supplemented_by)、INT-0047(supplemented_by)
 - 纳入文档：—
 - 实现：done — 已定位为 boost_ball_set_visible 同步 Tauri 命令在 UI 线程创建悬浮球 WebView 造成主线程死锁；改为 async + run_blocking 工作线程并提交推送 2083d307；重建 ARM64 安装包后本地运行时回归通过：主窗口渲染概览、托盘弹窗显示 CPU 与应用数据、boost-ball 窗口创建可见、resident_quit 退出 exit_code=0。
 
@@ -423,7 +426,7 @@
 - 原文：「深度清理中几项不能成功完成： 需要关闭应用时没弹窗提示关闭应用，权限不够（不是部署时安装了高权限的系统服务了吗？ 执行这些清理动作可由高权限系统服务触发，就应该没圈的问题了）」
 - 关联：INT-0031(supplements)
 - 纳入文档：docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md、docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
-- 实现：partial — CL-022 已实现前端确认框预选/关闭提示/重试入口与 Rust 一次性高权限清理助手路径，cargo check 通过；待 Rust 测试、ARM64 打包与真实 UAC 验证（PRG-0021）。
+- 实现：done — CL-022 已完成并通过前端 261 文件/2811 用例、门禁/构建、Rust 测试、ARM64 未签名安装包与运行时 CDP 回归，提交 6b39ff2a（真实 UAC 清理仍待人工验证）。
 
 ### INT-0043 启动项清理预置方案
 - 时间：2026-12-24T18:50:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
@@ -431,7 +434,7 @@
 - 原文：「启动项清??要给出几个预置的清理方案（保持当前选择——系统现状，智能推荐——智能清理配置，自定义——当开关项配置集与 前面两个配置集不同才显示），类似与这个性能体验配置页面ui」
 - 关联：INT-0033(refines)、INT-0044(supplemented_by)
 - 纳入文档：docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md、docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
-- 实现：partial — CL-022 已实现启动项草稿方案（保持当前选择/智能推荐/自定义）与单测，pnpm test 通过；待打包与运行时回归（PRG-0020）。
+- 实现：done — CL-022 已完成并通过前端 261 文件/2811 用例、门禁/构建、Rust 测试、ARM64 未签名安装包与运行时 CDP 回归，提交 6b39ff2a（真实 UAC 清理仍待人工验证）。
 
 ### INT-0044 待应用启动配置项标签页
 - 时间：2026-12-24T18:50:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
@@ -439,11 +442,35 @@
 - 原文：「在有对启动项开关配置作了修改时在系统工具的标签栏多出一个“待应用启动配置项”标签页，列出要改动的启动项，类似这个页面ui」
 - 关联：INT-0043(supplements)
 - 纳入文档：docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md、docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
-- 实现：partial — CL-022 已实现清理加速/系统工具标签栏“待应用启动配置项”标签、待应用列表与分批应用（PRG-0020）；待打包与运行时回归。
+- 实现：done — CL-022 已完成并通过前端 261 文件/2811 用例、门禁/构建、Rust 测试、ARM64 未签名安装包与运行时 CDP 回归，提交 6b39ff2a（真实 UAC 清理仍待人工验证）。
 
 ### INT-0045 软件管理标签栏移除暂未开放提示
 - 时间：2026-12-24T18:50:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
 - 内容：软件管理页标签栏去掉文字提示“应用市场、分类和更新暂未开放”。
 - 原文：「软件管理 的标签栏 去掉 文字提示 “应用市场、分类和更新暂未开放”」
 - 纳入文档：docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md、docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
-- 实现：partial — CL-022 已移除软件管理标签栏“应用市场、分类和更新暂未开放”提示并同步 locale，测试通过（PRG-0020）。
+- 实现：done — CL-022 已完成并通过前端 261 文件/2811 用例、门禁/构建、Rust 测试、ARM64 未签名安装包与运行时 CDP 回归，提交 6b39ff2a（真实 UAC 清理仍待人工验证）。
+
+### INT-0046 移除 Windows 托盘指标图标
+- 时间：2026-12-24T19:20:00+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
+- 内容：Windows 托盘仅保留虚拟机管家品牌图标，去掉 D/网络上下行/M/C 等指标托盘图标；指标继续通过任务栏展示、悬浮窗与托盘弹窗呈现。
+- 原文：「去掉托盘这些 图标」
+- 关联：INT-0026(supplements)
+- 纳入文档：docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md、docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md、docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
+- 实现：done — CL-023 已实现 Windows 仅保留品牌托盘图标（移除指标托盘图标），提交 18cc3ea8 并随 v1.0.1 发布；运行时日志 tray_handles=1 验证（PRG-0022）。
+
+### INT-0047 悬浮托盘图标直接显示托盘弹窗
+- 时间：2026-12-24T19:20:00+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
+- 内容：鼠标悬浮在 Windows 托盘 KmasterMgr 品牌图标上时不显示原生 tooltip 摘要，直接显示托盘弹窗；重复悬浮/Enter 不得关闭已打开的面板。
+- 原文：「鼠标悬浮在托盘kmasterMgr图标上 不用显示这些信息，直接显示 托盘弹窗 即可」
+- 关联：INT-0026(supplements)
+- 纳入文档：docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md、docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md、docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
+- 实现：done — CL-023 已移除 Windows 品牌图标原生 tooltip，监听 Enter 异步 hover_from 直接打开托盘面板并防止重复悬浮关闭面板，提交 18cc3ea8 并随 v1.0.1 发布（PRG-0022）。
+
+### INT-0048 CL-023 完善后提交 push 并打包发布新版本
+- 时间：2026-12-24T19:20:00+08:00｜分类：项目需求/部署需求｜来源：user｜状态：enable
+- 内容：完成托盘图标与悬浮弹窗修复并验证后，提交本地改动、push main、构建 ARM64 安装包并发布新版本（版本号 1.0.1），发布说明如实标注未签名与未验证范围。
+- 原文：「完善后 提交 push 并 打包 发布 一个新版」
+- 关联：INT-0025(supplements)
+- 纳入文档：docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md、docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md、docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
+- 实现：done — CL-023 已提交并 push main（18cc3ea8），版本 1.0.1 已构建 ARM64 未签名安装包并发布 GitHub Release v1.0.1（PRG-0023）。

@@ -1,7 +1,7 @@
 # 项目任务进展台账（自动生成，请勿手改；源：progress-ledger.json）
 
-- 生成时间：2026-12-24T18:57:15+08:00
-- 最近审计：2026-12-24T18:41:20+08:00（job=JOB-20261224-165526-0007-P，input=IN-20261224-184120-0008）
+- 生成时间：2026-12-24T19:48:06+08:00
+- 最近审计：2026-12-24T19:11:08+08:00（job=JOB-20261224-191108-0011-P，input=IN-20261224-191108-0011）
 
 ## 任务树
 - **ROOT** 项目根
@@ -87,8 +87,10 @@
 | PRG-0017 | 修复启动主线程死锁并推送修复提交 | done | IMP.5 | INT-0026,INT-0027 | .dev/changed-log.md<br>.dev/changing-log.md<br>.dev/project-dev-status.md<br>.dev/tasks-status-context.md<br>.dev/plan-action-tree-list.md<br>docs/test-report.md<br>docs/deployment-operations.md<br>docs/handover.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md |
 | PRG-0018 | 验证修复版ARM64包并提交运行时回归记录 | done | TST.4 | INT-0025,INT-0026,INT-0027 | docs/test-report.md<br>docs/handover.md<br>docs/deployment-operations.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md<br>.dev/changed-log.md<br>.dev/changing-log.md<br>.dev/project-dev-status.md<br>.dev/tasks-status-context.md |
 | PRG-0019 | CL-020高保真设计对齐与智能清理重构交付 | done | IMP.5 | INT-0028,INT-0029,INT-0030,INT-0031,INT-0032,INT-0033 | .dev/changed-log.md<br>.dev/changing-log.md<br>.dev/docs-index.md<br>.dev/plan-action-tree-list.md<br>.dev/project-dev-status.md<br>.dev/tasks-status-context.md<br>docs/changes/CL-020-design-alignment/INVESTIGATION.md<br>docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md<br>docs/changes/CL-020-design-alignment/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md<br>docs/test-report.md<br>docs/handover.md<br>docs/deployment-operations.md |
-| PRG-0020 | CL-022 启动项预置方案与待应用标签实现 | partial | IMP.5 | INT-0043,INT-0044,INT-0045 | .dev/changing-log.md<br>.dev/project-dev-status.md |
-| PRG-0021 | CL-022 深度清理确认与高权限清理助手 | partial | IMP.5 | INT-0042 | .dev/changing-log.md<br>.dev/project-dev-status.md |
+| PRG-0020 | CL-022 启动项预置方案与待应用标签实现 | done | IMP.5 | INT-0043,INT-0044,INT-0045 | .dev/changing-log.md<br>.dev/project-dev-status.md |
+| PRG-0021 | CL-022 深度清理确认与高权限清理助手 | done | IMP.5 | INT-0042 | .dev/changing-log.md<br>.dev/project-dev-status.md |
+| PRG-0022 | CL-023 Windows 托盘仅品牌图标与悬浮弹窗 | done | IMP.5 | INT-0046,INT-0047 | docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md<br>docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md<br>docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md<br>docs/test-report.md |
+| PRG-0023 | KmasterMgr v1.0.1 版本构建与 GitHub 发布 | done | OPS.6 | INT-0048 | docs/handover.md<br>docs/deployment-operations.md<br>docs/test-report.md<br>.dev/changed-log.md |
 
 ## 进展明细
 
@@ -206,13 +208,25 @@
 - 同步文档：.dev/changed-log.md、.dev/changing-log.md、.dev/docs-index.md、.dev/plan-action-tree-list.md、.dev/project-dev-status.md、.dev/tasks-status-context.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md、docs/test-report.md、docs/handover.md、docs/deployment-operations.md
 
 ### PRG-0020 CL-022 启动项预置方案与待应用标签实现
-- 时间：2026-12-24T18:50:25+08:00｜状态：partial｜节点：IMP.5｜意图：INT-0043, INT-0044, INT-0045
-- 描述：新增 src/lib/utils/startup/startup-draft.ts 与单测（保持当前选择/智能推荐/自定义解析、待应用变更与目录刷新协调）；扩展 startup-store 草稿状态机、方案选择与待应用视图；启动项页底栏方案下拉、待应用列表与按禁用/启用分批应用；清理加速与系统工具标签栏动态显示“待应用启动配置项”标签并支持跳转；软件管理标签栏移除“应用市场、分类和更新暂未开放”提示；同步 11 个 locale。pnpm test 261 文件/2811 用例通过，i18n/静态门禁与 vue-tsc 通过。待办：locale 构建预算实测更新、ARM64 打包、运行时 CDP 回归与文档提交。
+- 时间：2026-12-24T18:50:25+08:00｜状态：done｜节点：IMP.5｜意图：INT-0043, INT-0044, INT-0045
+- 描述：新增 src/lib/utils/startup/startup-draft.ts 与单测（保持当前选择/智能推荐/自定义解析、待应用变更与目录刷新协调）；扩展 startup-store 草稿状态机、方案选择与待应用视图；启动项页底栏方案下拉、待应用列表与按禁用/启用分批应用；清理加速与系统工具标签栏动态显示“待应用启动配置项”标签并支持跳转；软件管理标签栏移除“应用市场、分类和更新暂未开放”提示；同步 11 个 locale。pnpm test 261 文件/2811 用例通过，i18n/静态门禁与 vue-tsc 通过。已完成：locale 构建预算按实测更新，ARM64 未签名安装包已构建（18,720,159 字节，SHA-256 52D6E3EB...CA56DE），运行时 CDP 验证方案/自定义/待应用标签与视图/软件管理提示移除，文档回填并提交 6b39ff2a。
 - 文件：src/lib/utils/startup/startup-draft.ts、src/stores/startup-store.ts、src/pages/startup/index.vue、src/layouts/components/md-cleanup-tabs.vue、src/layouts/components/md-system-tools-tabs.vue、src/layouts/md-app-shell.vue、src/pages/software-management/index.vue、src/locales/zh-CN.json、docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md
 - 同步文档：.dev/changing-log.md、.dev/project-dev-status.md
 
 ### PRG-0021 CL-022 深度清理确认与高权限清理助手
-- 时间：2026-12-24T18:50:25+08:00｜状态：partial｜节点：IMP.5｜意图：INT-0042
-- 描述：深度清理确认框打开时预选阻塞清理的运行中应用，主按钮显示“关闭 N 个应用并继续”，关闭面板标题改为“需要关闭运行中的应用”，结果存在失败项时提供“重新清理未完成项”。Rust 侧 CleanupResult 支持反序列化；elevation protocol 新增 Cleanup 能力与 launch_cleanup_helper；新增 src-tauri/src/services/cleanup_helper.rs 一次性高权限清理助手（摘要/nonce 校验、Core 清理、取消与父进程存活检测、Core 数据目录配置）；execute_cleanup 非提权进程优先走高权限助手并触发取消事件，main/lib 接入 helper 模式；cargo check 通过。待办：Rust helper/协议测试、ARM64 构建、真实 UAC 端到端验证、运行时回归与文档提交；当前 KMasterPrivileged 服务未注册清理能力，改用受控一次 elevation 助手路径。
+- 时间：2026-12-24T18:50:25+08:00｜状态：done｜节点：IMP.5｜意图：INT-0042
+- 描述：深度清理确认框打开时预选阻塞清理的运行中应用，主按钮显示“关闭 N 个应用并继续”，关闭面板标题改为“需要关闭运行中的应用”，结果存在失败项时提供“重新清理未完成项”。Rust 侧 CleanupResult 支持反序列化；elevation protocol 新增 Cleanup 能力与 launch_cleanup_helper；新增 src-tauri/src/services/cleanup_helper.rs 一次性高权限清理助手（摘要/nonce 校验、Core 清理、取消与父进程存活检测、Core 数据目录配置）；execute_cleanup 非提权进程优先走高权限助手并触发取消事件，main/lib 接入 helper 模式；cargo check 通过。已完成：Rust 协议/helper 测试（protocol 4、宿主 380 passed/5 ignored）、ARM64 构建、运行时 CDP 验证深度清理确认框默认预选 Chrome 与“关闭 1 个应用并继续”（未确认执行），文档回填并提交 6b39ff2a；真实 UAC 端到端仍未验证。
 - 文件：src/pages/cleanup/components/md-cleanup-plan-dialog.vue、src/pages/cleanup/components/md-cleanup-result-dialog.vue、src/components/custom/md-application-close-panel.vue、src-tauri/crates/kmastermgr-core/src/cleanup/models.rs、src-tauri/crates/kmastermgr-platform/src/elevation.rs、src-tauri/crates/kmastermgr-platform/src/elevation/protocol.rs、src-tauri/src/services/cleanup_helper.rs、src-tauri/src/commands/cleanup.rs、src-tauri/src/main.rs、src-tauri/src/lib.rs
 - 同步文档：.dev/changing-log.md、.dev/project-dev-status.md
+
+### PRG-0022 CL-023 Windows 托盘仅品牌图标与悬浮弹窗
+- 时间：2026-12-24T19:48:00+08:00｜状态：done｜节点：IMP.5｜意图：INT-0046, INT-0047
+- 描述：windows_desired 仅返回品牌图标 DisplayId::App，不再回退为 D/网络/M/C 指标托盘图标；Windows 品牌图标不设置原生 tooltip，DisplayState.summary/set_tooltip 仅非 Windows 启用且 Labels::app_name 条件编译；监听 TrayIconEvent::Enter 异步调用 panel::hover_from，entry_should_skip 保证重复悬浮不关闭已打开面板；顺带修复 CleanupHelperOutcome::Completed 装箱 clippy 告警。cargo fmt/clippy、cargo test -p kmastermgr --lib 381 passed/5 ignored、pnpm test 261 文件/2811 用例通过；ARM64 release exe 运行日志 version=1.0.1 且 tray_handles=1。
+- 文件：src-tauri/src/resident/tray_display/display.rs、src-tauri/src/resident/tray_display/display_tests.rs、src-tauri/src/resident/tray_display/mod.rs、src-tauri/src/resident/tray_display/labels.rs、src-tauri/src/resident/panel.rs、src-tauri/src/services/cleanup_helper.rs、src-tauri/src/commands/cleanup.rs
+- 同步文档：docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md、docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md、docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md、docs/test-report.md
+
+### PRG-0023 KmasterMgr v1.0.1 版本构建与 GitHub 发布
+- 时间：2026-12-24T19:48:00+08:00｜状态：done｜节点：OPS.6｜意图：INT-0048
+- 描述：版本号统一升级至 1.0.1（package.json、tauri.conf.json、Cargo workspace/Cargo.lock），ARM64 release/NSIS 构建通过，安装包 dist-installer/KmasterMgr-1.0.1-arm64-setup.exe 18,839,602 字节 SHA-256 583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794 未签名；提交 18cc3ea8 已 push origin/main；GitHub Release v1.0.1 已发布并上传 ARM64 资产。
+- 文件：package.json、src-tauri/tauri.conf.json、Cargo.toml、Cargo.lock、dist-installer/KmasterMgr-1.0.1-arm64-setup.exe
+- 同步文档：docs/handover.md、docs/deployment-operations.md、docs/test-report.md、.dev/changed-log.md

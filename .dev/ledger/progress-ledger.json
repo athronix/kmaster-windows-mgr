@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-24T19:17:09+08:00",
+  "updated_at": "2026-12-24T19:48:00+08:00",
   "meta": {
-    "next_progress_seq": 22,
+    "next_progress_seq": 24,
     "last_audit_job_id": "JOB-20261224-191108-0011-P",
     "last_audit_input_id": "IN-20261224-191108-0011",
     "last_audit_until": "2026-12-24T19:11:08+08:00",
@@ -1169,6 +1169,73 @@
       "source_job_id": "JOB-20261224-165526-0007-P",
       "created_at": "2026-12-24T18:50:25+08:00",
       "updated_at": "2026-12-24T19:20:00+08:00"
+    },
+    {
+      "id": "PRG-0022",
+      "timestamp": "2026-12-24T19:48:00+08:00",
+      "period": {
+        "from": "2026-12-24T19:11:08+08:00",
+        "to": "2026-12-24T19:46:00+08:00"
+      },
+      "name": "CL-023 Windows 托盘仅品牌图标与悬浮弹窗",
+      "description": "windows_desired 仅返回品牌图标 DisplayId::App，不再回退为 D/网络/M/C 指标托盘图标；Windows 品牌图标不设置原生 tooltip，DisplayState.summary/set_tooltip 仅非 Windows 启用且 Labels::app_name 条件编译；监听 TrayIconEvent::Enter 异步调用 panel::hover_from，entry_should_skip 保证重复悬浮不关闭已打开面板；顺带修复 CleanupHelperOutcome::Completed 装箱 clippy 告警。cargo fmt/clippy、cargo test -p kmastermgr --lib 381 passed/5 ignored、pnpm test 261 文件/2811 用例通过；ARM64 release exe 运行日志 version=1.0.1 且 tray_handles=1。",
+      "status": "done",
+      "related_files": [
+        "src-tauri/src/resident/tray_display/display.rs",
+        "src-tauri/src/resident/tray_display/display_tests.rs",
+        "src-tauri/src/resident/tray_display/mod.rs",
+        "src-tauri/src/resident/tray_display/labels.rs",
+        "src-tauri/src/resident/panel.rs",
+        "src-tauri/src/services/cleanup_helper.rs",
+        "src-tauri/src/commands/cleanup.rs"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0046",
+        "INT-0047"
+      ],
+      "synced_docs": [
+        "docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md",
+        "docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md",
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/test-report.md"
+      ],
+      "source_job_id": "JOB-20261224-191108-0011-P",
+      "created_at": "2026-12-24T19:48:00+08:00",
+      "updated_at": "2026-12-24T19:48:00+08:00"
+    },
+    {
+      "id": "PRG-0023",
+      "timestamp": "2026-12-24T19:48:00+08:00",
+      "period": {
+        "from": "2026-12-24T19:14:26+08:00",
+        "to": "2026-12-24T19:47:40+08:00"
+      },
+      "name": "KmasterMgr v1.0.1 版本构建与 GitHub 发布",
+      "description": "版本号统一升级至 1.0.1（package.json、tauri.conf.json、Cargo workspace/Cargo.lock），ARM64 release/NSIS 构建通过，安装包 dist-installer/KmasterMgr-1.0.1-arm64-setup.exe 18,839,602 字节 SHA-256 583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794 未签名；提交 18cc3ea8 已 push origin/main；GitHub Release v1.0.1 已发布并上传 ARM64 资产。",
+      "status": "done",
+      "related_files": [
+        "package.json",
+        "src-tauri/tauri.conf.json",
+        "Cargo.toml",
+        "Cargo.lock",
+        "dist-installer/KmasterMgr-1.0.1-arm64-setup.exe"
+      ],
+      "task_node_code": "OPS.6",
+      "intent_ids": [
+        "INT-0048"
+      ],
+      "synced_docs": [
+        "docs/handover.md",
+        "docs/deployment-operations.md",
+        "docs/test-report.md",
+        ".dev/changed-log.md"
+      ],
+      "source_job_id": "JOB-20261224-191426-0012-I",
+      "created_at": "2026-12-24T19:48:00+08:00",
+      "updated_at": "2026-12-24T19:48:00+08:00"
     }
   ]
 }

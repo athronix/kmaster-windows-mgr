@@ -55,4 +55,4 @@
 
 - CL-022 已实现深度清理确认框默认预选阻塞应用、关闭提示/结果页重试入口与一次性高权限清理助手路径（受控 elevation broker，UAC 一次授权；KMasterPrivileged 仍未注册清理能力），启动项草稿方案/“待应用启动配置项”标签页与软件管理标签栏提示移除；ARM64 未签名包 `dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`（18,720,159 字节，SHA-256 `52D6E3EB797F49CD9FE50E37A2C0C77C0F3D3A1912FAE4E5D8402D9E32CA56DE`）已重建；真实 UAC 端到端、签名/管理员安装/x64 冒烟未执行。
 
-- CL-023 已移除 Windows 指标托盘图标，仅保留品牌图标；品牌图标不再显示原生 tooltip，悬浮直接弹出托盘面板；版本 1.0.1 ARM64 未签名包 `dist-installer/KmasterMgr-1.0.1-arm64-setup.exe`（18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`）已发布 GitHub Release `v1.0.1`；托盘悬浮人工确认、签名/管理员安装/x64 冒烟未执行。
+- CL-023 已移除 Windows 指标托盘图标，仅保留品牌图标；品牌图标不再显示原生 tooltip，悬浮直接弹出托盘面板；版本 1.0.1 ARM64 未签名包 `dist-installer/KmasterMgr-1.0.1-arm64-setup.exe`（18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`）已发布 GitHub Release `v1.0.1`（https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.1，提交 `18cc3ea8`）；托盘悬浮人工确认、签名/管理员安装/x64 冒烟未执行。

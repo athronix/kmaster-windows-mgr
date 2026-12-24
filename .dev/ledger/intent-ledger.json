@@ -52,7 +52,7 @@
       "IN-20261224-191108-0011",
       "IN-20261224-191426-0012"
     ],
-    "last_processed_at": "2026-12-24T19:17:10+08:00"
+    "last_processed_at": "2026-12-24T19:48:00+08:00"
   },
   "intents": [
     {
@@ -1950,7 +1950,7 @@
       ],
       "source_job_id": "JOB-20261224-191108-0011-I",
       "created_at": "2026-12-24T19:20:00+08:00",
-      "updated_at": "2026-12-24T19:20:00+08:00",
+      "updated_at": "2026-12-24T19:48:00+08:00",
       "name": "移除 Windows 托盘指标图标",
       "content": "Windows 托盘仅保留虚拟机管家品牌图标，去掉 D/网络上下行/M/C 等指标托盘图标；指标继续通过任务栏展示、悬浮窗与托盘弹窗呈现。",
       "category": "项目需求/界面需求",
@@ -1964,8 +1964,8 @@
         }
       ],
       "implementation": {
-        "status": "partial",
-        "note": "CL-023 已实现 Windows 仅保留品牌托盘图标、移除原生 tooltip 并通过 Enter 悬浮事件直接打开托盘面板；Rust 测试/构建与运行时验证进行中（PRG-0022/PRG-0023）。",
+        "status": "done",
+        "note": "CL-023 已实现 Windows 仅保留品牌托盘图标（移除指标托盘图标），提交 18cc3ea8 并随 v1.0.1 发布；运行时日志 tray_handles=1 验证（PRG-0022）。",
         "docs": []
       }
     },
@@ -1988,7 +1988,7 @@
       ],
       "source_job_id": "JOB-20261224-191108-0011-I",
       "created_at": "2026-12-24T19:20:00+08:00",
-      "updated_at": "2026-12-24T19:20:00+08:00",
+      "updated_at": "2026-12-24T19:48:00+08:00",
       "name": "悬浮托盘图标直接显示托盘弹窗",
       "content": "鼠标悬浮在 Windows 托盘 KmasterMgr 品牌图标上时不显示原生 tooltip 摘要，直接显示托盘弹窗；重复悬浮/Enter 不得关闭已打开的面板。",
       "category": "项目需求/界面需求",
@@ -2002,8 +2002,8 @@
         }
       ],
       "implementation": {
-        "status": "partial",
-        "note": "CL-023 已实现 Windows 仅保留品牌托盘图标、移除原生 tooltip 并通过 Enter 悬浮事件直接打开托盘面板；Rust 测试/构建与运行时验证进行中（PRG-0022/PRG-0023）。",
+        "status": "done",
+        "note": "CL-023 已移除 Windows 品牌图标原生 tooltip，监听 Enter 异步 hover_from 直接打开托盘面板并防止重复悬浮关闭面板，提交 18cc3ea8 并随 v1.0.1 发布（PRG-0022）。",
         "docs": []
       }
     },
@@ -2026,7 +2026,7 @@
       ],
       "source_job_id": "JOB-20261224-191426-0012-I",
       "created_at": "2026-12-24T19:20:00+08:00",
-      "updated_at": "2026-12-24T19:20:00+08:00",
+      "updated_at": "2026-12-24T19:48:00+08:00",
       "name": "CL-023 完善后提交 push 并打包发布新版本",
       "content": "完成托盘图标与悬浮弹窗修复并验证后，提交本地改动、push main、构建 ARM64 安装包并发布新版本（版本号 1.0.1），发布说明如实标注未签名与未验证范围。",
       "category": "项目需求/部署需求",
@@ -2040,8 +2040,8 @@
         }
       ],
       "implementation": {
-        "status": "pending",
-        "note": "",
+        "status": "done",
+        "note": "CL-023 已提交并 push main（18cc3ea8），版本 1.0.1 已构建 ARM64 未签名安装包并发布 GitHub Release v1.0.1（PRG-0023）。",
         "docs": []
       }
     }

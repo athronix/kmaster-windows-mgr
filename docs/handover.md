@@ -60,7 +60,7 @@
 - CL-020 本地产物（尚未上传 GitHub Release）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，18,657,210 字节，SHA-256 `399A77FB30423C37AFE080DFF5A8834E908742539ED462BA8B287B38C7F4B790`，未签名；
 - CL-021 本地产物（尚未上传 GitHub Release）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，18,666,621 字节，SHA-256 `A5A44A0CCE85F295FC94ACD86A2208060F593148D5BE87C33C789980361E3C04`，未签名；`KmasterMgr.exe` 46,030,336 字节（ARM64）。
 - CL-022 本地产物（尚未上传 GitHub Release）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，18,720,159 字节，SHA-256 `52D6E3EB797F49CD9FE50E37A2C0C77C0F3D3A1912FAE4E5D8402D9E32CA56DE`，未签名；`KmasterMgr.exe` 46,119,936 字节（ARM64）。深度清理在普通权限下通过既有受控 elevation broker 启动一次性高权限清理助手（KMasterPrivileged 仍未注册清理能力）；真实 UAC 端到端清理未验证。
-- CL-023 / v1.0.1 产物：`dist-installer/KmasterMgr-1.0.1-arm64-setup.exe`，18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`，未签名；`KmasterMgr.exe` 46,381,056 字节（版本 1.0.1，ARM64）。GitHub Release `v1.0.1` 已上传该 ARM64 安装包（内部未签名构建；x64 未构建）。
+- CL-023 / v1.0.1 产物：`dist-installer/KmasterMgr-1.0.1-arm64-setup.exe`，18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`，未签名；`KmasterMgr.exe` 46,381,056 字节（版本 1.0.1，ARM64）。GitHub Release `v1.0.1` 已上传该 ARM64 安装包（内部未签名构建；x64 未构建）：https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.1；代码提交 `18cc3ea8`。
 - CL-019 本地产物（尚未上传 GitHub Release）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`（2026-12-24 修复启动死锁后重建），大小 17,311,228 字节，SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`；`KmasterMgr.exe` 44,426,752 字节、`KMasterPrivileged.exe` 5,164,032 字节、`KMasterExplorer.dll` 114,688 字节均为 ARM64，`explorer_identity.msix` 为 `arm64`；未签名。已本地运行验证主窗口渲染、托盘弹窗数据与退出（`exit_code=0`）。
 
 ### 当前验证基线
