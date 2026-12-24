@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-23T20:29:10+08:00",
+  "updated_at": "2026-12-24T10:09:31+08:00",
   "meta": {
-    "next_intent_seq": 26,
+    "next_intent_seq": 28,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -38,9 +38,13 @@
       "IN-20261223-174420-0007",
       "IN-20261223-182041-0008",
       "IN-20261223-182745-0009",
-      "IN-20261223-191850-0010"
+      "IN-20261223-191850-0010",
+      "IN-20261224-093533-0001",
+      "IN-20261224-093611-0002",
+      "IN-20261224-093928-0003",
+      "IN-20261224-100135-0004"
     ],
-    "last_processed_at": "2026-12-23T19:19:26+08:00"
+    "last_processed_at": "2026-12-24T10:03:13+08:00"
   },
   "intents": [
     {
@@ -904,7 +908,12 @@
       "source_quotes": [
         "主要是UI要完善一下（参见ui设计， docs/ui-design/高保真 （figma设计，高效使用figma设计参考figma-design skill)， 主要是参考，功能导航和布局，页面设计、UI风格、图标、 色调，但设计并不完整，仅ui和交互设计示意参考，并非要照搬，没有设计到的部分，暂时不用改动或自行完善，除非需要更新适配。 ）：\n- 功能分类与导航有所调整...\n- 原先左栏中的“一键加速” ui模块 去掉， 变身为 桌面 “悬浮加速球”...\n- 各个页面的字号、间隔、 图标、 色调、layout 和设计样例尽可能保持一致\n- 当前ui设计里没有设计到的 ui及交互 设计 仍保留原样...\n- 功能没有削减，仅仅是路径、展现和交互有所调整...\n- 托盘弹窗设计基本保持不变...\n- 设置 变为设置中心...\n- 左栏多出\"AI管家\"导航（虚化，暂时不实现）\n- \"应用管理\"/{应用市场，应用分类，应用更新} 标签页暂时虚化不实现...\n- 打开应用卸载页面如果没有缓存数据就自动扫描...\n- 产品名称改为“虚拟机管家”...\n- 代码、包名、文件、文件名中的\"Mangodisk\"...都改为 \"KmasterMgr\""
       ],
-      "related_intents": [],
+      "related_intents": [
+        {
+          "id": "INT-0026",
+          "relation": "supplemented_by"
+        }
+      ],
       "status": "enable",
       "superseded_by": [],
       "supersedes": [],
@@ -922,7 +931,7 @@
       },
       "source_job_id": "JOB-20261223-182745-0009-I",
       "created_at": "2026-12-23T18:55:07+08:00",
-      "updated_at": "2026-12-23T20:05:48+08:00"
+      "updated_at": "2026-12-24T10:03:12+08:00"
     },
     {
       "id": "INT-0023",
@@ -1020,7 +1029,7 @@
       "incorporation_docs": [],
       "implementation": {
         "status": "done",
-        "note": "已构建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（17,322,161 字节，SHA-256 32FC8B81F58276D14F5DF2CC8F36BB7F9743A2D95790EDC7AC30938DA1EF36A8）；KmasterMgr.exe/helper/Explorer DLL/msix 均 ARM64。",
+        "note": "已构建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（2026-12-24 修复启动死锁后重建，17,311,228 字节，SHA-256 BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE）；KmasterMgr.exe 44,426,752 字节/helper/Explorer DLL/msix 均 ARM64。",
         "docs": [
           "docs/test-report.md",
           "docs/deployment-operations.md",
@@ -1030,7 +1039,84 @@
       },
       "source_job_id": "JOB-20261223-191850-0010-I",
       "created_at": "2026-12-23T19:19:17+08:00",
-      "updated_at": "2026-12-23T20:29:10+08:00"
+      "updated_at": "2026-12-24T10:09:31+08:00"
+    },
+    {
+      "id": "INT-0026",
+      "name": "修复部署后启动死锁导致主界面/托盘/退出无响应",
+      "timestamp": "2026-12-24T09:35:33+08:00",
+      "content": "修复部署后打开应用时主界面打不开、托盘弹窗没有数据（托盘指标可显示）、托盘弹窗 Quit 与右键托盘“退出”均无响应的启动阻塞缺陷，确保主界面、托盘弹窗数据与退出功能恢复正常。",
+      "category": "项目需求/功能需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-093533-0001",
+        "IN-20261224-093611-0002",
+        "IN-20261224-093928-0003"
+      ],
+      "source_quotes": [
+        "部署完成后打开应用，主界面打不开，托盘弹窗没有数据，托盘指标可以显示",
+        "点击托盘弹窗quit也退不出来",
+        "右键托盘图标，点击 “退出” 也没响应"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0022",
+          "relation": "supplements"
+        },
+        {
+          "id": "INT-0027",
+          "relation": "supplemented_by"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [],
+      "implementation": {
+        "status": "done",
+        "note": "已定位为 boost_ball_set_visible 同步 Tauri 命令在 UI 线程创建悬浮球 WebView 造成主线程死锁；改为 async + run_blocking 工作线程并提交推送 2083d307；重建 ARM64 安装包后本地运行时回归通过：主窗口渲染概览、托盘弹窗显示 CPU 与应用数据、boost-ball 窗口创建可见、resident_quit 退出 exit_code=0。",
+        "docs": [
+          "docs/test-report.md",
+          "docs/deployment-operations.md",
+          "docs/handover.md",
+          "docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md"
+        ]
+      },
+      "source_job_id": "JOB-20261224-093533-0001-I",
+      "created_at": "2026-12-24T10:03:12+08:00",
+      "updated_at": "2026-12-24T10:09:31+08:00"
+    },
+    {
+      "id": "INT-0027",
+      "name": "编译前先提交并 push 一版",
+      "timestamp": "2026-12-24T10:01:35+08:00",
+      "content": "在编译验证修复前，先将当前修复改动 commit 并 push 到远端 origin/main 一版，再开始编译打包。",
+      "category": "规范/开发规范",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-100135-0004"
+      ],
+      "source_quotes": [
+        "编译前先提交push 一版"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0026",
+          "relation": "supplements"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [],
+      "implementation": {
+        "status": "done",
+        "note": "已提交 2083d307 并 push 到 origin/main。",
+        "docs": []
+      },
+      "source_job_id": "JOB-20261224-100135-0004-I",
+      "created_at": "2026-12-24T10:03:12+08:00",
+      "updated_at": "2026-12-24T10:03:12+08:00"
     }
   ]
 }

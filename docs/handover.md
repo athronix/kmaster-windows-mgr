@@ -53,7 +53,7 @@
   - 大小 18,640,998 字节；SHA-256 `742D1CBB3101ED3E7BB2E4E98D81339ACFE0BC71627401E18E1D0562F03E467D`
   - 本地副本：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe` 与 `dist-installer/kmaster-windows-manager.exe`（若本机存在）
 - 双架构（CL-017）：发布目标为 `x86_64-pc-windows-msvc` 与 `aarch64-pc-windows-msvc`。本机已补齐 ARM64 工具链并完成原生 ARM64 构建；x64 目标仍缺 x64 MSVC/SDK 与 Rust x64 target，未执行构建；所有产物未签名且未生成更新签名产物；管理员安装/升级/卸载、服务注册、WebView2 检测与真实 Explorer 任务栏冒烟未执行。后续按新品牌名 `KmasterMgr` 构建的产物使用 `KmasterMgr-1.0.0-<arch>-setup.exe` 命名。
-- CL-019 本地产物（尚未上传 GitHub Release）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，大小 17,322,161 字节，SHA-256 `32FC8B81F58276D14F5DF2CC8F36BB7F9743A2D95790EDC7AC30938DA1EF36A8`；`KmasterMgr.exe`、`KMasterPrivileged.exe`、`KMasterExplorer.dll` 均为 ARM64，`explorer_identity.msix` 为 `arm64`；未签名。
+- CL-019 本地产物（尚未上传 GitHub Release）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`（2026-12-24 修复启动死锁后重建），大小 17,311,228 字节，SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`；`KmasterMgr.exe` 44,426,752 字节、`KMasterPrivileged.exe` 5,164,032 字节、`KMasterExplorer.dll` 114,688 字节均为 ARM64，`explorer_identity.msix` 为 `arm64`；未签名。已本地运行验证主窗口渲染、托盘弹窗数据与退出（`exit_code=0`）。
 
 ### 当前验证基线
 - 2026-12-23 ARM64 环境 `pnpm check:frontend` 全通过：Vitest 255 文件/2784 用例、`build:frontend` 82 JS chunks/11 locale chunks、ESLint/Prettier/i18n/样式/架构/身份/规则检查通过；`cargo fmt --all -- --check`、ARM64 Clippy、`cargo check --workspace --all-targets` 通过。

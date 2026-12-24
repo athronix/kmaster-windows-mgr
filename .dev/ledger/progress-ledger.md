@@ -1,7 +1,7 @@
 # 项目任务进展台账（自动生成，请勿手改；源：progress-ledger.json）
 
-- 生成时间：2026-12-23T20:29:11+08:00
-- 最近审计：2026-12-23T19:18:50+08:00（job=JOB-20261223-191850-0010-P，input=IN-20261223-191850-0010）
+- 生成时间：2026-12-24T10:09:32+08:00
+- 最近审计：2026-12-24T10:01:35+08:00（job=JOB-20261224-093533-0001-P，input=IN-20261224-100135-0004）
 
 ## 任务树
 - **ROOT** 项目根
@@ -84,6 +84,7 @@
 | PRG-0014 | 合并远端分支 feat/ui-primary-color-004de5 | done | IMP.5 | INT-0019 | .dev/docs-index.md<br>docs/README.md<br>.dev/plan-action-tree-list.md<br>.dev/tasks-status-context.md<br>docs/changes/CL-018-merge-branch-overview-ui/INVESTIGATION.md<br>docs/changes/CL-018-merge-branch-overview-ui/TECHNICAL-SOLUTION.md |
 | PRG-0015 | 合并 docs/ui-design/高保真 高保真设计导出 | done | DES.5 | INT-0020 | docs/README.md<br>.dev/docs-index.md<br>.dev/plan-action-tree-list.md |
 | PRG-0016 | CL-019 UI导航重构与KmasterMgr命名清理 | done | IMP.5 | INT-0021,INT-0022,INT-0023,INT-0024 | .dev/docs-index.md<br>.dev/plan-action-tree-list.md<br>.dev/tasks-status-context.md<br>docs/changes/CL-019-ui-navigation-refactor/INVESTIGATION.md<br>docs/changes/CL-019-ui-navigation-refactor/TECHNICAL-SOLUTION.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md |
+| PRG-0017 | 修复启动主线程死锁并推送修复提交 | done | IMP.5 | INT-0026,INT-0027 | .dev/changed-log.md<br>.dev/changing-log.md<br>.dev/project-dev-status.md<br>.dev/tasks-status-context.md<br>.dev/plan-action-tree-list.md<br>docs/test-report.md<br>docs/deployment-operations.md<br>docs/handover.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md |
 
 ## 进展明细
 
@@ -178,6 +179,12 @@
 
 ### PRG-0016 CL-019 UI导航重构与KmasterMgr命名清理
 - 时间：2026-12-23T19:19:17+08:00｜状态：done｜节点：IMP.5｜意图：INT-0021, INT-0022, INT-0023, INT-0024
-- 描述：完成 CL-019 主体实现：导航/侧栏重构（我的电脑/清理加速/系统工具/AI管家占位/软件管理/设置中心），清理加速与系统工具标签化，内存清理页，软件管理 4 标签（3 个虚化占位+应用卸载），应用卸载自动扫描与 1 天缓存持久化，桌面悬浮加速球独立窗口与设置隐藏开关；将 Mangodisk crate/包名/目录/配置/脚本/测试重命名为 KmasterMgr（保留 LICENSE 与上游来源），清理旧产品名引用。Rust fmt/clippy/check 通过；前端定向用例与构建通过；全量 Vitest 与 Rust 测试进行中。 验证完成：pnpm check:frontend 通过（255 文件/2784 用例、82 JS chunks/11 locale chunks），Rust fmt/clippy/check/test 通过（core 1040/132、privileged-protocol 13、privileged 44/2、宿主 375/5）。 已构建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（17,322,161 字节，SHA-256 32FC8B81...EF36A8），KmasterMgr.exe/helper/Explorer DLL/msix 均 ARM64。
+- 描述：完成 CL-019 主体实现：导航/侧栏重构（我的电脑/清理加速/系统工具/AI管家占位/软件管理/设置中心），清理加速与系统工具标签化，内存清理页，软件管理 4 标签（3 个虚化占位+应用卸载），应用卸载自动扫描与 1 天缓存持久化，桌面悬浮加速球独立窗口与设置隐藏开关；将 Mangodisk crate/包名/目录/配置/脚本/测试重命名为 KmasterMgr（保留 LICENSE 与上游来源），清理旧产品名引用。Rust fmt/clippy/check 通过；前端定向用例与构建通过；全量 Vitest 与 Rust 测试进行中。 验证完成：pnpm check:frontend 通过（255 文件/2784 用例、82 JS chunks/11 locale chunks），Rust fmt/clippy/check/test 通过（core 1040/132、privileged-protocol 13、privileged 44/2、宿主 375/5）。 已构建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（2026-12-24 修复启动死锁后重建，17,311,228 字节，SHA-256 BB6B0952...5DBDE），KmasterMgr.exe/helper/Explorer DLL/msix 均 ARM64。
 - 文件：src/layouts/components/md-sidebar.vue、src/pages/memory-cleanup/index.vue、src/pages/boost-ball/index.vue、src-tauri/src/resident/boost_ball.rs、src/stores/application-store.ts、src-tauri/crates/kmastermgr-core/、src-tauri/crates/kmastermgr-platform/、src-tauri/crates/kmastermgr-privileged/
 - 同步文档：.dev/docs-index.md、.dev/plan-action-tree-list.md、.dev/tasks-status-context.md、docs/changes/CL-019-ui-navigation-refactor/INVESTIGATION.md、docs/changes/CL-019-ui-navigation-refactor/TECHNICAL-SOLUTION.md、docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
+
+### PRG-0017 修复启动主线程死锁并推送修复提交
+- 时间：2026-12-24T10:03:12+08:00｜状态：done｜节点：IMP.5｜意图：INT-0026, INT-0027
+- 描述：排查部署后主界面打不开、托盘弹窗无数据且退出无响应的故障，通过 WebView2 DevTools 确认前端已加载但 Tauri 命令未响应，定位为 boost_ball_set_visible 同步命令在 UI 线程创建悬浮球 WebView 造成事件循环死锁；将命令改为 async + run_blocking 工作线程执行，提交 2083d307 并 push 到 origin/main；清理磁盘后重建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（17,311,228 字节，SHA-256 BB6B0952...5DBDE）；本地运行 release exe 验证主窗口“虚拟机管家”渲染概览、托盘弹窗显示 CPU/应用数据、boost-ball 窗口创建可见、resident_quit 后 application_exit_requested exit_code=0 且进程全部退出。
+- 文件：src-tauri/src/commands/resident.rs、src-tauri/src/resident/boost_ball.rs
+- 同步文档：.dev/changed-log.md、.dev/changing-log.md、.dev/project-dev-status.md、.dev/tasks-status-context.md、.dev/plan-action-tree-list.md、docs/test-report.md、docs/deployment-operations.md、docs/handover.md、docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md

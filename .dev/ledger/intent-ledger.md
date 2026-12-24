@@ -1,7 +1,7 @@
 # 用户意图台账（自动生成，请勿手改；源：intent-ledger.json）
 
-- 生成时间：2026-12-23T20:29:11+08:00
-- 条目统计：总 25 / enable 25 / disable 0
+- 生成时间：2026-12-24T10:09:32+08:00
+- 条目统计：总 27 / enable 27 / disable 0
 
 | ID | 意图名称 | 分类 | 来源 | 状态 | 纳入文档 | 实现 |
 |---|---|---|---|---|---|---|
@@ -30,6 +30,8 @@
 | INT-0023 | 应用卸载自动扫描与1天缓存 | 项目需求/功能需求 | user | enable | docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md | done |
 | INT-0024 | 产品名称统一与Mangodisk命名清理 | 规范/实现规范 | user | enable | docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md | done |
 | INT-0025 | 打包 ARM64 安装包 | 项目需求/部署需求 | user | enable | — | done |
+| INT-0026 | 修复部署后启动死锁导致主界面/托盘/退出无响应 | 项目需求/功能需求 | user | enable | — | done |
+| INT-0027 | 编译前先提交并 push 一版 | 规范/开发规范 | user | enable | — | done |
 
 ## 明细
 
@@ -218,6 +220,7 @@
 - 打开应用卸载页面如果没有缓存数据就自动扫描...
 - 产品名称改为“虚拟机管家”...
 - 代码、包名、文件、文件名中的"Mangodisk"...都改为 "KmasterMgr"」
+- 关联：INT-0026(supplemented_by)
 - 纳入文档：docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md
 - 实现：done — 已完成实现与验证（PRG-0016，Vitest 255 文件/2784 用例、Rust 全量测试通过）。
 
@@ -266,4 +269,20 @@
 - 原文：「要打包一个arm64 的安装包出来」
 - 关联：INT-0024(depends_on)
 - 纳入文档：—
-- 实现：done — 已构建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（17,322,161 字节，SHA-256 32FC8B81F58276D14F5DF2CC8F36BB7F9743A2D95790EDC7AC30938DA1EF36A8）；KmasterMgr.exe/helper/Explorer DLL/msix 均 ARM64。
+- 实现：done — 已构建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（2026-12-24 修复启动死锁后重建，17,311,228 字节，SHA-256 BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE）；KmasterMgr.exe 44,426,752 字节/helper/Explorer DLL/msix 均 ARM64。
+
+### INT-0026 修复部署后启动死锁导致主界面/托盘/退出无响应
+- 时间：2026-12-24T09:35:33+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：修复部署后打开应用时主界面打不开、托盘弹窗没有数据（托盘指标可显示）、托盘弹窗 Quit 与右键托盘“退出”均无响应的启动阻塞缺陷，确保主界面、托盘弹窗数据与退出功能恢复正常。
+- 原文：「部署完成后打开应用，主界面打不开，托盘弹窗没有数据，托盘指标可以显示」 「点击托盘弹窗quit也退不出来」 「右键托盘图标，点击 “退出” 也没响应」
+- 关联：INT-0022(supplements)、INT-0027(supplemented_by)
+- 纳入文档：—
+- 实现：done — 已定位为 boost_ball_set_visible 同步 Tauri 命令在 UI 线程创建悬浮球 WebView 造成主线程死锁；改为 async + run_blocking 工作线程并提交推送 2083d307；重建 ARM64 安装包后本地运行时回归通过：主窗口渲染概览、托盘弹窗显示 CPU 与应用数据、boost-ball 窗口创建可见、resident_quit 退出 exit_code=0。
+
+### INT-0027 编译前先提交并 push 一版
+- 时间：2026-12-24T10:01:35+08:00｜分类：规范/开发规范｜来源：user｜状态：enable
+- 内容：在编译验证修复前，先将当前修复改动 commit 并 push 到远端 origin/main 一版，再开始编译打包。
+- 原文：「编译前先提交push 一版」
+- 关联：INT-0026(supplements)
+- 纳入文档：—
+- 实现：done — 已提交 2083d307 并 push 到 origin/main。

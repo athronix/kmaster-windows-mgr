@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-23T20:29:10+08:00",
+  "updated_at": "2026-12-24T10:09:31+08:00",
   "meta": {
-    "next_progress_seq": 17,
-    "last_audit_job_id": "JOB-20261223-191850-0010-P",
-    "last_audit_input_id": "IN-20261223-191850-0010",
-    "last_audit_until": "2026-12-23T19:18:50+08:00",
+    "next_progress_seq": 18,
+    "last_audit_job_id": "JOB-20261224-093533-0001-P",
+    "last_audit_input_id": "IN-20261224-100135-0004",
+    "last_audit_until": "2026-12-24T10:01:35+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-23T19:18:50+08:00",
-        "last_audit_input_id": "IN-20261223-191850-0010",
-        "last_audit_job_id": "JOB-20261223-191850-0010-P",
+        "last_audit_until": "2026-12-24T10:01:35+08:00",
+        "last_audit_input_id": "IN-20261224-100135-0004",
+        "last_audit_job_id": "JOB-20261224-093533-0001-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -50,7 +50,10 @@
           "IN-20261223-174420-0007",
           "IN-20261223-182041-0008",
           "IN-20261223-182745-0009",
-          "IN-20261223-191850-0010"
+          "IN-20261223-191850-0010",
+          "IN-20261224-093533-0001",
+          "IN-20261224-093928-0003",
+          "IN-20261224-100135-0004"
         ]
       }
     }
@@ -935,7 +938,7 @@
         "from": "2026-12-23T18:27:45+08:00",
         "to": "2026-12-23T19:18:50+08:00"
       },
-      "description": "完成 CL-019 主体实现：导航/侧栏重构（我的电脑/清理加速/系统工具/AI管家占位/软件管理/设置中心），清理加速与系统工具标签化，内存清理页，软件管理 4 标签（3 个虚化占位+应用卸载），应用卸载自动扫描与 1 天缓存持久化，桌面悬浮加速球独立窗口与设置隐藏开关；将 Mangodisk crate/包名/目录/配置/脚本/测试重命名为 KmasterMgr（保留 LICENSE 与上游来源），清理旧产品名引用。Rust fmt/clippy/check 通过；前端定向用例与构建通过；全量 Vitest 与 Rust 测试进行中。 验证完成：pnpm check:frontend 通过（255 文件/2784 用例、82 JS chunks/11 locale chunks），Rust fmt/clippy/check/test 通过（core 1040/132、privileged-protocol 13、privileged 44/2、宿主 375/5）。 已构建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（17,322,161 字节，SHA-256 32FC8B81...EF36A8），KmasterMgr.exe/helper/Explorer DLL/msix 均 ARM64。",
+      "description": "完成 CL-019 主体实现：导航/侧栏重构（我的电脑/清理加速/系统工具/AI管家占位/软件管理/设置中心），清理加速与系统工具标签化，内存清理页，软件管理 4 标签（3 个虚化占位+应用卸载），应用卸载自动扫描与 1 天缓存持久化，桌面悬浮加速球独立窗口与设置隐藏开关；将 Mangodisk crate/包名/目录/配置/脚本/测试重命名为 KmasterMgr（保留 LICENSE 与上游来源），清理旧产品名引用。Rust fmt/clippy/check 通过；前端定向用例与构建通过；全量 Vitest 与 Rust 测试进行中。 验证完成：pnpm check:frontend 通过（255 文件/2784 用例、82 JS chunks/11 locale chunks），Rust fmt/clippy/check/test 通过（core 1040/132、privileged-protocol 13、privileged 44/2、宿主 375/5）。 已构建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（2026-12-24 修复启动死锁后重建，17,311,228 字节，SHA-256 BB6B0952...5DBDE），KmasterMgr.exe/helper/Explorer DLL/msix 均 ARM64。",
       "status": "done",
       "related_files": [
         "src/layouts/components/md-sidebar.vue",
@@ -966,7 +969,41 @@
       ],
       "source_job_id": "JOB-20261223-191850-0010-P",
       "created_at": "2026-12-23T19:19:17+08:00",
-      "updated_at": "2026-12-23T20:29:10+08:00"
+      "updated_at": "2026-12-24T10:09:31+08:00"
+    },
+    {
+      "id": "PRG-0017",
+      "name": "修复启动主线程死锁并推送修复提交",
+      "timestamp": "2026-12-24T10:03:12+08:00",
+      "period": {
+        "from": "2026-12-24T09:35:33+08:00",
+        "to": "2026-12-24T10:01:35+08:00"
+      },
+      "description": "排查部署后主界面打不开、托盘弹窗无数据且退出无响应的故障，通过 WebView2 DevTools 确认前端已加载但 Tauri 命令未响应，定位为 boost_ball_set_visible 同步命令在 UI 线程创建悬浮球 WebView 造成事件循环死锁；将命令改为 async + run_blocking 工作线程执行，提交 2083d307 并 push 到 origin/main；清理磁盘后重建 ARM64 未签名安装包 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe（17,311,228 字节，SHA-256 BB6B0952...5DBDE）；本地运行 release exe 验证主窗口“虚拟机管家”渲染概览、托盘弹窗显示 CPU/应用数据、boost-ball 窗口创建可见、resident_quit 后 application_exit_requested exit_code=0 且进程全部退出。",
+      "status": "done",
+      "related_files": [
+        "src-tauri/src/commands/resident.rs",
+        "src-tauri/src/resident/boost_ball.rs"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0026",
+        "INT-0027"
+      ],
+      "synced_docs": [
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md",
+        ".dev/plan-action-tree-list.md",
+        "docs/test-report.md",
+        "docs/deployment-operations.md",
+        "docs/handover.md",
+        "docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-093533-0001-P",
+      "created_at": "2026-12-24T10:03:12+08:00",
+      "updated_at": "2026-12-24T10:09:31+08:00"
     }
   ]
 }

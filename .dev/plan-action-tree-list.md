@@ -211,3 +211,4 @@
   - T20.3 应用卸载自动扫描与 1 天缓存持久化
   - T20.4 产品身份与 Mangodisk 命名清理（crate/包/文件/配置）及测试验证
   - T20.5 ARM64 release helper 与 NSIS 安装包构建、架构与 SHA-256 校验
+  - T20.6 修复 boost_ball_set_visible UI 线程死锁，重新打包并验证主窗口/托盘数据/退出

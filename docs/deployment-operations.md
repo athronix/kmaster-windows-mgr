@@ -98,6 +98,7 @@ Get-FileHash "dist-installer/KmasterMgr-1.0.0-*-setup.exe" -Algorithm SHA256
 5. 此流程不得冒充已签名版本；发布说明必须注明限制。切换架构重新构建前清理/替换 `src-tauri/resources/privileged/KMasterPrivileged.exe`，不要混用两个架构的 helper。
 6. 2026-12-23 实测（ARM64，未签名）：release helper 5,164,032 字节（PE ARM64）→ `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis --config <override.json>` 成功生成 `KMaster.exe`（44,190,720 字节，ARM64）、`KMasterExplorer.dll`（114,688 字节，ARM64）与 NSIS 安装包 `KMaster-Windows-Manager-1.0.0-arm64-setup.exe`（17,286,567 字节，SHA-256 `94491AAA2157B8631EEC666BD8BAFE5D8F6D6568B42967CE20E57D9DF8A5EC99`）；安装包与二进制均 `NotSigned`。当前会话未提权，未执行管理员安装/服务注册冒烟；x64 目标需另行安装 x64 MSVC/SDK 与 Rust x64 target 后按同一流程构建。
 7. 2026-12-23 CL-019（虚拟机管家 / KmasterMgr）ARM64 未签名构建：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe` 17,322,161 字节，SHA-256 `32FC8B81F58276D14F5DF2CC8F36BB7F9743A2D95790EDC7AC30938DA1EF36A8`；`KmasterMgr.exe`（44,388,864 字节）、`KMasterPrivileged.exe`（5,164,032 字节）、`KMasterExplorer.dll`（114,688 字节）均为 ARM64，`explorer_identity.msix` 为 `arm64`；安装包与二进制均 `NotSigned`。
+8. 2026-12-24 CL-019 启动死锁修复（`2083d307`，`boost_ball_set_visible` 改为异步工作线程）后重建 ARM64 未签名安装包：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe` 17,311,228 字节，SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`；`KmasterMgr.exe` 44,426,752 字节、`KMasterPrivileged.exe` 5,164,032 字节、`KMasterExplorer.dll` 114,688 字节均为 ARM64；本地运行 release 目录 exe 验证主窗口显示、托盘弹窗数据与退出正常。
 
 ## 4. 安装与运行
 

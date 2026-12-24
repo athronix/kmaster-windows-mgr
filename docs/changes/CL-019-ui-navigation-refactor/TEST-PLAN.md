@@ -26,7 +26,8 @@
 - 前端：`pnpm check:frontend` 全部通过（Vitest 255 文件 / 2784 用例、`build:frontend` 82 JS chunks / 11 locale chunks）；`pnpm check:rule-sources`（372）、`check:source-language`、`check:generated-ui`、`check:identity`、`check:i18n`、`check:style-system`、`check:source-architecture` 通过。
 - Rust：`cargo fmt --all -- --check`、ARM64 `pnpm rust:clippy`、`pnpm rust:check` 通过；`pnpm rust:test` 通过（core lib 1040 passed / 132 ignored、privileged-protocol 13 passed、privileged 44 passed / 2 ignored、宿主 375 passed / 5 ignored）。
 - 修复：`X-MangoDisk-AI-Feedback`/签名前缀随命名清理改为 `kmastermgr`，并重算 AI 签名 golden 向量；应用卸载测试适配首次自动扫描条件；紧凑文案去掉句末句号。
-- ARM64 打包：`KmasterMgr_1.0.0_arm64-setup.exe` 17,322,161 字节（本地副本 `dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`），SHA-256 `32FC8B81F58276D14F5DF2CC8F36BB7F9743A2D95790EDC7AC30938DA1EF36A8`；`KmasterMgr.exe`/helper/Explorer DLL/msix 均 ARM64；未签名。
+- 启动死锁修复（2026-12-24）：主窗口启动调用 `boost_ball_set_visible` 时同步在 UI 线程创建悬浮球 WebView 导致事件循环死锁，主界面不显示、托盘弹窗数据命令无响应、托盘退出无效；改为 async 命令 + `run_blocking` 工作线程创建窗口（提交 `2083d307`）。重新打包后运行时回归：主窗口标题“虚拟机管家”并渲染概览内容、托盘弹窗显示 CPU 利用率与应用数据、`boost-ball` 窗口创建可见、`resident_quit` 正常退出（`exit_code=0`）。
+- ARM64 打包（2026-12-24 重建）：`KmasterMgr_1.0.0_arm64-setup.exe` 17,311,228 字节（本地副本 `dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`），SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`；`KmasterMgr.exe` 44,426,752 字节、helper 5,164,032 字节、Explorer DLL 114,688 字节及 msix 均 ARM64；未签名。
 
 ## 5. 未验证限制
 
