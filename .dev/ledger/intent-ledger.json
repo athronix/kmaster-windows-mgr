@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-24T12:24:52+08:00",
+  "updated_at": "2026-12-24T16:08:25+08:00",
   "meta": {
-    "next_intent_seq": 34,
+    "next_intent_seq": 42,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -43,9 +43,10 @@
       "IN-20261224-093611-0002",
       "IN-20261224-093928-0003",
       "IN-20261224-100135-0004",
-      "IN-20261224-110731-0005"
+      "IN-20261224-110731-0005",
+      "IN-20261224-144916-0006"
     ],
-    "last_processed_at": "2026-12-24T12:24:52+08:00"
+    "last_processed_at": "2026-12-24T16:08:25+08:00"
   },
   "intents": [
     {
@@ -1159,7 +1160,7 @@
       ],
       "source_job_id": "JOB-20261224-110731-0005-I",
       "created_at": "2026-12-24T12:24:49+08:00",
-      "updated_at": "2026-12-24T12:24:49+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
       "name": "我的电脑页严格对齐高保真01.1布局",
       "content": "“我的电脑”页面 UI 布局与格调严格按照 docs/ui-design/高保真 01.1 设计实现：顶部电脑加速主视觉，下方设备状态、设备信息、启动项、磁盘空间 2×2 卡片；并参考 01.2~01.5 实现一键加速点击前、进行中（进度/取消）、收尾与完成状态。",
       "category": "项目需求/界面需求",
@@ -1171,6 +1172,10 @@
         {
           "id": "INT-0021",
           "relation": "supplements"
+        },
+        {
+          "id": "INT-0035",
+          "relation": "supplemented_by"
         }
       ],
       "implementation": {
@@ -1244,7 +1249,7 @@
       ],
       "source_job_id": "JOB-20261224-110731-0005-I",
       "created_at": "2026-12-24T12:24:49+08:00",
-      "updated_at": "2026-12-24T12:24:49+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
       "name": "桌面悬浮球严格按06.*与加速后设计",
       "content": "桌面悬浮加速球严格按照 docs/ui-design/高保真 06.*.png 与 加速后.png 设计实现（56×280 深色竖版组件：盾牌拖拽、内存占比环、上下行速率、CPU/温度、火箭点火动效与加速浮层）。",
       "category": "项目需求/界面需求",
@@ -1255,6 +1260,18 @@
         {
           "id": "INT-0022",
           "relation": "refines"
+        },
+        {
+          "id": "INT-0035",
+          "relation": "supplemented_by"
+        },
+        {
+          "id": "INT-0036",
+          "relation": "refined_by"
+        },
+        {
+          "id": "INT-0037",
+          "relation": "refined_by"
         }
       ],
       "implementation": {
@@ -1286,7 +1303,7 @@
       ],
       "source_job_id": "JOB-20261224-110731-0005-I",
       "created_at": "2026-12-24T12:24:49+08:00",
-      "updated_at": "2026-12-24T12:24:49+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
       "name": "内存清理标签页按02.1设计实现",
       "content": "清理加速→内存清理标签页严格按照 docs/ui-design/高保真 02.1 设计实现：摘要条（占用率/说明/智能清理推荐）、进程名称/内存占用/清理建议/清理开关列表、说明条与底栏（已选择数量/预计释放/清理方案/立即清理）。",
       "category": "项目需求/界面需求",
@@ -1297,6 +1314,14 @@
         {
           "id": "INT-0021",
           "relation": "supplements"
+        },
+        {
+          "id": "INT-0039",
+          "relation": "refined_by"
+        },
+        {
+          "id": "INT-0040",
+          "relation": "refined_by"
         }
       ],
       "implementation": {
@@ -1328,7 +1353,7 @@
       ],
       "source_job_id": "JOB-20261224-110731-0005-I",
       "created_at": "2026-12-24T12:24:49+08:00",
-      "updated_at": "2026-12-24T12:24:49+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
       "name": "一键加速并行执行三项智能清理",
       "content": "点击一键加速时并行执行内存清理、C 盘深度清理与启动项清理，并以“智能推荐”安全清理方案直接执行，支持进度、取消与完成分项结果；概览页与桌面悬浮球共用该工作流。",
       "category": "项目需求/功能需求",
@@ -1351,6 +1376,14 @@
         {
           "id": "INT-0033",
           "relation": "depends_on"
+        },
+        {
+          "id": "INT-0034",
+          "relation": "supplemented_by"
+        },
+        {
+          "id": "INT-0037",
+          "relation": "refined_by"
         }
       ],
       "implementation": {
@@ -1382,7 +1415,7 @@
       ],
       "source_job_id": "JOB-20261224-110731-0005-I",
       "created_at": "2026-12-24T12:24:49+08:00",
-      "updated_at": "2026-12-24T12:24:49+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
       "name": "启动项智能推荐安全方案规则",
       "content": "启动项清理的“智能推荐”安全清理方案：禁用纯用户应用的启动文件夹、计划任务、高级自动运行及更新相关启动项；保留系统服务、安全防护、输入法、驱动、系统计划任务、注册表启动等系统/受保护启动项。",
       "category": "项目需求/功能需求",
@@ -1397,6 +1430,10 @@
         {
           "id": "INT-0032",
           "relation": "depended_on_by"
+        },
+        {
+          "id": "INT-0038",
+          "relation": "supplemented_by"
         }
       ],
       "implementation": {
@@ -1408,6 +1445,313 @@
           "docs/user-guide.md",
           "docs/product-features.md"
         ]
+      }
+    },
+    {
+      "id": "INT-0034",
+      "timestamp": "2026-12-24T16:10:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-144916-0006"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-021-ui-fixes/INVESTIGATION.md",
+        "docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-021-ui-fixes/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-144916-0006-I",
+      "created_at": "2026-12-24T16:10:00+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
+      "name": "一键加速点击报错修复",
+      "content": "点击“我的电脑/一键加速”后不得出现报错；修复启动项预检会话过期导致的 request invalid 错误。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "我的电脑/一键加速 点击后有报错 @pasted-image-1.png"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0032",
+          "relation": "supplements"
+        }
+      ],
+      "implementation": {
+        "status": "pending",
+        "note": "",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0035",
+      "timestamp": "2026-12-24T16:10:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-144916-0006"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-021-ui-fixes/INVESTIGATION.md",
+        "docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-021-ui-fixes/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-144916-0006-I",
+      "created_at": "2026-12-24T16:10:00+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
+      "name": "设备状态卡片与悬浮球显示 CPU 温度",
+      "content": "设备状态卡片和桌面悬浮加速球需显示 CPU 温度值；无可用传感器/不支持硬件时如实显示不可用占位。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "设备状态卡片 和桌面悬浮加速球的cpu温度没显示值 @pasted-image-2.png"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0028",
+          "relation": "supplements"
+        },
+        {
+          "id": "INT-0030",
+          "relation": "supplements"
+        }
+      ],
+      "implementation": {
+        "status": "pending",
+        "note": "",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0036",
+      "timestamp": "2026-12-24T16:10:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-144916-0006"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-021-ui-fixes/INVESTIGATION.md",
+        "docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-021-ui-fixes/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-144916-0006-I",
+      "created_at": "2026-12-24T16:10:00+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
+      "name": "悬浮球整球拖动与右键隐藏菜单",
+      "content": "桌面悬浮加速球整球可移动位置；右键菜单可设置隐藏悬浮球（并可在设置中心重新显示）。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "桌面悬浮加速球应该可以移动位置，右键还可以设置隐藏与否。"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0030",
+          "relation": "refines"
+        }
+      ],
+      "implementation": {
+        "status": "pending",
+        "note": "",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0037",
+      "timestamp": "2026-12-24T16:10:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-144916-0006"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-021-ui-fixes/INVESTIGATION.md",
+        "docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-021-ui-fixes/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-144916-0006-I",
+      "created_at": "2026-12-24T16:10:00+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
+      "name": "悬浮球双击内存环仅执行安全内存整理",
+      "content": "仅双击悬浮球 memory 占用圆环图标时触发“清理加速/内存清理”的仅安全内存整理，不执行“我的电脑/一键加速”的并行磁盘与启动项清理。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "只有双击memory占用图标时才启用 清理加速/内存清理（仅安全的内存整理），非 我的电脑/一键加速 功能。"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0032",
+          "relation": "refines"
+        },
+        {
+          "id": "INT-0030",
+          "relation": "refines"
+        }
+      ],
+      "implementation": {
+        "status": "pending",
+        "note": "",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0038",
+      "timestamp": "2026-12-24T16:10:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-144916-0006"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-021-ui-fixes/INVESTIGATION.md",
+        "docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-021-ui-fixes/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-144916-0006-I",
+      "created_at": "2026-12-24T16:10:00+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
+      "name": "启动项开关切换报错修复",
+      "content": "启动项清理页面点击切换启动项开关时不得报错；全局 catalog 会话过期时自动刷新并重试。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "启动项清理页面 点击切换 启动项的开关时 报错 @pasted-image-3.png"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0033",
+          "relation": "supplements"
+        }
+      ],
+      "implementation": {
+        "status": "pending",
+        "note": "",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0039",
+      "timestamp": "2026-12-24T16:10:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-144916-0006"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-021-ui-fixes/INVESTIGATION.md",
+        "docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-021-ui-fixes/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-144916-0006-I",
+      "created_at": "2026-12-24T16:10:00+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
+      "name": "内存清理页移除 W 图标并修复开关响应",
+      "content": "内存清理页面移除 “W” Web 图标；修复点击进程项目开关切换按钮无响应，确保选中状态与选择集更新。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "内存清理页面 去掉 “w\" web 图标，点击项目开关切换按钮没响应，"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0031",
+          "relation": "refines"
+        }
+      ],
+      "implementation": {
+        "status": "pending",
+        "note": "",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0040",
+      "timestamp": "2026-12-24T16:10:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-144916-0006"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-021-ui-fixes/INVESTIGATION.md",
+        "docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-021-ui-fixes/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-144916-0006-I",
+      "created_at": "2026-12-24T16:10:00+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
+      "name": "内存清理方案两套预定义与用户自定义切换",
+      "content": "内存清理方案下拉提供“智能清理”（不选任何进程，仅安全内存整理）与“同时清理高占用进程”（预选高占用可清理进程，清理时同时结束）两套预定义方案；切换方案自动切换进程选择集；用户手动改动选择集与两套预定义不同时，下拉自动增加并选中“用户自定义”。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "清理方案的下拉选择框里应该有两种预定义方案：智能清理（仅仅是安全整理，无进程项被选择清理） 和 同时清理高占用进程  （会预先选择一些可清理的高占用进程，清理时除了内存整理外，会清理这些进程）， 当切换方案时会自动切换进程项选择集，当选项集不同与上面两个集合时——用户手动改动进程选择项，清理方案下拉选择框多一个”用户自定义“ 项目，并选择此项目。 @pasted-image-4.png"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0031",
+          "relation": "refines"
+        }
+      ],
+      "implementation": {
+        "status": "pending",
+        "note": "",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0041",
+      "timestamp": "2026-12-24T16:10:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-144916-0006"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/user-guide.md",
+        "docs/product-features.md",
+        "docs/changes/CL-021-ui-fixes/INVESTIGATION.md",
+        "docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-021-ui-fixes/TEST-PLAN.md"
+      ],
+      "source_job_id": "JOB-20261224-144916-0006-I",
+      "created_at": "2026-12-24T16:10:00+08:00",
+      "updated_at": "2026-12-24T16:10:00+08:00",
+      "name": "主题颜色“经典芒果”改名为“经典”",
+      "content": "设置中心“主题颜色”中的“经典芒果”改为“经典”（所有支持语言同步）。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "这里的“经典芒果” 改为“经典” @pasted-image-5.png"
+      ],
+      "related_intents": [],
+      "implementation": {
+        "status": "pending",
+        "note": "",
+        "docs": []
       }
     }
   ]

@@ -338,6 +338,19 @@ pub async fn boost_ball_set_expanded(app: tauri::AppHandle, expanded: bool) -> C
 }
 
 #[tauri::command]
+pub async fn boost_ball_show_menu(window: tauri::WebviewWindow) -> CommandResult<()> {
+    if window.label() != resident::boost_ball::LABEL {
+        return Err(super::error::CommandError::invalid_input(
+            "boost_ball_show_menu",
+        ));
+    }
+    into_command_result(
+        "boost_ball_show_menu",
+        resident::boost_ball::show_menu(&window),
+    )
+}
+
+#[tauri::command]
 pub async fn boost_ball_open_main(app: tauri::AppHandle) -> CommandResult<()> {
     into_command_result(
         "boost_ball_open_main",

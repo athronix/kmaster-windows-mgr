@@ -2609,7 +2609,7 @@
     },
     "colorThemeTitle": "Farbpalette",
     "colorThemeDescription": "Farben unabhängig vom hellen oder dunklen Modus auswählen",
-    "colorThemeMango": "Mango klassisch",
+    "colorThemeMango": "Klassisch",
     "colorThemeWarmGray": "Warmes Grau",
     "themeTitle": "Darstellung",
     "themeDescription": "Hellen, dunklen oder Systemmodus verwenden",
@@ -4816,7 +4816,9 @@
     "schemeSmart": "Intelligente Bereinigung",
     "noProcesses": "Keine laufenden Anwendungen",
     "completed": "{count} Elemente bereinigt, {size} Arbeitsspeicher freigegeben",
-    "failed": "Bereinigung des Arbeitsspeichers fehlgeschlagen. Bitte erneut versuchen"
+    "failed": "Bereinigung des Arbeitsspeichers fehlgeschlagen. Bitte erneut versuchen",
+    "schemeProcessCleanup": "Auch speicherintensive Prozesse bereinigen",
+    "schemeCustom": "Benutzerdefiniert"
   },
   "softwareManagement": {
     "title": "Softwareverwaltung",
@@ -4830,12 +4832,14 @@
   },
   "boostBall": {
     "title": "Desktop-Beschleunigungskugel",
-    "dragHint": "Beschleunigungskugel ziehen",
     "boosting": "Beschleunige…",
-    "runningToast": "Wird beschleunigt…",
-    "runningDetail": "Arbeitsspeicher, C: und Autostart werden bereinigt",
-    "completedToast": "Beschleunigung abgeschlossen, {count} Elemente bereinigt",
-    "completedDetail": "{memory} Arbeitsspeicher und {disk} Speicherplatz freigegeben",
-    "viewResults": "Ergebnisse anzeigen"
+    "runningToast": "Arbeitsspeicher wird optimiert…",
+    "runningDetail": "Nur sichere Speicheroptimierung",
+    "completedToast": "Speicheroptimierung abgeschlossen, {size} freigegeben",
+    "completedDetail": "Sicher und umkehrbar; Datenträger und Autostart bleiben unberührt",
+    "failedToast": "Speicheroptimierung fehlgeschlagen",
+    "openMain": "Hauptfenster öffnen",
+    "hideAction": "Schwebenden Ball ausblenden",
+    "memoryOnlyHint": "Doppelklicken zum Speicheroptimieren"
   }
 }

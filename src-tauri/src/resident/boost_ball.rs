@@ -4,7 +4,9 @@
 use std::sync::Mutex;
 
 use tauri::{
-    Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindowBuilder, WindowEvent,
+    menu::{Menu, MenuItem, PredefinedMenuItem},
+    Emitter, Manager, PhysicalPosition, PhysicalSize, WebviewUrl, WebviewWindowBuilder,
+    WindowEvent,
 };
 
 pub const LABEL: &str = "boost-ball";
@@ -49,6 +51,7 @@ fn ensure_window(app: &tauri::AppHandle) -> tauri::Result<()> {
         .build()?;
     #[cfg(windows)]
     crate::webview_recovery::install(&window);
+    install_menu(&window);
     window.on_window_event(|event| {
         if let WindowEvent::CloseRequested { api, .. } = event {
             api.prevent_close();
@@ -63,6 +66,70 @@ fn ensure_window(app: &tauri::AppHandle) -> tauri::Result<()> {
     }
     log::info!("boost_ball_created outcome=hidden_until_visible");
     Ok(())
+}
+
+fn install_menu(window: &tauri::WebviewWindow) {
+    let app = window.app_handle().clone();
+    window.on_menu_event(move |window, event| match event.id().as_ref() {
+        "boost-ball-hide" => {
+            let _ = window.emit("boost-ball-menu-action", "hide");
+        }
+        "boost-ball-open" => {
+            let app = app.clone();
+            tauri::async_runtime::spawn(async move {
+                if let Err(error) = super::main_window::open(
+                    &app,
+                    super::main_window::Destination::Main,
+                    "boost_ball_menu",
+                ) {
+                    log::warn!("boost_ball_menu_open_failed error={error}");
+                }
+            });
+        }
+        "boost-ball-settings" => {
+            let app = app.clone();
+            tauri::async_runtime::spawn(async move {
+                if let Err(error) = super::main_window::open(
+                    &app,
+                    super::main_window::Destination::Settings,
+                    "boost_ball_menu",
+                ) {
+                    log::warn!("boost_ball_menu_settings_failed error={error}");
+                }
+            });
+        }
+        _ => {}
+    });
+}
+
+pub fn show_menu(window: &tauri::WebviewWindow) -> tauri::Result<()> {
+    let app = window.app_handle();
+    let labels = crate::services::native_labels::NativeLabels::load(app);
+    let hide = MenuItem::with_id(
+        app,
+        "boost-ball-hide",
+        labels.text("/boostBall/hideAction"),
+        true,
+        None::<&str>,
+    )?;
+    let open = MenuItem::with_id(
+        app,
+        "boost-ball-open",
+        labels.text("/boostBall/openMain"),
+        true,
+        None::<&str>,
+    )?;
+    let settings = MenuItem::with_id(
+        app,
+        "boost-ball-settings",
+        labels.text("/systemStatus/settings"),
+        true,
+        None::<&str>,
+    )?;
+    let separator = PredefinedMenuItem::separator(app)?;
+    let menu = Menu::with_items(app, &[&open, &settings, &separator, &hide])?;
+    log::info!("boost_ball_menu_open locale={}", labels.locale);
+    window.popup_menu(&menu)
 }
 
 pub fn set_visible(app: &tauri::AppHandle, visible: bool) -> tauri::Result<()> {
@@ -117,7 +184,7 @@ pub fn set_expanded(app: &tauri::AppHandle, expanded: bool) -> tauri::Result<()>
 pub fn open_main(app: &tauri::AppHandle) -> tauri::Result<()> {
     super::main_window::open(
         app,
-        super::main_window::Destination::Cleanup,
+        super::main_window::Destination::Main,
         "boost_ball_open_main",
     )
 }

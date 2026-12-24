@@ -2609,7 +2609,7 @@
     },
     "colorThemeTitle": "Palette de couleurs",
     "colorThemeDescription": "Choisir les couleurs indépendamment du mode clair ou sombre",
-    "colorThemeMango": "Mangue classique",
+    "colorThemeMango": "Classique",
     "colorThemeWarmGray": "Gris chaud",
     "themeTitle": "Apparence",
     "themeDescription": "Choisir le mode clair, sombre ou celui du système",
@@ -4816,7 +4816,9 @@
     "schemeSmart": "Nettoyage intelligent",
     "noProcesses": "Aucune application en cours d’exécution",
     "completed": "{count} éléments nettoyés, {size} de mémoire libérés",
-    "failed": "Échec du nettoyage de la mémoire. Veuillez réessayer"
+    "failed": "Échec du nettoyage de la mémoire. Veuillez réessayer",
+    "schemeProcessCleanup": "Nettoyer aussi les processus à forte consommation de mémoire",
+    "schemeCustom": "Personnalisé"
   },
   "softwareManagement": {
     "title": "Gestion des logiciels",
@@ -4830,12 +4832,14 @@
   },
   "boostBall": {
     "title": "Boule d’accélération",
-    "dragHint": "Déplacer la boule d’accélération",
     "boosting": "Accélération…",
-    "runningToast": "Accélération…",
-    "runningDetail": "Nettoyage de la mémoire, du disque C : et du démarrage",
-    "completedToast": "Accélération terminée, {count} éléments nettoyés",
-    "completedDetail": "{memory} de mémoire et {disk} de disque libérés",
-    "viewResults": "Voir les résultats"
+    "runningToast": "Organisation de la mémoire…",
+    "runningDetail": "Uniquement une optimisation sûre de la mémoire",
+    "completedToast": "Nettoyage de la mémoire terminé, {size} libérés",
+    "completedDetail": "Sûr et réversible ; disque et démarrage inchangés",
+    "failedToast": "Échec du nettoyage de la mémoire",
+    "openMain": "Ouvrir la fenêtre principale",
+    "hideAction": "Masquer la boule flottante",
+    "memoryOnlyHint": "Double-cliquez pour optimiser la mémoire"
   }
 }

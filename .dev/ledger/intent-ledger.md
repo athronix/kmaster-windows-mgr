@@ -1,7 +1,7 @@
 # 用户意图台账（自动生成，请勿手改；源：intent-ledger.json）
 
-- 生成时间：2026-12-24T12:24:54+08:00
-- 条目统计：总 33 / enable 33 / disable 0
+- 生成时间：2026-12-24T16:09:48+08:00
+- 条目统计：总 41 / enable 41 / disable 0
 
 | ID | 意图名称 | 分类 | 来源 | 状态 | 纳入文档 | 实现 |
 |---|---|---|---|---|---|---|
@@ -38,6 +38,14 @@
 | INT-0031 | 内存清理标签页按02.1设计实现 | 项目需求/界面需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-020-design-alignment/INVESTIGATION.md<br>docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md<br>docs/changes/CL-020-design-alignment/TEST-PLAN.md | done |
 | INT-0032 | 一键加速并行执行三项智能清理 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-020-design-alignment/INVESTIGATION.md<br>docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md<br>docs/changes/CL-020-design-alignment/TEST-PLAN.md | done |
 | INT-0033 | 启动项智能推荐安全方案规则 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-020-design-alignment/INVESTIGATION.md<br>docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md<br>docs/changes/CL-020-design-alignment/TEST-PLAN.md | done |
+| INT-0034 | 一键加速点击报错修复 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
+| INT-0035 | 设备状态卡片与悬浮球显示 CPU 温度 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
+| INT-0036 | 悬浮球整球拖动与右键隐藏菜单 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
+| INT-0037 | 悬浮球双击内存环仅执行安全内存整理 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
+| INT-0038 | 启动项开关切换报错修复 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
+| INT-0039 | 内存清理页移除 W 图标并修复开关响应 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
+| INT-0040 | 内存清理方案两套预定义与用户自定义切换 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
+| INT-0041 | 主题颜色“经典芒果”改名为“经典” | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
 
 ## 明细
 
@@ -298,7 +306,7 @@
 - 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
 - 内容：“我的电脑”页面 UI 布局与格调严格按照 docs/ui-design/高保真 01.1 设计实现：顶部电脑加速主视觉，下方设备状态、设备信息、启动项、磁盘空间 2×2 卡片；并参考 01.2~01.5 实现一键加速点击前、进行中（进度/取消）、收尾与完成状态。
 - 原文：「我的电脑 页面 ui layout 和格调 要 严格按照 设计进行 "01.1-我的电脑.png"」 「我的电脑/一键加速 整个点击前、中后的 卡片设计 可以参考 这5张设计 "01.{1-5}-我的电脑*.png"」
-- 关联：INT-0021(supplements)
+- 关联：INT-0021(supplements)、INT-0035(supplemented_by)
 - 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
 - 实现：done — 已按 01.1 重排 overview 页面并实现 01.2~01.5 加速状态；高保真布局经本地运行时截图比对。
 
@@ -314,7 +322,7 @@
 - 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
 - 内容：桌面悬浮加速球严格按照 docs/ui-design/高保真 06.*.png 与 加速后.png 设计实现（56×280 深色竖版组件：盾牌拖拽、内存占比环、上下行速率、CPU/温度、火箭点火动效与加速浮层）。
 - 原文：「桌面悬浮球的设计应该严格按照设计进行 "{06.*.png，加速后.png}"，加速球指的是桌面上的这个显示组件」
-- 关联：INT-0022(refines)
+- 关联：INT-0022(refines)、INT-0035(supplemented_by)、INT-0036(refined_by)、INT-0037(refined_by)
 - 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
 - 实现：done — 已实现 56×280 boost-ball 窗口、设计组件样式、火箭 GIF 点火、左右浮层与展开/收起命令；本地运行时截图比对。
 
@@ -322,7 +330,7 @@
 - 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
 - 内容：清理加速→内存清理标签页严格按照 docs/ui-design/高保真 02.1 设计实现：摘要条（占用率/说明/智能清理推荐）、进程名称/内存占用/清理建议/清理开关列表、说明条与底栏（已选择数量/预计释放/清理方案/立即清理）。
 - 原文：「内存清理标签页的设计 "02.1-清理加速-·-内存清理.png"」
-- 关联：INT-0021(supplements)
+- 关联：INT-0021(supplements)、INT-0039(refined_by)、INT-0040(refined_by)
 - 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
 - 实现：done — 已重写 memory-cleanup 页面为 02.1 布局，基于运行中应用内存列表生成可切换进程行，保留 Web 面板 W 入口，立即清理执行正常退出请求与内存整理；运行时截图比对。
 
@@ -330,7 +338,7 @@
 - 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
 - 内容：点击一键加速时并行执行内存清理、C 盘深度清理与启动项清理，并以“智能推荐”安全清理方案直接执行，支持进度、取消与完成分项结果；概览页与桌面悬浮球共用该工作流。
 - 原文：「其中的逻辑为，点击一键加速就是 并行进行 （内存清理、深度清理、启动项清理）并以“智能推荐“ 的安全清理方案直接执行」
-- 关联：INT-0022(supplements)、INT-0033(depends_on)、INT-0033(supplemented_by)、INT-0033(depends_on)
+- 关联：INT-0022(supplements)、INT-0033(depends_on)、INT-0033(supplemented_by)、INT-0033(depends_on)、INT-0034(supplemented_by)、INT-0037(refined_by)
 - 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
 - 实现：done — 新增 smart-boost-store 通过 Promise.allSettled 并行执行内存释放、标准清理推荐规则执行与启动项推荐禁用；提供进度/取消/分项结果并接入 overview 与 boost-ball。
 
@@ -338,6 +346,69 @@
 - 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
 - 内容：启动项清理的“智能推荐”安全清理方案：禁用纯用户应用的启动文件夹、计划任务、高级自动运行及更新相关启动项；保留系统服务、安全防护、输入法、驱动、系统计划任务、注册表启动等系统/受保护启动项。
 - 原文：「启动项清理 的 "智能推荐" 安全清理方案就是 disable 纯用户应用（计划任务、启动文件夹、高级自动运行类型的启动项，与update相关的启动项）的启动项，保留涉及到系统服务、安全防护、输入法、驱动相关、系统计划任务的启动项（系统项，服务、注册表启动等启动项 ）」
-- 关联：INT-0032(supplements)、INT-0032(depended_on_by)
+- 关联：INT-0032(supplements)、INT-0032(depended_on_by)、INT-0038(supplemented_by)
 - 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
 - 实现：done — 新增 startup-smart-recommendation 纯函数规则与单测，接入 smart-boost-store 和启动项页“智能推荐清理”按钮。
+
+### INT-0034 一键加速点击报错修复
+- 时间：2026-12-24T16:10:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：点击“我的电脑/一键加速”后不得出现报错；修复启动项预检会话过期导致的 request invalid 错误。
+- 原文：「我的电脑/一键加速 点击后有报错 @pasted-image-1.png」
+- 关联：INT-0032(supplements)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-021-ui-fixes/INVESTIGATION.md、docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-021-ui-fixes/TEST-PLAN.md
+- 实现：pending
+
+### INT-0035 设备状态卡片与悬浮球显示 CPU 温度
+- 时间：2026-12-24T16:10:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：设备状态卡片和桌面悬浮加速球需显示 CPU 温度值；无可用传感器/不支持硬件时如实显示不可用占位。
+- 原文：「设备状态卡片 和桌面悬浮加速球的cpu温度没显示值 @pasted-image-2.png」
+- 关联：INT-0028(supplements)、INT-0030(supplements)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-021-ui-fixes/INVESTIGATION.md、docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-021-ui-fixes/TEST-PLAN.md
+- 实现：pending
+
+### INT-0036 悬浮球整球拖动与右键隐藏菜单
+- 时间：2026-12-24T16:10:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：桌面悬浮加速球整球可移动位置；右键菜单可设置隐藏悬浮球（并可在设置中心重新显示）。
+- 原文：「桌面悬浮加速球应该可以移动位置，右键还可以设置隐藏与否。」
+- 关联：INT-0030(refines)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-021-ui-fixes/INVESTIGATION.md、docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-021-ui-fixes/TEST-PLAN.md
+- 实现：pending
+
+### INT-0037 悬浮球双击内存环仅执行安全内存整理
+- 时间：2026-12-24T16:10:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：仅双击悬浮球 memory 占用圆环图标时触发“清理加速/内存清理”的仅安全内存整理，不执行“我的电脑/一键加速”的并行磁盘与启动项清理。
+- 原文：「只有双击memory占用图标时才启用 清理加速/内存清理（仅安全的内存整理），非 我的电脑/一键加速 功能。」
+- 关联：INT-0032(refines)、INT-0030(refines)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-021-ui-fixes/INVESTIGATION.md、docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-021-ui-fixes/TEST-PLAN.md
+- 实现：pending
+
+### INT-0038 启动项开关切换报错修复
+- 时间：2026-12-24T16:10:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：启动项清理页面点击切换启动项开关时不得报错；全局 catalog 会话过期时自动刷新并重试。
+- 原文：「启动项清理页面 点击切换 启动项的开关时 报错 @pasted-image-3.png」
+- 关联：INT-0033(supplements)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-021-ui-fixes/INVESTIGATION.md、docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-021-ui-fixes/TEST-PLAN.md
+- 实现：pending
+
+### INT-0039 内存清理页移除 W 图标并修复开关响应
+- 时间：2026-12-24T16:10:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：内存清理页面移除 “W” Web 图标；修复点击进程项目开关切换按钮无响应，确保选中状态与选择集更新。
+- 原文：「内存清理页面 去掉 “w" web 图标，点击项目开关切换按钮没响应，」
+- 关联：INT-0031(refines)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-021-ui-fixes/INVESTIGATION.md、docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-021-ui-fixes/TEST-PLAN.md
+- 实现：pending
+
+### INT-0040 内存清理方案两套预定义与用户自定义切换
+- 时间：2026-12-24T16:10:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：内存清理方案下拉提供“智能清理”（不选任何进程，仅安全内存整理）与“同时清理高占用进程”（预选高占用可清理进程，清理时同时结束）两套预定义方案；切换方案自动切换进程选择集；用户手动改动选择集与两套预定义不同时，下拉自动增加并选中“用户自定义”。
+- 原文：「清理方案的下拉选择框里应该有两种预定义方案：智能清理（仅仅是安全整理，无进程项被选择清理） 和 同时清理高占用进程  （会预先选择一些可清理的高占用进程，清理时除了内存整理外，会清理这些进程）， 当切换方案时会自动切换进程项选择集，当选项集不同与上面两个集合时——用户手动改动进程选择项，清理方案下拉选择框多一个”用户自定义“ 项目，并选择此项目。 @pasted-image-4.png」
+- 关联：INT-0031(refines)
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-021-ui-fixes/INVESTIGATION.md、docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-021-ui-fixes/TEST-PLAN.md
+- 实现：pending
+
+### INT-0041 主题颜色“经典芒果”改名为“经典”
+- 时间：2026-12-24T16:10:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：设置中心“主题颜色”中的“经典芒果”改为“经典”（所有支持语言同步）。
+- 原文：「这里的“经典芒果” 改为“经典” @pasted-image-5.png」
+- 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-021-ui-fixes/INVESTIGATION.md、docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-021-ui-fixes/TEST-PLAN.md
+- 实现：pending

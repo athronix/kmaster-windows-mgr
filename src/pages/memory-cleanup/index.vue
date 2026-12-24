@@ -5,7 +5,6 @@ import { toast } from 'vue-sonner';
 
 import MdPageShell from '@/components/custom/md-page-shell.vue';
 import MdSwitch from '@/components/custom/md-switch.vue';
-import MdTooltip from '@/components/custom/md-tooltip.vue';
 import MdIcon from '@/components/icons/md-icon.vue';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import MdCleanupTabs from '@/layouts/components/md-cleanup-tabs.vue';
@@ -15,21 +14,17 @@ import type { ApplicationMemory } from '@/lib/models/system-resources/system-res
 import { LoggerService } from '@/lib/services/diagnostics/logger-service';
 import { ResidentService } from '@/lib/services/resident/resident-service';
 import { ByteSizeService } from '@/lib/services/settings/byte-size-service';
-import { LinkService } from '@/lib/services/shell/link-service';
-import { readWebPanelStatus, setWebPanelEnabled } from '@/lib/services/web-panel/web-panel-service';
-import type { WebPanelStatus } from '@/lib/services/web-panel/web-panel-service';
 import { cachedMetricValue } from '@/lib/utils/system-resources/metric-reading';
 import { estimateMemoryReclaimableBytes } from '@/lib/utils/system-resources/memory-release-estimate';
 import { useTrayPanelStore } from '@/stores/tray-panel-store';
 
+import { highMemoryProcessIds, resolveMemoryCleanupScheme, type MemoryCleanupScheme } from './memory-cleanup-scheme';
 import { memoryCleanupRows, type MemoryCleanupRow } from './memory-cleanup-view';
 
 const { t } = useI18n({ useScope: 'global' });
 const trayStore = useTrayPanelStore();
 
 const running = ref(false);
-const webPanel = ref<WebPanelStatus | null>(null);
-const webBusy = ref(false);
 const selectedIds = ref<string[]>([]);
 const applications = ref<ApplicationMemory[]>([]);
 let stopReading: (() => void) | null = null;
@@ -54,6 +49,30 @@ const selectionText = computed(() =>
     size: ByteSizeService.diskCapacity(estimatedBytes.value),
   })
 );
+
+const highMemoryIds = computed(() => highMemoryProcessIds(rows.value));
+const cleanupScheme = computed<MemoryCleanupScheme>(() =>
+  resolveMemoryCleanupScheme(
+    selectedRows.value.map(row => row.id),
+    highMemoryIds.value
+  )
+);
+const schemeLabel = computed(() => {
+  if (cleanupScheme.value === 'smart') return t('memoryCleanup.schemeSmart');
+  if (cleanupScheme.value === 'processCleanup') return t('memoryCleanup.schemeProcessCleanup');
+  return t('memoryCleanup.schemeCustom');
+});
+const schemeOptions = computed(() => [
+  { value: 'smart', label: t('memoryCleanup.schemeSmart') },
+  { value: 'processCleanup', label: t('memoryCleanup.schemeProcessCleanup') },
+  ...(cleanupScheme.value === 'custom' ? [{ value: 'custom', label: t('memoryCleanup.schemeCustom') }] : []),
+]);
+
+function updateScheme(value: unknown) {
+  if (running.value) return;
+  if (value === 'smart') selectedIds.value = [];
+  else if (value === 'processCleanup') selectedIds.value = [...highMemoryIds.value];
+}
 
 function formatPercent(value: number | null): string {
   return value === null || !Number.isFinite(value) ? '—' : `${Math.round(value)}%`;
@@ -119,34 +138,6 @@ async function cleanMemory() {
   }
 }
 
-async function openWebPanel() {
-  if (webBusy.value) return;
-  webBusy.value = true;
-  try {
-    let status = webPanel.value;
-    if (!status?.enabled || !status.accessUrl) {
-      status = await setWebPanelEnabled(true, true);
-      webPanel.value = status;
-    }
-    if (!status.accessUrl) throw new Error('web panel URL unavailable');
-    await LinkService.open(status.accessUrl);
-  } catch (error) {
-    LoggerService.warn('memory_cleanup', 'web_panel_open_failed', { error });
-    toast.error(t('boost.result.failed'));
-  } finally {
-    webBusy.value = false;
-  }
-}
-
-async function refreshWebPanel() {
-  try {
-    const status = await readWebPanelStatus();
-    if (!disposed) webPanel.value = status;
-  } catch {
-    if (!disposed) webPanel.value = null;
-  }
-}
-
 async function connectReading() {
   if (disposed || stopReading || connecting) return;
   connecting = true;
@@ -169,7 +160,6 @@ function disconnectReading() {
 onMounted(() => {
   void connectReading();
   void refreshApplications();
-  void refreshWebPanel();
 });
 
 onActivated(() => {
@@ -197,21 +187,7 @@ onBeforeUnmount(() => {
           <h2>{{ t('memoryCleanup.usageTitle', { percent: memoryPercent }) }}</h2>
           <p>{{ t('memoryCleanup.description') }}</p>
         </div>
-        <div class="summary-actions">
-          <span class="summary-badge">{{ t('memoryCleanup.smartBadge') }}</span>
-          <MdTooltip :text="t('boost.web')">
-            <button
-              type="button"
-              class="web-panel-button"
-              :class="{ active: webPanel?.enabled }"
-              :disabled="webBusy"
-              :aria-label="t('boost.web')"
-              @click="openWebPanel"
-            >
-              W
-            </button>
-          </MdTooltip>
-        </div>
+        <span class="summary-badge">{{ t('memoryCleanup.smartBadge') }}</span>
       </section>
 
       <div class="process-table">
@@ -251,12 +227,14 @@ onBeforeUnmount(() => {
         <span class="selection-text">{{ selectionText }}</span>
         <div class="cleanup-actions">
           <span class="scheme-label">{{ t('memoryCleanup.schemeLabel') }}</span>
-          <Select model-value="smart" :disabled="running">
+          <Select :model-value="cleanupScheme" :disabled="running" @update:model-value="updateScheme">
             <SelectTrigger class="scheme-select" :aria-label="t('memoryCleanup.schemeLabel')">
-              <SelectValue>{{ t('memoryCleanup.schemeSmart') }}</SelectValue>
+              <SelectValue>{{ schemeLabel }}</SelectValue>
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="smart">{{ t('memoryCleanup.schemeSmart') }}</SelectItem>
+              <SelectItem v-for="option in schemeOptions" :key="option.value" :value="option.value">
+                {{ option.label }}
+              </SelectItem>
             </SelectContent>
           </Select>
           <button type="button" class="clean-button" :disabled="running" :aria-busy="running" @click="cleanMemory">
@@ -329,14 +307,9 @@ onBeforeUnmount(() => {
   line-height: 22px;
 }
 
-.summary-actions {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-}
-
 .summary-badge {
+  flex: none;
+  margin-left: auto;
   border-radius: 5px;
   padding: 2px 13px;
   background: color-mix(in srgb, var(--success) 16%, var(--card));
@@ -345,31 +318,6 @@ onBeforeUnmount(() => {
   font-weight: 500;
   line-height: 20px;
   white-space: nowrap;
-}
-
-.web-panel-button {
-  display: inline-grid;
-  width: 26px;
-  height: 26px;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--control-primary) 34%, var(--border));
-  border-radius: 6px;
-  padding: 0;
-  background: transparent;
-  color: var(--control-primary);
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.web-panel-button:hover:not(:disabled),
-.web-panel-button.active {
-  background: color-mix(in srgb, var(--control-primary) 10%, transparent);
-}
-
-.web-panel-button:disabled {
-  cursor: progress;
-  opacity: 0.65;
 }
 
 .process-table {
@@ -524,8 +472,7 @@ onBeforeUnmount(() => {
   opacity: 0.68;
 }
 
-.clean-button:focus-visible,
-.web-panel-button:focus-visible {
+.clean-button:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }

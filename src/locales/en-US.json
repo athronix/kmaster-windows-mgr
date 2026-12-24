@@ -2609,7 +2609,7 @@
     },
     "colorThemeTitle": "Theme color",
     "colorThemeDescription": "Choose a color palette independently of light or dark mode",
-    "colorThemeMango": "Classic Mango",
+    "colorThemeMango": "Classic",
     "colorThemeWarmGray": "Warm Gray",
     "themeTitle": "Theme",
     "themeDescription": "Use a light, dark, or system theme",
@@ -4816,7 +4816,9 @@
     "schemeSmart": "Smart cleanup",
     "noProcesses": "No running applications",
     "completed": "Cleaned {count} items, freed {size} memory",
-    "failed": "Memory cleanup failed. Please try again"
+    "failed": "Memory cleanup failed. Please try again",
+    "schemeProcessCleanup": "Clean high-memory processes too",
+    "schemeCustom": "Custom"
   },
   "softwareManagement": {
     "title": "Software Manager",
@@ -4830,12 +4832,14 @@
   },
   "boostBall": {
     "title": "Desktop Boost Ball",
-    "dragHint": "Drag desktop boost ball",
     "boosting": "Boosting…",
-    "runningToast": "Boosting…",
-    "runningDetail": "Cleaning memory, C: disk and startup items",
-    "completedToast": "Boost complete, cleaned {count} items",
-    "completedDetail": "Freed {memory} memory and {disk} disk space",
-    "viewResults": "View results"
+    "runningToast": "Organizing memory…",
+    "runningDetail": "Safe memory trim only",
+    "completedToast": "Memory cleanup complete, freed {size}",
+    "completedDetail": "Safe and reversible; disk and startup items are untouched",
+    "failedToast": "Memory cleanup failed",
+    "openMain": "Open main window",
+    "hideAction": "Hide floating ball",
+    "memoryOnlyHint": "Double-click to trim memory"
   }
 }

@@ -303,6 +303,7 @@ let unlistenResident: (() => void) | null = null;
 let unlistenOpenAbout: (() => void) | null = null;
 let shellMounted = true;
 let stopUpdateNotice: (() => void) | undefined;
+let stopSettingsSync: (() => void) | undefined;
 let stopDiskWatch: (() => void) | undefined;
 
 function initializeDisks(): Promise<void> {
@@ -370,6 +371,14 @@ onMounted(() => {
   cleanupStore.initialize();
   preloadFeaturePages();
   void appUpdateStore.initialize();
+  void ApplicationWindowService.onSettingsChanged(() => {
+    void store.loadSettings();
+  })
+    .then(stop => {
+      if (shellMounted) stopSettingsSync = stop;
+      else stop();
+    })
+    .catch(error => store.reportError(error));
   // Every window reads the same native result. Acquiring a download handle
   // from a completed check does not issue another network request.
   void BackgroundUpdateService.watch(notice => {
@@ -452,6 +461,7 @@ onBeforeUnmount(() => {
   shellMounted = false;
   window.removeEventListener('resize', syncSidebarExpansion);
   stopUpdateNotice?.();
+  stopSettingsSync?.();
   stopDiskWatch?.();
   unlistenOpenAbout?.();
   unlistenResident?.();

@@ -6,22 +6,28 @@ import rocketGif from '@/assets/images/boost-ball-rocket.gif';
 import MdBoostShieldIcon from '@/components/icons/md-boost-shield-icon.vue';
 import MdIcon from '@/components/icons/md-icon.vue';
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
+import type { MemoryReleaseResult } from '@/lib/models/resident/resident';
 import { LoggerService } from '@/lib/services/diagnostics/logger-service';
 import { ResidentService } from '@/lib/services/resident/resident-service';
+import { PreferenceStorageService } from '@/lib/services/settings/preference-storage-service';
 import { ByteSizeService } from '@/lib/services/settings/byte-size-service';
 import { BoostBallService } from '@/lib/services/boost/boost-ball-service';
 import { cachedMetricValue } from '@/lib/utils/system-resources/metric-reading';
-import { useSmartBoostStore } from '@/stores/smart-boost-store';
+import { useAppStore } from '@/stores/app-store';
 import { useTrayPanelStore } from '@/stores/tray-panel-store';
 
 const { t } = useI18n({ useScope: 'global' });
-const smartBoostStore = useSmartBoostStore();
+const appStore = useAppStore();
 const trayStore = useTrayPanelStore();
 
-const showResultToast = ref(false);
-let resultTimer: ReturnType<typeof setTimeout> | undefined;
+const memoryRunning = ref(false);
+const memoryResult = ref<MemoryReleaseResult | null>(null);
+const showMemoryToast = ref(false);
+let memoryToastTimer: ReturnType<typeof setTimeout> | undefined;
 let stopReading: (() => void) | null = null;
+let stopMenuAction: (() => void) | null = null;
 let disposed = false;
+let dragOrigin: { x: number; y: number } | null = null;
 
 const reading = computed(() => trayStore.reading);
 const memoryPercent = computed(() => {
@@ -43,12 +49,12 @@ const networkRates = computed(() => {
     upload: rateParts(value?.transmittedBytesPerSecond ?? null),
   };
 });
-const running = computed(() => smartBoostStore.status === 'running');
-const toasting = computed(() => running.value || showResultToast.value);
-const result = computed(() => smartBoostStore.result);
-
-const formattedMemory = computed(() => ByteSizeService.diskCapacity(result.value?.memoryFreedBytes ?? 0));
-const formattedDisk = computed(() => ByteSizeService.diskCapacity(result.value?.deepFreedBytes ?? 0));
+const running = computed(() => memoryRunning.value);
+const toasting = computed(() => memoryRunning.value || showMemoryToast.value);
+const formattedFreedMemory = computed(() =>
+  ByteSizeService.diskCapacity(memoryResult.value?.observedReductionBytes ?? 0)
+);
+const memoryCompleted = computed(() => memoryResult.value?.status === 'completed');
 
 function rateParts(bytesPerSecond: number | null): { value: string; unit: string } {
   if (bytesPerSecond === null || !Number.isFinite(bytesPerSecond) || bytesPerSecond < 0) {
@@ -62,26 +68,75 @@ function rateParts(bytesPerSecond: number | null): { value: string; unit: string
   return { value: kilobytes >= 100 ? kilobytes.toFixed(0) : kilobytes.toFixed(1), unit: 'K/s' };
 }
 
-async function boost() {
-  if (running.value) return;
-  showResultToast.value = false;
-  if (resultTimer) {
-    clearTimeout(resultTimer);
-    resultTimer = undefined;
+async function boostMemory() {
+  if (memoryRunning.value) return;
+  memoryRunning.value = true;
+  memoryResult.value = null;
+  showMemoryToast.value = false;
+  if (memoryToastTimer) {
+    clearTimeout(memoryToastTimer);
+    memoryToastTimer = undefined;
   }
-  await smartBoostStore.run();
+  try {
+    const result = await ResidentService.releaseMemory();
+    memoryResult.value = result;
+    showMemoryToast.value = true;
+    void trayStore.load();
+    memoryToastTimer = setTimeout(() => {
+      showMemoryToast.value = false;
+      memoryToastTimer = undefined;
+    }, 5000);
+  } catch (error) {
+    LoggerService.warn('boost-ball', 'memory_boost_failed', { error });
+    memoryResult.value = { schemaVersion: 1, status: 'failed', observedReductionBytes: null };
+    showMemoryToast.value = true;
+    memoryToastTimer = setTimeout(() => {
+      showMemoryToast.value = false;
+      memoryToastTimer = undefined;
+    }, 5000);
+  } finally {
+    memoryRunning.value = false;
+  }
 }
 
-function startDrag(event: MouseEvent) {
+function beginDragCandidate(event: PointerEvent) {
   if (event.button !== 0) return;
+  dragOrigin = { x: event.screenX, y: event.screenY };
+}
+
+function trackDrag(event: PointerEvent) {
+  if (!dragOrigin || (event.buttons & 1) === 0) return;
+  if (Math.hypot(event.screenX - dragOrigin.x, event.screenY - dragOrigin.y) < 4) return;
+  dragOrigin = null;
   void BoostBallService.startDrag().catch((error: unknown) =>
     LoggerService.warn('boost-ball', 'drag_failed', { error })
   );
 }
 
+function endDragCandidate() {
+  dragOrigin = null;
+}
+
 function openMain() {
   void BoostBallService.setExpanded(false).catch(() => undefined);
   void BoostBallService.openMain().catch(error => LoggerService.warn('boost-ball', 'open_main_failed', { error }));
+}
+
+function showMenu() {
+  dragOrigin = null;
+  void BoostBallService.showMenu().catch(error => LoggerService.warn('boost-ball', 'menu_failed', { error }));
+}
+
+async function hideBall() {
+  const settings = { ...appStore.settings, hideFloatingBoostBall: true };
+  appStore.saveSettings(settings);
+  try {
+    await PreferenceStorageService.saveSettings(appStore.settings);
+    await BoostBallService.notifySettingsChanged();
+  } catch (error) {
+    LoggerService.warn('boost-ball', 'settings_sync_failed', { error });
+  }
+  await BoostBallService.setVisible(false).catch(error => LoggerService.warn('boost-ball', 'hide_failed', { error }));
 }
 
 async function connectReading() {
@@ -97,22 +152,18 @@ async function connectReading() {
   }
 }
 
-watch(
-  () => smartBoostStore.status,
-  (status, previous) => {
-    if (status === 'completed' && previous === 'running') {
-      showResultToast.value = true;
-      if (resultTimer) clearTimeout(resultTimer);
-      resultTimer = setTimeout(() => {
-        showResultToast.value = false;
-        resultTimer = undefined;
-      }, 6000);
-    }
-    if (status === 'cancelled' || status === 'failed') {
-      showResultToast.value = false;
-    }
+async function connectMenuActions() {
+  if (disposed || stopMenuAction) return;
+  try {
+    const stop = await BoostBallService.onMenuAction(action => {
+      if (action === 'hide') void hideBall();
+    });
+    if (disposed) stop();
+    else stopMenuAction = stop;
+  } catch (error) {
+    LoggerService.warn('boost-ball', 'menu_subscribe_failed', { error });
   }
-);
+}
 
 watch(
   toasting,
@@ -126,14 +177,23 @@ watch(
 
 onMounted(() => {
   void connectReading();
+  void connectMenuActions();
   void trayStore.load();
+  window.addEventListener('pointermove', trackDrag);
+  window.addEventListener('pointerup', endDragCandidate);
+  window.addEventListener('pointercancel', endDragCandidate);
 });
 
 onBeforeUnmount(() => {
   disposed = true;
   stopReading?.();
   stopReading = null;
-  if (resultTimer) clearTimeout(resultTimer);
+  stopMenuAction?.();
+  stopMenuAction = null;
+  if (memoryToastTimer) clearTimeout(memoryToastTimer);
+  window.removeEventListener('pointermove', trackDrag);
+  window.removeEventListener('pointerup', endDragCandidate);
+  window.removeEventListener('pointercancel', endDragCandidate);
   void BoostBallService.setExpanded(false).catch(() => undefined);
 });
 </script>
@@ -147,11 +207,17 @@ onBeforeUnmount(() => {
             <strong>{{ t('boostBall.runningToast') }}</strong>
             <p>{{ t('boostBall.runningDetail') }}</p>
           </template>
-          <template v-else-if="result">
-            <strong>{{ t('boostBall.completedToast', { count: result.totalItems }) }}</strong>
-            <p>{{ t('boostBall.completedDetail', { memory: formattedMemory, disk: formattedDisk }) }}</p>
+          <template v-else-if="memoryResult">
+            <strong>
+              {{
+                memoryCompleted
+                  ? t('boostBall.completedToast', { size: formattedFreedMemory })
+                  : t('boostBall.failedToast')
+              }}
+            </strong>
+            <p>{{ t('boostBall.completedDetail') }}</p>
             <button type="button" class="toast-link" @click="openMain">
-              {{ t('boostBall.viewResults') }}
+              {{ t('boostBall.openMain') }}
               <MdIcon :name="ICON_NAMES.chevronRight" :size="12" />
             </button>
           </template>
@@ -165,20 +231,19 @@ onBeforeUnmount(() => {
       :class="{ running }"
       :aria-label="running ? t('boostBall.boosting') : t('boostBall.title')"
       :aria-busy="running"
-      @click="boost"
+      @pointerdown="beginDragCandidate"
+      @contextmenu.prevent="showMenu"
     >
-      <span
-        class="shield-drag"
-        role="button"
-        tabindex="0"
-        :aria-label="t('boostBall.dragHint')"
-        @mousedown.stop.prevent="startDrag"
-        @click.stop
-      >
+      <span class="shield-drag" aria-hidden="true">
         <MdBoostShieldIcon :size="24" />
       </span>
 
-      <span class="memory-ring" :style="{ '--memory-percent': memoryPercent }" aria-hidden="true">
+      <span
+        class="memory-ring"
+        :style="{ '--memory-percent': memoryPercent }"
+        :aria-label="t('boostBall.memoryOnlyHint')"
+        @dblclick.stop="boostMemory"
+      >
         <template v-if="!running">
           <strong class="memory-value">{{ memoryPercent }}</strong>
           <span class="memory-percent">%</span>
@@ -314,12 +379,16 @@ onBeforeUnmount(() => {
   );
   box-shadow: 0 4px 12px var(--boost-ball-shadow);
   color: var(--boost-ball-text);
-  cursor: pointer;
+  cursor: grab;
   transition: filter 140ms ease;
 }
 
 .boost-ball:hover {
   filter: brightness(1.04);
+}
+
+.boost-ball:active {
+  cursor: grabbing;
 }
 
 .boost-ball:focus-visible {
@@ -336,22 +405,18 @@ onBeforeUnmount(() => {
   height: 26px;
   place-items: center;
   color: var(--boost-ball-shield);
-  cursor: grab;
-}
-
-.shield-drag:active {
-  cursor: grabbing;
+  pointer-events: none;
 }
 
 .memory-ring {
   position: absolute;
-  overflow: visible;
   top: 51px;
   left: 3px;
   display: grid;
   width: 50px;
   height: 50px;
   place-items: center;
+  overflow: visible;
   border: 1.6px solid var(--boost-ball-ring-track);
   border-radius: 50%;
   background: conic-gradient(

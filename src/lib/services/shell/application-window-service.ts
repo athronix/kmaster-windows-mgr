@@ -1,6 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import type { ResidentDestination } from '@/lib/models/resident/resident';
-import type { UnlistenFn } from '@tauri-apps/api/event';
+import { listen, type UnlistenFn } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 
 import { LoggerService } from '@/lib/services/diagnostics/logger-service';
@@ -72,6 +72,10 @@ export class ApplicationWindowService {
       disposed = true;
       unlisten();
     };
+  }
+
+  static onSettingsChanged(handler: () => void): Promise<UnlistenFn> {
+    return listen('app-settings-changed', handler);
   }
 
   static async close(): Promise<void> {

@@ -1,7 +1,7 @@
 # 项目任务进展台账（自动生成，请勿手改；源：progress-ledger.json）
 
-- 生成时间：2026-12-24T12:24:54+08:00
-- 最近审计：2026-12-24T11:07:31+08:00（job=JOB-20261224-110731-0005-P，input=IN-20261224-110731-0005）
+- 生成时间：2026-12-24T16:09:48+08:00
+- 最近审计：2026-12-24T14:49:16+08:00（job=JOB-20261224-144916-0006-P，input=IN-20261224-144916-0006）
 
 ## 任务树
 - **ROOT** 项目根
@@ -41,13 +41,13 @@
     - `IMP.2` 算法设计
     - `IMP.3` 单元测试用例设计
     - `IMP.4` 设计文档化
-    - `IMP.5` 编码实现
+    - `IMP.5` 编码实现（docs: docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md）
     - `IMP.6` 单元测试
   - `TST` 测试（docs: docs/test-report.md）
     - `TST.1` 测试方案设计
     - `TST.2` 测试框架设计
     - `TST.3` 测试设计文档（docs: docs/test-cases.md）
-    - `TST.4` 回归测试
+    - `TST.4` 回归测试（docs: docs/changes/CL-020-design-alignment/TEST-PLAN.md）
     - `TST.5` 联调测试
     - `TST.6` 集成测试
     - `TST.7` 测试报告（docs: docs/test-report.md）
@@ -86,6 +86,7 @@
 | PRG-0016 | CL-019 UI导航重构与KmasterMgr命名清理 | done | IMP.5 | INT-0021,INT-0022,INT-0023,INT-0024 | .dev/docs-index.md<br>.dev/plan-action-tree-list.md<br>.dev/tasks-status-context.md<br>docs/changes/CL-019-ui-navigation-refactor/INVESTIGATION.md<br>docs/changes/CL-019-ui-navigation-refactor/TECHNICAL-SOLUTION.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md |
 | PRG-0017 | 修复启动主线程死锁并推送修复提交 | done | IMP.5 | INT-0026,INT-0027 | .dev/changed-log.md<br>.dev/changing-log.md<br>.dev/project-dev-status.md<br>.dev/tasks-status-context.md<br>.dev/plan-action-tree-list.md<br>docs/test-report.md<br>docs/deployment-operations.md<br>docs/handover.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md |
 | PRG-0018 | 验证修复版ARM64包并提交运行时回归记录 | done | TST.4 | INT-0025,INT-0026,INT-0027 | docs/test-report.md<br>docs/handover.md<br>docs/deployment-operations.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md<br>.dev/changed-log.md<br>.dev/changing-log.md<br>.dev/project-dev-status.md<br>.dev/tasks-status-context.md |
+| PRG-0019 | CL-020高保真设计对齐与智能清理重构交付 | done | IMP.5 | INT-0028,INT-0029,INT-0030,INT-0031,INT-0032,INT-0033 | .dev/changed-log.md<br>.dev/changing-log.md<br>.dev/docs-index.md<br>.dev/plan-action-tree-list.md<br>.dev/project-dev-status.md<br>.dev/tasks-status-context.md<br>docs/changes/CL-020-design-alignment/INVESTIGATION.md<br>docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md<br>docs/changes/CL-020-design-alignment/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md<br>docs/test-report.md<br>docs/handover.md<br>docs/deployment-operations.md |
 
 ## 进展明细
 
@@ -195,3 +196,9 @@
 - 描述：在本地 ARM64 运行修复版 release exe 完成运行时回归：主窗口“虚拟机管家”渲染概览、托盘弹窗显示 CPU/应用数据、boost-ball 窗口创建可见、调用 resident_quit 后日志记录 application_exit_requested exit_code=0 且进程全部退出；更新安装包校验值（17,311,228 字节，SHA-256 BB6B0952...5DBDE）及 CL-019/CL-020 相关文档，提交 303d15df 记录结果。
 - 文件：src-tauri/src/commands/resident.rs、docs/test-report.md、docs/handover.md、docs/deployment-operations.md、.dev/ledger/intent-ledger.json
 - 同步文档：docs/test-report.md、docs/handover.md、docs/deployment-operations.md、docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md、.dev/changed-log.md、.dev/changing-log.md、.dev/project-dev-status.md、.dev/tasks-status-context.md
+
+### PRG-0019 CL-020高保真设计对齐与智能清理重构交付
+- 时间：2026-12-24T16:12:00+08:00｜状态：done｜节点：IMP.5｜意图：INT-0028, INT-0029, INT-0030, INT-0031, INT-0032, INT-0033
+- 描述：完成 CL-020 高保真设计对齐与智能清理重构：我的电脑 01.1 布局与 01.2~01.5 加速状态、系统工具顶部标签计数并移除第二行筛选栏、桌面悬浮加速球 56×280 设计组件、内存清理 02.1 页面、共享 smart-boost-store 并行一键智能加速与启动项智能推荐安全规则；更新 11 个 locale 与 locale chunk 实测预算。验证：pnpm test 257 文件/2791 用例通过、vitest coverage 阈值通过（Statements 86.01%）、ESLint/Prettier/i18n/style/architecture/source-language/generated-ui/identity/rule-sources 通过、pnpm build:frontend 通过（85 JS chunks/11 locale chunks）、cargo fmt --check 通过、ARM64 release/NSIS 构建通过、本地 release exe + WebView2 CDP 截图验证概览/系统工具/内存清理/悬浮球；更新 docs 并在本地提交 1a05f7f2（未推送），产物 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe 18,657,210 字节 SHA-256 399A77FB30423C37AFE080DFF5A8834E908742539ED462BA8B287B38C7F4B790。
+- 文件：src/pages/overview/index.vue、src/pages/boost-ball/index.vue、src/pages/memory-cleanup/index.vue、src/pages/startup/index.vue、src/stores/smart-boost-store.ts、src/lib/utils/startup/startup-smart-recommendation.ts、src-tauri/src/resident/boost_ball.rs、scripts/check-build-output.mjs
+- 同步文档：.dev/changed-log.md、.dev/changing-log.md、.dev/docs-index.md、.dev/plan-action-tree-list.md、.dev/project-dev-status.md、.dev/tasks-status-context.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md、docs/test-report.md、docs/handover.md、docs/deployment-operations.md

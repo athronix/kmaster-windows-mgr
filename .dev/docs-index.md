@@ -75,3 +75,4 @@
 | 2026-12-23 | `docs/ui-design/功能分类导航.md`、`docs/ui-design/高保真/` 及远端分支合并涉及的 `docs/*`、`src/*`、`src-tauri/*` | 合并 `feat/ui-primary-color-004de5`：UI 主题色/概览页面、概览 Web API、加速经特权服务路由、产品更名虚拟机管家/KmasterMgr、设计笔记与 Figma 高保真资产同步 | agent |
 | 2026-12-23 | `docs/changes/CL-019-ui-navigation-refactor/`、`docs/*`、`.dev/*` | CL-019 导航与页面标签重构、桌面悬浮加速球、应用卸载 1 天缓存与 Mangodisk→KmasterMgr 命名清理 | agent |
 | 2026-12-24 | `docs/changes/CL-020-design-alignment/`、`docs/user-guide.md`、`docs/product-features.md`、`.dev/*` | CL-020 高保真设计对齐与智能清理重构：我的电脑布局与加速状态、系统工具标签计数、悬浮加速球设计、内存清理页、并行一键智能加速、启动项智能推荐安全规则 | agent |
+| 2026-12-24 | `docs/changes/CL-021-ui-fixes/`、`docs/user-guide.md`、`docs/product-features.md`、`docs/test-report.md`、`docs/handover.md` | CL-021 交互缺陷修复：启动项 catalog 会话过期自动重扫重试、悬浮球整球拖动/右键原生菜单/隐藏同步/双击仅内存整理、内存清理方案状态机与移除 W、主题颜色“经典”、CPU 温度限制登记 | agent |

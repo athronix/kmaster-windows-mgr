@@ -2609,7 +2609,7 @@
     },
     "colorThemeTitle": "主題顏色",
     "colorThemeDescription": "選擇介面配色，明暗模式獨立設定",
-    "colorThemeMango": "經典芒果",
+    "colorThemeMango": "經典",
     "colorThemeWarmGray": "暖灰",
     "themeTitle": "顯示主題",
     "themeDescription": "選擇亮色、暗色或跟隨系統設定",
@@ -4816,7 +4816,9 @@
     "schemeSmart": "智慧清理",
     "noProcesses": "暫無執行中的應用程序",
     "completed": "已清理 {count} 項，釋放 {size} 記憶體",
-    "failed": "記憶體清理失敗，請重試"
+    "failed": "記憶體清理失敗，請重試",
+    "schemeProcessCleanup": "同時清理高佔用程序",
+    "schemeCustom": "使用者自訂"
   },
   "softwareManagement": {
     "title": "軟體管理",
@@ -4830,12 +4832,14 @@
   },
   "boostBall": {
     "title": "懸浮加速球",
-    "dragHint": "拖曳懸浮加速球",
     "boosting": "加速中…",
-    "runningToast": "正在加速…",
-    "runningDetail": "正在清理記憶體、C 槽和啟動項",
-    "completedToast": "加速完成，已清理 {count} 項",
-    "completedDetail": "釋放 {memory} 記憶體和 {disk} 磁碟空間",
-    "viewResults": "查看清理結果"
+    "runningToast": "整理記憶體…",
+    "runningDetail": "僅進行安全的記憶體整理",
+    "completedToast": "記憶體整理完成，釋放 {size} 記憶體",
+    "completedDetail": "安全可逆，不會清理磁碟或啟動項",
+    "failedToast": "記憶體整理失敗",
+    "openMain": "開啟主介面",
+    "hideAction": "隱藏懸浮球",
+    "memoryOnlyHint": "雙擊整理記憶體"
   }
 }

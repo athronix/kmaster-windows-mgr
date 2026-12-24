@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261224-144916-0006-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-24T14:49:16+08:00",
+  "input_id": "IN-20261224-144916-0006",
+  "input_ts": "2026-12-24T14:49:16+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-24T16:08:25+08:00",
+  "summary": "录入 CL-021 八条用户意图（一键加速/启动项报错修复、CPU温度显示、悬浮球拖动右键隐藏与双击仅内存整理、内存清理移除W/开关/方案、主题颜色经典）并同步 docs 文档"
+}

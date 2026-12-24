@@ -2609,7 +2609,7 @@
     },
     "colorThemeTitle": "Cor do tema",
     "colorThemeDescription": "Escolha uma paleta de cores independentemente do modo claro ou escuro",
-    "colorThemeMango": "Manga Clássica",
+    "colorThemeMango": "Clássico",
     "colorThemeWarmGray": "Cinza Quente",
     "themeTitle": "Tema",
     "themeDescription": "Use um tema claro, escuro ou do sistema",
@@ -4816,7 +4816,9 @@
     "schemeSmart": "Limpeza inteligente",
     "noProcesses": "Nenhum aplicativo em execução",
     "completed": "{count} itens limpos, {size} de memória liberados",
-    "failed": "Falha na limpeza de memória. Tente novamente"
+    "failed": "Falha na limpeza de memória. Tente novamente",
+    "schemeProcessCleanup": "Limpar também processos de alto uso de memória",
+    "schemeCustom": "Personalizado"
   },
   "softwareManagement": {
     "title": "Gerenciamento de software",
@@ -4830,12 +4832,14 @@
   },
   "boostBall": {
     "title": "Bola de aceleração",
-    "dragHint": "Arrastar bola de aceleração",
     "boosting": "Acelerando…",
-    "runningToast": "Acelerando…",
-    "runningDetail": "Limpando memória, disco C: e itens de inicialização",
-    "completedToast": "Aceleração concluída, {count} itens limpos",
-    "completedDetail": "{memory} de memória e {disk} de disco liberados",
-    "viewResults": "Ver resultados"
+    "runningToast": "Organizando memória…",
+    "runningDetail": "Somente ajuste seguro de memória",
+    "completedToast": "Limpeza de memória concluída, {size} liberados",
+    "completedDetail": "Seguro e reversível; disco e inicialização não são alterados",
+    "failedToast": "Falha na limpeza de memória",
+    "openMain": "Abrir janela principal",
+    "hideAction": "Ocultar bola flutuante",
+    "memoryOnlyHint": "Clique duas vezes para ajustar memória"
   }
 }

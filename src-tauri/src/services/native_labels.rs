@@ -122,6 +122,20 @@ mod tests {
     }
 
     #[test]
+    fn boost_ball_menu_actions_are_localized_in_every_locale() {
+        for locale in [
+            "en-US", "zh-CN", "zh-TW", "ja-JP", "ko-KR", "tr-TR", "pt-BR", "ru-RU", "fr-FR",
+            "de-DE", "es-ES",
+        ] {
+            let labels = NativeLabels::for_locale(locale);
+            for key in ["hideAction", "openMain"] {
+                let value = labels.text(&format!("/boostBall/{key}"));
+                assert!(!value.is_empty() && value != "\u{fffd}", "{locale}: {key}");
+            }
+        }
+    }
+
+    #[test]
     fn new_locales_render_native_menu_actions_without_fallback() {
         for (locale, open, settings, quit) in [
             ("fr-FR", "Ouvrir KmasterMgr", "Réglages", "Quitter"),

@@ -2609,7 +2609,7 @@
     },
     "colorThemeTitle": "テーマカラー",
     "colorThemeDescription": "ライト・ダークモードとは別に配色を選択します",
-    "colorThemeMango": "クラシックマンゴー",
+    "colorThemeMango": "クラシック",
     "colorThemeWarmGray": "ウォームグレー",
     "themeTitle": "テーマ",
     "themeDescription": "ライト、ダーク、またはシステムテーマを使用",
@@ -4816,7 +4816,9 @@
     "schemeSmart": "スマートクリーンアップ",
     "noProcesses": "実行中のアプリケーションはありません",
     "completed": "{count} 件をクリーンアップし、{size} のメモリを解放しました",
-    "failed": "メモリクリーンアップに失敗しました。再試行してください"
+    "failed": "メモリクリーンアップに失敗しました。再試行してください",
+    "schemeProcessCleanup": "高メモリプロセスのクリーンアップも行う",
+    "schemeCustom": "カスタム"
   },
   "softwareManagement": {
     "title": "ソフトウェア管理",
@@ -4830,12 +4832,14 @@
   },
   "boostBall": {
     "title": "デスクトップ高速化ボール",
-    "dragHint": "高速化ボールをドラッグ",
     "boosting": "高速化中…",
-    "runningToast": "高速化中…",
-    "runningDetail": "メモリ、C ドライブ、スタートアップをクリーンアップ中",
-    "completedToast": "高速化完了、{count} 件をクリーンアップ",
-    "completedDetail": "メモリ {memory}、ディスク {disk} を解放",
-    "viewResults": "結果を表示"
+    "runningToast": "メモリを整理中…",
+    "runningDetail": "安全なメモリ整理のみ実行",
+    "completedToast": "メモリ整理完了、{size} を解放",
+    "completedDetail": "安全で元に戻せます。ディスクやスタートアップは変更しません",
+    "failedToast": "メモリ整理に失敗しました",
+    "openMain": "メイン画面を開く",
+    "hideAction": "フローティングボールを隠す",
+    "memoryOnlyHint": "ダブルクリックでメモリ整理"
   }
 }

@@ -59,6 +59,8 @@ const dynamicKeyGroups = {
   ],
   // Boost metric levels and task statuses resolve through typed runtime enums.
   'boost.level': ['green', 'yellow', 'red', 'unknown'],
+  // Native desktop boost ball context menu resolves these keys through Rust labels.
+  boostBall: ['hideAction'],
   'boost.result': ['completed', 'partial', 'failed', 'busy', 'unsupported', 'cleaned', 'freed'],
   'taskCenter.state': ['queued', 'running', 'completed', 'partial', 'failed', 'cancelled'],
   navigation: [

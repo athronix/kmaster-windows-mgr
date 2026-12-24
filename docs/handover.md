@@ -41,6 +41,7 @@
 | CL-018 | 合并远端分支 feat/ui-primary-color-004de5 | 已完成 | 概览页/API、特权服务加速路由、虚拟机管家/KmasterMgr 更名、`docs/ui-design/高保真/`、`docs/changes/CL-018-merge-branch-overview-ui/` |
 | CL-019 | UI/导航重构、悬浮加速球、应用卸载缓存、Mangodisk→KmasterMgr 命名清理 | 已完成 | `md-sidebar.vue`、`memory-cleanup`、`boost-ball` 窗口、`application-store` 1 天缓存、crate/包/目录重命名、`docs/changes/CL-019-ui-navigation-refactor/` |
 | CL-020 | 高保真设计对齐与智能清理重构（我的电脑/系统工具/悬浮球/内存清理/并行一键加速/启动项智能推荐） | 已完成 | `overview`、`boost-ball`、`memory-cleanup`、`smart-boost-store`、`startup-smart-recommendation`、`docs/changes/CL-020-design-alignment/` |
+| CL-021 | 交互缺陷修复：启动项会话过期自愈、悬浮球整球拖动/右键菜单/双击仅内存整理/隐藏同步、内存清理方案与开关、移除 W、主题颜色“经典”、CPU 温度限制说明 | 已完成 | `startup-store.ts`、`memory-cleanup-scheme.ts`、`boost-ball.rs`、`docs/changes/CL-021-ui-fixes/` |
 
 ### 当前发布状态
 - GitHub Release v1.0.0：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.0>
@@ -55,12 +56,14 @@
   - 本地副本：`dist-installer/KMaster-Windows-Manager-1.0.0-x64-setup.exe` 与 `dist-installer/kmaster-windows-manager.exe`（若本机存在）
 - 双架构（CL-017）：发布目标为 `x86_64-pc-windows-msvc` 与 `aarch64-pc-windows-msvc`。本机已补齐 ARM64 工具链并完成原生 ARM64 构建；x64 目标仍缺 x64 MSVC/SDK 与 Rust x64 target，未执行构建；所有产物未签名且未生成更新签名产物；管理员安装/升级/卸载、服务注册、WebView2 检测与真实 Explorer 任务栏冒烟未执行。后续按新品牌名 `KmasterMgr` 构建的产物使用 `KmasterMgr-1.0.0-<arch>-setup.exe` 命名。
 - CL-020 本地产物（尚未上传 GitHub Release）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，18,657,210 字节，SHA-256 `399A77FB30423C37AFE080DFF5A8834E908742539ED462BA8B287B38C7F4B790`，未签名；
+- CL-021 本地产物（尚未上传 GitHub Release）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，18,666,621 字节，SHA-256 `A5A44A0CCE85F295FC94ACD86A2208060F593148D5BE87C33C789980361E3C04`，未签名；`KmasterMgr.exe` 46,030,336 字节（ARM64）。
 - CL-019 本地产物（尚未上传 GitHub Release）：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`（2026-12-24 修复启动死锁后重建），大小 17,311,228 字节，SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`；`KmasterMgr.exe` 44,426,752 字节、`KMasterPrivileged.exe` 5,164,032 字节、`KMasterExplorer.dll` 114,688 字节均为 ARM64，`explorer_identity.msix` 为 `arm64`；未签名。已本地运行验证主窗口渲染、托盘弹窗数据与退出（`exit_code=0`）。
 
 ### 当前验证基线
 - 2026-12-23 ARM64 环境 `pnpm check:frontend` 全通过：Vitest 255 文件/2784 用例、`build:frontend` 82 JS chunks/11 locale chunks、ESLint/Prettier/i18n/样式/架构/身份/规则检查通过；`cargo fmt --all -- --check`、ARM64 Clippy、`cargo check --workspace --all-targets` 通过。
 - Rust 全量测试：core lib 1040 passed/132 ignored（另有 7 集成测试通过）、privileged-protocol 13 passed、privileged 44 passed/2 ignored（main 1、setup_cli 1）、宿主 lib 375 passed/5 ignored。
 - ARM64 原生 release 构建与 NSIS 打包通过（未签名，CL-019 新包）；产物大小与 SHA-256 见 `docs/test-report.md`。
+- 2026-12-24 CL-021：`pnpm test` 259 文件/2798 用例、`pnpm test:coverage` 阈值通过（Statements 85.95%、Branches 83.81%、Functions 91.51%、Lines 87.97%）、静态门禁/ESLint/Prettier、`pnpm build:frontend`（81 JS chunks/11 locale chunks）、`cargo fmt --all -- --check`、`cargo test -p kmastermgr --lib`（376 passed/5 ignored）、ARM64 release/NSIS 构建与本地运行时 CDP 回归通过。
 - 详细记录：`docs/test-report.md`、`docs/changes/CL-*/TEST-PLAN.md`、`.dev/changed-log.md`。
 
 ## 3. 仓库与关键入口
@@ -143,7 +146,7 @@
 - `src-tauri/resources/privileged/KMasterPrivileged.exe` 是两种架构共享的资源路径：`pnpm tauri:build:x64` 与 `pnpm tauri:build:arm64` 必须串行执行，且内部未签名构建覆盖 `beforeBuildCommand` 时要先手动放入对应架构 helper。
 - ARM64 构建必须使用 LLVM `clang-cl`（`CC=CXX=clang-cl`）：`aws-lc-sys` 0.45 在 ARM64 上无法用纯 MSVC `cl.exe` 编译；同时需配置便携 MSVC/SDK 的 `Platform`/`VSCMD_ARG_*`/`VCINSTALLDIR`/`VCTools*`/`WindowsSdk*`/`INCLUDE`/`LIB` 与 NSIS `PATH`。`CARGO_BUILD_JOBS=1` 下单 crate 编译可能耗时数十分钟，属正常现象（可观察 `rustc` CPU 时间增长）。
 - ARM64 构建期间 `cargo fmt`/Clippy 校验暴露的问题已修复：`check-product-identity.mjs` 多余转义、Vue 语义 token/`MdTooltip`、`vitest.config.ts` 20s 超时、Clippy `is_multiple_of`/`as_chunks`/冗余闭包/生命周期/结构初始化。
-- ARM64 与 x64 行为差异：原生 ARM64 可与 ARM64 Explorer 匹配任务栏 XAML；x64 包在 ARM64 上运行降级为 free-gap；CPU 温度能力在 ARM64 上安全返回不支持（虚拟机也无法验证真实传感器）。
+- ARM64 与 x64 行为差异：原生 ARM64 可与 ARM64 Explorer 匹配任务栏 XAML；x64 包在 ARM64 上运行降级为 free-gap；CPU 温度能力在 ARM64 上安全返回不支持（虚拟机也无真实传感器/WMI 热区），`windowsCpuTemperatureEnabled` 默认关闭，需在设置中心显式启用并安装受信任驱动后才会采样。
 - 自动更新端点已带 `arch={{arch}}`，服务端需按架构返回对应安装包与签名。
 - GitHub OAuth 令牌当前仅有 `gist`/`read:org`/`repo` scope；`.github/workflows/cross-platform-check.yml` 的 `windows-11-arm` 矩阵变更保留在本地分支 `ci/windows-arm64-matrix`（`61b31962`），推送前需执行 `gh auth refresh -h github.com -s workflow`。
 

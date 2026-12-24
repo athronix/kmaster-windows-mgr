@@ -1,8 +1,8 @@
 # 虚拟机管家 测试报告
 
 - 版本：v1.0
-- 报告日期：2026-12-23
-- 对应代码：`main` 分支（CL-017 提交 `01bf9cd5` 及之后验证修复/发布收尾提交）
+- 报告日期：2026-12-24
+- 对应代码：`main` 分支（CL-017 ~ CL-021，含 CL-020 提交 `1a05f7f2` 与 CL-021 本地修复）
 
 ## 1. 测试环境
 
@@ -102,3 +102,18 @@
 - 运行时（本地 ARM64 release exe + WebView2 DevTools）：我的电脑 01.1 布局与遮罩主视觉/2×2 卡片正常，扫描完成后可加速项数量与预计释放更新；系统工具顶部标签显示对应数量且无第二行筛选栏；内存清理 02.1 布局与运行中应用列表/建议/开关/底栏正常；桌面悬浮球 56×280 深色胶囊（盾牌、占比环、上下行速率、CPU/温度）正常渲染。
 - 产物：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`（2026-12-24 CL-020 重建），18,657,210 字节，SHA-256 `399A77FB30423C37AFE080DFF5A8834E908742539ED462BA8B287B38C7F4B790`；`KmasterMgr.exe` 45,924,864 字节（ARM64）；安装包与二进制未签名（NotSigned）（未签名）。
 - 限制：未触发一键加速的真实清理执行（会修改宿主清理与启动项配置）；未执行签名、管理员安装/升级/卸载、x64 构建与真实桌面交互冒烟；本轮 Rust 改动仅 boost-ball 窗口尺寸/展开命令，release 编译与 fmt 通过，未重跑 Rust 全量 clippy/test。
+
+### CL-021 交互缺陷修复（2026-12-24）
+
+- 前端测试：`pnpm test` 259 个文件 / 2798 个用例通过（含启动项会话过期自动重扫重试单测、内存清理方案纯函数与页面开关/方案组件测试）；`pnpm test:coverage` 通过阈值（Statements 85.95%、Branches 83.81%、Functions 91.51%、Lines 87.97%，259 文件 / 2798 用例通过）。
+- 静态门禁：i18n/style/source-language/source-architecture/generated-ui/identity/rule-sources 全部通过；ESLint `--max-warnings 0` 与 Prettier `--check` 通过。
+- 构建：`pnpm build:frontend` 通过（vue-tsc + Vite + 81 JS chunks / 11 locale chunks；locale chunk 预算按实测更新）；`cargo fmt --all -- --check` 通过；ARM64 release/NSIS 构建通过。
+- Rust 测试：`cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr --lib` 通过（376 passed / 5 ignored，含新增悬浮球原生菜单本地化测试 `boost_ball_menu_actions_are_localized_in_every_locale`）。
+- 运行时（本地 ARM64 release exe + WebView2 CDP）：
+  - 内存清理页无 W 图标；开关点击后选中状态与已选择数量更新；清理方案“智能清理/同时清理高占用进程”切换选择集，手动改动后自动出现并选中“用户自定义”。
+  - 启动项开关触发 `startup_change_prepared` 与 `startup_change_execution_started`，未再出现 `startup catalog session has expired` / `InvalidInput`，并正常进入管理员授权流程。
+  - 设置中心主题颜色显示“经典”。
+  - 悬浮球双击内存环仅执行 `memory_release_finished status=Completed`（释放约 202.94 MB）并显示内存整理浮层；右键打开原生菜单（`boost_ball_menu_open`）；隐藏动作持久化 `hideFloatingBoostBall=true` 并隐藏窗口，主窗口设置同步；设置页重新显示悬浮球后窗口恢复显示并持久化 `false`。
+  - CPU 温度在当前 ARM64 虚拟机（StratoVirt 虚拟 CPU、无 PawnIO/服务、无 WMI 热区）显示“—”；真实温度需要受支持的 x64 Intel/AMD 硬件并在设置中心启用温度能力与安装受信任驱动。
+- 产物：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，18,666,621 字节，SHA-256 `A5A44A0CCE85F295FC94ACD86A2208060F593148D5BE87C33C789980361E3C04`；`KmasterMgr.exe` 46,030,336 字节（ARM64）；安装包与二进制未签名（NotSigned）。
+- 限制：未在真实桌面逐项点击原生右键菜单“打开主界面/设置”项；未执行“我的电脑”一键加速的完整清理执行（避免修改宿主清理/启动项状态）；未执行签名、管理员安装/升级/卸载与 x64 构建。

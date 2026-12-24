@@ -160,3 +160,4 @@ Get-FileHash "dist-installer/KmasterMgr-1.0.0-*-setup.exe" -Algorithm SHA256
 - [ ] 文档（测试报告、移交书、变更日志）同步
 
 9. 2026-12-24 CL-020（虚拟机管家 / KmasterMgr）高保真设计对齐后 ARM64 未签名构建：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`（2026-12-24 CL-020 重建），18,657,210 字节，SHA-256 `399A77FB30423C37AFE080DFF5A8834E908742539ED462BA8B287B38C7F4B790`；`KmasterMgr.exe` 45,924,864 字节（ARM64）；安装包与二进制未签名（NotSigned）；`KmasterMgr.exe`、`KMasterPrivileged.exe`、`KMasterExplorer.dll` 均为 ARM64，安装包与二进制均 `NotSigned`。
+10. 2026-12-24 CL-021（交互缺陷修复）ARM64 未签名构建：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，18,666,621 字节，SHA-256 `A5A44A0CCE85F295FC94ACD86A2208060F593148D5BE87C33C789980361E3C04`；`KmasterMgr.exe` 46,030,336 字节（ARM64）；安装包与二进制未签名（NotSigned）。

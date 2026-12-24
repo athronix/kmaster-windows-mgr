@@ -89,6 +89,35 @@ describe('startup store', () => {
     expect(store.preparingChange).toBe(false);
   });
 
+  it('refreshes the native catalog session and retries once when it expired', async () => {
+    const refreshed = { ...catalog, scanId: 'scan-2', catalogRevision: 'revision-2' };
+    const refreshedPlan = { ...plan, scanId: refreshed.scanId };
+    const prepare = vi
+      .spyOn(StartupService, 'prepareChange')
+      .mockRejectedValueOnce({
+        code: 'invalidInput',
+        details: { operation: 'prepare_startup_change' },
+        message: 'expired',
+        retryable: false,
+      })
+      .mockResolvedValueOnce(refreshedPlan);
+    const scan = vi.spyOn(StartupService, 'scanCatalog').mockResolvedValue(refreshed);
+    const store = useStartupStore();
+    store.catalog = catalog;
+
+    await store.prepareChange(['a'.repeat(64)], 'disabled');
+
+    expect(scan).toHaveBeenCalledOnce();
+    expect(prepare).toHaveBeenLastCalledWith({
+      scanId: refreshed.scanId,
+      itemIds: ['a'.repeat(64)],
+      desiredState: 'disabled',
+    });
+    expect(store.catalog).toEqual(refreshed);
+    expect(store.pendingPlan).toEqual(refreshedPlan);
+    expect(store.preparingChange).toBe(false);
+  });
+
   it('publishes the verified catalog returned by change execution', async () => {
     const refreshed = { ...catalog, scanId: 'scan-2', catalogRevision: 'revision-2' };
     const result: StartupChangeResult = {

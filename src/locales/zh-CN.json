@@ -2609,7 +2609,7 @@
     },
     "colorThemeTitle": "主题颜色",
     "colorThemeDescription": "选择界面配色，亮暗模式独立设置",
-    "colorThemeMango": "经典芒果",
+    "colorThemeMango": "经典",
     "colorThemeWarmGray": "暖灰",
     "themeTitle": "显示主题",
     "themeDescription": "选择亮色、暗色或跟随系统设置",
@@ -4816,7 +4816,9 @@
     "schemeSmart": "智能清理",
     "noProcesses": "暂无运行中的应用进程",
     "completed": "已清理 {count} 项，释放 {size} 内存",
-    "failed": "内存清理失败，请重试"
+    "failed": "内存清理失败，请重试",
+    "schemeProcessCleanup": "同时清理高占用进程",
+    "schemeCustom": "用户自定义"
   },
   "softwareManagement": {
     "title": "软件管理",
@@ -4830,12 +4832,14 @@
   },
   "boostBall": {
     "title": "悬浮加速球",
-    "dragHint": "拖动悬浮加速球",
     "boosting": "加速中…",
-    "runningToast": "正在加速…",
-    "runningDetail": "正在清理内存、C 盘和启动项",
-    "completedToast": "加速完成，已清理 {count} 项",
-    "completedDetail": "释放 {memory} 内存和 {disk} 磁盘空间",
-    "viewResults": "查看清理结果"
+    "runningToast": "正在整理内存…",
+    "runningDetail": "仅进行安全的内存整理",
+    "completedToast": "内存整理完成，释放 {size} 内存",
+    "completedDetail": "安全可逆，不会清理磁盘或启动项",
+    "failedToast": "内存整理失败",
+    "openMain": "打开主界面",
+    "hideAction": "隐藏悬浮球",
+    "memoryOnlyHint": "双击整理内存"
   }
 }

@@ -2609,7 +2609,7 @@
     },
     "colorThemeTitle": "Tema rengi",
     "colorThemeDescription": "Açık veya koyu moddan bağımsız bir renk paleti seçin",
-    "colorThemeMango": "Klasik Mango",
+    "colorThemeMango": "Klasik",
     "colorThemeWarmGray": "Sıcak Gri",
     "themeTitle": "Tema",
     "themeDescription": "Açık, koyu veya sistem temasını kullanın",
@@ -4816,7 +4816,9 @@
     "schemeSmart": "Akıllı temizleme",
     "noProcesses": "Çalışan uygulama yok",
     "completed": "{count} öğe temizlendi, {size} bellek kazanıldı",
-    "failed": "Bellek temizleme başarısız. Lütfen tekrar deneyin"
+    "failed": "Bellek temizleme başarısız. Lütfen tekrar deneyin",
+    "schemeProcessCleanup": "Yüksek bellekli süreçleri de temizle",
+    "schemeCustom": "Özel"
   },
   "softwareManagement": {
     "title": "Yazılım Yönetimi",
@@ -4830,12 +4832,14 @@
   },
   "boostBall": {
     "title": "Masaüstü Hızlandırma Topu",
-    "dragHint": "Hızlandırma topunu sürükle",
     "boosting": "Hızlandırılıyor…",
-    "runningToast": "Hızlandırılıyor…",
-    "runningDetail": "Bellek, C: diski ve başlangıç öğeleri temizleniyor",
-    "completedToast": "Hızlandırma tamamlandı, {count} öğe temizlendi",
-    "completedDetail": "{memory} bellek ve {disk} disk alanı kazanıldı",
-    "viewResults": "Sonuçları görüntüle"
+    "runningToast": "Bellek düzenleniyor…",
+    "runningDetail": "Yalnızca güvenli bellek düzenleme",
+    "completedToast": "Bellek düzenleme tamamlandı, {size} kazanıldı",
+    "completedDetail": "Güvenli ve geri alınabilir; disk ve başlangıç öğeleri değişmez",
+    "failedToast": "Bellek düzenleme başarısız",
+    "openMain": "Ana pencereyi aç",
+    "hideAction": "Yüzen topu gizle",
+    "memoryOnlyHint": "Belleği düzenlemek için çift tıklayın"
   }
 }

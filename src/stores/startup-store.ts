@@ -65,11 +65,25 @@ export const useStartupStore = defineStore('startup', {
       this.pendingPlan = null;
       useAppStore().clearError();
       try {
-        this.pendingPlan = await StartupService.prepareChange({
-          scanId: this.catalog.scanId,
-          itemIds,
-          desiredState,
-        });
+        try {
+          this.pendingPlan = await StartupService.prepareChange({
+            scanId: this.catalog.scanId,
+            itemIds,
+            desiredState,
+          });
+        } catch (error) {
+          // Another window or a background scan can replace the single native
+          // catalog session. Refresh once and retry with the current scan ID
+          // instead of surfacing a stale-session validation error.
+          if (parseCommandError(error)?.code !== 'invalidInput') throw error;
+          await this.scan();
+          if (!this.catalog) return;
+          this.pendingPlan = await StartupService.prepareChange({
+            scanId: this.catalog.scanId,
+            itemIds,
+            desiredState,
+          });
+        }
       } catch (error) {
         if (parseCommandError(error)?.code !== 'operationCancelled') useAppStore().reportError(error);
       } finally {

@@ -243,6 +243,7 @@ pub fn run() {
             commands::resident::resident_floating_page,
             commands::resident::boost_ball_set_visible,
             commands::resident::boost_ball_set_expanded,
+            commands::resident::boost_ball_show_menu,
             commands::resident::boost_ball_open_main,
             commands::windows_monitoring::windows_monitoring_observe,
             commands::windows_monitoring::windows_monitoring_install,
