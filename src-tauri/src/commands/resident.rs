@@ -319,15 +319,18 @@ pub async fn resident_floating_page(
 }
 
 #[tauri::command]
-pub fn boost_ball_set_visible(app: tauri::AppHandle, visible: bool) -> CommandResult<()> {
-    into_command_result(
-        "boost_ball_set_visible",
-        resident::boost_ball::set_visible(&app, visible),
-    )
+pub async fn boost_ball_set_visible(app: tauri::AppHandle, visible: bool) -> CommandResult<()> {
+    // Creating a WebView window from a synchronous command runs on the UI
+    // thread and deadlocks waiting for its own event loop. Keep creation on a
+    // worker exactly like the memory-settings window command.
+    super::error::run_blocking("boost_ball_set_visible", move || {
+        resident::boost_ball::set_visible(&app, visible)
+    })
+    .await
 }
 
 #[tauri::command]
-pub fn boost_ball_open_main(app: tauri::AppHandle) -> CommandResult<()> {
+pub async fn boost_ball_open_main(app: tauri::AppHandle) -> CommandResult<()> {
     into_command_result(
         "boost_ball_open_main",
         resident::boost_ball::open_main(&app),
