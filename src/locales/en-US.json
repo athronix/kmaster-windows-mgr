@@ -1466,7 +1466,8 @@
     "skipAndContinue": "Skip and continue",
     "normalCloseFailed": "Some apps are still running after waiting",
     "forceWarning": "Force quitting may discard unsaved documents or edits. Confirm that your work is saved before continuing",
-    "forceAndContinue": "Force quit and continue"
+    "forceAndContinue": "Force quit and continue",
+    "requiredTitle": "Close running applications to continue"
   },
   "startup": {
     "title": "Startup Items",
@@ -1652,8 +1653,23 @@
       "diagnostics": "Needs attention",
       "missingTarget": "Missing target"
     },
-    "smartCleanup": {
-      "action": "Smart cleanup ({count})"
+    "scheme": {
+      "label": "Cleanup plan",
+      "current": "Keep current selection",
+      "smart": "Smart recommendation",
+      "custom": "Custom"
+    },
+    "pending": {
+      "tab": "Pending startup changes",
+      "summary": "Pending startup configuration",
+      "pendingEnable": "Pending enable",
+      "pendingDisable": "Pending disable",
+      "applyChanges": "Apply {count} changes",
+      "applying": "Applying…",
+      "checking": "Checking changes…",
+      "noChanges": "No pending changes",
+      "emptyTitle": "No pending startup changes",
+      "emptyDescription": "Adjust switches in Startup Cleanup to see pending changes here"
     }
   },
   "common": {
@@ -2005,7 +2021,8 @@
       "includeStandardRules": "Also run a standard scan",
       "save": "Save",
       "saveAndScan": "Save and Scan"
-    }
+    },
+    "retryRemaining": "Retry remaining items"
   },
   "analysis": {
     "export": {
@@ -4827,8 +4844,7 @@
       "category": "Categories",
       "updates": "App Updates",
       "uninstall": "Uninstall Apps"
-    },
-    "comingSoonNote": "App Store, categories, and updates are coming soon"
+    }
   },
   "boostBall": {
     "title": "Desktop Boost Ball",

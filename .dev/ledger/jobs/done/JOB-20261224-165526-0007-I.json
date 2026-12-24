@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261224-165526-0007-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-24T16:55:26+08:00",
+  "input_id": "IN-20261224-165526-0007",
+  "input_ts": "2026-12-24T16:55:26+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-24T18:46:44+08:00",
+  "summary": "录入 CL-022 四条用户意图：深度清理关闭应用提示与高权限执行、启动项预置清理方案、待应用启动配置项标签页、软件管理移除暂未开放提示"
+}

@@ -1466,7 +1466,8 @@
     "skipAndContinue": "Überspringen und fortfahren",
     "normalCloseFailed": "Einige Apps werden nach dem Warten immer noch ausgeführt",
     "forceWarning": "Das erzwungene Beenden kann dazu führen, dass nicht gespeicherte Dokumente oder Änderungen verworfen werden. Bestätigen Sie, dass Ihre Arbeit gespeichert ist, bevor Sie fortfahren",
-    "forceAndContinue": "Beenden erzwingen und fortfahren"
+    "forceAndContinue": "Beenden erzwingen und fortfahren",
+    "requiredTitle": "Schließen Sie laufende Apps, um fortzufahren"
   },
   "startup": {
     "title": "Autostart",
@@ -1652,8 +1653,23 @@
       "diagnostics": "Benötigt Aufmerksamkeit",
       "missingTarget": "Ziel nicht gefunden"
     },
-    "smartCleanup": {
-      "action": "Intelligente Bereinigung ({count})"
+    "scheme": {
+      "label": "Bereinigungsplan",
+      "current": "Aktuelle Auswahl beibehalten",
+      "smart": "Intelligente Empfehlung",
+      "custom": "Benutzerdefiniert"
+    },
+    "pending": {
+      "tab": "Ausstehende Autostart-Elemente",
+      "summary": "Ausstehende Autostart-Konfiguration",
+      "pendingEnable": "Aktivierung ausstehend",
+      "pendingDisable": "Deaktivierung ausstehend",
+      "applyChanges": "{count} Änderungen anwenden",
+      "applying": "Wird angewendet…",
+      "checking": "Änderungen werden geprüft…",
+      "noChanges": "Keine ausstehenden Änderungen",
+      "emptyTitle": "Keine ausstehenden Autostart-Änderungen",
+      "emptyDescription": "Passen Sie die Schalter unter Autostart-Bereinigung an, um Änderungen hier zu sehen"
     }
   },
   "common": {
@@ -2005,7 +2021,8 @@
       "includeStandardRules": "Führen Sie außerdem einen Standardscan durch",
       "save": "Speichern",
       "saveAndScan": "Speichern und scannen"
-    }
+    },
+    "retryRemaining": "Verbleibende Elemente erneut bereinigen"
   },
   "analysis": {
     "export": {
@@ -4827,8 +4844,7 @@
       "category": "Kategorien",
       "updates": "App-Updates",
       "uninstall": "Apps deinstallieren"
-    },
-    "comingSoonNote": "App-Store, Kategorien und Updates sind demnächst verfügbar"
+    }
   },
   "boostBall": {
     "title": "Desktop-Beschleunigungskugel",

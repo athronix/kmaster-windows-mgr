@@ -41,10 +41,129 @@ const plan: StartupChangePlan = {
 };
 const authorizationPrompt = 'KMaster needs administrator permission to change startup settings';
 
+function draftCatalog(): StartupCatalog {
+  const item = (
+    itemId: string,
+    configuredState: 'enabled' | 'disabled',
+    overrides: Partial<StartupCatalog['artifacts'][number]> = {}
+  ): StartupCatalog['artifacts'][number] => ({
+    itemId,
+    sourceId: 'windows.startup_folder.user',
+    sourceKind: 'startupFolder' as const,
+    scope: 'currentUser' as const,
+    triggers: ['userLogon'],
+    displayName: itemId,
+    configurationPath: null,
+    target: { kind: 'executable' as const, path: null, executableName: null, arguments: [] },
+    ownerName: 'Example',
+    publisher: null,
+    summary: null,
+    summarySource: 'unavailable' as const,
+    version: null,
+    iconPath: null,
+    identityConfidence: 'exact' as const,
+    configuredState,
+    runtimeState: 'stopped' as const,
+    controlCapability: 'toggleable' as const,
+    trust: 'verified' as const,
+    modifiedAtMs: null,
+    diagnostics: [],
+    removalSupported: false,
+    removableOrphan: false,
+    ...overrides,
+  });
+  return {
+    ...catalog,
+    artifacts: [
+      item('folder', 'enabled'),
+      item('service', 'enabled', { sourceKind: 'service', sourceId: 'windows.services' }),
+      item('disabled', 'disabled'),
+    ],
+  };
+}
+
 describe('startup store', () => {
   beforeEach(() => {
     setActivePinia(createPinia());
     vi.restoreAllMocks();
+  });
+
+  it('maintains startup draft presets and reveals a custom scheme only when switches differ', () => {
+    const store = useStartupStore();
+    store.catalog = draftCatalog();
+    store.resetDraft();
+
+    expect(store.pendingChanges).toEqual([]);
+    expect(store.scheme).toBe('current');
+
+    store.applyScheme('smart');
+    expect(store.scheme).toBe('smart');
+    expect(store.pendingChanges).toEqual([
+      {
+        itemId: 'folder',
+        displayName: 'folder',
+        sourceKind: 'startupFolder',
+        scope: 'currentUser',
+        currentState: 'enabled',
+        desiredState: 'disabled',
+      },
+    ]);
+
+    store.setArtifactDesiredState('service', 'disabled');
+    expect(store.scheme).toBe('custom');
+    expect(store.pendingChangeCount).toBe(2);
+
+    store.setArtifactDesiredState('service', 'enabled');
+    expect(store.scheme).toBe('smart');
+
+    store.applyScheme('current');
+    expect(store.pendingChanges).toEqual([]);
+    expect(store.scheme).toBe('current');
+  });
+
+  it('reconciles custom draft overrides after catalog execution updates and clears completed changes', async () => {
+    const store = useStartupStore();
+    const initial = draftCatalog();
+    store.catalog = initial;
+    store.resetDraft();
+    store.setArtifactDesiredState('folder', 'disabled');
+    expect(store.scheme).toBe('smart');
+    store.setArtifactDesiredState('service', 'disabled');
+    expect(store.scheme).toBe('custom');
+    expect(store.pendingChanges.map(change => change.itemId)).toEqual(['folder', 'service']);
+
+    const updated = structuredClone(initial);
+    updated.artifacts[0]!.configuredState = 'disabled';
+    updated.artifacts[1]!.configuredState = 'disabled';
+    updated.scanId = 'scan-2';
+    vi.spyOn(StartupService, 'executeChange').mockResolvedValue({
+      planId: plan.planId,
+      changedCount: 2,
+      failedCount: 0,
+      items: [
+        { itemId: 'folder', status: 'changed', configuredState: 'disabled', verified: true, failureReason: null },
+        { itemId: 'service', status: 'changed', configuredState: 'disabled', verified: true, failureReason: null },
+      ],
+      catalog: updated,
+    });
+    store.pendingPlan = { ...plan, scanId: updated.scanId };
+
+    await store.executeChange(authorizationPrompt);
+
+    expect(store.pendingChanges).toEqual([]);
+    expect(store.scheme).toBe('current');
+  });
+
+  it('updates every group member and returns to the current preset when switches match again', () => {
+    const store = useStartupStore();
+    store.catalog = draftCatalog();
+    store.resetDraft();
+    store.setArtifactsDesiredState(['folder', 'service'], 'disabled');
+    expect(store.pendingChangeCount).toBe(2);
+    expect(store.scheme).toBe('custom');
+    store.setArtifactsDesiredState(['folder', 'service'], 'enabled');
+    expect(store.pendingChangeCount).toBe(0);
+    expect(store.scheme).toBe('current');
   });
 
   it('keeps the last successful catalog when a refresh fails', async () => {

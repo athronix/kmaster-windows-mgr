@@ -4,6 +4,9 @@ import { computed, onActivated, onBeforeUnmount, onDeactivated, ref, watch } fro
 import { useI18n } from 'vue-i18n';
 import { toast } from 'vue-sonner';
 
+import MdActionBarContainer from '@/components/custom/md-action-bar-container.vue';
+import MdCatalogList from '@/components/custom/md-catalog-list.vue';
+import MdCatalogListItem from '@/components/custom/md-catalog-list-item.vue';
 import MdCategoryFilter from '@/components/custom/md-category-filter.vue';
 import MdDialogContent from '@/components/custom/md-dialog-content.vue';
 import MdDialogFooter from '@/components/custom/md-dialog-footer.vue';
@@ -25,7 +28,9 @@ import MdResultWorkspace from '@/components/custom/md-result-workspace.vue';
 import MdSpinner from '@/components/custom/md-spinner.vue';
 import MdIcon from '@/components/icons/md-icon.vue';
 import { Button } from '@/components/ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import MdCheckbox from '@/components/custom/md-checkbox.vue';
+import MdSwitch from '@/components/custom/md-switch.vue';
 import { Dialog, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import type {
   StartupArtifact,
@@ -49,7 +54,18 @@ import {
   type WindowsStartupTool,
 } from '@/lib/services/startup/windows-startup-tool-service';
 import * as RenderBatchUtils from '@/lib/utils/presentation/render-batch';
-import { recommendedStartupDisableItemIds } from '@/lib/utils/startup/startup-smart-recommendation';
+import {
+  resolveStartupScheme,
+  startupArtifactDraftState,
+  startupDraftStatesForPreset,
+  startupGroupDraftState,
+  startupPendingChanges,
+  type StartupDraftState,
+  type StartupDraftStates,
+  type StartupPendingChange,
+  type StartupPresetScheme,
+  type StartupScheme,
+} from '@/lib/utils/startup/startup-draft';
 
 import { startupAiContext } from './startup-ai-context';
 import MdStartupRow from './components/md-startup-row.vue';
@@ -70,7 +86,6 @@ import {
   indexStartupArtifacts,
   manageableArtifactsForGroup,
   needsBackgroundTaskPermission,
-  nextStartupDesiredState,
   removableStartupArtifactsForGroup,
   startupFilterCounts,
   startupGroupManageableState,
@@ -96,6 +111,9 @@ const props = defineProps<{
   cancellingChange: boolean;
   pendingPlan: StartupChangePlan | null;
   lastChangeResult: StartupChangeResult | null;
+  desiredStates?: StartupDraftStates;
+  scheme?: StartupScheme;
+  activeView?: 'items' | 'pending';
 }>();
 const emit = defineEmits<{
   scan: [];
@@ -106,6 +124,10 @@ const emit = defineEmits<{
   cancelChangeExecution: [];
   executeChange: [];
   error: [error: unknown];
+  updateScheme: [scheme: StartupPresetScheme];
+  updateArtifactDesired: [itemId: string, state: StartupDraftState];
+  updateArtifactsDesired: [itemIds: string[], state: StartupDraftState];
+  'update:activeView': [view: 'items' | 'pending'];
 }>();
 
 const aiStore = useAiStore();
@@ -163,7 +185,18 @@ const changeBusy = computed(
 );
 const pendingChangeItemIds = computed(() => queuedStartupItemIds(changeWorkflow.value));
 const changeQueueBusy = computed(() => changeBusy.value || pendingChangeItemIds.value.size > 0);
-const smartRecommendedIds = computed(() => recommendedStartupDisableItemIds(props.catalog));
+const draftStates = computed<StartupDraftStates>(
+  () => props.desiredStates ?? (props.catalog ? startupDraftStatesForPreset(props.catalog, 'current') : {})
+);
+const pendingChanges = computed(() => startupPendingChanges(props.catalog, draftStates.value));
+const pendingCount = computed(() => pendingChanges.value.length);
+const activeView = computed<'items' | 'pending'>(() =>
+  props.activeView === 'pending' && pendingCount.value ? 'pending' : 'items'
+);
+const activeScheme = computed<StartupScheme>(
+  () => props.scheme ?? (props.catalog ? resolveStartupScheme(props.catalog, draftStates.value) : 'current')
+);
+const schemeOptions = computed<StartupPresetScheme[]>(() => ['current', 'smart']);
 const backgroundTasksNeedPermission = computed(() =>
   needsBackgroundTaskPermission(isMacOs, props.catalog?.coverage ?? [])
 );
@@ -326,15 +359,33 @@ function displayedArtifacts(group: StartupOwnerGroup): StartupArtifact[] {
 }
 
 function groupDisplayState(group: StartupOwnerGroup) {
-  return startupGroupManageableState(group, artifactsById.value);
+  const draftState = startupGroupDraftState(group, artifactsById.value, draftStates.value);
+  return draftState === 'unknown' ? startupGroupManageableState(group, artifactsById.value) : draftState;
 }
 
-function groupDesiredState(group: StartupOwnerGroup): StartupDesiredState {
-  return nextStartupDesiredState(groupDisplayState(group));
+function desiredArtifactState(artifact: StartupArtifact): StartupDraftState {
+  return (
+    startupArtifactDraftState(artifact, draftStates.value) ??
+    (artifact.configuredState === 'enabled' ? 'enabled' : 'disabled')
+  );
 }
 
-function artifactDesiredState(artifact: StartupArtifact): StartupDesiredState {
-  return nextStartupDesiredState(artifact.configuredState);
+function pendingChangeDescription(change: StartupPendingChange): string {
+  return `${t(`startup.sourceKinds.${change.sourceKind}`)} · ${t(`startup.scopes.${change.scope}`)}`;
+}
+
+function schemeName(scheme: StartupScheme): string {
+  if (scheme === 'current') return t('startup.scheme.current');
+  if (scheme === 'smart') return t('startup.scheme.smart');
+  return t('startup.scheme.custom');
+}
+
+function updateScheme(value: unknown) {
+  if (value === 'current' || value === 'smart') emit('updateScheme', value);
+}
+
+function setArtifactDesired(itemId: string, state: StartupDraftState) {
+  emit('updateArtifactDesired', itemId, state);
 }
 
 function groupSubtitle(group: StartupOwnerGroup): string | null {
@@ -379,21 +430,24 @@ function requestStartupRemoval(group: StartupOwnerGroup) {
   );
 }
 
-function requestSmartCleanup() {
-  if (!smartRecommendedIds.value.length) return;
-  requestChange([...smartRecommendedIds.value], 'disabled');
-}
-
 function requestGroupChange(group: StartupOwnerGroup) {
   const itemIds = manageableArtifacts(group).map(artifact => artifact.itemId);
-  requestChange(itemIds, groupDesiredState(group), itemIds.length > 1);
+  if (!itemIds.length) return;
+  const desired: StartupDraftState = groupDisplayState(group) === 'disabled' ? 'enabled' : 'disabled';
+  emit('updateArtifactsDesired', itemIds, desired);
 }
 
 function requestArtifactChange(artifact: StartupArtifact) {
-  requestChange([artifact.itemId], artifactDesiredState(artifact));
+  const desired = desiredArtifactState(artifact) === 'enabled' ? 'disabled' : 'enabled';
+  setArtifactDesired(artifact.itemId, desired);
 }
 
-function requestChange(itemIds: string[], desiredState: StartupDesiredState, requiresReview = false) {
+function enqueueChange(
+  itemIds: string[],
+  desiredState: StartupDesiredState,
+  requiresReview = false,
+  delayMs = STARTUP_CHANGE_BATCH_WINDOW_MS
+) {
   if (!itemIds.length || itemIds.some(itemId => changeWorkflow.value.activeChange?.itemIds.includes(itemId))) return;
   changeWorkflow.value = enqueueStartupWorkflow(
     changeWorkflow.value,
@@ -409,7 +463,24 @@ function requestChange(itemIds: string[], desiredState: StartupDesiredState, req
     queuedBatchCount: changeWorkflow.value.queuedChanges.length,
     pendingItemCount: pendingChangeItemIds.value.size,
   });
-  scheduleNextChange(STARTUP_CHANGE_BATCH_WINDOW_MS);
+  if (delayMs > 0) scheduleNextChange(delayMs);
+}
+
+function requestChange(itemIds: string[], desiredState: StartupDesiredState, requiresReview = false) {
+  enqueueChange(itemIds, desiredState, requiresReview, STARTUP_CHANGE_BATCH_WINDOW_MS);
+}
+
+function applyPendingChanges() {
+  if (changeQueueBusy.value || !pendingChanges.value.length) return;
+  const disabledIds = pendingChanges.value
+    .filter(change => change.desiredState === 'disabled')
+    .map(change => change.itemId);
+  const enabledIds = pendingChanges.value
+    .filter(change => change.desiredState === 'enabled')
+    .map(change => change.itemId);
+  if (disabledIds.length) enqueueChange(disabledIds, 'disabled', false, 0);
+  if (enabledIds.length) enqueueChange(enabledIds, 'enabled', false, 0);
+  scheduleNextChange(0);
 }
 
 function scheduleNextChange(delayMs: number) {
@@ -532,19 +603,54 @@ watch(
     <template #tabs><MdCleanupTabs /></template>
     <template #overlay><MdAiWorkspace module="startup" /></template>
     <template v-if="catalog && !scanning" #actions>
-      <Button
-        variant="outline"
-        type="button"
-        :disabled="changeQueueBusy || !smartRecommendedIds.length"
-        @click="requestSmartCleanup"
-      >
-        <MdIcon :name="ICON_NAMES.sparkles" :size="16" />
-        {{ t('startup.smartCleanup.action', { count: smartRecommendedIds.length }) }}
-      </Button>
       <Button variant="outline" type="button" :disabled="changeQueueBusy" @click="emit('scan')">
         <MdIcon :name="ICON_NAMES.refresh" :size="16" />
         {{ t('startup.rescan') }}
       </Button>
+    </template>
+
+    <template v-if="catalog && !scanning" #footer>
+      <MdActionBarContainer class="startup-action-bar">
+        <button
+          type="button"
+          class="change-summary"
+          :disabled="changeQueueBusy || !pendingCount"
+          @click="emit('update:activeView', 'pending')"
+        >
+          <small>{{ t('startup.pending.summary') }}</small>
+          <strong>{{ t('common.itemCount', { count: pendingCount }, pendingCount) }}</strong>
+        </button>
+        <div class="startup-actions">
+          <div class="scheme-control">
+            <span>{{ t('startup.scheme.label') }}</span>
+            <Select :model-value="activeScheme" :disabled="changeQueueBusy" @update:model-value="updateScheme">
+              <SelectTrigger class="scheme-select" :aria-label="t('startup.scheme.label')">
+                <SelectValue>{{ schemeName(activeScheme) }}</SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem v-for="option in schemeOptions" :key="option" :value="option">
+                  {{ schemeName(option) }}
+                </SelectItem>
+                <SelectItem v-if="activeScheme === 'custom'" value="custom" disabled>
+                  {{ t('startup.scheme.custom') }}
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <Button class="apply-button" :disabled="changeQueueBusy || !pendingCount" @click="applyPendingChanges">
+            <MdIcon :name="ICON_NAMES.sparkles" :size="18" />
+            {{
+              props.executingChange
+                ? t('startup.pending.applying')
+                : props.preparingChange
+                  ? t('startup.pending.checking')
+                  : pendingCount
+                    ? t('startup.pending.applyChanges', { count: pendingCount })
+                    : t('startup.pending.noChanges')
+            }}
+          </Button>
+        </div>
+      </MdActionBarContainer>
     </template>
 
     <MdOperationWorkspace v-if="scanning">
@@ -562,6 +668,55 @@ watch(
         @cancel="emit('cancel')"
       />
     </MdOperationWorkspace>
+
+    <MdResultWorkspace v-else-if="catalog && activeView === 'pending'">
+      <MdCatalogList>
+        <MdEmptyState
+          v-if="!pendingChanges.length"
+          compact
+          :icon-name="ICON_NAMES.check"
+          :title="t('startup.pending.emptyTitle')"
+          :description="t('startup.pending.emptyDescription')"
+        />
+        <section v-else>
+          <MdCatalogListItem
+            v-for="change in pendingChanges"
+            :key="change.itemId"
+            class="md-ai-hover-row"
+            :title="change.displayName"
+            :description="pendingChangeDescription(change)"
+          >
+            <template #actions>
+              <span class="item-pending">
+                <span class="item-pending-dot" aria-hidden="true" />
+                <span>
+                  {{
+                    t(
+                      change.desiredState === 'enabled'
+                        ? 'startup.pending.pendingEnable'
+                        : 'startup.pending.pendingDisable'
+                    )
+                  }}
+                </span>
+              </span>
+              <MdSwitch
+                :model-value="change.desiredState === 'enabled'"
+                :disabled="changeQueueBusy"
+                :aria-label="
+                  t(
+                    change.desiredState === 'enabled'
+                      ? 'startup.change.disableNamedGroup'
+                      : 'startup.change.enableNamedGroup',
+                    { name: change.displayName }
+                  )
+                "
+                @update:model-value="setArtifactDesired(change.itemId, $event ? 'enabled' : 'disabled')"
+              />
+            </template>
+          </MdCatalogListItem>
+        </section>
+      </MdCatalogList>
+    </MdResultWorkspace>
 
     <MdResultWorkspace v-else>
       <template v-if="catalog" #summary>
@@ -659,6 +814,7 @@ watch(
           :is-windows="isWindows"
           :is-mac-os="isMacOs"
           :expanded="expandedGroupId === group.groupId"
+          :desired-states="draftStates"
           :busy="isGroupChangePending(group)"
           :changing="isChanging(group)"
           :copied-action-key="copiedActionKey"
@@ -788,6 +944,125 @@ watch(
   min-height: 90px;
   overflow-y: auto;
   padding: 0 var(--layout-dialog-body-inline-padding) 14px;
+}
+
+.startup-action-bar {
+  gap: 12px;
+  padding: 2px 10px 2px 14px;
+}
+
+.change-summary {
+  display: flex;
+  flex: none;
+  cursor: pointer;
+  align-items: baseline;
+  gap: 8px;
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.change-summary small {
+  color: var(--muted-foreground);
+  font-size: var(--font-content-meta);
+}
+
+.change-summary strong {
+  color: var(--foreground);
+  font-size: var(--font-content-primary);
+  white-space: nowrap;
+}
+
+.change-summary:hover:not(:disabled) strong,
+.change-summary:focus-visible strong {
+  color: var(--primary-text);
+}
+
+.change-summary:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--ring) 35%, transparent);
+  outline-offset: 2px;
+}
+
+.change-summary:disabled {
+  cursor: default;
+}
+
+.startup-actions {
+  display: flex;
+  min-width: 0;
+  margin-left: auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.scheme-control {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.scheme-control > span {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.scheme-select {
+  width: 202px;
+  min-width: 202px;
+  height: 38px;
+}
+
+.scheme-select :deep([data-slot='select-value']) {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+.apply-button {
+  min-width: 154px;
+  white-space: nowrap;
+}
+
+.item-pending {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  color: var(--primary-text);
+  font-size: var(--font-content-meta);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.item-pending-dot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 999px;
+  background: currentcolor;
+}
+
+@container (max-width: 760px) {
+  .scheme-control > span {
+    display: none;
+  }
+
+  .scheme-select {
+    width: 148px;
+    min-width: 148px;
+  }
+}
+
+@container (max-width: 520px) {
+  .apply-button {
+    min-width: 0;
+  }
 }
 
 .change-loading {

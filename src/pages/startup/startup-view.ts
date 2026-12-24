@@ -5,6 +5,7 @@ import type {
   StartupOwnerGroup,
   StartupSourceCoverage,
 } from '@/lib/models/startup/startup';
+import { isManageableStartupArtifact } from '@/lib/utils/startup/startup-draft';
 
 export type StartupManageableState = 'enabled' | 'disabled' | 'mixed' | 'unknown';
 export type StartupStateFilter = 'all' | 'enabled' | 'disabled' | 'leftover';
@@ -33,10 +34,7 @@ export function artifactsForStartupGroup(
 }
 
 export function canManageStartupArtifact(artifact: StartupArtifact): boolean {
-  return (
-    (artifact.controlCapability === 'toggleable' || artifact.controlCapability === 'elevationRequired') &&
-    (artifact.configuredState === 'enabled' || artifact.configuredState === 'disabled')
-  );
+  return isManageableStartupArtifact(artifact);
 }
 
 export function manageableArtifactsForGroup(

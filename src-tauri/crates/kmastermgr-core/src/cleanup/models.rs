@@ -545,7 +545,7 @@ pub struct CleanupActionResult {
     pub running_processes: Vec<String>,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CleanupResult {
     pub plan_id: String,

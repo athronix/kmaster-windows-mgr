@@ -1,7 +1,7 @@
 # 项目任务进展台账（自动生成，请勿手改；源：progress-ledger.json）
 
-- 生成时间：2026-12-24T16:09:48+08:00
-- 最近审计：2026-12-24T14:49:16+08:00（job=JOB-20261224-144916-0006-P，input=IN-20261224-144916-0006）
+- 生成时间：2026-12-24T18:57:15+08:00
+- 最近审计：2026-12-24T18:41:20+08:00（job=JOB-20261224-165526-0007-P，input=IN-20261224-184120-0008）
 
 ## 任务树
 - **ROOT** 项目根
@@ -41,7 +41,7 @@
     - `IMP.2` 算法设计
     - `IMP.3` 单元测试用例设计
     - `IMP.4` 设计文档化
-    - `IMP.5` 编码实现（docs: docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md）
+    - `IMP.5` 编码实现（docs: docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md, docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md）
     - `IMP.6` 单元测试
   - `TST` 测试（docs: docs/test-report.md）
     - `TST.1` 测试方案设计
@@ -87,6 +87,8 @@
 | PRG-0017 | 修复启动主线程死锁并推送修复提交 | done | IMP.5 | INT-0026,INT-0027 | .dev/changed-log.md<br>.dev/changing-log.md<br>.dev/project-dev-status.md<br>.dev/tasks-status-context.md<br>.dev/plan-action-tree-list.md<br>docs/test-report.md<br>docs/deployment-operations.md<br>docs/handover.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md |
 | PRG-0018 | 验证修复版ARM64包并提交运行时回归记录 | done | TST.4 | INT-0025,INT-0026,INT-0027 | docs/test-report.md<br>docs/handover.md<br>docs/deployment-operations.md<br>docs/changes/CL-019-ui-navigation-refactor/TEST-PLAN.md<br>.dev/changed-log.md<br>.dev/changing-log.md<br>.dev/project-dev-status.md<br>.dev/tasks-status-context.md |
 | PRG-0019 | CL-020高保真设计对齐与智能清理重构交付 | done | IMP.5 | INT-0028,INT-0029,INT-0030,INT-0031,INT-0032,INT-0033 | .dev/changed-log.md<br>.dev/changing-log.md<br>.dev/docs-index.md<br>.dev/plan-action-tree-list.md<br>.dev/project-dev-status.md<br>.dev/tasks-status-context.md<br>docs/changes/CL-020-design-alignment/INVESTIGATION.md<br>docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md<br>docs/changes/CL-020-design-alignment/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md<br>docs/test-report.md<br>docs/handover.md<br>docs/deployment-operations.md |
+| PRG-0020 | CL-022 启动项预置方案与待应用标签实现 | partial | IMP.5 | INT-0043,INT-0044,INT-0045 | .dev/changing-log.md<br>.dev/project-dev-status.md |
+| PRG-0021 | CL-022 深度清理确认与高权限清理助手 | partial | IMP.5 | INT-0042 | .dev/changing-log.md<br>.dev/project-dev-status.md |
 
 ## 进展明细
 
@@ -202,3 +204,15 @@
 - 描述：完成 CL-020 高保真设计对齐与智能清理重构：我的电脑 01.1 布局与 01.2~01.5 加速状态、系统工具顶部标签计数并移除第二行筛选栏、桌面悬浮加速球 56×280 设计组件、内存清理 02.1 页面、共享 smart-boost-store 并行一键智能加速与启动项智能推荐安全规则；更新 11 个 locale 与 locale chunk 实测预算。验证：pnpm test 257 文件/2791 用例通过、vitest coverage 阈值通过（Statements 86.01%）、ESLint/Prettier/i18n/style/architecture/source-language/generated-ui/identity/rule-sources 通过、pnpm build:frontend 通过（85 JS chunks/11 locale chunks）、cargo fmt --check 通过、ARM64 release/NSIS 构建通过、本地 release exe + WebView2 CDP 截图验证概览/系统工具/内存清理/悬浮球；更新 docs 并在本地提交 1a05f7f2（未推送），产物 dist-installer/KmasterMgr-1.0.0-arm64-setup.exe 18,657,210 字节 SHA-256 399A77FB30423C37AFE080DFF5A8834E908742539ED462BA8B287B38C7F4B790。
 - 文件：src/pages/overview/index.vue、src/pages/boost-ball/index.vue、src/pages/memory-cleanup/index.vue、src/pages/startup/index.vue、src/stores/smart-boost-store.ts、src/lib/utils/startup/startup-smart-recommendation.ts、src-tauri/src/resident/boost_ball.rs、scripts/check-build-output.mjs
 - 同步文档：.dev/changed-log.md、.dev/changing-log.md、.dev/docs-index.md、.dev/plan-action-tree-list.md、.dev/project-dev-status.md、.dev/tasks-status-context.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md、docs/test-report.md、docs/handover.md、docs/deployment-operations.md
+
+### PRG-0020 CL-022 启动项预置方案与待应用标签实现
+- 时间：2026-12-24T18:50:25+08:00｜状态：partial｜节点：IMP.5｜意图：INT-0043, INT-0044, INT-0045
+- 描述：新增 src/lib/utils/startup/startup-draft.ts 与单测（保持当前选择/智能推荐/自定义解析、待应用变更与目录刷新协调）；扩展 startup-store 草稿状态机、方案选择与待应用视图；启动项页底栏方案下拉、待应用列表与按禁用/启用分批应用；清理加速与系统工具标签栏动态显示“待应用启动配置项”标签并支持跳转；软件管理标签栏移除“应用市场、分类和更新暂未开放”提示；同步 11 个 locale。pnpm test 261 文件/2811 用例通过，i18n/静态门禁与 vue-tsc 通过。待办：locale 构建预算实测更新、ARM64 打包、运行时 CDP 回归与文档提交。
+- 文件：src/lib/utils/startup/startup-draft.ts、src/stores/startup-store.ts、src/pages/startup/index.vue、src/layouts/components/md-cleanup-tabs.vue、src/layouts/components/md-system-tools-tabs.vue、src/layouts/md-app-shell.vue、src/pages/software-management/index.vue、src/locales/zh-CN.json、docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md
+- 同步文档：.dev/changing-log.md、.dev/project-dev-status.md
+
+### PRG-0021 CL-022 深度清理确认与高权限清理助手
+- 时间：2026-12-24T18:50:25+08:00｜状态：partial｜节点：IMP.5｜意图：INT-0042
+- 描述：深度清理确认框打开时预选阻塞清理的运行中应用，主按钮显示“关闭 N 个应用并继续”，关闭面板标题改为“需要关闭运行中的应用”，结果存在失败项时提供“重新清理未完成项”。Rust 侧 CleanupResult 支持反序列化；elevation protocol 新增 Cleanup 能力与 launch_cleanup_helper；新增 src-tauri/src/services/cleanup_helper.rs 一次性高权限清理助手（摘要/nonce 校验、Core 清理、取消与父进程存活检测、Core 数据目录配置）；execute_cleanup 非提权进程优先走高权限助手并触发取消事件，main/lib 接入 helper 模式；cargo check 通过。待办：Rust helper/协议测试、ARM64 构建、真实 UAC 端到端验证、运行时回归与文档提交；当前 KMasterPrivileged 服务未注册清理能力，改用受控一次 elevation 助手路径。
+- 文件：src/pages/cleanup/components/md-cleanup-plan-dialog.vue、src/pages/cleanup/components/md-cleanup-result-dialog.vue、src/components/custom/md-application-close-panel.vue、src-tauri/crates/kmastermgr-core/src/cleanup/models.rs、src-tauri/crates/kmastermgr-platform/src/elevation.rs、src-tauri/crates/kmastermgr-platform/src/elevation/protocol.rs、src-tauri/src/services/cleanup_helper.rs、src-tauri/src/commands/cleanup.rs、src-tauri/src/main.rs、src-tauri/src/lib.rs
+- 同步文档：.dev/changing-log.md、.dev/project-dev-status.md

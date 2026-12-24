@@ -15,6 +15,11 @@ import MdResultTableRow from '@/components/custom/md-result-table-row.vue';
 import MdIcon from '@/components/icons/md-icon.vue';
 import { Button } from '@/components/ui/button';
 import type { StartupArtifact, StartupOwnerGroup } from '@/lib/models/startup/startup';
+import {
+  startupArtifactDraftState,
+  type StartupDraftState,
+  type StartupDraftStates,
+} from '@/lib/utils/startup/startup-draft';
 import type { WindowsStartupTool } from '@/lib/services/startup/windows-startup-tool-service';
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
 import * as StartupCommandUtils from '@/lib/utils/startup/startup-command';
@@ -24,7 +29,6 @@ import {
   isManualCleanupStartupArtifact,
   isStaleMacOsLoginRecord,
   manualCleanupToolForStartupArtifacts,
-  nextStartupDesiredState,
   startupArtifactRevealPath,
   supportsStartupRemoval,
   type StartupManageableState,
@@ -45,6 +49,7 @@ const props = defineProps<{
   busy: boolean;
   changing: boolean;
   copiedActionKey: string | null;
+  desiredStates?: StartupDraftStates;
 }>();
 const emit = defineEmits<{
   toggleExpanded: [];
@@ -97,6 +102,25 @@ function copyActionKey(artifact: StartupArtifact, field: 'configuration' | 'comm
 
 function isCopied(artifact: StartupArtifact, field: 'configuration' | 'command'): boolean {
   return props.copiedActionKey === copyActionKey(artifact, field);
+}
+
+function desiredArtifactState(artifact: StartupArtifact): StartupDraftState {
+  return (
+    startupArtifactDraftState(artifact, props.desiredStates ?? {}) ??
+    (artifact.configuredState === 'enabled' ? 'enabled' : 'disabled')
+  );
+}
+
+function nextArtifactDesiredState(artifact: StartupArtifact): StartupDraftState {
+  return desiredArtifactState(artifact) === 'enabled' ? 'disabled' : 'enabled';
+}
+
+function artifactHasPendingChange(artifact: StartupArtifact): boolean {
+  const desired = desiredArtifactState(artifact);
+  return (
+    (artifact.configuredState === 'enabled' || artifact.configuredState === 'disabled') &&
+    desired !== artifact.configuredState
+  );
 }
 
 function detailDiagnostics(artifact: StartupArtifact): string {
@@ -335,24 +359,36 @@ function detailDiagnostics(artifact: StartupArtifact): string {
                 <MdIcon :name="ICON_NAMES.folder" :size="15" />
               </MdIconAction>
             </span>
-            <MdSwitch
-              v-if="canManageStartupArtifact(artifact)"
-              class="startup-switch"
-              :model-value="artifact.configuredState === 'enabled'"
-              :aria-label="
-                t(
-                  nextStartupDesiredState(artifact.configuredState) === 'enabled'
-                    ? 'startup.change.enableNamedGroup'
-                    : 'startup.change.disableNamedGroup',
-                  { name: artifact.displayName }
-                )
-              "
-              :loading="changing"
-              :disabled="busy"
-              @update:model-value="emit('toggleArtifact', artifact)"
-            />
-            <span v-else class="startup-native-state">
-              {{ t(`startup.configuredStates.${artifact.configuredState}`) }}
+            <span class="startup-native-control">
+              <span v-if="artifactHasPendingChange(artifact)" class="startup-native-pending">
+                <span class="startup-pending-dot" aria-hidden="true" />
+                {{
+                  t(
+                    desiredArtifactState(artifact) === 'enabled'
+                      ? 'startup.pending.pendingEnable'
+                      : 'startup.pending.pendingDisable'
+                  )
+                }}
+              </span>
+              <MdSwitch
+                v-if="canManageStartupArtifact(artifact)"
+                class="startup-switch"
+                :model-value="desiredArtifactState(artifact) === 'enabled'"
+                :aria-label="
+                  t(
+                    nextArtifactDesiredState(artifact) === 'enabled'
+                      ? 'startup.change.enableNamedGroup'
+                      : 'startup.change.disableNamedGroup',
+                    { name: artifact.displayName }
+                  )
+                "
+                :loading="changing"
+                :disabled="busy"
+                @update:model-value="emit('toggleArtifact', artifact)"
+              />
+              <span v-else class="startup-native-state">
+                {{ t(`startup.configuredStates.${artifact.configuredState}`) }}
+              </span>
             </span>
           </MdResultTableRow>
 

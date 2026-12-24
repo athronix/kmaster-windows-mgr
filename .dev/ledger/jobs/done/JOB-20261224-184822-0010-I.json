@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261224-184822-0010-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-24T18:48:22+08:00",
+  "input_id": "IN-20261224-184822-0010",
+  "input_ts": "2026-12-24T18:48:22+08:00",
+  "kind_hint": "interjection_or_approval",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-24T18:50:31+08:00",
+  "summary": "用户纠偏：误判/未真正停止遗留 shell，已改用 OpenCode shell API 停止 7 小时遗留 shell，与项目业务意图无关不新增意图"
+}

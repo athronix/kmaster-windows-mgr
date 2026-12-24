@@ -17,11 +17,13 @@ const props = withDefaults(
     selectedIds?: string[];
     disabled?: boolean;
     selectable?: boolean;
+    title?: string;
   }>(),
   {
     selectedIds: () => [],
     disabled: false,
     selectable: true,
+    title: undefined,
   }
 );
 const emit = defineEmits<{
@@ -72,7 +74,7 @@ function handleIconError(iconPath?: string) {
 <template>
   <section class="application-close-panel" :aria-label="t('applicationClose.title')">
     <header class="application-close-header">
-      <strong>{{ t('applicationClose.title') }}</strong>
+      <strong>{{ props.title ?? t('applicationClose.title') }}</strong>
       <button v-if="selectable" type="button" :disabled="disabled" @click="toggleAll">
         {{ t(allSelected ? 'applicationClose.clearAll' : 'applicationClose.selectAll') }}
       </button>

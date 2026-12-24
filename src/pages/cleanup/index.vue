@@ -250,6 +250,11 @@ function openConfirm() {
   if (selectedItemCount.value) confirmOpen.value = true;
 }
 
+function retryRemainingCleanup() {
+  resultOpen.value = false;
+  if (selectedItemCount.value) confirmOpen.value = true;
+}
+
 function execute() {
   confirmOpen.value = false;
   resultOpen.value = false;
@@ -626,6 +631,7 @@ watch(
       v-model="resultOpen"
       :result="dialogCleanupResult"
       :leftover-result="dialogLeftoverResult"
+      @retry="retryRemainingCleanup"
     />
   </MdPageShell>
 </template>

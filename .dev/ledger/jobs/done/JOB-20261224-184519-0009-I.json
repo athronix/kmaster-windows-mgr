@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261224-184519-0009-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-24T18:45:19+08:00",
+  "input_id": "IN-20261224-184519-0009",
+  "input_ts": "2026-12-24T18:45:19+08:00",
+  "kind_hint": "interjection_or_approval",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-24T18:46:45+08:00",
+  "summary": "用户提醒误杀 shell，与项目业务意图无关，不新增项目意图"
+}

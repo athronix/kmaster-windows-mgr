@@ -8,11 +8,26 @@ import type {
 } from '@/lib/models/startup/startup';
 import { StartupService } from '@/lib/services/startup/startup-service';
 import { parseCommandError } from '@/lib/utils/diagnostics/error';
+import {
+  isManageableStartupArtifact,
+  reconcileStartupDraft,
+  resolveStartupScheme,
+  startupDraftStatesForPreset,
+  startupPendingChanges,
+  type StartupDraftState,
+  type StartupDraftStates,
+  type StartupPendingChange,
+  type StartupPresetScheme,
+  type StartupScheme,
+} from '@/lib/utils/startup/startup-draft';
 
 import { useAppStore } from './app-store';
 
 interface StartupState {
   catalog: StartupCatalog | null;
+  desiredStates: StartupDraftStates;
+  scheme: StartupScheme;
+  activeView: 'items' | 'pending';
   scanning: boolean;
   cancelling: boolean;
   preparingChange: boolean;
@@ -25,6 +40,9 @@ interface StartupState {
 export const useStartupStore = defineStore('startup', {
   state: (): StartupState => ({
     catalog: null,
+    desiredStates: {},
+    scheme: 'current',
+    activeView: 'items',
     scanning: false,
     cancelling: false,
     preparingChange: false,
@@ -33,7 +51,76 @@ export const useStartupStore = defineStore('startup', {
     pendingPlan: null,
     lastChangeResult: null,
   }),
+  getters: {
+    pendingChanges(state): StartupPendingChange[] {
+      return startupPendingChanges(state.catalog, state.desiredStates);
+    },
+    pendingChangeCount(): number {
+      return this.pendingChanges.length;
+    },
+  },
   actions: {
+    resetDraft() {
+      this.scheme = 'current';
+      this.activeView = 'items';
+      this.desiredStates = this.catalog ? startupDraftStatesForPreset(this.catalog, 'current') : {};
+    },
+    reconcileDraft() {
+      if (!this.catalog) {
+        this.desiredStates = {};
+        return;
+      }
+      this.desiredStates = reconcileStartupDraft(this.catalog, this.desiredStates, this.scheme);
+      const preferred: StartupPresetScheme = this.scheme === 'smart' ? 'smart' : 'current';
+      this.scheme = resolveStartupScheme(this.catalog, this.desiredStates, preferred);
+      if (!this.pendingChanges.length && this.activeView === 'pending') this.activeView = 'items';
+    },
+    applyScheme(scheme: StartupPresetScheme) {
+      if (!this.catalog) return;
+      this.scheme = scheme;
+      this.desiredStates = startupDraftStatesForPreset(this.catalog, scheme);
+      if (!this.pendingChanges.length && this.activeView === 'pending') this.activeView = 'items';
+    },
+    setArtifactDesiredState(itemId: string, state: StartupDraftState) {
+      if (!this.catalog) return;
+      const artifact = this.catalog.artifacts.find(item => item.itemId === itemId);
+      if (!artifact || !isManageableStartupArtifact(artifact)) return;
+      if (this.desiredStates[itemId] === state) return;
+      this.desiredStates = { ...this.desiredStates, [itemId]: state };
+      this.scheme = resolveStartupScheme(
+        this.catalog,
+        this.desiredStates,
+        this.scheme === 'smart' ? 'smart' : 'current'
+      );
+      if (!this.pendingChanges.length && this.activeView === 'pending') this.activeView = 'items';
+    },
+    setArtifactsDesiredState(itemIds: string[], state: StartupDraftState) {
+      if (!this.catalog || !itemIds.length) return;
+      const manageable = new Set(
+        this.catalog.artifacts.filter(isManageableStartupArtifact).map(artifact => artifact.itemId)
+      );
+      const next = { ...this.desiredStates };
+      let changed = false;
+      for (const itemId of itemIds) {
+        if (!manageable.has(itemId) || next[itemId] === state) continue;
+        next[itemId] = state;
+        changed = true;
+      }
+      if (!changed) return;
+      this.desiredStates = next;
+      this.scheme = resolveStartupScheme(
+        this.catalog,
+        this.desiredStates,
+        this.scheme === 'smart' ? 'smart' : 'current'
+      );
+      if (!this.pendingChanges.length && this.activeView === 'pending') this.activeView = 'items';
+    },
+    showPendingView() {
+      if (this.pendingChanges.length) this.activeView = 'pending';
+    },
+    showItemsView() {
+      this.activeView = 'items';
+    },
     async scan() {
       if (this.scanning) return;
       const appStore = useAppStore();
@@ -42,6 +129,9 @@ export const useStartupStore = defineStore('startup', {
       appStore.clearError();
       try {
         this.catalog = await StartupService.scanCatalog();
+        this.pendingPlan = null;
+        this.lastChangeResult = null;
+        this.resetDraft();
       } catch (error) {
         if (parseCommandError(error)?.code !== 'operationCancelled') appStore.reportError(error);
       } finally {
@@ -103,7 +193,10 @@ export const useStartupStore = defineStore('startup', {
       useAppStore().clearError();
       try {
         const result = await StartupService.executeChange(planId, authorizationPrompt);
-        if (result.catalog) this.catalog = result.catalog;
+        if (result.catalog) {
+          this.catalog = result.catalog;
+          this.reconcileDraft();
+        }
         this.lastChangeResult = result;
       } catch (error) {
         if (parseCommandError(error)?.code !== 'operationCancelled') useAppStore().reportError(error);

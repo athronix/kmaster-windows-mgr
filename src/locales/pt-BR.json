@@ -1466,7 +1466,8 @@
     "skipAndContinue": "Pular e continuar",
     "normalCloseFailed": "Alguns apps ainda estão rodando depois de esperar",
     "forceWarning": "Forçar encerramento pode descartar documentos ou edições não salvas. Confirme que seu trabalho está salvo antes de continuar",
-    "forceAndContinue": "Forçar encerramento e continuar"
+    "forceAndContinue": "Forçar encerramento e continuar",
+    "requiredTitle": "Feche os aplicativos em execução para continuar"
   },
   "startup": {
     "title": "Itens de Inicialização",
@@ -1652,8 +1653,23 @@
       "diagnostics": "Precisa de atenção",
       "missingTarget": "Destino ausente"
     },
-    "smartCleanup": {
-      "action": "Limpeza inteligente ({count})"
+    "scheme": {
+      "label": "Plano de limpeza",
+      "current": "Manter seleção atual",
+      "smart": "Recomendação inteligente",
+      "custom": "Personalizado"
+    },
+    "pending": {
+      "tab": "Itens de inicialização pendentes",
+      "summary": "Configuração de inicialização pendente",
+      "pendingEnable": "Ativar pendente",
+      "pendingDisable": "Desativar pendente",
+      "applyChanges": "Aplicar {count} alterações",
+      "applying": "Aplicando…",
+      "checking": "Verificando alterações…",
+      "noChanges": "Nenhuma alteração pendente",
+      "emptyTitle": "Nenhuma alteração pendente de inicialização",
+      "emptyDescription": "Ajuste as chaves em Limpeza de Inicialização para ver as alterações aqui"
     }
   },
   "common": {
@@ -2005,7 +2021,8 @@
       "includeStandardRules": "Também executar uma verificação padrão",
       "save": "Salvar",
       "saveAndScan": "Salvar e verificar"
-    }
+    },
+    "retryRemaining": "Limpar novamente os itens restantes"
   },
   "analysis": {
     "export": {
@@ -4827,8 +4844,7 @@
       "category": "Categorias",
       "updates": "Atualizações",
       "uninstall": "Desinstalar aplicativos"
-    },
-    "comingSoonNote": "Loja, categorias e atualizações em breve"
+    }
   },
   "boostBall": {
     "title": "Bola de aceleração",

@@ -73,6 +73,15 @@
 }
 
 /* Optional folder actions must not shift the switch into the action column. */
+.startup-native-control {
+  display: flex;
+  min-width: 0;
+  grid-column: 4;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .startup-native-row > .startup-switch,
 .startup-native-row > .startup-native-state {
   grid-column: 4;
@@ -432,6 +441,25 @@
   .startup-item-count {
     display: none;
   }
+}
+
+.startup-native-pending {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--primary-text);
+  font-size: var(--font-content-meta);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.startup-pending-dot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 999px;
+  background: currentcolor;
 }
 
 @container startup (max-width: 520px) {

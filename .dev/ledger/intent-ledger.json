@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-24T16:08:25+08:00",
+  "updated_at": "2026-12-24T18:50:31+08:00",
   "meta": {
-    "next_intent_seq": 42,
+    "next_intent_seq": 46,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -44,9 +44,13 @@
       "IN-20261224-093928-0003",
       "IN-20261224-100135-0004",
       "IN-20261224-110731-0005",
-      "IN-20261224-144916-0006"
+      "IN-20261224-144916-0006",
+      "IN-20261224-165526-0007",
+      "IN-20261224-184120-0008",
+      "IN-20261224-184519-0009",
+      "IN-20261224-184822-0010"
     ],
-    "last_processed_at": "2026-12-24T16:08:25+08:00"
+    "last_processed_at": "2026-12-24T18:50:31+08:00"
   },
   "intents": [
     {
@@ -1303,7 +1307,7 @@
       ],
       "source_job_id": "JOB-20261224-110731-0005-I",
       "created_at": "2026-12-24T12:24:49+08:00",
-      "updated_at": "2026-12-24T16:10:00+08:00",
+      "updated_at": "2026-12-24T18:50:00+08:00",
       "name": "内存清理标签页按02.1设计实现",
       "content": "清理加速→内存清理标签页严格按照 docs/ui-design/高保真 02.1 设计实现：摘要条（占用率/说明/智能清理推荐）、进程名称/内存占用/清理建议/清理开关列表、说明条与底栏（已选择数量/预计释放/清理方案/立即清理）。",
       "category": "项目需求/界面需求",
@@ -1322,6 +1326,10 @@
         {
           "id": "INT-0040",
           "relation": "refined_by"
+        },
+        {
+          "id": "INT-0042",
+          "relation": "supplemented_by"
         }
       ],
       "implementation": {
@@ -1415,7 +1423,7 @@
       ],
       "source_job_id": "JOB-20261224-110731-0005-I",
       "created_at": "2026-12-24T12:24:49+08:00",
-      "updated_at": "2026-12-24T16:10:00+08:00",
+      "updated_at": "2026-12-24T18:50:00+08:00",
       "name": "启动项智能推荐安全方案规则",
       "content": "启动项清理的“智能推荐”安全清理方案：禁用纯用户应用的启动文件夹、计划任务、高级自动运行及更新相关启动项；保留系统服务、安全防护、输入法、驱动、系统计划任务、注册表启动等系统/受保护启动项。",
       "category": "项目需求/功能需求",
@@ -1434,6 +1442,10 @@
         {
           "id": "INT-0038",
           "relation": "supplemented_by"
+        },
+        {
+          "id": "INT-0043",
+          "relation": "refined_by"
         }
       ],
       "implementation": {
@@ -1751,6 +1763,157 @@
       "implementation": {
         "status": "pending",
         "note": "",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0042",
+      "timestamp": "2026-12-24T18:50:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-165526-0007"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md",
+        "docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md",
+        "docs/user-guide.md",
+        "docs/product-features.md"
+      ],
+      "source_job_id": "JOB-20261224-165526-0007-I",
+      "created_at": "2026-12-24T18:50:00+08:00",
+      "updated_at": "2026-12-24T18:50:25+08:00",
+      "name": "深度清理关闭应用提示与高权限执行",
+      "content": "深度清理需要关闭应用时必须弹窗提示并允许关闭应用；权限不足的清理动作应通过高权限执行通道触发，修复因应用占用或无权限导致的跳过失败。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "深度清理中几项不能成功完成： 需要关闭应用时没弹窗提示关闭应用，权限不够（不是部署时安装了高权限的系统服务了吗？ 执行这些清理动作可由高权限系统服务触发，就应该没圈的问题了）"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0031",
+          "relation": "supplements"
+        }
+      ],
+      "implementation": {
+        "status": "partial",
+        "note": "CL-022 已实现前端确认框预选/关闭提示/重试入口与 Rust 一次性高权限清理助手路径，cargo check 通过；待 Rust 测试、ARM64 打包与真实 UAC 验证（PRG-0021）。",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0043",
+      "timestamp": "2026-12-24T18:50:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-165526-0007"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md",
+        "docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md",
+        "docs/user-guide.md",
+        "docs/product-features.md"
+      ],
+      "source_job_id": "JOB-20261224-165526-0007-I",
+      "created_at": "2026-12-24T18:50:00+08:00",
+      "updated_at": "2026-12-24T18:50:25+08:00",
+      "name": "启动项清理预置方案",
+      "content": "启动项清理提供预置清理方案：保持当前选择（系统现状）、智能推荐（智能清理配置），当开关项配置集与前两个预置集合不同时才显示并选中自定义。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "启动项清??要给出几个预置的清理方案（保持当前选择——系统现状，智能推荐——智能清理配置，自定义——当开关项配置集与 前面两个配置集不同才显示），类似与这个性能体验配置页面ui"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0033",
+          "relation": "refines"
+        },
+        {
+          "id": "INT-0044",
+          "relation": "supplemented_by"
+        }
+      ],
+      "implementation": {
+        "status": "partial",
+        "note": "CL-022 已实现启动项草稿方案（保持当前选择/智能推荐/自定义）与单测，pnpm test 通过；待打包与运行时回归（PRG-0020）。",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0044",
+      "timestamp": "2026-12-24T18:50:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-165526-0007"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md",
+        "docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md",
+        "docs/user-guide.md",
+        "docs/product-features.md"
+      ],
+      "source_job_id": "JOB-20261224-165526-0007-I",
+      "created_at": "2026-12-24T18:50:00+08:00",
+      "updated_at": "2026-12-24T18:50:25+08:00",
+      "name": "待应用启动配置项标签页",
+      "content": "对启动项开关配置做出修改后，在系统工具标签栏增加“待应用启动配置项”标签页（带数量），列出将要改动的启动项及待启用/待停用状态，类似待应用更改配置项页面。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "在有对启动项开关配置作了修改时在系统工具的标签栏多出一个“待应用启动配置项”标签页，列出要改动的启动项，类似这个页面ui"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0043",
+          "relation": "supplements"
+        }
+      ],
+      "implementation": {
+        "status": "partial",
+        "note": "CL-022 已实现清理加速/系统工具标签栏“待应用启动配置项”标签、待应用列表与分批应用（PRG-0020）；待打包与运行时回归。",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0045",
+      "timestamp": "2026-12-24T18:50:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261224-165526-0007"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md",
+        "docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md",
+        "docs/user-guide.md",
+        "docs/product-features.md"
+      ],
+      "source_job_id": "JOB-20261224-165526-0007-I",
+      "created_at": "2026-12-24T18:50:00+08:00",
+      "updated_at": "2026-12-24T18:50:25+08:00",
+      "name": "软件管理标签栏移除暂未开放提示",
+      "content": "软件管理页标签栏去掉文字提示“应用市场、分类和更新暂未开放”。",
+      "category": "项目需求/功能需求",
+      "source_quotes": [
+        "软件管理 的标签栏 去掉 文字提示 “应用市场、分类和更新暂未开放”"
+      ],
+      "related_intents": [],
+      "implementation": {
+        "status": "partial",
+        "note": "CL-022 已移除软件管理标签栏“应用市场、分类和更新暂未开放”提示并同步 locale，测试通过（PRG-0020）。",
         "docs": []
       }
     }

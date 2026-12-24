@@ -37,6 +37,7 @@ use windows_sys::Win32::{
 };
 
 use crate::{PlatformError, PlatformErrorCode, PlatformResult};
+pub use protocol::CLEANUP_HELPER_FLAG;
 use protocol::{read_message, write_message, Request, Response, PROTOCOL};
 pub(crate) use protocol::{LaunchRequest, RejectionReason, UninstallRequest};
 
@@ -522,6 +523,39 @@ fn helper_executable() -> io::Result<std::path::PathBuf> {
         return Ok(path.into());
     }
     std::env::current_exe()
+}
+
+/// Launches the one-shot elevated cleanup helper through the authenticated broker and
+/// waits for its process exit. The caller exchanges the nonce-bound request/response files.
+pub fn launch_cleanup_helper(
+    request: std::path::PathBuf,
+    response: std::path::PathBuf,
+    digest: String,
+    token: String,
+    parent_pid: u32,
+) -> PlatformResult<()> {
+    use windows_sys::Win32::{
+        Foundation::WAIT_OBJECT_0,
+        System::Threading::{GetExitCodeProcess, WaitForSingleObject},
+    };
+    let process = launch_platform(LaunchRequest::Cleanup {
+        request,
+        response,
+        digest,
+        token,
+        parent_pid,
+    })?;
+    let wait = unsafe { WaitForSingleObject(process, u32::MAX) };
+    let mut exit_code = 70u32;
+    let read = unsafe { GetExitCodeProcess(process, &mut exit_code) };
+    unsafe { CloseHandle(process) };
+    if wait != WAIT_OBJECT_0 || read == 0 || exit_code != 0 {
+        return Err(
+            PlatformError::operation_failed("cleanup helper process failed")
+                .with_possible_side_effects(),
+        );
+    }
+    Ok(())
 }
 
 fn is_elevated() -> io::Result<bool> {

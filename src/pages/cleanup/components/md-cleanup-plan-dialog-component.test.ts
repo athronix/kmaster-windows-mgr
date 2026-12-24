@@ -22,7 +22,7 @@ const dialogContentStub = {
   template: '<section class="dialog-content-stub" :data-dialog-height="height"><slot /></section>',
 };
 const applicationClosePanelStub = {
-  props: ['items'],
+  props: ['items', 'selectedIds', 'title'],
   emits: ['update:selectedIds'],
   template:
     '<section class="application-close-panel-stub"><button @click="$emit(\'update:selectedIds\', [items[0].id])">Select app</button></section>',
@@ -118,6 +118,16 @@ describe('cleanup plan dialog component', () => {
     await wrapper.findAll('button').at(-1)!.trigger('click');
     expect(wrapper.emitted('closeApplications')).toEqual([[['fixture.rule-1'], 'graceful']]);
     expect(wrapper.emitted('execute')).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it('preselects blocking applications when the dialog opens', async () => {
+    const wrapper = mountDialog(1, true);
+    await wrapper.setProps({ modelValue: false });
+    await wrapper.setProps({ modelValue: true });
+    expect(wrapper.findComponent(applicationClosePanelStub).props('selectedIds')).toEqual(['fixture.rule-1']);
+    await wrapper.findAll('button').at(-1)!.trigger('click');
+    expect(wrapper.emitted('closeApplications')).toEqual([[['fixture.rule-1'], 'graceful']]);
     wrapper.unmount();
   });
 

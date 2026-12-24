@@ -1466,7 +1466,8 @@
     "skipAndContinue": "Sauter et continuer",
     "normalCloseFailed": "Certaines applications sont toujours en cours d'exécution après avoir attendu",
     "forceWarning": "La fermeture forcée peut supprimer les documents ou les modifications non enregistrés. Confirmez que votre travail est enregistré avant de continuer",
-    "forceAndContinue": "Forcer à quitter et continuer"
+    "forceAndContinue": "Forcer à quitter et continuer",
+    "requiredTitle": "Fermez les applications en cours pour continuer"
   },
   "startup": {
     "title": "Démarrage",
@@ -1652,8 +1653,23 @@
       "diagnostics": "A besoin d'attention",
       "missingTarget": "Cible introuvable"
     },
-    "smartCleanup": {
-      "action": "Nettoyage intelligent ({count})"
+    "scheme": {
+      "label": "Plan de nettoyage",
+      "current": "Conserver la sélection actuelle",
+      "smart": "Recommandation intelligente",
+      "custom": "Personnalisé"
+    },
+    "pending": {
+      "tab": "Éléments de démarrage en attente",
+      "summary": "Configuration de démarrage en attente",
+      "pendingEnable": "Activation en attente",
+      "pendingDisable": "Désactivation en attente",
+      "applyChanges": "Appliquer {count} modifications",
+      "applying": "Application…",
+      "checking": "Vérification des modifications…",
+      "noChanges": "Aucune modification en attente",
+      "emptyTitle": "Aucune modification de démarrage en attente",
+      "emptyDescription": "Ajustez les interrupteurs dans Nettoyage du démarrage pour voir les modifications ici"
     }
   },
   "common": {
@@ -2005,7 +2021,8 @@
       "includeStandardRules": "Exécutez également une analyse standard",
       "save": "Enregistrer",
       "saveAndScan": "Enregistrer et numériser"
-    }
+    },
+    "retryRemaining": "Réessayer les éléments restants"
   },
   "analysis": {
     "export": {
@@ -4827,8 +4844,7 @@
       "category": "Catégories",
       "updates": "Mises à jour",
       "uninstall": "Désinstaller des applications"
-    },
-    "comingSoonNote": "Boutique, catégories et mises à jour bientôt disponibles"
+    }
   },
   "boostBall": {
     "title": "Boule d’accélération",

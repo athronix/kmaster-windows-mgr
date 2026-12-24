@@ -1466,7 +1466,8 @@
     "skipAndContinue": "跳过并继续",
     "normalCloseFailed": "部分应用在等待后仍然运行",
     "forceWarning": "强制结束可能导致未保存的文档或编辑内容丢失。请确认相关工作已经保存",
-    "forceAndContinue": "强制结束并继续"
+    "forceAndContinue": "强制结束并继续",
+    "requiredTitle": "需要关闭运行中的应用"
   },
   "startup": {
     "title": "启动项管理",
@@ -1652,8 +1653,23 @@
       "diagnostics": "需要注意",
       "missingTarget": "缺失的目标"
     },
-    "smartCleanup": {
-      "action": "智能推荐清理（{count}）"
+    "scheme": {
+      "label": "清理方案",
+      "current": "保持当前选择",
+      "smart": "智能推荐",
+      "custom": "自定义"
+    },
+    "pending": {
+      "tab": "待应用启动配置项",
+      "summary": "待应用启动配置",
+      "pendingEnable": "待启用",
+      "pendingDisable": "待停用",
+      "applyChanges": "应用 {count} 项更改",
+      "applying": "正在应用…",
+      "checking": "正在确认更改…",
+      "noChanges": "暂无待应用更改",
+      "emptyTitle": "没有待应用的启动项更改",
+      "emptyDescription": "在“启动项清理”中调整开关后，更改会显示在这里"
     }
   },
   "common": {
@@ -2005,7 +2021,8 @@
       "includeStandardRules": "同时执行标准扫描",
       "save": "保存",
       "saveAndScan": "保存并扫描"
-    }
+    },
+    "retryRemaining": "重新清理未完成项"
   },
   "analysis": {
     "export": {
@@ -4827,8 +4844,7 @@
       "category": "应用分类",
       "updates": "应用更新",
       "uninstall": "应用卸载"
-    },
-    "comingSoonNote": "应用市场、分类和更新暂未开放"
+    }
   },
   "boostBall": {
     "title": "悬浮加速球",

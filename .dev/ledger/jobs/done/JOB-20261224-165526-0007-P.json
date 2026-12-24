@@ -1,0 +1,21 @@
+{
+  "job_id": "JOB-20261224-165526-0007-P",
+  "task": "progress",
+  "status": "done",
+  "created_at": "2026-12-24T16:55:26+08:00",
+  "updated_at": "2026-12-24T18:41:20+08:00",
+  "input_id": "IN-20261224-184120-0008",
+  "input_ts": "2026-12-24T18:41:20+08:00",
+  "kind_hint": "normal",
+  "since": "2026-12-24T14:49:16+08:00",
+  "until": "2026-12-24T18:41:20+08:00",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "transcript_paths": [
+    "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl"
+  ],
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-24T18:50:30+08:00",
+  "summary": "CL-022 进展审计：启动项预置方案/待应用标签页与软件管理提示移除、深度清理确认框预选与高权限清理助手实现，均已通过前端单测或 Rust check，构建/运行时与提交待完成"
+}

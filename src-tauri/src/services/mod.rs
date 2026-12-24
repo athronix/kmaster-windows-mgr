@@ -5,6 +5,7 @@ pub(crate) mod application_icon;
 pub(crate) mod application_uninstall_catalog;
 #[cfg(target_os = "macos")]
 pub(crate) mod application_usage;
+pub(crate) mod cleanup_helper;
 pub(crate) mod client_request_metadata;
 pub(crate) mod explorer_integration;
 pub(crate) mod feedback;

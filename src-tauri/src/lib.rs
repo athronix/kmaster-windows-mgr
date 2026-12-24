@@ -6,6 +6,8 @@ mod resident;
 mod runtime_diagnostics;
 #[cfg(windows)]
 pub use resident::taskbar_display::run_layout_helper_mode;
+#[cfg(windows)]
+pub use services::cleanup_helper::run_cleanup_helper_mode;
 mod services;
 #[cfg(any(windows, test))]
 mod web_panel;

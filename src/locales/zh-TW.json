@@ -1466,7 +1466,8 @@
     "skipAndContinue": "略過並繼續",
     "normalCloseFailed": "部分應用程式在等待後仍然執行",
     "forceWarning": "強制結束可能導致未儲存的文件或編輯內容遺失。請確認相關工作已經儲存",
-    "forceAndContinue": "強制結束並繼續"
+    "forceAndContinue": "強制結束並繼續",
+    "requiredTitle": "需要關閉執行中的應用"
   },
   "startup": {
     "title": "啟動項目管理",
@@ -1652,8 +1653,23 @@
       "diagnostics": "需要注意",
       "missingTarget": "遺失的目標"
     },
-    "smartCleanup": {
-      "action": "智慧推薦清理（{count}）"
+    "scheme": {
+      "label": "清理方案",
+      "current": "保持目前選擇",
+      "smart": "智慧推薦",
+      "custom": "自訂"
+    },
+    "pending": {
+      "tab": "待應用啟動設定項",
+      "summary": "待應用啟動設定",
+      "pendingEnable": "待啟用",
+      "pendingDisable": "待停用",
+      "applyChanges": "套用 {count} 項變更",
+      "applying": "正在套用…",
+      "checking": "正在確認變更…",
+      "noChanges": "暫無待應用變更",
+      "emptyTitle": "沒有待應用的啟動項變更",
+      "emptyDescription": "在「啟動項清理」中調整開關後，變更會顯示在這裡"
     }
   },
   "common": {
@@ -2005,7 +2021,8 @@
       "includeStandardRules": "同時執行標準掃描",
       "save": "儲存",
       "saveAndScan": "儲存並掃描"
-    }
+    },
+    "retryRemaining": "重新清理未完成項目"
   },
   "analysis": {
     "export": {
@@ -4827,8 +4844,7 @@
       "category": "應用程式分類",
       "updates": "應用程式更新",
       "uninstall": "應用程式解除安裝"
-    },
-    "comingSoonNote": "應用程式商店、分類與更新尚未開放"
+    }
   },
   "boostBall": {
     "title": "懸浮加速球",

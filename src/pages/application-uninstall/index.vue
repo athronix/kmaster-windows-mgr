@@ -622,9 +622,7 @@ function confirmCancelExecution() {
 <template>
   <MdPageShell class="@container/application-uninstall" content-mode="workspace" :title="t('softwareManagement.title')">
     <template #tabs>
-      <MdPageTabs :items="softwareTabs" active-id="uninstall" :label="t('softwareManagement.title')">
-        <template #note>{{ t('softwareManagement.comingSoonNote') }}</template>
-      </MdPageTabs>
+      <MdPageTabs :items="softwareTabs" active-id="uninstall" :label="t('softwareManagement.title')" />
     </template>
     <template #overlay><MdAiWorkspace module="applicationUninstall" /></template>
     <template v-if="catalog" #actions>

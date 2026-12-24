@@ -1466,7 +1466,8 @@
     "skipAndContinue": "Atla ve devam et",
     "normalCloseFailed": "Beklemeye rağmen bazı uygulamalar hâlâ çalışıyor",
     "forceWarning": "Çıkmaya zorlamak kaydedilmemiş belgelerin veya düzenlemelerin kaybolmasına neden olabilir. Devam etmeden önce çalışmanızı kaydettiğinizden emin olun",
-    "forceAndContinue": "Çıkmaya zorla ve devam et"
+    "forceAndContinue": "Çıkmaya zorla ve devam et",
+    "requiredTitle": "Devam etmek için çalışan uygulamaları kapatın"
   },
   "startup": {
     "title": "Başlangıç öğeleri",
@@ -1652,8 +1653,23 @@
       "diagnostics": "Kontrol edilmesi gerekenler",
       "missingTarget": "Hedef eksik"
     },
-    "smartCleanup": {
-      "action": "Akıllı temizleme ({count})"
+    "scheme": {
+      "label": "Temizleme planı",
+      "current": "Mevcut seçimi koru",
+      "smart": "Akıllı öneri",
+      "custom": "Özel"
+    },
+    "pending": {
+      "tab": "Uygulanacak başlangıç öğeleri",
+      "summary": "Uygulanacak başlangıç yapılandırması",
+      "pendingEnable": "Etkinleştirilecek",
+      "pendingDisable": "Devre dışı bırakılacak",
+      "applyChanges": "{count} değişikliği uygula",
+      "applying": "Uygulanıyor…",
+      "checking": "Değişiklikler denetleniyor…",
+      "noChanges": "Bekleyen değişiklik yok",
+      "emptyTitle": "Bekleyen başlangıç değişikliği yok",
+      "emptyDescription": "Değişiklikleri burada görmek için Başlangıç Temizleme bölümündeki anahtarları ayarlayın"
     }
   },
   "common": {
@@ -2005,7 +2021,8 @@
       "includeStandardRules": "Standart taramayı da çalıştır",
       "save": "Kaydet",
       "saveAndScan": "Kaydet ve tara"
-    }
+    },
+    "retryRemaining": "Kalan öğeleri yeniden temizle"
   },
   "analysis": {
     "export": {
@@ -4827,8 +4844,7 @@
       "category": "Kategoriler",
       "updates": "Uygulama Güncellemeleri",
       "uninstall": "Uygulamaları Kaldır"
-    },
-    "comingSoonNote": "Mağaza, kategoriler ve güncellemeler yakında"
+    }
   },
   "boostBall": {
     "title": "Masaüstü Hızlandırma Topu",

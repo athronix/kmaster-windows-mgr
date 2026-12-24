@@ -1,8 +1,9 @@
 use kmastermgr_core::{
-    ApplicationCloseBatchResult, CleanupApplicationCloseRequest, CleanupRequest, CleanupResult,
-    CleanupScanResult, CleanupScanService, CleanupService, CustomCleanupRule, ScanRuleResult,
+    ApplicationCloseBatchResult, CleanupApplicationCloseRequest, CleanupExecutionProgress,
+    CleanupExecutionStage, CleanupRequest, CleanupResult, CleanupScanResult, CleanupScanService,
+    CleanupService, CustomCleanupRule, ScanRuleResult,
 };
-use kmastermgr_core::{ScanExclusionOptions, ScanNameExclusion};
+use kmastermgr_core::{CoreError, ScanExclusionOptions, ScanNameExclusion};
 use serde::Deserialize;
 
 use crate::events;
@@ -90,6 +91,8 @@ pub async fn scan_windows_previous_installations_with_privileges() -> CommandRes
 #[tauri::command]
 pub fn cancel_cleanup_execution() {
     CleanupService::cancel();
+    #[cfg(windows)]
+    crate::services::cleanup_helper::cancel();
 }
 
 #[tauri::command]
@@ -115,8 +118,59 @@ pub async fn execute_cleanup(
     // mount points matched against the live platform inventory so the selected
     // volume scope can be reproduced without widening it to arbitrary folders.
     request.project_roots.clear();
+    #[cfg(windows)]
+    let application_identifier = app.config().identifier.clone();
     run_blocking("execute_cleanup", move || {
-        let excluded_paths = ScanExclusionOptions { paths: excluded_paths.unwrap_or_default(), names: excluded_names.unwrap_or_default() };
+        let excluded_paths = ScanExclusionOptions {
+            paths: excluded_paths.unwrap_or_default(),
+            names: excluded_names.unwrap_or_default(),
+        };
+        let standard_scope = matches!(scan_scope, None | Some(CleanupScanScope::Standard));
+        #[cfg(windows)]
+        if !request.dry_run
+            && standard_scope
+            && !request.rule_ids.is_empty()
+            && !kmastermgr_platform::windows_process_is_elevated().unwrap_or(false)
+        {
+            let rule_ids = request.rule_ids.clone();
+            events::emit(
+                &app,
+                events::CLEANUP_EXECUTION_PROGRESS,
+                CleanupExecutionProgress {
+                    stage: CleanupExecutionStage::Cleaning,
+                    planned_rule_ids: rule_ids.clone(),
+                    current_rule_id: None,
+                    current_item_path: None,
+                    current_rule_affected_item_count: 0,
+                    current_rule_released_bytes: 0,
+                    completed_rule_results: Vec::new(),
+                    validated_rule_count: 0,
+                    completed_rule_count: 0,
+                    total_rule_count: rule_ids.len() as u64,
+                    checked_item_count: 0,
+                    checked_bytes: 0,
+                    affected_item_count: 0,
+                    released_bytes: 0,
+                    elapsed_ms: 0,
+                },
+            );
+            match crate::services::cleanup_helper::execute_with_privileges(
+                &rule_ids,
+                &request.source_selections,
+                &excluded_paths.paths,
+                &excluded_paths.names,
+                &deep_cleanup_operation_id,
+                &application_identifier,
+            )? {
+                crate::services::cleanup_helper::CleanupHelperOutcome::Completed(result) => {
+                    return Ok(result);
+                }
+                crate::services::cleanup_helper::CleanupHelperOutcome::Cancelled => {
+                    return Err(CoreError::operation_cancelled());
+                }
+                crate::services::cleanup_helper::CleanupHelperOutcome::Fallback => {}
+            }
+        }
         let progress = move |value| {
             events::emit(&app, events::CLEANUP_EXECUTION_PROGRESS, value);
         };

@@ -21,6 +21,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{
   'update:modelValue': [open: boolean];
+  retry: [];
 }>();
 
 const availableResults = computed(() => [props.result, props.leftoverResult].filter(result => result !== null));
@@ -139,6 +140,9 @@ function preventOutsideDismiss(event: Event) {
         <MdDialogFooter>
           <Button variant="outline" type="button" @click="emit('update:modelValue', false)">
             {{ t('common.close') }}
+          </Button>
+          <Button v-if="failedItemCount" type="button" @click="emit('retry')">
+            {{ t('cleanup.retryRemaining') }}
           </Button>
         </MdDialogFooter>
       </template>

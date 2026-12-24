@@ -1466,7 +1466,8 @@
     "skipAndContinue": "スキップして続行",
     "normalCloseFailed": "待機後も一部のアプリが実行中です",
     "forceWarning": "強制終了すると、保存していない書類や編集内容が失われる可能性があります。作業が保存済みであることを確認してください",
-    "forceAndContinue": "強制終了して続行"
+    "forceAndContinue": "強制終了して続行",
+    "requiredTitle": "続行するには実行中のアプリを閉じてください"
   },
   "startup": {
     "title": "スタートアップ項目",
@@ -1652,8 +1653,23 @@
       "diagnostics": "注意事項",
       "missingTarget": "存在しない対象"
     },
-    "smartCleanup": {
-      "action": "スマートクリーンアップ（{count}）"
+    "scheme": {
+      "label": "クリーンアッププラン",
+      "current": "現在の選択を維持",
+      "smart": "スマート推奨",
+      "custom": "カスタム"
+    },
+    "pending": {
+      "tab": "適用待ちのスタートアップ設定項目",
+      "summary": "適用待ちのスタートアップ設定",
+      "pendingEnable": "有効化予定",
+      "pendingDisable": "無効化予定",
+      "applyChanges": "{count} 件の変更を適用",
+      "applying": "適用中…",
+      "checking": "変更を確認中…",
+      "noChanges": "適用待ちの変更はありません",
+      "emptyTitle": "適用待ちのスタートアップ変更はありません",
+      "emptyDescription": "「スタートアップのクリーンアップ」でスイッチを調整すると、変更がここに表示されます"
     }
   },
   "common": {
@@ -2005,7 +2021,8 @@
       "includeStandardRules": "標準スキャンも実行",
       "save": "保存",
       "saveAndScan": "保存してスキャン"
-    }
+    },
+    "retryRemaining": "未完了の項目を再試行"
   },
   "analysis": {
     "export": {
@@ -4827,8 +4844,7 @@
       "category": "カテゴリ",
       "updates": "アプリ更新",
       "uninstall": "アプリの削除"
-    },
-    "comingSoonNote": "アプリストア、カテゴリ、更新は準備中です"
+    }
   },
   "boostBall": {
     "title": "デスクトップ高速化ボール",

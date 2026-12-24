@@ -103,7 +103,9 @@ watch(
   open => {
     if (!open) return;
     closePhase.value = 'selection';
-    selectedCloseGroupIds.value = [];
+    // Preselect every running application that blocks a selected rule so the
+    // default confirmation closes them instead of silently skipping cleanup.
+    selectedCloseGroupIds.value = closeGroups.value.map(group => group.id);
     remainingRuleIds.value = [];
     remainingCloseItems.value = [];
   }
@@ -172,6 +174,7 @@ function preventOutsideDismiss(event: Event) {
             v-model:selected-ids="selectedCloseGroupIds"
             :items="closeGroups"
             :disabled="interactionBusy"
+            :title="requiresAppClose ? t('applicationClose.requiredTitle') : t('applicationClose.title')"
           />
         </div>
         <div v-else-if="closePhase === 'force'" class="application-close-container">
@@ -179,7 +182,11 @@ function preventOutsideDismiss(event: Event) {
             <strong>{{ t('applicationClose.normalCloseFailed') }}</strong>
             <span>{{ t('applicationClose.forceWarning') }}</span>
           </p>
-          <MdApplicationClosePanel :items="remainingCloseItems" :selectable="false" />
+          <MdApplicationClosePanel
+            :items="remainingCloseItems"
+            :selectable="false"
+            :title="t('applicationClose.requiredTitle')"
+          />
         </div>
         <MdConfirmationItemList class="modal-rules" :items="planItems" />
       </div>

@@ -1,7 +1,7 @@
 # 用户意图台账（自动生成，请勿手改；源：intent-ledger.json）
 
-- 生成时间：2026-12-24T16:09:48+08:00
-- 条目统计：总 41 / enable 41 / disable 0
+- 生成时间：2026-12-24T18:57:15+08:00
+- 条目统计：总 45 / enable 45 / disable 0
 
 | ID | 意图名称 | 分类 | 来源 | 状态 | 纳入文档 | 实现 |
 |---|---|---|---|---|---|---|
@@ -46,6 +46,10 @@
 | INT-0039 | 内存清理页移除 W 图标并修复开关响应 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
 | INT-0040 | 内存清理方案两套预定义与用户自定义切换 | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
 | INT-0041 | 主题颜色“经典芒果”改名为“经典” | 项目需求/功能需求 | user | enable | docs/user-guide.md<br>docs/product-features.md<br>docs/changes/CL-021-ui-fixes/INVESTIGATION.md<br>docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-021-ui-fixes/TEST-PLAN.md | pending |
+| INT-0042 | 深度清理关闭应用提示与高权限执行 | 项目需求/功能需求 | user | enable | docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | partial |
+| INT-0043 | 启动项清理预置方案 | 项目需求/功能需求 | user | enable | docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | partial |
+| INT-0044 | 待应用启动配置项标签页 | 项目需求/功能需求 | user | enable | docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | partial |
+| INT-0045 | 软件管理标签栏移除暂未开放提示 | 项目需求/功能需求 | user | enable | docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md<br>docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | partial |
 
 ## 明细
 
@@ -330,7 +334,7 @@
 - 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/界面需求｜来源：user｜状态：enable
 - 内容：清理加速→内存清理标签页严格按照 docs/ui-design/高保真 02.1 设计实现：摘要条（占用率/说明/智能清理推荐）、进程名称/内存占用/清理建议/清理开关列表、说明条与底栏（已选择数量/预计释放/清理方案/立即清理）。
 - 原文：「内存清理标签页的设计 "02.1-清理加速-·-内存清理.png"」
-- 关联：INT-0021(supplements)、INT-0039(refined_by)、INT-0040(refined_by)
+- 关联：INT-0021(supplements)、INT-0039(refined_by)、INT-0040(refined_by)、INT-0042(supplemented_by)
 - 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
 - 实现：done — 已重写 memory-cleanup 页面为 02.1 布局，基于运行中应用内存列表生成可切换进程行，保留 Web 面板 W 入口，立即清理执行正常退出请求与内存整理；运行时截图比对。
 
@@ -346,7 +350,7 @@
 - 时间：2026-12-24T11:07:31+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
 - 内容：启动项清理的“智能推荐”安全清理方案：禁用纯用户应用的启动文件夹、计划任务、高级自动运行及更新相关启动项；保留系统服务、安全防护、输入法、驱动、系统计划任务、注册表启动等系统/受保护启动项。
 - 原文：「启动项清理 的 "智能推荐" 安全清理方案就是 disable 纯用户应用（计划任务、启动文件夹、高级自动运行类型的启动项，与update相关的启动项）的启动项，保留涉及到系统服务、安全防护、输入法、驱动相关、系统计划任务的启动项（系统项，服务、注册表启动等启动项 ）」
-- 关联：INT-0032(supplements)、INT-0032(depended_on_by)、INT-0038(supplemented_by)
+- 关联：INT-0032(supplements)、INT-0032(depended_on_by)、INT-0038(supplemented_by)、INT-0043(refined_by)
 - 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-020-design-alignment/INVESTIGATION.md、docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md、docs/changes/CL-020-design-alignment/TEST-PLAN.md
 - 实现：done — 新增 startup-smart-recommendation 纯函数规则与单测，接入 smart-boost-store 和启动项页“智能推荐清理”按钮。
 
@@ -412,3 +416,34 @@
 - 原文：「这里的“经典芒果” 改为“经典” @pasted-image-5.png」
 - 纳入文档：docs/user-guide.md、docs/product-features.md、docs/changes/CL-021-ui-fixes/INVESTIGATION.md、docs/changes/CL-021-ui-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-021-ui-fixes/TEST-PLAN.md
 - 实现：pending
+
+### INT-0042 深度清理关闭应用提示与高权限执行
+- 时间：2026-12-24T18:50:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：深度清理需要关闭应用时必须弹窗提示并允许关闭应用；权限不足的清理动作应通过高权限执行通道触发，修复因应用占用或无权限导致的跳过失败。
+- 原文：「深度清理中几项不能成功完成： 需要关闭应用时没弹窗提示关闭应用，权限不够（不是部署时安装了高权限的系统服务了吗？ 执行这些清理动作可由高权限系统服务触发，就应该没圈的问题了）」
+- 关联：INT-0031(supplements)
+- 纳入文档：docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md、docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
+- 实现：partial — CL-022 已实现前端确认框预选/关闭提示/重试入口与 Rust 一次性高权限清理助手路径，cargo check 通过；待 Rust 测试、ARM64 打包与真实 UAC 验证（PRG-0021）。
+
+### INT-0043 启动项清理预置方案
+- 时间：2026-12-24T18:50:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：启动项清理提供预置清理方案：保持当前选择（系统现状）、智能推荐（智能清理配置），当开关项配置集与前两个预置集合不同时才显示并选中自定义。
+- 原文：「启动项清??要给出几个预置的清理方案（保持当前选择——系统现状，智能推荐——智能清理配置，自定义——当开关项配置集与 前面两个配置集不同才显示），类似与这个性能体验配置页面ui」
+- 关联：INT-0033(refines)、INT-0044(supplemented_by)
+- 纳入文档：docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md、docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
+- 实现：partial — CL-022 已实现启动项草稿方案（保持当前选择/智能推荐/自定义）与单测，pnpm test 通过；待打包与运行时回归（PRG-0020）。
+
+### INT-0044 待应用启动配置项标签页
+- 时间：2026-12-24T18:50:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：对启动项开关配置做出修改后，在系统工具标签栏增加“待应用启动配置项”标签页（带数量），列出将要改动的启动项及待启用/待停用状态，类似待应用更改配置项页面。
+- 原文：「在有对启动项开关配置作了修改时在系统工具的标签栏多出一个“待应用启动配置项”标签页，列出要改动的启动项，类似这个页面ui」
+- 关联：INT-0043(supplements)
+- 纳入文档：docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md、docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
+- 实现：partial — CL-022 已实现清理加速/系统工具标签栏“待应用启动配置项”标签、待应用列表与分批应用（PRG-0020）；待打包与运行时回归。
+
+### INT-0045 软件管理标签栏移除暂未开放提示
+- 时间：2026-12-24T18:50:00+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
+- 内容：软件管理页标签栏去掉文字提示“应用市场、分类和更新暂未开放”。
+- 原文：「软件管理 的标签栏 去掉 文字提示 “应用市场、分类和更新暂未开放”」
+- 纳入文档：docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md、docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md、docs/changes/CL-022-cleanup-startup-fixes/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
+- 实现：partial — CL-022 已移除软件管理标签栏“应用市场、分类和更新暂未开放”提示并同步 locale，测试通过（PRG-0020）。

@@ -7,6 +7,7 @@ use std::{
 use windows_sys::Win32::Foundation::ERROR_INVALID_PARAMETER;
 
 pub(super) const PROTOCOL: &str = "kmastermgr-elevation-v1";
+pub const CLEANUP_HELPER_FLAG: &str = "--kmastermgr-cleanup-helper-v1";
 const MAX_MESSAGE_BYTES: usize = 64 * 1024;
 
 /// Capability arguments are data, never an executable/command line selected by a client.
@@ -30,6 +31,13 @@ pub(crate) enum LaunchRequest {
     DiskCleanup {
         execute: bool,
         port: u16,
+        token: String,
+        parent_pid: u32,
+    },
+    Cleanup {
+        request: PathBuf,
+        response: PathBuf,
+        digest: String,
         token: String,
         parent_pid: u32,
     },
@@ -66,6 +74,7 @@ impl LaunchRequest {
             Self::Settings { .. } => "system_settings",
             Self::Startup { .. } => "startup",
             Self::DiskCleanup { .. } => "disk_cleanup",
+            Self::Cleanup { .. } => "cleanup",
             Self::RegistrationRemoval { .. } => "registration_removal",
             Self::Uninstall(_) => "application_uninstall",
         }
@@ -73,9 +82,9 @@ impl LaunchRequest {
 
     pub(super) fn message_directory(&self) -> Option<PathBuf> {
         match self {
-            Self::Settings { request, .. } | Self::Startup { request, .. } => {
-                request.parent().map(ToOwned::to_owned)
-            }
+            Self::Settings { request, .. }
+            | Self::Startup { request, .. }
+            | Self::Cleanup { request, .. } => request.parent().map(ToOwned::to_owned),
             _ => None,
         }
     }
@@ -114,6 +123,26 @@ impl LaunchRequest {
                 token.into(),
                 parent_pid.to_string().into(),
             ],
+            Self::Cleanup {
+                request,
+                response,
+                digest,
+                token,
+                parent_pid,
+            } if valid_paths(&request, &response)
+                && valid_digest(&digest)
+                && valid_digest(&token)
+                && parent_pid != 0 =>
+            {
+                vec![
+                    CLEANUP_HELPER_FLAG.into(),
+                    request.into(),
+                    response.into(),
+                    digest.into(),
+                    token.into(),
+                    parent_pid.to_string().into(),
+                ]
+            }
             Self::RegistrationRemoval { id, digest }
                 if id
                     .strip_prefix("application-")
@@ -240,6 +269,13 @@ mod tests {
                 execute: false,
                 port: 1234,
                 token: "a".repeat(64),
+                parent_pid: 123,
+            },
+            LaunchRequest::Cleanup {
+                request: r"C:\Temp\kmastermgr-cleanup-a.request.json".into(),
+                response: r"C:\Temp\kmastermgr-cleanup-a.response.json".into(),
+                digest: "a".repeat(64),
+                token: "b".repeat(64),
                 parent_pid: 123,
             },
             LaunchRequest::RegistrationRemoval {

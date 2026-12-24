@@ -51,6 +51,10 @@ fn main() {
         std::process::exit(exit_code);
     }
     #[cfg(windows)]
+    if let Some(exit_code) = kmastermgr_lib::run_cleanup_helper_mode(std::env::args_os()) {
+        std::process::exit(exit_code);
+    }
+    #[cfg(windows)]
     if let Some(exit_code) = kmastermgr_platform::run_elevation_helper_mode(std::env::args_os()) {
         std::process::exit(exit_code);
     }

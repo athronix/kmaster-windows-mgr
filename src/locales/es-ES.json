@@ -1466,7 +1466,8 @@
     "skipAndContinue": "Saltar y continuar",
     "normalCloseFailed": "Algunas aplicaciones siguen ejecutándose después de esperar",
     "forceWarning": "Forzar el cierra puede descartar ediciones o documentos no guardados. Confirma que tu trabajo está guardado antes de continuar",
-    "forceAndContinue": "Forzar salida y continuar"
+    "forceAndContinue": "Forzar salida y continuar",
+    "requiredTitle": "Cierre las aplicaciones en ejecución para continuar"
   },
   "startup": {
     "title": "Inicio",
@@ -1652,8 +1653,23 @@
       "diagnostics": "Necesita atención",
       "missingTarget": "Destino no encontrado"
     },
-    "smartCleanup": {
-      "action": "Limpieza inteligente ({count})"
+    "scheme": {
+      "label": "Plan de limpieza",
+      "current": "Mantener selección actual",
+      "smart": "Recomendación inteligente",
+      "custom": "Personalizado"
+    },
+    "pending": {
+      "tab": "Elementos de inicio pendientes",
+      "summary": "Configuración de inicio pendiente",
+      "pendingEnable": "Activación pendiente",
+      "pendingDisable": "Desactivación pendiente",
+      "applyChanges": "Aplicar {count} cambios",
+      "applying": "Aplicando…",
+      "checking": "Comprobando cambios…",
+      "noChanges": "No hay cambios pendientes",
+      "emptyTitle": "No hay cambios de inicio pendientes",
+      "emptyDescription": "Ajusta los interruptores en Limpieza de inicio para ver los cambios aquí"
     }
   },
   "common": {
@@ -2005,7 +2021,8 @@
       "includeStandardRules": "Ejecute también un análisis estándar",
       "save": "Guardar",
       "saveAndScan": "Guardar y analizar"
-    }
+    },
+    "retryRemaining": "Volver a limpiar los elementos restantes"
   },
   "analysis": {
     "export": {
@@ -4827,8 +4844,7 @@
       "category": "Categorías",
       "updates": "Actualizaciones",
       "uninstall": "Desinstalar aplicaciones"
-    },
-    "comingSoonNote": "Tienda, categorías y actualizaciones próximamente"
+    }
   },
   "boostBall": {
     "title": "Bola de aceleración",

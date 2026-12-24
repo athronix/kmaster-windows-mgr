@@ -1,7 +1,7 @@
 #[cfg(windows)]
 mod elevation;
 #[cfg(windows)]
-pub use elevation::run_elevation_helper_mode;
+pub use elevation::{launch_cleanup_helper, run_elevation_helper_mode, CLEANUP_HELPER_FLAG};
 #[cfg(any(target_os = "macos", target_os = "linux"))]
 mod analysis_file_candidates;
 pub mod application_force_quit;

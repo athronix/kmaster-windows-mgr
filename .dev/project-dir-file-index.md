@@ -1,7 +1,7 @@
 # 项目目录与文件索引
 
 - 当前版本：1.0.0
-- 最后更新：2026-12-23
+- 最后更新：2026-12-24
 - 文档版本：v1.0
 
 ## 核心目录
@@ -29,6 +29,8 @@
 | `src-tauri/crates/kmastermgr-core/rules/boost/policy.toml` | 一键加速声明式策略 | v1.0 |
 | `src-tauri/crates/kmastermgr-privileged/README.md` | 特权服务安全边界说明 | v1.0 |
 | `docs/architecture/service-upgrade.md` | 服务执行框架与 UI 展示框架升级设计 | v2.0 |
+| `src/lib/utils/startup/startup-draft.ts` | 启动项草稿状态机与预置方案解析 | v1.0 |
+| `src-tauri/src/services/cleanup_helper.rs` | 一次性高权限深度清理助手协议与执行接线 | v1.0 |
 
 ## 文档索引
 
@@ -49,3 +51,4 @@
 - `src/pages/boost-ball/index.vue`、`boost-ball.html`、`src/boost-ball.ts`：桌面悬浮加速球窗口前端。
 - `src-tauri/src/resident/boost_ball.rs`、`src-tauri/capabilities/boost-ball.json`：悬浮加速球 Tauri 窗口与权限。
 - `src/components/custom/md-page-tabs.vue`、`src/layouts/components/md-cleanup-tabs.vue`、`src/layouts/components/md-system-tools-tabs.vue`：页面标签栏组件。
+- `docs/changes/CL-022-cleanup-startup-fixes/`：CL-022 深度清理与启动项清理修复调研、技术方案与测试文档。

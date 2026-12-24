@@ -2,7 +2,7 @@
 
 - 版本：v1.0
 - 报告日期：2026-12-24
-- 对应代码：`main` 分支（CL-017 ~ CL-021，含 CL-020 提交 `1a05f7f2` 与 CL-021 本地修复）
+- 对应代码：`main` 分支（CL-017 ~ CL-022，含 CL-020 提交 `1a05f7f2` 与 CL-021/CL-022 本地修复）
 
 ## 1. 测试环境
 
@@ -117,3 +117,18 @@
   - CPU 温度在当前 ARM64 虚拟机（StratoVirt 虚拟 CPU、无 PawnIO/服务、无 WMI 热区）显示“—”；真实温度需要受支持的 x64 Intel/AMD 硬件并在设置中心启用温度能力与安装受信任驱动。
 - 产物：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，18,666,621 字节，SHA-256 `A5A44A0CCE85F295FC94ACD86A2208060F593148D5BE87C33C789980361E3C04`；`KmasterMgr.exe` 46,030,336 字节（ARM64）；安装包与二进制未签名（NotSigned）。
 - 限制：未在真实桌面逐项点击原生右键菜单“打开主界面/设置”项；未执行“我的电脑”一键加速的完整清理执行（避免修改宿主清理/启动项状态）；未执行签名、管理员安装/升级/卸载与 x64 构建。
+
+
+### CL-022 深度清理与启动项清理修复（2026-12-24）
+
+- 前端测试：`pnpm test` 261 个文件 / 2811 个用例通过（新增 startup-draft 纯函数测试、startup-store 草稿/方案/待应用测试、startup-presets 页面组件测试、清理确认框预选测试，更新 startup-notification 流程测试）。
+- 静态门禁：i18n/style/source-language/source-architecture/generated-ui/identity/rule-sources 全部通过；ESLint `--max-warnings 0` 与 Prettier `--check` 通过。
+- 构建：`pnpm build:frontend` 通过（vue-tsc + Vite + 82 JS chunks / 11 locale chunks；locale chunk 预算按实测更新），`node scripts/check-build-output.mjs` 校验通过。
+- Rust：`cargo fmt --all -- --check`、`cargo check -p kmastermgr-platform -p kmastermgr-core -p kmastermgr` 通过；`cargo test -p kmastermgr-platform --lib elevation::protocol` 4 passed；`cargo test -p kmastermgr --lib` 380 passed / 5 ignored（含 cleanup_helper 4 项测试）。
+- 运行时（本地 ARM64 release exe + WebView2 CDP）：
+  - 启动项清理：默认“保持当前选择”；方案列表初始仅“保持当前选择/智能推荐”，选择“智能推荐”在本机目录待应用 0 项；手动切换开关后自动出现并选中“自定义”，清理加速标签栏与系统工具标签栏均出现“待应用启动配置项 1”，待应用视图列出待启用项（Ecoengine · 计划任务 · 用户），点击系统工具标签可跳转到待应用视图；切回“保持当前选择”后待应用归零、“自定义”与待应用标签消失。未点击“应用 N 项更改”以避免修改本机真实启动项。
+  - 软件管理：标签栏仅“应用市场/应用分类/应用更新/应用卸载”，已移除“应用市场、分类和更新暂未开放”提示。
+  - 深度清理：确认框标题为“需要关闭运行中的应用”，运行中的 Google Chrome 默认预选（1 个相关进程 · chrome.exe），主按钮显示“关闭 1 个应用并继续”；点击“返回调整”取消确认，未执行删除或关闭应用。
+  - 高权限清理助手：当前采用既有受控 elevation broker 启动一次性高权限清理助手（非 KMasterPrivileged 服务能力），已在代码接入并通过 helper fail-closed/协议测试；真实 UAC 端到端清理因当前会话非管理员且 UAC 交互无法自动确认而未执行。
+- 产物：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe`，18,720,159 字节，SHA-256 `52D6E3EB797F49CD9FE50E37A2C0C77C0F3D3A1912FAE4E5D8402D9E32CA56DE`；`KmasterMgr.exe` 46,119,936 字节（ARM64）；安装包与二进制未签名（NotSigned）。
+- 限制：未执行真实 UAC 确认后的高权限深度清理成功路径与取消授权回退路径；未点击应用启动项更改；未执行结果页“重新清理未完成项”的真实失败流程（由组件/单测覆盖）；未执行签名、管理员安装/升级/卸载与 x64 构建；CPU 温度仍受当前 ARM64 虚拟机无传感器限制显示“—”。

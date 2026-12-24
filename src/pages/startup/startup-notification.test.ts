@@ -112,7 +112,15 @@ function render(locale: keyof typeof messages, catalog: StartupCatalog | null = 
       pendingPlan: null,
       lastChangeResult: null,
     },
-    global: { plugins: [createI18n({ legacy: false, locale, messages })], renderStubDefaultSlot: true },
+    global: {
+      plugins: [createI18n({ legacy: false, locale, messages })],
+      renderStubDefaultSlot: true,
+      stubs: {
+        MdPageShell: {
+          template: '<div><slot name="tabs" /><slot name="actions" /><slot /><slot name="footer" /></div>',
+        },
+      },
+    },
   });
 }
 
@@ -143,7 +151,10 @@ describe.each(Object.keys(messages) as (keyof typeof messages)[])('startup failu
     ];
     const wrapper = render(locale, catalog);
     wrapper.getComponent(StartupRow).vm.$emit('toggle-artifact', item);
-    await vi.advanceTimersByTimeAsync(350);
+    expect(wrapper.emitted('updateArtifactDesired')).toEqual([[item.itemId, desiredState]]);
+    await wrapper.setProps({ desiredStates: { [item.itemId]: desiredState } });
+    await wrapper.get('.apply-button').trigger('click');
+    await vi.advanceTimersByTimeAsync(0);
     expect(wrapper.emitted('prepareChange')).toHaveLength(1);
     const updated = structuredClone(catalog);
     updated.artifacts[0]!.configuredState = desiredState;

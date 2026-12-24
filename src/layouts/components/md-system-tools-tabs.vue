@@ -8,11 +8,13 @@ import { systemOptimizationPendingChanges } from '@/lib/utils/system-settings/sy
 import { useAppStore } from '@/stores/app-store';
 import { useSystemMaintenanceStore } from '@/stores/system-maintenance-store';
 import { useSystemSettingsStore } from '@/stores/system-settings-store';
+import { useStartupStore } from '@/stores/startup-store';
 
 const { t } = useI18n({ useScope: 'global' });
 const appStore = useAppStore();
 const systemSettingsStore = useSystemSettingsStore();
 const systemMaintenanceStore = useSystemMaintenanceStore();
+const startupStore = useStartupStore();
 
 const optimizationCounts = computed<Record<string, number>>(() => {
   const catalog = systemSettingsStore.catalog;
@@ -35,18 +37,30 @@ const maintenanceCounts = computed<Record<string, number>>(() => {
   return counts;
 });
 
-const items = computed<PageTabItem[]>(() =>
-  SYSTEM_TOOL_TABS.map(tab => ({
+const items = computed<PageTabItem[]>(() => {
+  const base = SYSTEM_TOOL_TABS.map(tab => ({
     id: tab.id,
     label: t(tab.labelKey),
     count:
       tab.page === PAGE_IDS.systemMaintenance
         ? (maintenanceCounts.value[tab.category] ?? 0)
         : (optimizationCounts.value[tab.category] ?? 0),
-  }))
-);
+  }));
+  if (!startupStore.pendingChangeCount) return base;
+  const pending: PageTabItem = {
+    id: 'startupPending',
+    label: t('startup.pending.tab'),
+    count: startupStore.pendingChangeCount,
+  };
+  return [base[0]!, pending, ...base.slice(1)];
+});
 
 function select(tabId: string) {
+  if (tabId === 'startupPending') {
+    startupStore.showPendingView();
+    appStore.navigate(PAGE_IDS.startup);
+    return;
+  }
   appStore.navigateSystemTool(tabId as SystemToolTabId);
 }
 
