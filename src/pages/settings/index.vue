@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n';
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 
+import MdApiServerSettings from '@/pages/settings/components/md-api-server-settings.vue';
 import MdStatusDisplaySettings from '@/pages/settings/components/md-status-display-settings.vue';
 import MdAutostartSettings from '@/pages/settings/components/md-autostart-settings.vue';
 import MdExplorerIntegrationSettings from '@/pages/settings/components/md-explorer-integration-settings.vue';
@@ -267,6 +268,10 @@ function updateTheme(value: unknown) {
       <MdAutostartSettings />
       <MdExplorerIntegrationSettings v-if="isWindows" />
       <MdStatusDisplaySettings :is-mac-os="isMacOs" :is-linux="isLinux" :open-revision="displaySettingsRevision" />
+    </MdSettingsGroup>
+
+    <MdSettingsGroup :title="t('settings.apiServer.section')">
+      <MdApiServerSettings />
     </MdSettingsGroup>
 
     <MdSettingsGroup :title="t('settings.scanAnalysisSection')">

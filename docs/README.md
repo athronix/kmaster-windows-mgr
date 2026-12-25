@@ -1,6 +1,6 @@
 # 虚拟机管家 文档中心
 
-- 版本：v1.0.1
+- 版本：v1.1.0
 - 更新：2026-12-25
 - 产品：虚拟机管家（英文：KmasterMgr，包标识 `tech.sanway.kmaster`）
 - 上游基线：MangoDisk 3.0.1 / KMaster（GPL-3.0-only，已按 Sanway 品牌与 Windows 场景改造）
@@ -50,5 +50,5 @@
 - 高权限：`KMasterPrivileged` 本地命名管道服务（协议 v2，能力 `cpuTemperature`/`boost`/`optimization`）；标准深度清理在普通权限下通过受控 elevation broker 启动一次性清理助手（UAC 一次授权，取消/启动前失败回退本地）。
 - 启动项清理为草稿模式：保持当前选择/智能推荐/自定义；待应用时清理加速与系统工具标签栏显示“待应用启动配置项”标签。
 - Windows 托盘仅保留品牌图标（无指标托盘图标）；悬浮品牌图标不显示原生 tooltip，直接弹出托盘弹窗。
-- 局域网 Web 面板/API 保留但默认关闭，当前界面已移除 `W` 快捷入口；启用后默认端口 `47810`，API 需 `Authorization: Bearer <token>`，token 仅内存。
+- 常驻 API Server 随应用启动自动监听，默认绑定 `127.0.0.1:8765`；可在设置中心“API 服务”配置绑定 IP/端口并立即热应用（无需重启）；API 需 `Authorization: Bearer <token>`，token 仅内存。
 - 任何行为/文档变更遵循 `AGENTS.md`、`docs/development-guide.md` 与 `.dev/` 计划/台账流程；`ledger.mjs validate` 须通过。

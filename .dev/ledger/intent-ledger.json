@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-25T12:25:00+08:00",
+  "updated_at": "2026-12-25T14:58:03+08:00",
   "meta": {
-    "next_intent_seq": 55,
+    "next_intent_seq": 57,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -57,9 +57,11 @@
       "IN-20261225-100532-0004",
       "IN-20261225-100950-0005",
       "IN-20261225-101120-0006",
-      "IN-20261225-121050-0007"
+      "IN-20261225-121050-0007",
+      "IN-20261225-141248-0008",
+      "IN-20261225-142558-0009"
     ],
-    "last_processed_at": "2026-12-25T12:18:31+08:00"
+    "last_processed_at": "2026-12-25T14:58:03+08:00"
   },
   "intents": [
     {
@@ -300,6 +302,10 @@
         {
           "id": "INT-0052",
           "relation": "refined_by"
+        },
+        {
+          "id": "INT-0055",
+          "relation": "refined_by"
         }
       ],
       "status": "enable",
@@ -323,7 +329,7 @@
       },
       "source_job_id": "JOB-20261221-155332-0007-I",
       "created_at": "2026-12-22T12:45:00+08:00",
-      "updated_at": "2026-12-25T12:20:00+08:00"
+      "updated_at": "2026-12-25T14:35:00+08:00"
     },
     {
       "id": "INT-0007",
@@ -2179,13 +2185,17 @@
       "superseded_by": [],
       "supersedes": [],
       "implementation": {
-        "status": "pending",
-        "note": "",
-        "docs": []
+        "status": "done",
+        "note": "CL-026 已实现并验证提交 9e42327a（PRG PRG-0026）。",
+        "docs": [
+          "docs/changes/CL-026-overview-service-apis/TECHNICAL-SOLUTION.md",
+          "docs/api/API_DOC.md",
+          "docs/web-api.md"
+        ]
       },
       "source_job_id": "JOB-20261225-121050-0007-I",
       "created_at": "2026-12-25T12:20:00+08:00",
-      "updated_at": "2026-12-25T12:20:00+08:00",
+      "updated_at": "2026-12-25T14:35:00+08:00",
       "id": "INT-0051",
       "name": "一键加速按钮抽为常驻服务API",
       "content": "将“我的电脑/一键加速”按钮功能抽取为基于常驻服务的独立 service-api，等价覆盖并行内存清理、C 盘深度清理智能推荐与启动项智能推荐清理，并支持进度、取消与分项结果。",
@@ -2202,6 +2212,10 @@
         {
           "id": "INT-0006",
           "relation": "refines"
+        },
+        {
+          "id": "INT-0055",
+          "relation": "supplemented_by"
         }
       ],
       "incorporation_docs": [
@@ -2221,13 +2235,17 @@
       "superseded_by": [],
       "supersedes": [],
       "implementation": {
-        "status": "pending",
-        "note": "",
-        "docs": []
+        "status": "done",
+        "note": "CL-026 已实现并验证提交 9e42327a（PRG PRG-0026）。",
+        "docs": [
+          "docs/changes/CL-026-overview-service-apis/TECHNICAL-SOLUTION.md",
+          "docs/api/API_DOC.md",
+          "docs/web-api.md"
+        ]
       },
       "source_job_id": "JOB-20261225-121050-0007-I",
       "created_at": "2026-12-25T12:20:00+08:00",
-      "updated_at": "2026-12-25T12:20:00+08:00",
+      "updated_at": "2026-12-25T14:35:00+08:00",
       "id": "INT-0052",
       "name": "我的电脑其余4卡片数据聚合为单API",
       "content": "将“我的电脑”页面其余 4 个卡片数据（设备状态、设备信息、启动项统计、磁盘空间）聚合抽取为单个基于常驻服务的 service-api。",
@@ -2236,6 +2254,10 @@
         {
           "id": "INT-0006",
           "relation": "refines"
+        },
+        {
+          "id": "INT-0055",
+          "relation": "supplemented_by"
         }
       ],
       "incorporation_docs": [
@@ -2255,13 +2277,17 @@
       "superseded_by": [],
       "supersedes": [],
       "implementation": {
-        "status": "pending",
-        "note": "",
-        "docs": []
+        "status": "done",
+        "note": "CL-026 已实现并验证提交 9e42327a（PRG PRG-0026）。",
+        "docs": [
+          "docs/changes/CL-026-overview-service-apis/TECHNICAL-SOLUTION.md",
+          "docs/api/API_DOC.md",
+          "docs/web-api.md"
+        ]
       },
       "source_job_id": "JOB-20261225-121050-0007-I",
       "created_at": "2026-12-25T12:20:00+08:00",
-      "updated_at": "2026-12-25T12:20:00+08:00",
+      "updated_at": "2026-12-25T14:35:00+08:00",
       "id": "INT-0053",
       "name": "两个服务API按流程交付并提交小版本",
       "content": "两个常驻服务 service-api 按“先理解、调研、设计、实现、测试、验证”的完整流程推进，并在完成验证后提交一个小版本。",
@@ -2289,13 +2315,17 @@
       "superseded_by": [],
       "supersedes": [],
       "implementation": {
-        "status": "pending",
-        "note": "",
-        "docs": []
+        "status": "done",
+        "note": "CL-026 已实现并验证提交 9e42327a（PRG PRG-0026）。",
+        "docs": [
+          "docs/changes/CL-026-overview-service-apis/TECHNICAL-SOLUTION.md",
+          "docs/api/API_DOC.md",
+          "docs/web-api.md"
+        ]
       },
       "source_job_id": "JOB-20261225-121050-0007-I",
       "created_at": "2026-12-25T12:20:00+08:00",
-      "updated_at": "2026-12-25T12:20:00+08:00",
+      "updated_at": "2026-12-25T14:35:00+08:00",
       "id": "INT-0054",
       "name": "本轮严格遵循ddd-skill与plan-first",
       "content": "本轮两个常驻服务 service-api 的开发必须遵循 ddd-skill 与 plan-first 的指引和规范（文档先行、任务树先规划、原子提交、索引与台账同步）。",
@@ -2309,6 +2339,96 @@
       "incorporation_docs": [
         "docs/development-guide.md"
       ]
+    },
+    {
+      "id": "INT-0055",
+      "name": "API Server绑定IP端口可配置并即时生效",
+      "timestamp": "2026-12-25T14:12:48+08:00",
+      "content": "api-server 绑定的 IP 与端口需在设置中心（配置中心）配置，默认值为 ip=127.0.0.1、port=8765；配置保存后直接应用生效（热切换监听，无需重启应用），绑定或持久化失败时回滚保留旧监听。",
+      "category": "项目需求/功能需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261225-141248-0008"
+      ],
+      "source_quotes": [
+        "api -server 绑定的ip和port 需要在配置中心里配置（默认值 ip：127.0.0.1 port：8765），配置后 是可以直接应用起效还是需要重启后才可以应用起效"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0006",
+          "relation": "refines"
+        },
+        {
+          "id": "INT-0051",
+          "relation": "supplements"
+        },
+        {
+          "id": "INT-0052",
+          "relation": "supplements"
+        },
+        {
+          "id": "INT-0056",
+          "relation": "supplemented_by"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/changes/CL-027-api-server-bind-config/TECHNICAL-SOLUTION.md",
+        "docs/api/API_DOC.md",
+        "docs/web-api.md",
+        "docs/interfaces.md",
+        "docs/user-guide.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "CL-027 已实现 api-server.json 持久化与设置中心“API 服务”配置，保存后立即热应用（失败回滚旧监听），应用启动按配置自动监听。",
+        "docs": [
+          "docs/changes/CL-027-api-server-bind-config/TECHNICAL-SOLUTION.md",
+          "docs/api/API_DOC.md",
+          "docs/web-api.md"
+        ]
+      },
+      "source_job_id": "JOB-20261225-141248-0008-I",
+      "created_at": "2026-12-25T14:35:00+08:00",
+      "updated_at": "2026-12-25T15:05:00+08:00"
+    },
+    {
+      "id": "INT-0056",
+      "name": "CL-027完成后提交并打包供验证",
+      "timestamp": "2026-12-25T14:25:58+08:00",
+      "content": "CL-027（API Server 绑定 IP/端口配置中心化与热应用）完成后提交代码变更并构建可供用户测试验证的安装包（Windows ARM64 未签名测试包，本地副本存放于 dist-installer/ 并记录大小与 SHA-256）。",
+      "category": "项目需求/部署需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261225-142558-0009"
+      ],
+      "source_quotes": [
+        "最后提交并打个包，我也测试验证一下"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0055",
+          "relation": "supplements"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/changes/CL-027-api-server-bind-config/TEST-PLAN.md",
+        "docs/test-report.md",
+        "README.md"
+      ],
+      "implementation": {
+        "status": "pending",
+        "note": "正在完成提交与打包",
+        "docs": []
+      },
+      "source_job_id": "JOB-20261225-142558-0009-I",
+      "created_at": "2026-12-25T15:05:00+08:00",
+      "updated_at": "2026-12-25T15:05:00+08:00"
     }
   ]
 }

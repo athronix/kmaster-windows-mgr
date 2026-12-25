@@ -1,6 +1,6 @@
 # 虚拟机管家 产品测试点
 
-- 版本：v1.0.1
+- 版本：v1.1.0
 - 更新：2026-12-25
 - 关联：`docs/test-plan.md`（测试方案）、`docs/test-cases.md`（测试用例）、`docs/test-report.md`（执行结果）、`docs/product-testing.md`（产品验收）
 
@@ -208,7 +208,7 @@
 
 | 编号 | 测试点 | 优先级 | 验证方式 | 关联 |
 |------|--------|--------|----------|------|
-| TP-SVC-001 | Web 服务默认关闭；启用后绑定私有/本机地址并返回带 token URL；界面已移除 W 入口 | P0 | 单测/API 测试 | TC-WEB-001 |
+| TP-SVC-001 | API Server 启动自动监听默认 `127.0.0.1:8765`；设置中心可配置绑定 IP/端口（默认 `127.0.0.1:8765`），保存后立即热应用无需重启，失败回滚旧监听并提示 | P0 | 单测/API 测试 | TC-WEB-001 |
 | TP-SVC-002 | 无/错误 token API 401；正确 Bearer token health/monitor/config/plan/run/last 200 | P0 | 单测/curl | TC-WEB-002 |
 | TP-SVC-003 | 面板页面无令牌输入框；无 token 提示且不轮询；带 token 正常展示与刷新 | P0 | 单测/浏览器 | TC-WEB-003 |
 | TP-SVC-004 | boost/run 默认仅内存整理；高级进程清理仅当前用户可清理进程并返回 monitor | P0 | 单测/API | TC-WEB-004 |

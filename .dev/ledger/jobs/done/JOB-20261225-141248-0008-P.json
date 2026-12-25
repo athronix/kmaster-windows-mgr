@@ -1,0 +1,21 @@
+{
+  "job_id": "JOB-20261225-141248-0008-P",
+  "task": "progress",
+  "status": "done",
+  "created_at": "2026-12-25T14:12:48+08:00",
+  "updated_at": "2026-12-25T14:12:48+08:00",
+  "input_id": "IN-20261225-141248-0008",
+  "input_ts": "2026-12-25T14:12:48+08:00",
+  "kind_hint": "normal",
+  "since": "2026-12-25T12:10:50+08:00",
+  "until": "2026-12-25T14:12:48+08:00",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "transcript_paths": [
+    "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl"
+  ],
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-25T14:41:11+08:00",
+  "summary": "已记录 CL-026 概览常驻服务 API 实现、验证与提交 9e42327a（PRG-0026）"
+}

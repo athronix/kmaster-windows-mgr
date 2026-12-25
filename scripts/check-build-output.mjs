@@ -158,16 +158,22 @@ const localeChunkLimitOverrides = new Map([
   // labels extend only the measured per-locale margins; application budgets stay fixed.
   // CL-020 high-fidelity overview, memory cleanup, boost ball and smart startup copy
   // are measured per locale and rounded to 32 raw / 16 gzip bytes; application budgets stay fixed.
-  ['fr-fr', { bytes: 350944, gzipBytes: 70592 }],
-  ['de-de', { bytes: 340000, gzipBytes: 71088 }],
-  ['es-es', { bytes: 341728, gzipBytes: 68768 }],
-  ['pt-br', { bytes: 334784, gzipBytes: 67712 }],
-  ['ko-kr', { bytes: 333952, gzipBytes: 67296 }],
-  ['ja-jp', { bytes: 364032, gzipBytes: 70064 }],
-  ['ru-ru', { bytes: 440160, gzipBytes: 78944 }],
-  ['zh-cn', { bytes: 311296, gzipBytes: 64848 }],
-  ['zh-tw', { bytes: 311296, gzipBytes: 65456 }],
-  ['tr-tr', { bytes: 328544, gzipBytes: 66528 }],
+  // CL-027 API server settings add 13 localized labels per locale. Re-measured
+  // raw/gzip bytes: fr 351981/70865, de 340995/71364, es 342785/69071,
+  // pt 335795/67996, ko 334972/67583, ja 365115/70359, ru 441485/79273,
+  // zh-cn 289043/65092, zh-tw 294138/65695, tr 329579/66790.
+  // Round only measured locale limits to 32 raw / 16 gzip bytes; application
+  // and unaffected locale budgets remain fixed.
+  ['fr-fr', { bytes: 352000, gzipBytes: 70880 }],
+  ['de-de', { bytes: 341024, gzipBytes: 71376 }],
+  ['es-es', { bytes: 342816, gzipBytes: 69088 }],
+  ['pt-br', { bytes: 335808, gzipBytes: 68000 }],
+  ['ko-kr', { bytes: 334976, gzipBytes: 67584 }],
+  ['ja-jp', { bytes: 365120, gzipBytes: 70368 }],
+  ['ru-ru', { bytes: 441504, gzipBytes: 79280 }],
+  ['zh-cn', { bytes: 289056, gzipBytes: 65104 }],
+  ['zh-tw', { bytes: 294144, gzipBytes: 65712 }],
+  ['tr-tr', { bytes: 329600, gzipBytes: 66800 }],
 ]);
 
 function fail(message) {

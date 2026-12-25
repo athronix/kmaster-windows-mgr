@@ -2601,6 +2601,20 @@
     "noFilesDeleted": "Hiçbir dosya silinmedi"
   },
   "settings": {
+    "apiServer": {
+      "section": "API Sunucusu",
+      "bindIpTitle": "Bağlantı IP'si",
+      "bindIpDescription": "Yerleşik API sunucusunun dinlediği IP adresi (varsayılan 127.0.0.1)",
+      "portTitle": "Bağlantı Noktası",
+      "portDescription": "Yerleşik API sunucusunun dinlediği TCP bağlantı noktası (varsayılan 8765)",
+      "applyAction": "Ayarları Uygula",
+      "applying": "Uygulanıyor…",
+      "applied": "Hemen uygulandı; uygulamayı yeniden başlatmanız gerekmez",
+      "restartHint": "Kaydettikten sonra hemen uygulanır; yeniden başlatma gerekmez",
+      "invalidIp": "Geçerli bir IP adresi girin",
+      "invalidPort": "1–65535 arasında bir bağlantı noktası girin",
+      "failed": "API sunucu adresi uygulanamadı. IP/bağlantı noktasını ve bağlantı noktasının boşta olduğunu kontrol edin"
+    },
     "title": "Ayarlar Merkezi",
     "generalSection": "Genel",
     "scanAnalysisSection": "Tarama ve analiz",

@@ -1,6 +1,6 @@
 # 虚拟机管家 产品使用手册
 
-- 版本：v1.0.1
+- 版本：v1.1.0
 - 更新：2026-12-25
 - 适用：Windows 10/11 用户（当前发布为 ARM64 未签名安装包；代码保留 macOS/Linux 适配路径）
 - 配套文档：[产品功能详细说明](product-features.md) · [测试报告](test-report.md) · [常见问题与 API](api/API_DOC.md)
@@ -286,15 +286,15 @@ Get-FileHash .\KmasterMgr-1.0.1-arm64-setup.exe -Algorithm SHA256
 
 ## 11. 局域网 Web 面板与 API
 
-> 当前版本界面已移除内存清理页的 `W` 快捷入口；Web 面板服务与 API 仍保留，供开发/第三方集成使用。
+> 当前版本界面已移除内存清理页的 `W` 快捷入口；常驻 API Server 与 API 随应用启动自动监听，供本机/第三方集成使用。
 
-1. 通过 Tauri 命令/开发接口启用（`web_panel_set_enabled`，LAN 模式默认端口 `47810`）；启用后访问地址为 `http://{局域网IP}:47810/?token=<令牌>`。
+1. 默认监听 `127.0.0.1:8765`（仅本机可访问）。进入 **设置中心 → API 服务**，填写绑定 IP 与端口后点击“应用配置”：**保存后立即生效，无需重启应用**；绑定失败（如端口被占用）会提示错误并保留原监听。配置保存在应用数据目录 `api-server.json`，下次启动自动恢复。需要局域网访问时可将绑定 IP 改为本机局域网地址。启用后访问地址为 `http://{绑定IP}:{端口}/?token=<令牌>`。
 2. 浏览器打开带 token URL 后直接进入业务页面（无令牌输入框）；不携带 token 会提示使用带令牌的访问地址；token 仅存应用进程内存，重启重新生成，可调用 `web_panel_rotate_token` 轮换。
 3. 第三方 App 可调用（均需 `Authorization: Bearer <token>`）：
    - `GET /api/v1/monitor/snapshot`：读取 CPU、内存、C 盘容量与网速；
    - `POST /api/v1/boost/run`：一键加速（默认内存整理；高级进程清理需显式请求并确认），返回清理效果、耗时与操作后 `monitor`。
 4. 其他接口（health/config/plan/last）与错误格式见 [Web API 文档](web-api.md) / [API 文档](api/API_DOC.md)。
-5. 安全建议：仅在可信私有局域网启用，不要把 47810 端口映射到公网；面板使用 HTTP，不带 TLS。
+5. 安全建议：默认仅监听回环地址；如配置为非回环 IP，仅在可信私有局域网使用，不要把 API 端口映射到公网；服务使用 HTTP，不带 TLS。
 
 ## 12. CLI（可选）
 
@@ -347,7 +347,7 @@ kmaster clean --help                # 查看全部选项
 | 加速后 CPU 没明显下降 | 概览一键加速/内存整理主要整理内存工作集，不保证 CPU 百分比下降；高占用进程可在内存清理方案中选择高占用进程或自行关闭 |
 | 加速结果没有释放量 | 系统观测前后差值 ≤0 或不可用时不会显示虚假释放量；查看结果状态/日志 |
 | AI 解读不可用/认证失败 | 检查 AI 是否启用、免费额度或自定义 Base URL/模型/API Key/请求头；超时/限流可稍后重试 |
-| Web 面板打不开/无法访问 | 当前 UI 无 `W` 入口；确认已通过接口启用、使用带 token 完整 URL、防火墙/私有网络允许 47810；仅可信局域网使用 |
+| Web 面板/API 打不开或无法访问 | 确认设置中心“API 服务”中的绑定 IP/端口与状态（默认 `127.0.0.1:8765`）；使用带 token 完整 URL；如改绑非回环地址检查防火墙/私有网络；仅可信局域网使用 |
 | 服务相关功能失败/任务中心加载失败 | 确认 `KMasterPrivileged` 服务已安装并运行（管理员权限）；查看应用日志与任务中心错误；服务不可用时界面会优雅降级 |
 | 日志/数据在哪里 | 日志 `%LOCALAPPDATA%\tech.sanway.kmaster\logs\KmasterMgr.log`；安装目录默认 `%APPDATA%\kmaster-windows-manager`；优化备份 `%ProgramData%\KMaster\optimization-backup.json` |
 

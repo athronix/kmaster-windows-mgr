@@ -36,6 +36,9 @@
 | `src-tauri/crates/kmastermgr-core/src/startup/recommendation.rs` | 启动项智能推荐与卡片统计规则（Rust 权威实现） | v1.0 |
 | `src-tauri/crates/kmastermgr-core/src/cleanup/recommendation.rs` | 清理智能推荐规则选择语义 | v1.0 |
 | `src/lib/services/system-resources/overview-service.ts` | 前端调用概览常驻服务 API（cards / smart-boost） | v1.0 |
+| `src-tauri/src/web_panel/mod.rs` | 内嵌 API Server 生命周期、`api-server.json` 绑定配置与热应用 | v1.1 |
+| `src/pages/settings/components/md-api-server-settings.vue` | 设置中心“API 服务”绑定 IP/端口配置组件 | v1.1 |
+| `src/lib/utils/settings/api-server-config.ts` | API Server 绑定配置默认值与校验工具 | v1.1 |
 
 ## 文档索引
 
@@ -60,3 +63,4 @@
 - `docs/changes/CL-023-tray-icons-hover/`：CL-023 Windows 托盘图标与悬浮弹窗修复调研、技术方案与测试文档。
 - `docs/test-points.md`：v1.0.1 全量产品测试点、优先级与用例映射。
 - `docs/changes/CL-026-overview-service-apis/`：CL-026 概览常驻服务 API（一键加速按钮 API、我的电脑 4 卡片聚合 API）调研、技术方案与测试计划。
+- `docs/changes/CL-027-api-server-bind-config/`：CL-027 API Server 绑定 IP/端口配置中心化与热应用调研、技术方案与测试计划。

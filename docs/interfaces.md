@@ -9,7 +9,7 @@
 ## 1. Web HTTP 接口
 
 - 服务：用户态 `KmasterMgr.exe` 内嵌 HTTP 服务（`src-tauri/src/web_panel/mod.rs`）。
-- 监听：非 LAN 模式 `127.0.0.1:47810`；LAN 模式绑定当前主私有 IP:47810（可配置端口）。
+- 监听：默认 `127.0.0.1:8765`（应用启动时按 `api-server.json` 自动启动）；在设置中心“API 服务”配置绑定 IP/端口后立即热应用（无需重启，失败回滚旧监听）；LAN 兼容命令仍可绑定当前主私有 IP。
 - 鉴权：`Authorization: Bearer <token>`；token 仅进程内存保存，可通过 `web_panel_rotate_token` 轮换。
 - 路由表：
 
@@ -59,9 +59,10 @@
 |------|------|------|
 | `web_panel_status` | 无 | `WebPanelStatus` |
 | `web_panel_set_enabled` | `{ enabled: bool, lan?: bool, port?: number }` | `WebPanelStatus`（绑定失败返回错误） |
+| `web_panel_set_config` | `{ bindIp: string, port: number }` | `WebPanelStatus`（立即热应用并持久化；失败回滚旧监听并返回错误） |
 | `web_panel_rotate_token` | 无 | `WebPanelStatus` |
 
-`WebPanelStatus`：`{ enabled, lanEnabled, port, bindAddress, accessUrl, token }`。
+`WebPanelStatus`：`{ enabled, lanEnabled, bindIp, port, bindAddress, accessUrl, token, lastError }`。
 
 ### 2.3 其他宿主命令
 - 常驻/监控：`resident_get_display_status`、`resident_floating_page`、`monitoring_network_addresses`、`monitoring_reset_network_traffic`、`windows_monitoring_*`。

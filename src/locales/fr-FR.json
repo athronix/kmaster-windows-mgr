@@ -2601,6 +2601,20 @@
     "noFilesDeleted": "Aucun fichier supprimé"
   },
   "settings": {
+    "apiServer": {
+      "section": "Serveur API",
+      "bindIpTitle": "IP de liaison",
+      "bindIpDescription": "Adresse IP sur laquelle le serveur API résident écoute (par défaut 127.0.0.1)",
+      "portTitle": "Port",
+      "portDescription": "Port TCP sur lequel le serveur API résident écoute (par défaut 8765)",
+      "applyAction": "Appliquer",
+      "applying": "Application…",
+      "applied": "Appliqué immédiatement ; aucun redémarrage de l'application n'est nécessaire",
+      "restartHint": "Les modifications prennent effet immédiatement après l'enregistrement, sans redémarrage",
+      "invalidIp": "Saisissez une adresse IP valide",
+      "invalidPort": "Saisissez un port entre 1 et 65535",
+      "failed": "Échec de l'application de l'adresse du serveur API. Vérifiez que l'IP/le port sont valides et que le port est disponible"
+    },
     "title": "Centre de réglages",
     "generalSection": "Général",
     "scanAnalysisSection": "Analyse du stockage",

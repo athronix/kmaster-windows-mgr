@@ -1,6 +1,6 @@
 # 项目开发状态
 
-- 当前版本：1.0.1
+- 当前版本：1.1.0
 - 最后更新：2026-12-25
 - 当前场景：B 项目升级 / D 功能新增 / 移交
 - 当前阶段：CL-001 ~ CL-026 与 T18~T27 完成，v1.0.1 已发布 GitHub/Gitee；CL-026 新增概览常驻服务 API（一键加速按钮 API + 我的电脑 4 卡片聚合 API，Tauri + Web HTTP），已通过自动化测试与构建验证，待提交/人工确认是否 push 与打包；发布阶段 Authenticode 签名、更新签名产物、管理员安装冒烟、x64 原生构建与真实任务栏/WebView2 冒烟及桌面 UI 人工确认未完成
@@ -45,6 +45,8 @@
 | CL-024 / T25 | 完善全套产品说明（含详细功能与使用说明）、产品使用手册、README、测试方案、测试点与测试用例 | 已完成（文档 v1.0.1，2026-12-25；`pnpm check:identity`/`check:source-language` 通过） |
 | CL-025 / T26 | Gitee 公共镜像仓库发布（源码/文档/release，排除 `.dev`/tests 等研发过程文件） | 已完成（Gitee public `sanway-tech/KmasterMgr`，main `87a498f`，tag/Release `v1.0.1` 含安装包附件） |
 | CL-026 / T27 | 概览常驻服务 API：一键加速按钮 API（并行/进度/取消/分项结果）与我的电脑 4 卡片聚合 API（Tauri + Web HTTP），Core 智能推荐规则、扫描排除 fail-closed、前端接入 | 已完成（前端 263 文件/2818 用例、Core 1049 passed/132 ignored、宿主 390 passed/5 ignored、clippy/fmt/build:frontend/静态门禁通过；真实桌面一键加速与 UAC 冒烟未验证；未 push/未打包） |
+
+| CL-027 / T28 | API Server 绑定 IP/端口配置中心化（默认 127.0.0.1:8765）与保存后立即热应用（失败回滚），设置中心“API 服务”分组，启动自动监听；版本 1.1.0 打包 | 已完成（宿主 391 passed/5 ignored、前端定向 19 文件/345 用例、clippy/fmt/build:frontend/静态门禁通过；ARM64 未签名包 18,824,090 字节 SHA-256 99D0EFC4...FC4C0B；真实桌面热切换/UAC 待人工验证） |
 
 ## 已知限制
 

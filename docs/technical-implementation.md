@@ -73,7 +73,9 @@
 ### 2.3 Web 面板（`src-tauri/src/web_panel/mod.rs` + `panel.html`）
 - 服务状态：`ENABLED`、`LAN_ENABLED`、`PORT`、`TOKEN: OnceLock<Mutex<String>>`。
 - `generate_token()`：时间纳秒 + PID 伪随机 32 位十六进制串；`access_url(address, port, token)` 生成 `http://{address}:{port}/?token={token}`。
-- `web_panel_set_enabled(enabled, lan, port, state)`：LAN 时检查 `primary_private_ip()` 为私有地址并绑定；非 LAN 绑定 `127.0.0.1`；默认端口 47810；后台线程 `serve` 接收连接并每连接起线程。
+- 配置与启动：应用启动时 `web_panel::start_configured` 从 plugin-store `api-server.json` 读取绑定配置（默认 `127.0.0.1:8765`，schemaVersion 1，字段 `bindIp`/`port`）并自动启动监听；`serve(listener, resident, app, stop)` 按停止标志循环 accept 并每连接起线程。
+- `web_panel_set_config(bind_ip, port, app, state)`：设置中心“API 服务”热应用入口——先停旧监听并等待线程退出，再绑定新地址启动；绑定失败恢复旧监听并返回错误，成功后才持久化配置（失败不落盘）；`web_panel_status` 返回 `bindIp/port/bindAddress/accessUrl/token/lastError`。
+- `web_panel_set_enabled(enabled, lan, port, state)`：兼容旧接口；启用时映射为 `127.0.0.1`（LAN 时校验 `primary_private_ip()` 私有地址）并应用配置，停用时停止监听。
 - `handle_connection`：
   - 3 秒读超时；收集请求头/JSON body（>64KiB 拒绝）；
   - 解析首行与 `Authorization` 头；

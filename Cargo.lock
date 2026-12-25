@@ -2535,7 +2535,7 @@ dependencies = [
 
 [[package]]
 name = "kmastermgr"
-version = "1.0.1"
+version = "1.1.0"
 dependencies = [
  "base64 0.23.1",
  "blake3",
@@ -2582,7 +2582,7 @@ dependencies = [
 
 [[package]]
 name = "kmastermgr-cli"
-version = "1.0.1"
+version = "1.1.0"
 dependencies = [
  "clap",
  "ctrlc",
@@ -2596,7 +2596,7 @@ dependencies = [
 
 [[package]]
 name = "kmastermgr-core"
-version = "1.0.1"
+version = "1.1.0"
 dependencies = [
  "base64 0.23.1",
  "blake3",
@@ -2625,7 +2625,7 @@ dependencies = [
 
 [[package]]
 name = "kmastermgr-platform"
-version = "1.0.1"
+version = "1.1.0"
 dependencies = [
  "base64 0.23.1",
  "blake3",
@@ -2666,7 +2666,7 @@ dependencies = [
 
 [[package]]
 name = "kmastermgr-privileged"
-version = "1.0.1"
+version = "1.1.0"
 dependencies = [
  "embed-resource",
  "kmastermgr-privileged-protocol",
@@ -2685,7 +2685,7 @@ dependencies = [
 
 [[package]]
 name = "kmastermgr-privileged-protocol"
-version = "1.0.1"
+version = "1.1.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -6490,7 +6490,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "1.0.1"
+version = "1.1.0"
 dependencies = [
  "blake3",
  "kmastermgr-core",

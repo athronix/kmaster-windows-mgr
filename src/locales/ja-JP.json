@@ -2601,6 +2601,20 @@
     "noFilesDeleted": "削除されたファイルはありません"
   },
   "settings": {
+    "apiServer": {
+      "section": "API サーバー",
+      "bindIpTitle": "バインド IP",
+      "bindIpDescription": "常駐 API サーバーが待ち受ける IP アドレス（既定 127.0.0.1）",
+      "portTitle": "ポート",
+      "portDescription": "常駐 API サーバーが待ち受ける TCP ポート（既定 8765）",
+      "applyAction": "設定を適用",
+      "applying": "適用中…",
+      "applied": "すぐに反映されました。アプリの再起動は不要です",
+      "restartHint": "保存後すぐに反映され、アプリの再起動は不要です",
+      "invalidIp": "有効な IP アドレスを入力してください",
+      "invalidPort": "1～65535 のポートを入力してください",
+      "failed": "API サーバー設定の適用に失敗しました。IP/ポートが有効で、ポートが使用されていないか確認してください"
+    },
     "title": "設定センター",
     "generalSection": "一般",
     "scanAnalysisSection": "スキャンと分析",

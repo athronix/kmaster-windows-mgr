@@ -5,7 +5,7 @@
 <p align="center">面向 Windows 的磁盘清理、空间分析、系统优化与实时资源监控桌面工具</p>
 
 <p align="center">
-  <b>当前版本：v1.0.1</b> · Windows ARM64（未签名内部构建）· Tauri 2 + Rust + Vue 3
+  <b>当前版本：v1.1.0</b> · Windows ARM64（未签名内部构建）· Tauri 2 + Rust + Vue 3
 </p>
 
 > 当前版本的完整产品文档、使用手册与测试文档见 [`docs/README.md`](docs/README.md)。本文是项目总览与快速入口；历史英文/多语言 README 可能滞后，以本文件与 `docs/` 为准。
@@ -120,14 +120,14 @@ kmaster clean --format json --no-progress
 
 ## 下载与安装
 
-### 最新版本 v1.0.1
+### 最新本地测试版本 v1.1.0（未发布）
 
-- GitHub Release：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.1>
-- 资产：`KmasterMgr-1.0.1-arm64-setup.exe`（Windows ARM64，内部未签名构建）
-- 大小：18,839,602 字节
-- SHA-256：`583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`
-- 本地副本：`dist-installer/KmasterMgr-1.0.1-arm64-setup.exe`
-- 当前未提供 x64 原生安装包；x64 MSVC 工具链未在本机验证。安装包与二进制均为 `NotSigned`，Windows 可能提示未知发布者，请先核对 SHA-256。
+- 本地测试包：`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe`（Windows ARM64，内部未签名构建）
+- 大小：18,824,090 字节
+- SHA-256：`99D0EFC41636325B1130EDA19303574B166CF75D954F38CF38FEEF2FE6FC4C0B`
+- 包含 CL-026 概览常驻服务 API（一键加速与 4 卡片聚合）、CL-027 API Server 绑定 IP/端口配置中心化（默认 `127.0.0.1:8765`，保存后立即生效无需重启）。
+- 未构建 x64 原生安装包；安装包与二进制均为 `NotSigned`，Windows 可能提示未知发布者，请先核对 SHA-256。
+- 已发布版本：GitHub Release `v1.0.1`（<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.1>，`KmasterMgr-1.0.1-arm64-setup.exe` 18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`）。
 
 ### 安装步骤
 

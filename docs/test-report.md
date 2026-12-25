@@ -150,3 +150,11 @@
 - 前端验证：`pnpm test` 263 个文件 / 2818 个用例通过（新增 `overview-service.test.ts` 4 用例、`smart-boost-store.test.ts` 3 用例）；`pnpm test:coverage` 通过阈值（Statements 87.58%、Branches 85.69%、Functions 92.34%、Lines 89.75%）；`pnpm exec vue-tsc --noEmit`、`pnpm build:frontend`（82 JS chunks / 11 locale chunks）、ESLint（改动文件 `--max-warnings 0`）、Prettier、`check:rule-sources`、`check:source-language`、`check:generated-ui`、`check:identity`、`check:i18n`、`check:style-system`、`check:source-architecture` 全部通过。
 - Rust 验证：`cargo fmt --all -- --check` 通过；`cargo test -p kmastermgr-core --lib` 1049 passed / 132 ignored（新增 startup recommendation 6 项、cleanup recommendation 3 项）；`cargo test -p kmastermgr --lib` 390 passed / 5 ignored（新增 scan_exclusions 4 项、smart_boost 4 项、web_panel 1 项）；`cargo clippy -p kmastermgr-core -p kmastermgr --lib --tests -- -D warnings` 通过。
 - 限制：未在真实桌面以交互方式完整执行一键智能加速（未触发真实 UAC 高权限清理助手及真实系统启动项/深度清理写入；由复用既有安全执行路径、Core/宿主单测与前端定向测试覆盖），需在真实 Windows 桌面安装包冒烟阶段人工确认；未默认 push、未构建新安装包。
+
+## 10. CL-027 API Server 绑定 IP/端口配置中心化与热应用（2026-12-25，v1.1.0）
+
+- 需求：API Server 绑定 IP/端口在设置中心配置（默认 `127.0.0.1:8765`）；配置保存后直接热应用生效，无需重启应用。
+- 实现：新增 `api-server.json` 配置读写（schemaVersion 1，bindIp/port）与启动自动监听；`web_panel` 改为可控 `ServerRuntime` 生命周期，新增 `web_panel_set_config`（停旧监听→绑定新地址→成功持久化，失败回滚旧监听），`web_panel_status` 返回 `bindIp/port/lastError`；设置中心新增“API 服务”分组组件、校验工具与 11 语言文案。
+- 验证：`cargo test -p kmastermgr --lib` 391 passed / 5 ignored；`cargo clippy -p kmastermgr --lib --tests -- -D warnings`、`cargo fmt --all -- --check` 通过；前端定向 19 文件 / 345 用例通过（含新增 6 用例）；`vue-tsc --noEmit`、ESLint、Prettier、静态门禁与 `pnpm build:frontend` 通过（locale chunk 预算按实测更新）。
+- 打包：版本 1.1.0；ARM64 未签名 release/NSIS 构建通过；`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,824,090 字节，SHA-256 `99D0EFC41636325B1130EDA19303574B166CF75D954F38CF38FEEF2FE6FC4C0B`（`NotSigned`）；`KmasterMgr.exe` 46,503,424 字节。
+- 限制：未在真实桌面验证默认自动监听、设置中心热切换/失败回滚的真实网络行为；x64 未构建；未 push/未发布 GitHub Release。

@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-25T12:19:05+08:00",
+  "updated_at": "2026-12-25T14:41:11+08:00",
   "meta": {
-    "next_progress_seq": 26,
-    "last_audit_job_id": "JOB-20261225-121050-0007-P",
-    "last_audit_input_id": "IN-20261225-121050-0007",
-    "last_audit_until": "2026-12-25T12:10:50+08:00",
+    "next_progress_seq": 27,
+    "last_audit_job_id": "JOB-20261225-141248-0008-P",
+    "last_audit_input_id": "IN-20261225-141248-0008",
+    "last_audit_until": "2026-12-25T14:12:48+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-25T12:10:50+08:00",
-        "last_audit_input_id": "IN-20261225-121050-0007",
-        "last_audit_job_id": "JOB-20261225-121050-0007-P",
+        "last_audit_until": "2026-12-25T14:12:48+08:00",
+        "last_audit_input_id": "IN-20261225-141248-0008",
+        "last_audit_job_id": "JOB-20261225-141248-0008-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -61,7 +61,8 @@
           "IN-20261224-191108-0011",
           "IN-20261225-094518-0001",
           "IN-20261225-095929-0003",
-          "IN-20261225-121050-0007"
+          "IN-20261225-121050-0007",
+          "IN-20261225-141248-0008"
         ]
       }
     }
@@ -1312,6 +1313,59 @@
       "source_job_id": "JOB-20261225-095929-0003-I",
       "created_at": "2026-12-25T10:12:00+08:00",
       "updated_at": "2026-12-25T12:25:00+08:00"
+    },
+    {
+      "id": "PRG-0026",
+      "name": "CL-026 概览常驻服务 API 实现与提交",
+      "timestamp": "2026-12-25T14:35:00+08:00",
+      "period": {
+        "from": "2026-12-25T12:10:50+08:00",
+        "to": "2026-12-25T14:12:48+08:00"
+      },
+      "description": "完成 CL-026：新增概览常驻服务 API——一键加速（Tauri `overview_smart_boost_run/status/cancel` + Web `/api/v1/overview/smart-boost/*`）与 4 卡片聚合（`overview_get_cards` + `GET /api/v1/overview/cards`）；Core 新增 `startup::recommendation`/`cleanup::recommendation` 与 `StartupService::catalog_snapshot`；宿主新增 `services/scan_exclusions.rs`（fail-closed）、`services/smart_boost.rs`、`commands/smart_boost.rs`，内嵌 HTTP 增加路由/409/health 能力；前端新增 `overview-cards` 模型、`OverviewService`，`smart-boost-store` 与概览页接入新 API；更新 CL-026 三文档、API/Web/接口/架构/产品/测试文档与 `.dev` 索引。验证：core 1049 passed/132 ignored、宿主 390 passed/5 ignored、pnpm test 263 文件/2818 用例、coverage 阈值、build:frontend、clippy/fmt/静态门禁通过；提交 `9e42327a`（未 push、未打包）。",
+      "status": "done",
+      "related_files": [
+        "src-tauri/src/services/smart_boost.rs",
+        "src-tauri/src/services/scan_exclusions.rs",
+        "src-tauri/src/commands/system_overview.rs",
+        "src-tauri/src/commands/smart_boost.rs",
+        "src-tauri/src/web_panel/mod.rs",
+        "src-tauri/crates/kmastermgr-core/src/startup/recommendation.rs",
+        "src-tauri/crates/kmastermgr-core/src/cleanup/recommendation.rs",
+        "src/lib/services/system-resources/overview-service.ts",
+        "src/stores/smart-boost-store.ts",
+        "src/pages/overview/index.vue",
+        "docs/changes/CL-026-overview-service-apis/"
+      ],
+      "task_node_code": "TEC.6",
+      "intent_ids": [
+        "INT-0051",
+        "INT-0052",
+        "INT-0053",
+        "INT-0054"
+      ],
+      "synced_docs": [
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/docs-index.md",
+        ".dev/project-dev-status.md",
+        ".dev/plan-action-tree-list.md",
+        ".dev/tasks-status-context.md",
+        ".dev/project-dir-file-index.md",
+        "docs/api/API_DOC.md",
+        "docs/web-api.md",
+        "docs/interfaces.md",
+        "docs/architecture.md",
+        "docs/product-features.md",
+        "docs/product-requirements.md",
+        "docs/test-report.md",
+        "docs/test-plan.md",
+        "docs/test-points.md",
+        "docs/test-cases.md"
+      ],
+      "source_job_id": "JOB-20261225-141248-0008-P",
+      "created_at": "2026-12-25T14:35:00+08:00",
+      "updated_at": "2026-12-25T14:35:00+08:00"
     }
   ]
 }

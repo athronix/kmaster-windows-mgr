@@ -5,7 +5,7 @@
 <p align="center">面向 Windows 的磁盘清理、空间分析、系统优化与实时资源监控桌面工具</p>
 
 <p align="center">
-  <b>当前版本：v1.0.1</b> · Windows ARM64（未签名内部构建）· Tauri 2 + Rust + Vue 3
+  <b>当前版本：v1.1.0</b> · Windows ARM64（未签名内部构建）· Tauri 2 + Rust + Vue 3
 </p>
 
 > 当前版本的完整产品文档、使用手册与测试文档见 [`docs/README.md`](docs/README.md)。本文是项目总览与快速入口；历史英文/多语言 README 可能滞后，以本文件与 `docs/` 为准。
@@ -76,8 +76,8 @@
 
 ### 局域网 Web 面板与开放 API
 
-- Web HTTP 服务与 API 仍随应用保留：默认关闭，启用后默认端口 `47810`，绑定本机私有地址；访问 URL 为 `http://{ip}:{port}/?token={token}`，页面无令牌输入框，从 URL 读取 token。
-- 当前界面已移除内存清理页的 `W` 快捷入口；需要时可通过既有 Tauri 命令/开发接口（`web_panel_set_enabled` 等）启用与轮换令牌。
+- 常驻 API Server 随应用启动自动监听，默认绑定 `127.0.0.1:8765`；可在设置中心“API 服务”配置绑定 IP/端口（默认 `127.0.0.1:8765`），保存后**立即生效、无需重启**（绑定失败会回滚旧监听）。
+- 访问 URL 为 `http://{ip}:{port}/?token={token}`，页面无令牌输入框，从 URL 读取 token；当前界面已移除内存清理页的 `W` 快捷入口，旧接口 `web_panel_set_enabled` 仍保持兼容。
 - 主要接口（均需 `Authorization: Bearer <token>`）：`GET /api/v1/health`、`GET /api/v1/monitor/snapshot`、`GET /api/v1/boost/config`、`GET /api/v1/boost/plan`、`POST /api/v1/boost/run`、`GET /api/v1/boost/last`；第三方 App 可仅用 `monitor/snapshot` 与 `boost/run` 完成监控与一键加速。
 - 安全建议：仅在可信私有网络启用，不要映射到公网；HTTP 不带 TLS；token 仅存进程内存。
 
@@ -120,14 +120,14 @@ kmaster clean --format json --no-progress
 
 ## 下载与安装
 
-### 最新版本 v1.0.1
+### 最新本地测试版本 v1.1.0（未发布）
 
-- GitHub Release：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.1>
-- 资产：`KmasterMgr-1.0.1-arm64-setup.exe`（Windows ARM64，内部未签名构建）
-- 大小：18,839,602 字节
-- SHA-256：`583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`
-- 本地副本：`dist-installer/KmasterMgr-1.0.1-arm64-setup.exe`
-- 当前未提供 x64 原生安装包；x64 MSVC 工具链未在本机验证。安装包与二进制均为 `NotSigned`，Windows 可能提示未知发布者，请先核对 SHA-256。
+- 本地测试包：`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe`（Windows ARM64，内部未签名构建）
+- 大小：18,824,090 字节
+- SHA-256：`99D0EFC41636325B1130EDA19303574B166CF75D954F38CF38FEEF2FE6FC4C0B`
+- 包含 CL-026 概览常驻服务 API（一键加速与 4 卡片聚合）、CL-027 API Server 绑定 IP/端口配置中心化（默认 `127.0.0.1:8765`，保存后立即生效无需重启）。
+- 未构建 x64 原生安装包；安装包与二进制均为 `NotSigned`，Windows 可能提示未知发布者，请先核对 SHA-256。
+- 已发布版本：GitHub Release `v1.0.1`（<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.1>，`KmasterMgr-1.0.1-arm64-setup.exe` 18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`）。
 
 ### 安装步骤
 

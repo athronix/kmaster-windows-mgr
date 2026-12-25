@@ -1,4 +1,4 @@
-> **注意 / Note：** 本文件为上游历史翻译，可能已过时；当前版本（虚拟机管家 / KmasterMgr v1.0.1）以 [README.md](README.md) 与 [docs/README.md](docs/README.md) 为准。
+> **注意 / Note：** 本文件为上游历史翻译，可能已过时；当前版本（虚拟机管家 / KmasterMgr v1.1.0）以 [README.md](README.md) 与 [docs/README.md](docs/README.md) 为准。
 
 <h1 align="center">
   <img src="public/mangodisk.svg" width="40" alt="KMaster 앱 아이콘"> KMaster

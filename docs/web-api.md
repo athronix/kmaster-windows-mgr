@@ -2,7 +2,7 @@
 
 > 完整 API 文档见 [docs/api/API_DOC.md](api/API_DOC.md)，产品文档总索引见 [docs/README.md](README.md)。
 
-虚拟机管家（英文/包名 `KmasterMgr`）可以通过内置远程面板在同一台机器或局域网内提供监控、概览与一键加速能力。默认关闭，仅绑定回环地址 `127.0.0.1:47810`；开启 LAN 模式时只绑定当前主机的私有网段地址。
+虚拟机管家（英文/包名 `KmasterMgr`）可以通过内置常驻 API Server/远程面板在同一台机器或局域网内提供监控、概览与一键加速能力。应用启动时自动按绑定配置启动，默认绑定回环地址 `127.0.0.1:8765`；绑定 IP/端口可在设置中心“API 服务”中配置（默认 `127.0.0.1:8765`），保存后立即热应用、无需重启应用（绑定失败回滚旧监听）；配置持久化在应用数据目录 `api-server.json`。
 
 ## 安全与访问
 
@@ -12,7 +12,14 @@
 - GUI 展示的访问地址已内嵌 token：`http://{ip}:{port}/?token={token}`。远程面板从 URL 查询参数读取 token 并以 Bearer 方式调用 API，页面不提供手工令牌输入框。
 - 远程面板只在内存中保存 token，不落盘。
 - 使用 HTTP，仅在可信私有网络内开启；不要把端口暴露到公网。
-- 建议仅以当前登录用户运行虚拟机管家，关闭共享网络。
+- 建议仅以当前登录用户运行虚拟机管家，关闭共享网络；若在设置中心将绑定 IP 改为非回环地址，请确保仅在可信私有网络使用。
+
+## 绑定地址配置
+
+- 默认值：`bindIp=127.0.0.1`、`port=8765`，只监听本机回环地址。
+- 设置中心“API 服务”分组可修改绑定 IP（IPv4/IPv6 字面量）与端口（1–65535），点击“应用配置”调用 `web_panel_set_config` / `web_panel_set_enabled` 兼容路径；后端立即停止旧监听、绑定新地址并启动，**直接应用生效，无需重启**。
+- 绑定失败（如端口被占用）或配置持久化失败时：旧监听保持/恢复可用，命令返回错误，设置页显示本地化失败提示并保留输入草稿供重试。
+- 应用启动时读取 `api-server.json` 自动启动；若启动绑定失败，`web_panel_status.lastError` 记录错误且主应用继续运行。
 
 ## 页面资源
 
@@ -39,7 +46,7 @@
 请求头均需携带 `Authorization: Bearer <token>`。示例：
 
 ```bash
-BASE="http://172.19.0.1:47810"
+BASE="http://127.0.0.1:8765"
 TOKEN="<token>"
 
 curl -H "Authorization: Bearer ${TOKEN}" "${BASE}/api/v1/monitor/snapshot"
@@ -283,6 +290,7 @@ GUI 侧栏一键加速卡与远程面板共享同一套核心与响应结构，�
 - `overview_smart_boost_run`：执行一键智能加速并返回 `SmartBoostSnapshot`，字段与 `POST /api/v1/overview/smart-boost/run` 一致；并发返回 `operationBusy`。
 - `overview_smart_boost_status`：查询智能加速进度/结果快照，字段与 `GET /api/v1/overview/smart-boost/status` 一致。
 - `overview_smart_boost_cancel`：请求取消智能加速并返回当前快照，字段与 `POST /api/v1/overview/smart-boost/cancel` 一致。
+- `web_panel_set_config`：设置绑定 IP/端口并立即热应用，持久化到 `api-server.json`；`web_panel_status` 返回 `bindIp`/`port`/`lastError` 等状态。
 - `boost_monitor_snapshot`：读取监控快照，字段与 `GET /api/v1/monitor/snapshot` 一致（CPU、内存容量、C 盘容量、网速上下行）。
 - `boost_run`：执行一键加速，返回 `BoostRunResponse`（`BoostOutcome` 全部字段 + `monitor` 使用情况快照），字段与 `POST /api/v1/boost/run` 一致。
 - `boost_last_result`：读取最近一次 `BoostRunResponse`，尚未执行过返回 `null`。

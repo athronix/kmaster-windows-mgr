@@ -2601,6 +2601,20 @@
     "noFilesDeleted": "Nenhum arquivo foi excluído"
   },
   "settings": {
+    "apiServer": {
+      "section": "Servidor de API",
+      "bindIpTitle": "IP de vinculação",
+      "bindIpDescription": "Endereço IP em que o servidor de API residente escuta (padrão 127.0.0.1)",
+      "portTitle": "Porta",
+      "portDescription": "Porta TCP em que o servidor de API residente escuta (padrão 8765)",
+      "applyAction": "Aplicar configuração",
+      "applying": "Aplicando…",
+      "applied": "Aplicado imediatamente; não é necessário reiniciar o aplicativo",
+      "restartHint": "As alterações entram em vigor imediatamente após salvar, sem reiniciar o aplicativo",
+      "invalidIp": "Insira um endereço IP válido",
+      "invalidPort": "Insira uma porta entre 1 e 65535",
+      "failed": "Falha ao aplicar o endereço do servidor de API. Verifique se o IP/porta são válidos e se a porta está disponível"
+    },
     "title": "Central de configurações",
     "generalSection": "Geral",
     "scanAnalysisSection": "Verificação e análise",

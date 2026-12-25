@@ -2601,6 +2601,20 @@
     "noFilesDeleted": "삭제된 파일이 없습니다"
   },
   "settings": {
+    "apiServer": {
+      "section": "API 서버",
+      "bindIpTitle": "바인드 IP",
+      "bindIpDescription": "상주 API 서버가 수신할 IP 주소(기본값 127.0.0.1)",
+      "portTitle": "포트",
+      "portDescription": "상주 API 서버가 수신할 TCP 포트(기본값 8765)",
+      "applyAction": "설정 적용",
+      "applying": "적용 중…",
+      "applied": "즉시 적용되었습니다. 앱을 다시 시작할 필요가 없습니다",
+      "restartHint": "저장 후 즉시 적용되며 앱을 다시 시작할 필요가 없습니다",
+      "invalidIp": "유효한 IP 주소를 입력하세요",
+      "invalidPort": "1–65535 사이의 포트를 입력하세요",
+      "failed": "API 서버 주소를 적용하지 못했습니다. IP/포트가 유효하고 포트가 사용 중이 아닌지 확인하세요"
+    },
     "title": "설정 센터",
     "generalSection": "일반",
     "scanAnalysisSection": "스캔 및 분석",

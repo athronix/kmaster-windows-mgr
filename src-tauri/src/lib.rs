@@ -226,6 +226,7 @@ pub fn run() {
             commands::privileged_tasks::privileged_task_submit,
             web_panel::web_panel_status,
             web_panel::web_panel_rotate_token,
+            web_panel::web_panel_set_config,
             web_panel::web_panel_set_enabled,
             commands::network_addresses::monitoring_network_addresses,
             commands::resident::monitoring_reset_network_traffic,
@@ -417,6 +418,8 @@ pub fn run() {
             #[cfg(windows)]
             services::analysis_launch::queue(app.handle(), &std::env::args().collect::<Vec<_>>());
             resident::install(app.handle())?;
+            #[cfg(windows)]
+            web_panel::start_configured(app.handle());
             services::app_updates::start(app.handle());
             let feedback_store = FeedbackDraftStore::initialize(&app.path().app_cache_dir()?);
             let feedback_cleanup_store = feedback_store.clone();

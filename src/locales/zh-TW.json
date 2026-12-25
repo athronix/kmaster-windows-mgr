@@ -2601,6 +2601,20 @@
     "noFilesDeleted": "沒有已刪除的檔案"
   },
   "settings": {
+    "apiServer": {
+      "section": "API 服務",
+      "bindIpTitle": "綁定 IP",
+      "bindIpDescription": "常駐 API 服務監聽的 IP 位址（預設 127.0.0.1）",
+      "portTitle": "連接埠",
+      "portDescription": "常駐 API 服務監聽的 TCP 連接埠（預設 8765）",
+      "applyAction": "套用設定",
+      "applying": "正在套用…",
+      "applied": "已立即生效，無需重新啟動應用程式",
+      "restartHint": "儲存後立即生效，無需重新啟動應用程式",
+      "invalidIp": "請輸入有效的 IP 位址",
+      "invalidPort": "請輸入 1–65535 之間的連接埠",
+      "failed": "套用 API 服務位址失敗，請檢查 IP/連接埠是否有效且未被佔用"
+    },
     "title": "設定中心",
     "generalSection": "一般",
     "scanAnalysisSection": "掃描與分析",

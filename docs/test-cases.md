@@ -1,6 +1,6 @@
 # 虚拟机管家 测试用例
 
-- 版本：v1.0.1
+- 版本：v1.1.0
 - 更新：2026-12-25
 - 说明：本用例按 [测试方案](test-plan.md) 分层执行，与 [测试点](test-points.md) 和 [产品测试说明](product-testing.md) 配套；优先级 P0 为发布必过、P1 为主要功能回归、P2 为次要体验/兼容项。涉及真实清理/卸载/系统修改的步骤须在隔离测试数据或取消最终确认的前提下执行，避免破坏宿主环境。
 
@@ -196,7 +196,7 @@
 
 | ID | 优先级 | 前置 | 步骤 | 预期 |
 |----|--------|------|------|------|
-| TC-WEB-001 | P0 | 默认配置启动 | 检查 Web 服务默认状态；通过命令启用 LAN/本机模式 | 默认关闭；启用后返回带 token 的 `accessUrl`；界面无 `W` 入口（与当前版本一致）；绑定正确地址/端口 |
+| TC-WEB-001 | P0 | 默认配置启动 | 启动应用检查默认监听；进入设置中心“API 服务”修改 IP/端口并应用；再尝试占用端口后的失败场景 | 默认自动监听 `127.0.0.1:8765` 并返回带 token 的 `accessUrl`；修改保存后立即切换监听无需重启；失败提示错误且旧监听保持可用；状态含 `bindIp/port/lastError` |
 | TC-WEB-002 | P0 | 服务启用 | 无 Authorization/错误 token/正确 Bearer token 请求 health、monitor、config、plan、run、last | 无/错误 token 401；正确 token 200 且字段符合 API 文档；token 仅在内存 |
 | TC-WEB-003 | P0 | 浏览器访问面板 | 打开带 token URL；打开无 token URL | 无 token 输入框；带 token 页面展示指标/操作/结果且正常轮询；无 token 提示“请使用带令牌的访问地址”且不轮询 |
 | TC-WEB-004 | P0 | API 调用 | POST boost/run 默认与 processCleanup=true（测试环境/模拟） | 默认仅内存整理并返回结果/monitor；进程清理仅处理当前用户会话可清理进程并需确认；不伪造释放量 |

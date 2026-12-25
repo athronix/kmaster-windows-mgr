@@ -124,8 +124,8 @@ Get-FileHash "dist-installer/KmasterMgr-1.0.0-*-setup.exe" -Algorithm SHA256
 
 ## 6. 局域网 Web 面板运维
 
-- 启用：GUI `W` 图标（自动启用 LAN 并打开浏览器）；或调试时调用 `web_panel_set_enabled`。
-- 默认端口：`47810`；仅绑定当前主私有 IP（LAN 模式）或 `127.0.0.1`（非 LAN）。
+- 启用：应用启动时自动按保存配置启动（默认 `127.0.0.1:8765`）；设置中心“API 服务”可修改绑定 IP/端口并立即热应用；旧 `web_panel_set_enabled` 兼容保留。
+- 默认绑定：`127.0.0.1:8765`；配置持久化在应用数据目录 `api-server.json`（键 `config`，schemaVersion 1）；绑定 IP 改为非回环地址时确保仅可信私有网络访问。
 - 防火墙：不自动添加公网规则；如需局域网访问，确保 Windows 防火墙允许私有网络下该端口/应用；**禁止将端口暴露到公网**。
 - 安全：HTTP 明文 + Bearer token；token 仅内存；重启后重新生成；可用 `web_panel_rotate_token` 轮换。
 - 排障：
@@ -146,7 +146,7 @@ Get-FileHash "dist-installer/KmasterMgr-1.0.0-*-setup.exe" -Algorithm SHA256
   - 打包 helper 架构不符：确认每次 `tauri build --target` 前 `src-tauri/resources/privileged/KMasterPrivileged.exe` 为对应目标架构，两个架构不要并行构建；
   - locale chunk 超限：按 `scripts/check-build-output.mjs` 实测值规则调整局部预算；
   - 测试编译缺环境：release 测试需 `KMASTERMGR_EXPLORER_SIGN_COMMAND`；
-  - 数据库/锁文件：确认无残留进程占用端口 47810 或应用文件。
+  - 数据库/锁文件：确认无残留进程占用端口 8765（或设置中心配置的端口）或应用文件。
 - **安全事件**：若 token 泄露，轮换 token 并关闭面板；检查日志中是否有异常访问来源（当前 HTTP 服务不记录访问日志，必要时关闭 LAN 模式）。
 
 ## 8. 发布检查清单

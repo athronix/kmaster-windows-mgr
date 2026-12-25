@@ -61,11 +61,14 @@
 | CL-022 | `docs/changes/CL-022-cleanup-startup-fixes/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；深度清理确认/高权限清理助手、启动项预置方案与待应用标签页、软件管理标签栏提示移除 | 已完成（前端门禁/单测/构建、Rust 测试、ARM64 未签名安装包与运行时 CDP 回归通过；真实 UAC 未验证） |
 | CL-023 | `docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；Windows 托盘仅保留品牌图标、移除指标托盘图标、悬浮品牌图标直接显示托盘弹窗、版本 1.0.1 | 已完成并发布 GitHub Release v1.0.1 |
 | CL-018 | `docs/changes/CL-018-merge-branch-overview-ui/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`docs/ui-design/功能分类导航.md`、`docs/ui-design/高保真/`；远端分支合并与冲突处理 | 合并完成（前端与 Rust 基础验证通过） |
-| CL-026 | `docs/changes/CL-026-overview-service-apis/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；概览常驻服务 API（一键加速按钮 API、我的电脑 4 卡片聚合 API） | 已完成（前端 263 文件/2818 用例、Core 1049 passed/132 ignored、宿主 390 passed/5 ignored、clippy/fmt/build:frontend 通过） |
+| CL-026 | `docs/changes/CL-026-overview-service-apis/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；概览常驻服务 API（一键加速按钮 API、我的电脑 4 卡片聚合 API） | 已完成（前端 263 文件/2818 用例、Core 1049 passed/132 ignored、宿主 390 passed/5 ignored、clippy/fmt/build:frontend 通过；提交 `9e42327a`） |
+| CL-027 | `docs/changes/CL-027-api-server-bind-config/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；API Server 绑定 IP/端口配置中心化（默认 127.0.0.1:8765）与热应用 | 已完成（宿主 391 passed/5 ignored、前端定向 19 文件/345 用例、clippy/fmt/build:frontend 通过；ARM64 1.1.0 未签名包已构建） |
 
 | CL-024 | `README.md`、`docs/README.md`、`docs/product-requirements.md`、`docs/product-design.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md`、`README.zh-CN.md` | 已完成（全套产品说明/使用手册/README/测试文档完善） |
 
 | 2026-12-25 | `docs/changes/CL-026-overview-service-apis/`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/product-features.md`、`docs/test-plan.md`、`docs/test-cases.md`、`docs/test-points.md`、`docs/test-report.md` | CL-026 概览常驻服务 API：一键加速按钮 API 与我的电脑 4 卡片聚合 API（Tauri + Web HTTP）、Core 智能推荐规则、扫描排除 fail-closed、前端接入与测试验证 | agent |
+
+| 2026-12-25 | `docs/changes/CL-027-api-server-bind-config/`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/user-guide.md`、`docs/deployment-operations.md`、`docs/test-report.md`、`README.md`、`README.zh-CN.md` | CL-027 API Server 绑定 IP/端口在设置中心配置（默认 127.0.0.1:8765），保存后立即热应用（失败回滚旧监听），启动自动监听；版本升级 1.1.0 并构建 ARM64 未签名测试包 | agent |
 
 ## 更新记录
 

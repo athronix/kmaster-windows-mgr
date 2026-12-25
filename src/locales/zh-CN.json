@@ -2601,6 +2601,20 @@
     "noFilesDeleted": "没有已删除的文件"
   },
   "settings": {
+    "apiServer": {
+      "section": "API 服务",
+      "bindIpTitle": "绑定 IP",
+      "bindIpDescription": "常驻 API 服务监听的 IP 地址（默认 127.0.0.1）",
+      "portTitle": "端口",
+      "portDescription": "常驻 API 服务监听的 TCP 端口（默认 8765）",
+      "applyAction": "应用配置",
+      "applying": "正在应用…",
+      "applied": "已立即生效，无需重启应用",
+      "restartHint": "保存后立即生效，无需重启应用",
+      "invalidIp": "请输入有效的 IP 地址",
+      "invalidPort": "请输入 1–65535 之间的端口",
+      "failed": "应用 API 服务地址失败，请检查 IP/端口是否有效且端口未被占用"
+    },
     "title": "设置中心",
     "generalSection": "常规",
     "scanAnalysisSection": "扫描与分析",

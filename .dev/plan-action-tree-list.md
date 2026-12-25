@@ -309,3 +309,15 @@
   - T27.4 内嵌 Web HTTP 路由、health 能力与错误码（409 busy）
   - T27.5 前端接入：OverviewService、smart-boost-store、概览页卡片与刷新
   - T27.6 测试、格式化/Clippy/门禁、文档索引/台账同步与小版本提交
+
+## T28 CL-027 API Server 绑定 IP/端口配置中心化与热应用
+
+- `task_uuid`: t-028
+- `task_node_id`: T28
+- `goal`: 在设置中心配置常驻 API Server 的绑定 IP 与端口（默认 127.0.0.1:8765），持久化到 api-server.json，保存后立即热切换监听（失败回滚旧监听），启动时按配置自动监听；更新文档、索引与测试
+- `status`: completed
+- `children`:
+  - T28.1 `api-server.json` 配置读写/校验与默认值，启动自动监听
+  - T28.2 web_panel 监听生命周期改造与 `web_panel_set_config` 热应用/回滚、IPv6 URL
+  - T28.3 设置中心“API 服务”分组组件、校验工具、web-panel-service 与 11 语言文案
+  - T28.4 前后端测试、构建/静态门禁、文档与索引/台账同步、小版本提交

@@ -1,6 +1,6 @@
 # 虚拟机管家 测试方案
 
-- 版本：v1.0.1
+- 版本：v1.1.0
 - 更新：2026-12-25
 - 关联：[测试点](test-points.md) · [测试用例](test-cases.md) · [产品测试说明](product-testing.md) · [测试报告](test-report.md) · [产品功能详细说明](product-features.md) · [使用手册](user-guide.md)
 
@@ -41,10 +41,10 @@
 |------|------|-----------|----------|
 | 静态门禁 | 规则源、源码语言、生成 UI 边界、产品身份、i18n、样式系统、源码架构 | `pnpm check:rule-sources`、`check:source-language`、`check:generated-ui`、`check:identity`、`check:i18n`、`check:style-system`、`check:source-architecture` | 全部退出码 0 |
 | 前端类型/构建 | Vue/TS 类型、Vite 生产构建、chunk 预算 | `pnpm exec vue-tsc --build --force`、`pnpm build:frontend` | 类型无错；chunk/locale 在预算内 |
-| 前端单元/组件 | 工具函数、Pinia Store、组件、服务与本地化 | `pnpm test`、`pnpm test:coverage`（Vitest） | 全部通过；最新基线 263 文件 / 2818 用例 |
+| 前端单元/组件 | 工具函数、Pinia Store、组件、服务与本地化 | `pnpm test`、`pnpm test:coverage`（Vitest） | 全部通过；全量基线 263 文件 / 2818 用例（CL-026）；CL-027 定向 19 文件 / 345 用例通过（新增 2 文件 / 6 用例） |
 | Core 单测 | 规则解析/扫描/清理安全、大文件/重复/空间分析、应用/启动项/隐私/监控/boost/AI | `cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core --lib` | 全部通过；忽略项限于真实环境/凭据（当前记录 1049 passed / 132 ignored） |
 | Platform/协议/服务 | elevation helper、协议 v2 编解码与校验、任务运行时/能力/隔离/优化规则 | `cargo test -p kmastermgr-platform --lib`、`cargo test -p kmastermgr-privileged-protocol --lib`、`cargo test -p kmastermgr-privileged --lib` | 通过；协议 13、服务 44 passed / 2 ignored（依赖本机签名/PawnIO 的项忽略并说明） |
-| 宿主单测 | Tauri 命令、监控投影、Web 面板、清理 helper、托盘/面板/悬浮球逻辑 | `cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr --lib` | 全部通过；当前 390 passed / 5 ignored |
+| 宿主单测 | Tauri 命令、监控投影、Web 面板、清理 helper、托盘/面板/悬浮球逻辑 | `cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr --lib` | 全部通过；当前 391 passed / 5 ignored |
 | Rust 静态检查 | 格式、Clippy、全 workspace 检查 | `cargo fmt --all -- --check`、`cargo clippy --workspace --all-targets -- -D warnings`、`cargo check --workspace --all-targets` | 无错误/告警（ARM64 环境使用 clang-cl 配置） |
 | 运行时交互 | release exe + WebView2 CDP：页面/弹窗/状态/标签/日志 | 本地 ARM64 release exe + CDP/日志（见测试报告） | 交互与日志符合预期 |
 | 系统与集成 | 真实托盘/悬浮球/任务栏、Web API/curl、特权服务双会话、安装升级 | 手工 + 工具（浏览器/curl/PowerShell/安装器） | 关键路径通过或如实记录未验证 |
@@ -57,7 +57,7 @@
 | 当前自动化/运行时环境 | Windows 11 家庭 ARM64 Build 26200；Node.js 24，pnpm 11.13.1（corepack）；Rust 1.99（`aarch64-pc-windows-msvc`，rustfmt/clippy）；便携 MSVC 14.44.35207 + Windows SDK 10.0.26100 + LLVM `clang-cl`；NSIS 3.13；WebView2；低内存使用 `CARGO_BUILD_JOBS=1/2` |
 | 构建占位 | `KMASTERMGR_EXPLORER_SIGN_COMMAND='["node","-e","0","{file}"]'`（仅内部未签名构建；不得用于正式签名发布） |
 | 运行时验证 | release exe（`target/aarch64-pc-windows-msvc/release/KmasterMgr.exe`）+ `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222`；日志 `%LOCALAPPDATA%\tech.sanway.kmaster\logs\KmasterMgr.log` |
-| Web/API 冒烟 | 本机私有网卡地址、`47810` 端口、带 token URL、curl/浏览器 |
+| Web/API 冒烟 | 默认 `127.0.0.1:8765`、设置中心配置绑定 IP/端口立即热应用、带 token URL、curl/浏览器 |
 | 安装/升级（待补） | 干净 Windows 10/11 VM（管理员/标准用户双场景、旧版本安装目录、ARM64 WebView2 注册表） |
 | 特权服务（待补） | 管理员安装服务 + 管理员/普通用户双会话，验证 SID/会话隔离与优化规则备份/恢复 |
 | 测试数据原则 | 清理/删除/卸载/启动项写入优先使用临时隔离目录/测试夹具或取消确认；不提交原始机器日志、私有路径或凭据 |

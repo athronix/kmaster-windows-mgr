@@ -10,7 +10,7 @@
 
 - 字段命名：Web API 与 Tauri API 统一 `camelCase` JSON。
 - 认证：Web API 除静态页面/图标外均要求 `Authorization: Bearer <token>`；无/错 token 返回 401。
-- 地址：`http://{lan-ip}:{port}`，默认端口 `47810`；桌面端 `W` 按钮启用后生成带 `?token=` 的访问 URL。
+- 地址：`http://{bind-ip}:{port}`，默认绑定 `127.0.0.1:8765`；可在设置中心“API 服务”配置绑定 IP 与端口，保存后立即热应用（无需重启），应用启动时按 `api-server.json` 自动监听并返回带 `?token=` 的访问 URL。
 - 空值：采样不可用时字段为 `null`，不伪造 0；`level` 为 `green`/`yellow`/`red`/`unknown`。
 - 时间/单位：`observedAtMs` 毫秒时间戳；字节字段单位 bytes；网速单位 bytes/second；百分比 0–100；耗时 `durationMs` 毫秒。
 - 版本兼容：`apiVersion` 为 `v1`；新增字段保持向后兼容，客户端应忽略未知字段并对 `null` 做降级处理。
@@ -56,6 +56,8 @@
   ]
 }
 ```
+
+- 常驻 API Server 在应用启动时按保存的绑定配置（默认 `127.0.0.1:8765`）自动启动；绑定失败时 `WebPanelStatus.lastError` 返回诊断状态且不阻塞主应用启动。设置中心“API 服务”通过 `web_panel_set_config` 提交 `{ bindIp, port }`，成功后立即切换监听，失败时保留旧监听并返回错误。
 
 ### 2.3 `GET /api/v1/monitor/snapshot`
 
@@ -438,7 +440,7 @@
 ### 2.10 第三方调用示例
 
 ```bash
-BASE="http://172.19.0.1:47810"
+BASE="http://127.0.0.1:8765"
 TOKEN="<token>"
 
 # 1) 获取监控数据
@@ -479,12 +481,13 @@ curl -sS -X POST -H "Authorization: Bearer ${TOKEN}" "${BASE}/api/v1/overview/sm
 | `overview_smart_boost_run` | 无 | `SmartBoostSnapshot` | 与 `POST /api/v1/overview/smart-boost/run` 相同；并发返回 `operationBusy` |
 | `overview_smart_boost_status` | 无 | `SmartBoostSnapshot` | 与 `GET /api/v1/overview/smart-boost/status` 相同 |
 | `overview_smart_boost_cancel` | 无 | `SmartBoostSnapshot` | 与 `POST /api/v1/overview/smart-boost/cancel` 相同 |
-| `web_panel_status` | 无 | `WebPanelStatus` | 面板状态/URL/token |
+| `web_panel_status` | 无 | `WebPanelStatus` | 状态：`enabled/lanEnabled/bindIp/port/bindAddress/accessUrl/token/lastError` |
+| `web_panel_set_config` | `{ bindIp: string, port: number }` | `WebPanelStatus` | 设置绑定 IP/端口并立即热应用（持久化到 `api-server.json`；失败回滚旧监听返回错误） |
 | `web_panel_set_enabled` | `{ enabled, lan?, port? }` | `WebPanelStatus` | 启停/绑定；LAN 模式绑定私有地址（内部持有 `AppHandle` 供常驻服务 API 使用） |
 | `web_panel_rotate_token` | 无 | `WebPanelStatus` | 轮换 token |
 
 `BoostOptions`：`{ memoryRelease?: boolean; processCleanup?: boolean }`（默认 true/false）。
-`WebPanelStatus`：`{ enabled, lanEnabled, port, bindAddress, accessUrl, token }`。
+`WebPanelStatus`：`{ enabled, lanEnabled, bindIp, port, bindAddress, accessUrl, token, lastError }`。
 
 其他本地命令（清理、分析、应用、隐私、启动项、系统设置、历史、特权任务等）注册于 `src-tauri/src/lib.rs`，参数/返回类型见 `src-tauri/src/commands/` 与前端 `src/lib/services/`；这些模块保持上游语义并已做品牌/身份适配。
 
