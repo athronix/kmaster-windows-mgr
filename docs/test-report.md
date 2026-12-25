@@ -154,7 +154,7 @@
 ## 10. CL-027 API Server 绑定 IP/端口配置中心化与热应用（2026-12-25，v1.1.0）
 
 - 需求：API Server 绑定 IP/端口在设置中心配置（默认 `127.0.0.1:8765`）；配置保存后直接热应用生效，无需重启应用。
-- 实现：新增 `api-server.json` 配置读写（schemaVersion 1，bindIp/port）与启动自动监听；`web_panel` 改为可控 `ServerRuntime` 生命周期，新增 `web_panel_set_config`（停旧监听→绑定新地址→成功持久化，失败回滚旧监听），`web_panel_status` 返回 `bindIp/port/lastError`；设置中心新增“API 服务”分组组件、校验工具与 11 语言文案。
-- 验证：`cargo test -p kmastermgr --lib` 391 passed / 5 ignored；`cargo clippy -p kmastermgr --lib --tests -- -D warnings`、`cargo fmt --all -- --check` 通过；前端定向 19 文件 / 345 用例通过（含新增 6 用例）；`vue-tsc --noEmit`、ESLint、Prettier、静态门禁与 `pnpm build:frontend` 通过（locale chunk 预算按实测更新）。
-- 打包：版本 1.1.0；ARM64 未签名 release/NSIS 构建通过；`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,824,090 字节，SHA-256 `99D0EFC41636325B1130EDA19303574B166CF75D954F38CF38FEEF2FE6FC4C0B`（`NotSigned`）；`KmasterMgr.exe` 46,503,424 字节。
+- 实现：新增 `api-server.json` 配置读写（schemaVersion 1，bindIp/port）与启动自动监听；`web_panel` 改为可控 `ServerRuntime` 生命周期，新增 `web_panel_set_config`（停旧监听→绑定新地址→成功持久化，失败回滚旧监听），`web_panel_status` 返回 `bindIp/port/lastError`；设置中心新增“API 服务”分组组件（绑定 IP/端口即时应用、访问地址与访问令牌展示/复制、轮换令牌）、校验工具与 11 语言文案。
+- 验证：`cargo test -p kmastermgr --lib` 391 passed / 5 ignored；`cargo clippy -p kmastermgr --lib --tests -- -D warnings`、`cargo fmt --all -- --check` 通过；前端定向 19 文件 / 346 用例通过（含新增 7 用例）；`vue-tsc --noEmit`、ESLint、Prettier、静态门禁与 `pnpm build:frontend` 通过（locale chunk 预算按实测更新）。
+- 打包：版本 1.1.0；ARM64 未签名 release/NSIS 构建通过；`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`（`NotSigned`）；`KmasterMgr.exe` 46,511,616 字节。
 - 限制：未在真实桌面验证默认自动监听、设置中心热切换/失败回滚的真实网络行为；x64 未构建；未 push/未发布 GitHub Release。

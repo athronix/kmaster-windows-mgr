@@ -307,8 +307,8 @@
 - 需求：api-server 绑定的 IP/端口在配置中心（设置中心）配置，默认值 ip=127.0.0.1、port=8765；配置后直接应用生效，无需重启。
 - 变更：
   - 新增 `api-server.json`（schemaVersion 1，`bindIp`/`port`）读写与启动自动监听；`web_panel` 改为可控 `ServerRuntime`，新增 `web_panel_set_config` 热应用（停旧监听→绑定新监听→成功持久化，失败或持久化失败回滚旧监听），`web_panel_status` 返回 `bindIp`/`port`/`lastError`，`access_url` 支持 IPv6 方括号格式；旧 `web_panel_set_enabled` 兼容保留。
-  - 设置中心新增“API 服务”分组组件（绑定 IP、端口、应用配置按钮、本地校验与成功/失败提示），11 语言文案同步；新增 `api-server-config` 工具与 `web-panel-service.setWebPanelConfig`。
+  - 设置中心新增“API 服务”分组组件（绑定 IP、端口、应用配置按钮、本地校验与成功/失败提示，展示/复制访问地址与访问令牌并支持轮换令牌），11 语言文案同步；新增 `api-server-config` 工具与 `web-panel-service.setWebPanelConfig`。
   - 版本升级至 1.1.0（package.json/tauri.conf/Cargo.toml/Cargo.lock/文档当前版本标记）；`scripts/check-build-output.mjs` locale chunk 预算按实测更新。
-- 验证：`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr --lib --tests -- -D warnings` 通过；`cargo test -p kmastermgr --lib` 391 passed / 5 ignored；前端定向 19 文件 / 345 用例通过（新增 6 用例）；`vue-tsc --noEmit`、ESLint、Prettier、静态门禁、`pnpm build:frontend` 通过。
-- 产物：ARM64 未签名 release/NSIS 构建通过；`KmasterMgr.exe` 46,503,424 字节；`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,824,090 字节，SHA-256 `99D0EFC41636325B1130EDA19303574B166CF75D954F38CF38FEEF2FE6FC4C0B`，`NotSigned`；未 push/未发布 Release。
+- 验证：`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr --lib --tests -- -D warnings` 通过；`cargo test -p kmastermgr --lib` 391 passed / 5 ignored；前端定向 19 文件 / 346 用例通过（新增 7 用例）；`vue-tsc --noEmit`、ESLint、Prettier、静态门禁、`pnpm build:frontend` 通过。
+- 产物：ARM64 未签名 release/NSIS 构建通过；`KmasterMgr.exe` 46,511,616 字节；`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`，`NotSigned`；未 push/未发布 Release。
 - 限制：真实桌面默认监听/设置中心热切换/失败回滚行为、真实 UAC 高权限清理与启动项变更待用户人工验证；x64 未构建。

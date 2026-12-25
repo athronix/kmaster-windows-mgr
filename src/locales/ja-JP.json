@@ -2602,6 +2602,13 @@
   },
   "settings": {
     "apiServer": {
+      "accessUrlTitle": "アクセス URL",
+      "accessUrlDescription": "現在のアクセストークンを含むパネルのアクセス URL",
+      "tokenTitle": "アクセストークン",
+      "tokenDescription": "起動ごとにランダム生成されメモリ内のみに保持されます。リクエストでは Authorization: Bearer YOUR_TOKEN を使用します",
+      "rotateTokenAction": "トークンを更新",
+      "rotatingToken": "更新中…",
+      "rotateTokenFailed": "アクセストークンの更新に失敗しました",
       "section": "API サーバー",
       "bindIpTitle": "バインド IP",
       "bindIpDescription": "常駐 API サーバーが待ち受ける IP アドレス（既定 127.0.0.1）",

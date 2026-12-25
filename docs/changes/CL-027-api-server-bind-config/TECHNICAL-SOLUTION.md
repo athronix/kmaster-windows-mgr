@@ -36,6 +36,7 @@
   - 绑定 IP、端口输入框与“应用配置”按钮；
   - 提交前本地校验；调用 `setWebPanelConfig` 成功显示“已立即生效，无需重启应用”，失败显示本地化错误并保留草稿供重试；写明“保存后立即生效，无需重启”。
 - `src/pages/settings/index.vue` 新增“API 服务”分组渲染该组件。
+- 设置中心同组展示当前“访问地址”（含 token）与“访问令牌”，提供复制按钮与“轮换令牌”按钮（`web_panel_rotate_token`），方便测试 API。
 - 11 个 locale 同步新增 `settings.apiServer.*` 文案。
 
 ## 4. 生效结论

@@ -33,6 +33,6 @@ pnpm check:style-system && pnpm check:source-architecture && pnpm check:i18n && 
 ## 执行结果
 
 - Rust：`cargo fmt --all -- --check` 通过；`cargo clippy -p kmastermgr --lib --tests -- -D warnings` 通过；`cargo test -p kmastermgr --lib` 391 passed / 5 ignored（新增配置解析与 IPv6 URL 测试；原 smart boost 409 测试保留）。
-- 前端：新增 `api-server-config.test.ts`（3 用例）与 `md-api-server-settings.test.ts`（3 用例）通过；设置/工具/服务/store 定向回归 19 文件 / 345 用例通过；`vue-tsc --noEmit`、ESLint、Prettier、静态门禁（style/architecture/i18n/identity/source-language/generated-ui）通过；`pnpm build:frontend` 通过（同步更新 locale chunk 实测预算；82 JS chunks / 11 locale chunks）。
-- 打包：版本升级至 1.1.0；ARM64 未签名 release/NSIS 构建通过；`KmasterMgr.exe` 46,503,424 字节；`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,824,090 字节，SHA-256 `99D0EFC41636325B1130EDA19303574B166CF75D954F38CF38FEEF2FE6FC4C0B`，`NotSigned`。
+- 前端：新增 `api-server-config.test.ts`（3 用例）与 `md-api-server-settings.test.ts`（4 用例）通过；设置/工具/服务/store 定向回归 19 文件 / 346 用例通过；`vue-tsc --noEmit`、ESLint、Prettier、静态门禁（style/architecture/i18n/identity/source-language/generated-ui）通过；`pnpm build:frontend` 通过（同步更新 locale chunk 实测预算；82 JS chunks / 11 locale chunks）。
+- 打包：版本升级至 1.1.0；ARM64 未签名 release/NSIS 构建通过；`KmasterMgr.exe` 46,511,616 字节；`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`，`NotSigned`。
 - 限制：未在真实桌面交互式验证设置中心热切换/默认监听端口/真实 UAC 与启动项变更；x64 未构建；未 push/未发布 Release。

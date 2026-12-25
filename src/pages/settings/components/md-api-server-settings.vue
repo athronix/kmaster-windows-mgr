@@ -2,12 +2,18 @@
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
+import MdCopyButton from '@/components/custom/md-copy-button.vue';
 import MdSettingsRow from '@/components/custom/md-settings-row.vue';
 import MdIcon from '@/components/icons/md-icon.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { LoggerService } from '@/lib/services/diagnostics/logger-service';
-import { readWebPanelStatus, setWebPanelConfig } from '@/lib/services/web-panel/web-panel-service';
+import {
+  readWebPanelStatus,
+  rotateWebPanelToken,
+  setWebPanelConfig,
+  type WebPanelStatus,
+} from '@/lib/services/web-panel/web-panel-service';
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
 import {
   API_SERVER_DEFAULT_BIND_IP,
@@ -15,13 +21,15 @@ import {
   parseApiServerDraft,
 } from '@/lib/utils/settings/api-server-config';
 
-type ApiServerErrorCode = 'invalidIp' | 'invalidPort' | 'applyFailed' | 'loadFailed';
+type ApiServerErrorCode = 'invalidIp' | 'invalidPort' | 'applyFailed' | 'loadFailed' | 'rotateFailed';
 
 const { t } = useI18n({ useScope: 'global' });
 const bindIp = ref(API_SERVER_DEFAULT_BIND_IP);
 const portText = ref(String(API_SERVER_DEFAULT_PORT));
+const status = ref<WebPanelStatus | null>(null);
 const loading = ref(true);
 const busy = ref(false);
+const rotating = ref(false);
 const errorCode = ref<ApiServerErrorCode | null>(null);
 const applied = ref(false);
 
@@ -29,17 +37,25 @@ const errorMessage = computed(() => {
   if (!errorCode.value) return '';
   if (errorCode.value === 'invalidIp') return t('settings.apiServer.invalidIp');
   if (errorCode.value === 'invalidPort') return t('settings.apiServer.invalidPort');
+  if (errorCode.value === 'rotateFailed') return t('settings.apiServer.rotateTokenFailed');
   return t('settings.apiServer.failed');
 });
+const accessUrl = computed(() => status.value?.accessUrl ?? '');
+const token = computed(() => status.value?.token ?? '');
+
+function applyStatus(next: WebPanelStatus) {
+  status.value = next;
+  bindIp.value = next.bindIp.trim() || API_SERVER_DEFAULT_BIND_IP;
+  portText.value = String(next.port || API_SERVER_DEFAULT_PORT);
+}
 
 async function load() {
   loading.value = true;
   errorCode.value = null;
   try {
-    const status = await readWebPanelStatus();
-    bindIp.value = status.bindIp.trim() || API_SERVER_DEFAULT_BIND_IP;
-    portText.value = String(status.port || API_SERVER_DEFAULT_PORT);
-    if (status.lastError) errorCode.value = 'applyFailed';
+    const next = await readWebPanelStatus();
+    applyStatus(next);
+    if (next.lastError) errorCode.value = 'applyFailed';
   } catch (error) {
     errorCode.value = 'loadFailed';
     LoggerService.warn('settings', 'api_server_config_read_failed', { error });
@@ -60,9 +76,8 @@ async function apply() {
   errorCode.value = null;
   applied.value = false;
   try {
-    const status = await setWebPanelConfig(parsed.bindIp, parsed.port);
-    bindIp.value = status.bindIp;
-    portText.value = String(status.port);
+    const next = await setWebPanelConfig(parsed.bindIp, parsed.port);
+    applyStatus(next);
     applied.value = true;
   } catch (error) {
     errorCode.value = 'applyFailed';
@@ -73,6 +88,20 @@ async function apply() {
     });
   } finally {
     busy.value = false;
+  }
+}
+
+async function rotateToken() {
+  if (rotating.value || loading.value) return;
+  rotating.value = true;
+  errorCode.value = null;
+  try {
+    applyStatus(await rotateWebPanelToken());
+  } catch (error) {
+    errorCode.value = 'rotateFailed';
+    LoggerService.warn('settings', 'api_server_token_rotate_failed', { error });
+  } finally {
+    rotating.value = false;
   }
 }
 
@@ -123,6 +152,31 @@ onMounted(load);
         {{ busy ? t('settings.apiServer.applying') : t('settings.apiServer.applyAction') }}
       </Button>
     </div>
+    <MdSettingsRow
+      :title="t('settings.apiServer.accessUrlTitle')"
+      :description="t('settings.apiServer.accessUrlDescription')"
+      controls="responsive"
+    >
+      <template #icon><MdIcon :name="ICON_NAMES.globe" /></template>
+      <span class="api-server-credential">
+        <code id="api-server-access-url" class="api-server-value">{{ accessUrl || '—' }}</code>
+        <MdCopyButton :text="accessUrl" :label="t('settings.apiServer.accessUrlTitle')" />
+      </span>
+    </MdSettingsRow>
+    <MdSettingsRow
+      :title="t('settings.apiServer.tokenTitle')"
+      :description="t('settings.apiServer.tokenDescription')"
+      controls="responsive"
+    >
+      <template #icon><MdIcon :name="ICON_NAMES.lock" /></template>
+      <span class="api-server-credential">
+        <code id="api-server-token" class="api-server-value">{{ token || '—' }}</code>
+        <MdCopyButton :text="token" :label="t('settings.apiServer.tokenTitle')" />
+        <Button type="button" variant="outline" size="sm" :disabled="loading || rotating" @click="rotateToken">
+          {{ rotating ? t('settings.apiServer.rotatingToken') : t('settings.apiServer.rotateTokenAction') }}
+        </Button>
+      </span>
+    </MdSettingsRow>
   </div>
 </template>
 
@@ -152,5 +206,22 @@ onMounted(load);
 .api-server-success {
   margin-right: auto;
   @apply text-primary-text;
+}
+
+.api-server-credential {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.api-server-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--card-foreground);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  text-align: right;
 }
 </style>

@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-25T14:41:11+08:00",
+  "updated_at": "2026-12-25T15:26:00+08:00",
   "meta": {
-    "next_progress_seq": 27,
-    "last_audit_job_id": "JOB-20261225-141248-0008-P",
-    "last_audit_input_id": "IN-20261225-141248-0008",
-    "last_audit_until": "2026-12-25T14:12:48+08:00",
+    "next_progress_seq": 28,
+    "last_audit_job_id": "JOB-20261225-150446-0010-P",
+    "last_audit_input_id": "IN-20261225-150446-0010",
+    "last_audit_until": "2026-12-25T15:04:46+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-25T14:12:48+08:00",
-        "last_audit_input_id": "IN-20261225-141248-0008",
-        "last_audit_job_id": "JOB-20261225-141248-0008-P",
+        "last_audit_until": "2026-12-25T15:04:46+08:00",
+        "last_audit_input_id": "IN-20261225-150446-0010",
+        "last_audit_job_id": "JOB-20261225-150446-0010-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -62,7 +62,8 @@
           "IN-20261225-094518-0001",
           "IN-20261225-095929-0003",
           "IN-20261225-121050-0007",
-          "IN-20261225-141248-0008"
+          "IN-20261225-141248-0008",
+          "IN-20261225-150446-0010"
         ]
       }
     }
@@ -1366,6 +1367,60 @@
       "source_job_id": "JOB-20261225-141248-0008-P",
       "created_at": "2026-12-25T14:35:00+08:00",
       "updated_at": "2026-12-25T14:35:00+08:00"
+    },
+    {
+      "id": "PRG-0027",
+      "name": "CL-027 API Server 绑定配置中心化与 v1.1.0 打包",
+      "timestamp": "2026-12-25T15:28:00+08:00",
+      "period": {
+        "from": "2026-12-25T14:12:48+08:00",
+        "to": "2026-12-25T15:04:46+08:00"
+      },
+      "description": "完成 CL-027：api-server 绑定 IP/端口在设置中心配置（默认 127.0.0.1:8765），持久化到 api-server.json，启动自动监听；web_panel 改为可控 ServerRuntime 并新增 web_panel_set_config 热应用（停旧监听→绑定新→成功持久化，失败回滚旧监听），web_panel_status 返回 bindIp/port/lastError，支持 IPv6 访问 URL；设置中心新增“API 服务”分组组件与 11 语言文案；版本升级至 1.1.0，更新文档、索引、locale chunk 预算。验证：宿主 391 passed/5 ignored、clippy/fmt、前端定向 19 文件/346 用例、静态门禁与 build:frontend 通过；提交 1e93f008；ARM64 未签名 release/NSIS 测试包已构建（dist-installer/KmasterMgr-1.1.0-arm64-setup.exe）。",
+      "status": "done",
+      "related_files": [
+        "src-tauri/src/web_panel/mod.rs",
+        "src-tauri/src/lib.rs",
+        "src/lib/services/web-panel/web-panel-service.ts",
+        "src/lib/utils/settings/api-server-config.ts",
+        "src/pages/settings/components/md-api-server-settings.vue",
+        "src/pages/settings/index.vue",
+        "scripts/check-build-output.mjs",
+        "docs/changes/CL-027-api-server-bind-config/"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0055",
+        "INT-0056"
+      ],
+      "synced_docs": [
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/docs-index.md",
+        ".dev/project-dev-status.md",
+        ".dev/plan-action-tree-list.md",
+        ".dev/tasks-status-context.md",
+        ".dev/project-dir-file-index.md",
+        "docs/api/API_DOC.md",
+        "docs/web-api.md",
+        "docs/interfaces.md",
+        "docs/architecture.md",
+        "docs/product-features.md",
+        "docs/product-requirements.md",
+        "docs/user-guide.md",
+        "docs/deployment-operations.md",
+        "docs/technical-implementation.md",
+        "docs/test-plan.md",
+        "docs/test-points.md",
+        "docs/test-cases.md",
+        "docs/product-testing.md",
+        "docs/test-report.md",
+        "README.md",
+        "README.zh-CN.md"
+      ],
+      "source_job_id": "JOB-20261225-150446-0010-P",
+      "created_at": "2026-12-25T15:28:00+08:00",
+      "updated_at": "2026-12-25T15:28:00+08:00"
     }
   ]
 }

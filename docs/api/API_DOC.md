@@ -57,7 +57,7 @@
 }
 ```
 
-- 常驻 API Server 在应用启动时按保存的绑定配置（默认 `127.0.0.1:8765`）自动启动；绑定失败时 `WebPanelStatus.lastError` 返回诊断状态且不阻塞主应用启动。设置中心“API 服务”通过 `web_panel_set_config` 提交 `{ bindIp, port }`，成功后立即切换监听，失败时保留旧监听并返回错误。
+- 常驻 API Server 在应用启动时按保存的绑定配置（默认 `127.0.0.1:8765`）自动启动；绑定失败时 `WebPanelStatus.lastError` 返回诊断状态且不阻塞主应用启动。设置中心“API 服务”通过 `web_panel_set_config` 提交 `{ bindIp, port }`，成功后立即切换监听，失败时保留旧监听并返回错误。同时展示并允许复制当前访问地址与访问令牌，支持通过 `web_panel_rotate_token` 轮换令牌。
 
 ### 2.3 `GET /api/v1/monitor/snapshot`
 

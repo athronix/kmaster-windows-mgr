@@ -158,22 +158,25 @@ const localeChunkLimitOverrides = new Map([
   // labels extend only the measured per-locale margins; application budgets stay fixed.
   // CL-020 high-fidelity overview, memory cleanup, boost ball and smart startup copy
   // are measured per locale and rounded to 32 raw / 16 gzip bytes; application budgets stay fixed.
+  // CL-027 API server settings add 13 localized labels per locale, plus access URL/token
+  // labels and copy/rotate actions. Measured values are rounded to 32 raw / 16 gzip
+  // bytes. Previous CL-027 measurement comment retained below for reference.
   // CL-027 API server settings add 13 localized labels per locale. Re-measured
   // raw/gzip bytes: fr 351981/70865, de 340995/71364, es 342785/69071,
   // pt 335795/67996, ko 334972/67583, ja 365115/70359, ru 441485/79273,
   // zh-cn 289043/65092, zh-tw 294138/65695, tr 329579/66790.
   // Round only measured locale limits to 32 raw / 16 gzip bytes; application
   // and unaffected locale budgets remain fixed.
-  ['fr-fr', { bytes: 352000, gzipBytes: 70880 }],
-  ['de-de', { bytes: 341024, gzipBytes: 71376 }],
-  ['es-es', { bytes: 342816, gzipBytes: 69088 }],
-  ['pt-br', { bytes: 335808, gzipBytes: 68000 }],
-  ['ko-kr', { bytes: 334976, gzipBytes: 67584 }],
-  ['ja-jp', { bytes: 365120, gzipBytes: 70368 }],
-  ['ru-ru', { bytes: 441504, gzipBytes: 79280 }],
-  ['zh-cn', { bytes: 289056, gzipBytes: 65104 }],
-  ['zh-tw', { bytes: 294144, gzipBytes: 65712 }],
-  ['tr-tr', { bytes: 329600, gzipBytes: 66800 }],
+  ['fr-fr', { bytes: 352608, gzipBytes: 71056 }],
+  ['de-de', { bytes: 341600, gzipBytes: 71536 }],
+  ['es-es', { bytes: 343392, gzipBytes: 69248 }],
+  ['pt-br', { bytes: 336384, gzipBytes: 68176 }],
+  ['ko-kr', { bytes: 335616, gzipBytes: 67776 }],
+  ['ja-jp', { bytes: 365792, gzipBytes: 70544 }],
+  ['ru-ru', { bytes: 442208, gzipBytes: 79456 }],
+  ['zh-cn', { bytes: 289600, gzipBytes: 65264 }],
+  ['zh-tw', { bytes: 294688, gzipBytes: 65888 }],
+  ['tr-tr', { bytes: 330176, gzipBytes: 66944 }],
 ]);
 
 function fail(message) {

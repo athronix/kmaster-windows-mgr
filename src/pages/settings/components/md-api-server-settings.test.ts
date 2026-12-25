@@ -4,12 +4,13 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { i18n } from '@/i18n';
-import { readWebPanelStatus, setWebPanelConfig } from '@/lib/services/web-panel/web-panel-service';
+import { readWebPanelStatus, rotateWebPanelToken, setWebPanelConfig } from '@/lib/services/web-panel/web-panel-service';
 import MdApiServerSettings from './md-api-server-settings.vue';
 
 vi.mock('@/lib/services/web-panel/web-panel-service', () => ({
   readWebPanelStatus: vi.fn(),
   setWebPanelConfig: vi.fn(),
+  rotateWebPanelToken: vi.fn(),
 }));
 vi.mock('@/lib/services/diagnostics/logger-service', () => ({
   LoggerService: { warn: vi.fn() },
@@ -31,7 +32,13 @@ function status(overrides: Record<string, unknown> = {}) {
 
 async function mountComponent() {
   const wrapper = mount(MdApiServerSettings, {
-    global: { plugins: [i18n], stubs: { MdIcon: true } },
+    global: {
+      plugins: [i18n],
+      stubs: {
+        MdIcon: true,
+        MdCopyButton: { props: ['text'], template: '<span class="copy-stub" />' },
+      },
+    },
   });
   await flushPromises();
   return wrapper;
@@ -51,6 +58,8 @@ describe('API server settings', () => {
     const portInput = wrapper.find('#api-server-port');
     expect((ipInput.element as HTMLInputElement).value).toBe('127.0.0.1');
     expect((portInput.element as HTMLInputElement).value).toBe('8765');
+    expect(wrapper.find('#api-server-token').text()).toBe('test');
+    expect(wrapper.find('#api-server-access-url').text()).toBe('http://127.0.0.1:8765/?token=test');
 
     await ipInput.setValue('192.168.1.20');
     await portInput.setValue('9000');
@@ -89,6 +98,21 @@ describe('API server settings', () => {
     await flushPromises();
     expect(wrapper.text()).toContain(i18n.global.t('settings.apiServer.failed'));
     expect((wrapper.find('#api-server-port').element as HTMLInputElement).value).toBe('9000');
+    wrapper.unmount();
+  });
+
+  it('rotates the access token from settings and shows the new value', async () => {
+    vi.mocked(readWebPanelStatus).mockResolvedValueOnce(status());
+    vi.mocked(rotateWebPanelToken).mockResolvedValueOnce(
+      status({ token: 'rotated', accessUrl: 'http://127.0.0.1:8765/?token=rotated' })
+    );
+    const wrapper = await mountComponent();
+    const rotateButton = wrapper.findAll('button').find(button => button.text().includes('Rotate token'));
+    expect(rotateButton).toBeDefined();
+    await rotateButton!.trigger('click');
+    await flushPromises();
+    expect(rotateWebPanelToken).toHaveBeenCalledOnce();
+    expect(wrapper.find('#api-server-token').text()).toBe('rotated');
     wrapper.unmount();
   });
 });

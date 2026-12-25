@@ -2602,6 +2602,13 @@
   },
   "settings": {
     "apiServer": {
+      "accessUrlTitle": "存取位址",
+      "accessUrlDescription": "包含目前存取權杖的面板存取位址",
+      "tokenTitle": "存取權杖",
+      "tokenDescription": "每次啟動隨機產生，僅儲存在記憶體中；請求時使用 Authorization: Bearer YOUR_TOKEN",
+      "rotateTokenAction": "輪換權杖",
+      "rotatingToken": "正在輪換…",
+      "rotateTokenFailed": "輪換存取權杖失敗",
       "section": "API 服務",
       "bindIpTitle": "綁定 IP",
       "bindIpDescription": "常駐 API 服務監聽的 IP 位址（預設 127.0.0.1）",

@@ -2602,6 +2602,13 @@
   },
   "settings": {
     "apiServer": {
+      "accessUrlTitle": "접근 URL",
+      "accessUrlDescription": "현재 액세스 토큰이 포함된 패널 접근 URL",
+      "tokenTitle": "액세스 토큰",
+      "tokenDescription": "앱을 시작할 때마다 무작위로 생성되며 메모리에만 보관됩니다. 요청 시 Authorization: Bearer YOUR_TOKEN을 사용하세요",
+      "rotateTokenAction": "토큰 재발급",
+      "rotatingToken": "재발급 중…",
+      "rotateTokenFailed": "액세스 토큰을 재발급하지 못했습니다",
       "section": "API 서버",
       "bindIpTitle": "바인드 IP",
       "bindIpDescription": "상주 API 서버가 수신할 IP 주소(기본값 127.0.0.1)",

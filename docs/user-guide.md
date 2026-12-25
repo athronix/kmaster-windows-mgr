@@ -288,13 +288,21 @@ Get-FileHash .\KmasterMgr-1.0.1-arm64-setup.exe -Algorithm SHA256
 
 > 当前版本界面已移除内存清理页的 `W` 快捷入口；常驻 API Server 与 API 随应用启动自动监听，供本机/第三方集成使用。
 
-1. 默认监听 `127.0.0.1:8765`（仅本机可访问）。进入 **设置中心 → API 服务**，填写绑定 IP 与端口后点击“应用配置”：**保存后立即生效，无需重启应用**；绑定失败（如端口被占用）会提示错误并保留原监听。配置保存在应用数据目录 `api-server.json`，下次启动自动恢复。需要局域网访问时可将绑定 IP 改为本机局域网地址。启用后访问地址为 `http://{绑定IP}:{端口}/?token=<令牌>`。
-2. 浏览器打开带 token URL 后直接进入业务页面（无令牌输入框）；不携带 token 会提示使用带令牌的访问地址；token 仅存应用进程内存，重启重新生成，可调用 `web_panel_rotate_token` 轮换。
-3. 第三方 App 可调用（均需 `Authorization: Bearer <token>`）：
+1. 默认监听 `127.0.0.1:8765`（仅本机可访问）。进入 **设置中心 → API 服务**，填写绑定 IP 与端口后点击“应用配置”：**保存后立即生效，无需重启应用**；绑定失败（如端口被占用）会提示错误并保留原监听。配置保存在应用数据目录 `api-server.json`，下次启动自动恢复。需要局域网访问时可将绑定 IP 改为本机局域网地址。
+2. **获取 Token**：在同一“API 服务”分组下方可查看并复制“访问地址”（`http://{绑定IP}:{端口}/?token=<令牌>`）与“访问令牌”（32 位十六进制）；点击“轮换令牌”可立即生成新令牌并使旧令牌失效。token 每次启动重新生成，仅保存在应用内存中，不写入日志或磁盘。
+3. 使用 curl 测试（PowerShell 建议用 `curl.exe`）：
+   ```powershell
+   $BASE = "http://127.0.0.1:8765"; $TOKEN = "<从设置中心复制的访问令牌>"
+   curl.exe -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/health"
+   curl.exe -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/overview/cards"
+   curl.exe -X POST -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/overview/smart-boost/run"
+   ```
+4. 浏览器打开带 token URL 后直接进入业务页面（无令牌输入框）；不携带 token 会提示使用带令牌的访问地址。
+5. 第三方 App 可调用（均需 `Authorization: Bearer <token>`）：
    - `GET /api/v1/monitor/snapshot`：读取 CPU、内存、C 盘容量与网速；
    - `POST /api/v1/boost/run`：一键加速（默认内存整理；高级进程清理需显式请求并确认），返回清理效果、耗时与操作后 `monitor`。
-4. 其他接口（health/config/plan/last）与错误格式见 [Web API 文档](web-api.md) / [API 文档](api/API_DOC.md)。
-5. 安全建议：默认仅监听回环地址；如配置为非回环 IP，仅在可信私有局域网使用，不要把 API 端口映射到公网；服务使用 HTTP，不带 TLS。
+6. 其他接口（health/config/plan/last、概览常驻服务 API）与错误格式见 [Web API 文档](web-api.md) / [API 文档](api/API_DOC.md)。
+7. 安全建议：默认仅监听回环地址；如配置为非回环 IP，仅在可信私有局域网使用，不要把 API 端口映射到公网；服务使用 HTTP，不带 TLS。
 
 ## 12. CLI（可选）
 

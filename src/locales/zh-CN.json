@@ -2602,6 +2602,13 @@
   },
   "settings": {
     "apiServer": {
+      "accessUrlTitle": "访问地址",
+      "accessUrlDescription": "包含当前访问令牌的面板访问地址",
+      "tokenTitle": "访问令牌",
+      "tokenDescription": "每次启动随机生成，仅保存在内存中；请求时使用 Authorization: Bearer YOUR_TOKEN",
+      "rotateTokenAction": "轮换令牌",
+      "rotatingToken": "正在轮换…",
+      "rotateTokenFailed": "轮换访问令牌失败",
       "section": "API 服务",
       "bindIpTitle": "绑定 IP",
       "bindIpDescription": "常驻 API 服务监听的 IP 地址（默认 127.0.0.1）",

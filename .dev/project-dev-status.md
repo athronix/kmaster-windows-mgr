@@ -46,7 +46,7 @@
 | CL-025 / T26 | Gitee 公共镜像仓库发布（源码/文档/release，排除 `.dev`/tests 等研发过程文件） | 已完成（Gitee public `sanway-tech/KmasterMgr`，main `87a498f`，tag/Release `v1.0.1` 含安装包附件） |
 | CL-026 / T27 | 概览常驻服务 API：一键加速按钮 API（并行/进度/取消/分项结果）与我的电脑 4 卡片聚合 API（Tauri + Web HTTP），Core 智能推荐规则、扫描排除 fail-closed、前端接入 | 已完成（前端 263 文件/2818 用例、Core 1049 passed/132 ignored、宿主 390 passed/5 ignored、clippy/fmt/build:frontend/静态门禁通过；真实桌面一键加速与 UAC 冒烟未验证；未 push/未打包） |
 
-| CL-027 / T28 | API Server 绑定 IP/端口配置中心化（默认 127.0.0.1:8765）与保存后立即热应用（失败回滚），设置中心“API 服务”分组，启动自动监听；版本 1.1.0 打包 | 已完成（宿主 391 passed/5 ignored、前端定向 19 文件/345 用例、clippy/fmt/build:frontend/静态门禁通过；ARM64 未签名包 18,824,090 字节 SHA-256 99D0EFC4...FC4C0B；真实桌面热切换/UAC 待人工验证） |
+| CL-027 / T28 | API Server 绑定 IP/端口配置中心化（默认 127.0.0.1:8765）与保存后立即热应用（失败回滚），设置中心“API 服务”分组，启动自动监听；版本 1.1.0 打包 | 已完成（宿主 391 passed/5 ignored、前端定向 19 文件/346 用例、clippy/fmt/build:frontend/静态门禁通过；ARM64 未签名包 18,822,550 字节 SHA-256 99D0EFC4...FC4C0B；真实桌面热切换/UAC 待人工验证） |
 
 ## 已知限制
 

@@ -2602,6 +2602,13 @@
   },
   "settings": {
     "apiServer": {
+      "accessUrlTitle": "URL de acesso",
+      "accessUrlDescription": "URL do painel contendo o token de acesso atual",
+      "tokenTitle": "Token de acesso",
+      "tokenDescription": "Gerado aleatoriamente a cada inicialização e mantido apenas em memória; use Authorization: Bearer YOUR_TOKEN nas requisições",
+      "rotateTokenAction": "Rotacionar token",
+      "rotatingToken": "Rotacionando…",
+      "rotateTokenFailed": "Falha ao rotacionar o token de acesso",
       "section": "Servidor de API",
       "bindIpTitle": "IP de vinculação",
       "bindIpDescription": "Endereço IP em que o servidor de API residente escuta (padrão 127.0.0.1)",

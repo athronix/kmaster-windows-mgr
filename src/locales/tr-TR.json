@@ -2602,6 +2602,13 @@
   },
   "settings": {
     "apiServer": {
+      "accessUrlTitle": "Erişim URL'si",
+      "accessUrlDescription": "Geçerli erişim belirtecini içeren panel URL'si",
+      "tokenTitle": "Erişim belirteci",
+      "tokenDescription": "Her uygulama başlatıldığında rastgele oluşturulur ve yalnızca bellekte tutulur; isteklerde Authorization: Bearer YOUR_TOKEN kullanın",
+      "rotateTokenAction": "Belirteci yenile",
+      "rotatingToken": "Yenileniyor…",
+      "rotateTokenFailed": "Erişim belirteci yenilenemedi",
       "section": "API Sunucusu",
       "bindIpTitle": "Bağlantı IP'si",
       "bindIpDescription": "Yerleşik API sunucusunun dinlediği IP adresi (varsayılan 127.0.0.1)",

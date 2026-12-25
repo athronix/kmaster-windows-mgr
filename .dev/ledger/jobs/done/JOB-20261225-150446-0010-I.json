@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261225-150446-0010-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-25T15:04:46+08:00",
+  "input_id": "IN-20261225-150446-0010",
+  "input_ts": "2026-12-25T15:04:46+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-25T15:26:00+08:00",
+  "summary": "用户询问 API 测试与 token 获取方式，属咨询问句不新增决策意图；已在同轮补充设置中心访问地址/令牌展示与轮换"
+}

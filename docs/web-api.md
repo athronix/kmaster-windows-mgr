@@ -8,7 +8,7 @@
 
 - 除 `/`、`/index.html`、`/kmaster.png`、`/favicon.ico` 外，所有 API 都要求请求头：
   `Authorization: Bearer <token>`
-- token 由 GUI 侧栏 `W` 按钮开启面板时生成，可在面板设置中轮换（`web_panel_rotate_token`）。
+- token 在每次应用启动时随机生成并仅保存在进程内存中；在 **设置中心 → API 服务** 中可查看/复制“访问地址”（`http://{bindIp}:{port}/?token=<token>`）和“访问令牌”，也可点击“轮换令牌”（对应旧命令 `web_panel_rotate_token`）立即失效旧 token。
 - GUI 展示的访问地址已内嵌 token：`http://{ip}:{port}/?token={token}`。远程面板从 URL 查询参数读取 token 并以 Bearer 方式调用 API，页面不提供手工令牌输入框。
 - 远程面板只在内存中保存 token，不落盘。
 - 使用 HTTP，仅在可信私有网络内开启；不要把端口暴露到公网。

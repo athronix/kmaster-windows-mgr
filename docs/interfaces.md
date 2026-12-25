@@ -10,7 +10,7 @@
 
 - 服务：用户态 `KmasterMgr.exe` 内嵌 HTTP 服务（`src-tauri/src/web_panel/mod.rs`）。
 - 监听：默认 `127.0.0.1:8765`（应用启动时按 `api-server.json` 自动启动）；在设置中心“API 服务”配置绑定 IP/端口后立即热应用（无需重启，失败回滚旧监听）；LAN 兼容命令仍可绑定当前主私有 IP。
-- 鉴权：`Authorization: Bearer <token>`；token 仅进程内存保存，可通过 `web_panel_rotate_token` 轮换。
+- 鉴权：`Authorization: Bearer <token>`；token 仅进程内存保存，可在设置中心“API 服务”查看/复制访问地址与访问令牌，并通过“轮换令牌”/`web_panel_rotate_token` 立即轮换。
 - 路由表：
 
 | 方法 | 路径 | 鉴权 | 说明 |

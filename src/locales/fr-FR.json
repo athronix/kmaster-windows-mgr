@@ -2602,6 +2602,13 @@
   },
   "settings": {
     "apiServer": {
+      "accessUrlTitle": "URL d'accès",
+      "accessUrlDescription": "URL du panneau contenant le jeton d'accès actuel",
+      "tokenTitle": "Jeton d'accès",
+      "tokenDescription": "Généré aléatoirement à chaque démarrage et conservé uniquement en mémoire ; utilisez Authorization: Bearer YOUR_TOKEN dans les requêtes",
+      "rotateTokenAction": "Renouveler le jeton",
+      "rotatingToken": "Renouvellement…",
+      "rotateTokenFailed": "Échec du renouvellement du jeton d'accès",
       "section": "Serveur API",
       "bindIpTitle": "IP de liaison",
       "bindIpDescription": "Adresse IP sur laquelle le serveur API résident écoute (par défaut 127.0.0.1)",

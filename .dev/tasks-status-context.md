@@ -36,7 +36,7 @@
 | T25 | t-025 | completed | CL-024 全套产品文档与测试文档完善：README/产品功能/使用手册/PRD/设计/测试方案/测试点/测试用例/产品测试文档同步至 v1.0.1；文档链接与 `check:identity`/`check:source-language` 验证通过，未改源码 |
 | T26 | t-026 | completed | CL-025 Gitee 公共镜像发布：GitHub main 4a4e6035；Gitee public sanway-tech/KmasterMgr main 87a498f tag/Release v1.0.1（源码/文档/release，排除 .dev/tests/内部过程文件，安装包附件 18,839,602 字节 SHA-256 583D9CEF...C794） |
 | T27 | t-027 | completed | CL-026 概览常驻服务 API：新增一键加速按钮 API（Tauri `overview_smart_boost_run/status/cancel` + Web `/api/v1/overview/smart-boost/*`）与 4 卡片聚合 API（`overview_get_cards` + `/api/v1/overview/cards`）；Core 智能推荐规则、扫描排除 fail-closed、前端接入；`pnpm test` 263 文件/2818 用例、core 1049 passed/132 ignored、宿主 390 passed/5 ignored、clippy/fmt/build:frontend/静态门禁通过；提交 `9e42327a`，未 push/未打包，真实桌面一键加速/UAC 未验证 |
-| T28 | t-028 | completed | CL-027 API Server 绑定 IP/端口配置中心化与热应用：默认 127.0.0.1:8765，设置中心配置后立即生效（失败回滚），启动按配置自动监听；宿主 391 passed/5 ignored、前端定向 19 文件/345 用例、clippy/fmt/build:frontend/静态门禁通过；版本 1.1.0 ARM64 未签名包 dist-installer/KmasterMgr-1.1.0-arm64-setup.exe（18,824,090 字节，SHA-256 99D0EFC41636325B1130EDA19303574B166CF75D954F38CF38FEEF2FE6FC4C0B）；真实桌面验证待用户确认 |
+| T28 | t-028 | completed | CL-027 API Server 绑定 IP/端口配置中心化与热应用：默认 127.0.0.1:8765，设置中心配置后立即生效（失败回滚），启动按配置自动监听；宿主 391 passed/5 ignored、前端定向 19 文件/346 用例、clippy/fmt/build:frontend/静态门禁通过；版本 1.1.0 ARM64 未签名包 dist-installer/KmasterMgr-1.1.0-arm64-setup.exe（18,822,550 字节，SHA-256 E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76）；真实桌面验证待用户确认 |
 
 ## 检查点
 

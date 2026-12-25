@@ -2602,6 +2602,13 @@
   },
   "settings": {
     "apiServer": {
+      "accessUrlTitle": "Zugriffs-URL",
+      "accessUrlDescription": "Panel-URL mit dem aktuellen Zugriffstoken",
+      "tokenTitle": "Zugriffstoken",
+      "tokenDescription": "Wird bei jedem Start zufällig erzeugt und nur im Speicher gehalten; Anfragen verwenden Authorization: Bearer YOUR_TOKEN",
+      "rotateTokenAction": "Token erneuern",
+      "rotatingToken": "Wird erneuert…",
+      "rotateTokenFailed": "Zugriffstoken konnte nicht erneuert werden",
       "section": "API-Server",
       "bindIpTitle": "Bindungs-IP",
       "bindIpDescription": "IP-Adresse, auf der der residente API-Server lauscht (Standard 127.0.0.1)",

@@ -41,7 +41,7 @@
 |------|------|-----------|----------|
 | 静态门禁 | 规则源、源码语言、生成 UI 边界、产品身份、i18n、样式系统、源码架构 | `pnpm check:rule-sources`、`check:source-language`、`check:generated-ui`、`check:identity`、`check:i18n`、`check:style-system`、`check:source-architecture` | 全部退出码 0 |
 | 前端类型/构建 | Vue/TS 类型、Vite 生产构建、chunk 预算 | `pnpm exec vue-tsc --build --force`、`pnpm build:frontend` | 类型无错；chunk/locale 在预算内 |
-| 前端单元/组件 | 工具函数、Pinia Store、组件、服务与本地化 | `pnpm test`、`pnpm test:coverage`（Vitest） | 全部通过；全量基线 263 文件 / 2818 用例（CL-026）；CL-027 定向 19 文件 / 345 用例通过（新增 2 文件 / 6 用例） |
+| 前端单元/组件 | 工具函数、Pinia Store、组件、服务与本地化 | `pnpm test`、`pnpm test:coverage`（Vitest） | 全部通过；全量基线 263 文件 / 2818 用例（CL-026）；CL-027 定向 19 文件 / 346 用例通过（新增 2 文件 / 7 用例） |
 | Core 单测 | 规则解析/扫描/清理安全、大文件/重复/空间分析、应用/启动项/隐私/监控/boost/AI | `cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core --lib` | 全部通过；忽略项限于真实环境/凭据（当前记录 1049 passed / 132 ignored） |
 | Platform/协议/服务 | elevation helper、协议 v2 编解码与校验、任务运行时/能力/隔离/优化规则 | `cargo test -p kmastermgr-platform --lib`、`cargo test -p kmastermgr-privileged-protocol --lib`、`cargo test -p kmastermgr-privileged --lib` | 通过；协议 13、服务 44 passed / 2 ignored（依赖本机签名/PawnIO 的项忽略并说明） |
 | 宿主单测 | Tauri 命令、监控投影、Web 面板、清理 helper、托盘/面板/悬浮球逻辑 | `cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr --lib` | 全部通过；当前 391 passed / 5 ignored |

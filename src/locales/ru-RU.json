@@ -2602,6 +2602,13 @@
   },
   "settings": {
     "apiServer": {
+      "accessUrlTitle": "URL доступа",
+      "accessUrlDescription": "Адрес панели с текущим токеном доступа",
+      "tokenTitle": "Токен доступа",
+      "tokenDescription": "Создаётся случайно при каждом запуске и хранится только в памяти; используйте Authorization: Bearer YOUR_TOKEN",
+      "rotateTokenAction": "Сменить токен",
+      "rotatingToken": "Смена…",
+      "rotateTokenFailed": "Не удалось сменить токен доступа",
       "section": "API-сервер",
       "bindIpTitle": "Привязать IP",
       "bindIpDescription": "IP-адрес, который прослушивает постоянный API-сервер (по умолчанию 127.0.0.1)",
