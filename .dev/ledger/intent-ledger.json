@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-25T16:28:25+08:00",
+  "updated_at": "2026-12-25T16:29:29+08:00",
   "meta": {
-    "next_intent_seq": 58,
+    "next_intent_seq": 59,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -62,9 +62,10 @@
       "IN-20261225-142558-0009",
       "IN-20261225-150446-0010",
       "IN-20261225-153210-0011",
-      "IN-20261225-162212-0012"
+      "IN-20261225-162212-0012",
+      "IN-20261225-162744-0013"
     ],
-    "last_processed_at": "2026-12-25T16:28:25+08:00"
+    "last_processed_at": "2026-12-25T16:29:29+08:00"
   },
   "intents": [
     {
@@ -2466,6 +2467,10 @@
         {
           "id": "INT-0056",
           "relation": "supplements"
+        },
+        {
+          "id": "INT-0058",
+          "relation": "refined_by"
         }
       ],
       "status": "enable",
@@ -2484,6 +2489,42 @@
       "source_job_id": "JOB-20261225-162212-0012-I",
       "created_at": "2026-12-25T16:35:00+08:00",
       "updated_at": "2026-12-25T16:35:00+08:00"
+    },
+    {
+      "id": "INT-0058",
+      "name": "Gitee 提交使用 sanway-tech 账号",
+      "timestamp": "2026-12-25T16:27:44+08:00",
+      "content": "Gitee 的提交与 push 必须归属/使用 gitee.com/sanway-tech 账号（仓库 sanway-tech/KmasterMgr，公开镜像提交与 Release 均由 sanway-tech 账号完成）。",
+      "category": "项目需求/部署需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261225-162744-0013"
+      ],
+      "source_quotes": [
+        "gittee提交 的是 gitee.com/sanway-tech账号"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0057",
+          "relation": "refines"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/deployment-operations.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "已核实 Gitee push token 归属登录用户为 sanway-tech，仓库 owner=sanway-tech；公开快照提交 b76ca0a、tag/Release v1.1.0 与安装包附件均由 sanway-tech 账号推送/创建。",
+        "docs": [
+          "docs/deployment-operations.md"
+        ]
+      },
+      "source_job_id": "JOB-20261225-162744-0013-I",
+      "created_at": "2026-12-25T16:40:00+08:00",
+      "updated_at": "2026-12-25T16:40:00+08:00"
     }
   ]
 }
