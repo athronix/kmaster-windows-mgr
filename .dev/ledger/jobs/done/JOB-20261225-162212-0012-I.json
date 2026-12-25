@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261225-162212-0012-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-25T16:22:12+08:00",
+  "input_id": "IN-20261225-162212-0012",
+  "input_ts": "2026-12-25T16:22:12+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-25T16:28:25+08:00",
+  "summary": "已登记推送 GitHub 并按公开镜像规范同步 push Gitee sanway-tech/KmasterMgr v1.1.0 的意图（INT-0057）"
+}

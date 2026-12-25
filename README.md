@@ -187,7 +187,7 @@ pnpm build:frontend
 pnpm tauri:build:arm64
 ```
 
-ARM64 产物使用 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis --config <override.json>` 并将 `target/aarch64-pc-windows-msvc/release/bundle/nsis/KmasterMgr_1.0.1_arm64-setup.exe` 复制到 `dist-installer/KmasterMgr-1.0.1-arm64-setup.exe`。更详细的构建环境、发布清单与已知坑见 [部署运维文档](docs/deployment-operations.md) 与 [开发指南](docs/development-guide.md)。
+ARM64 产物使用 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis --config <override.json>` 并将 `target/aarch64-pc-windows-msvc/release/bundle/nsis/KmasterMgr_1.1.0_arm64-setup.exe` 复制到 `dist-installer/KmasterMgr-1.1.0-arm64-setup.exe`。更详细的构建环境、发布清单与已知坑见 [部署运维文档](docs/deployment-operations.md) 与 [开发指南](docs/development-guide.md)。
 
 ### 已验证状态（v1.0.1）
 

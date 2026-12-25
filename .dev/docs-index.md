@@ -70,6 +70,8 @@
 
 | 2026-12-25 | `docs/changes/CL-027-api-server-bind-config/`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/user-guide.md`、`docs/deployment-operations.md`、`docs/test-report.md`、`README.md`、`README.zh-CN.md` | CL-027 API Server 绑定 IP/端口在设置中心配置（默认 127.0.0.1:8765），保存后立即热应用（失败回滚旧监听），启动自动监听；版本升级 1.1.0 并构建 ARM64 未签名测试包 | agent |
 
+| 2026-12-25 | GitHub Release `v1.1.0`、Gitee `sanway-tech/KmasterMgr`（main `07db9f2`、tag/Release `v1.1.0`）、`docs/deployment-operations.md` | 推送 v1.1.0 到 GitHub 与 Gitee 公开镜像（仅源码/文档/release），上传 ARM64 安装包 | agent |
+
 ## 更新记录
 
 | 日期 | 文档 | 变更内容 | 作者 |

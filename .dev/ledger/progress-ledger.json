@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-25T15:26:00+08:00",
+  "updated_at": "2026-12-25T16:28:24+08:00",
   "meta": {
-    "next_progress_seq": 28,
-    "last_audit_job_id": "JOB-20261225-150446-0010-P",
-    "last_audit_input_id": "IN-20261225-150446-0010",
-    "last_audit_until": "2026-12-25T15:04:46+08:00",
+    "next_progress_seq": 29,
+    "last_audit_job_id": "JOB-20261225-153210-0011-P",
+    "last_audit_input_id": "IN-20261225-162212-0012",
+    "last_audit_until": "2026-12-25T16:22:12+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-25T15:04:46+08:00",
-        "last_audit_input_id": "IN-20261225-150446-0010",
-        "last_audit_job_id": "JOB-20261225-150446-0010-P",
+        "last_audit_until": "2026-12-25T16:22:12+08:00",
+        "last_audit_input_id": "IN-20261225-162212-0012",
+        "last_audit_job_id": "JOB-20261225-153210-0011-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -63,7 +63,9 @@
           "IN-20261225-095929-0003",
           "IN-20261225-121050-0007",
           "IN-20261225-141248-0008",
-          "IN-20261225-150446-0010"
+          "IN-20261225-150446-0010",
+          "IN-20261225-153210-0011",
+          "IN-20261225-162212-0012"
         ]
       }
     }
@@ -1421,6 +1423,53 @@
       "source_job_id": "JOB-20261225-150446-0010-P",
       "created_at": "2026-12-25T15:28:00+08:00",
       "updated_at": "2026-12-25T15:28:00+08:00"
+    },
+    {
+      "id": "PRG-0028",
+      "name": "CL-027 设置中心访问地址/令牌展示与重新打包",
+      "timestamp": "2026-12-25T16:35:00+08:00",
+      "period": {
+        "from": "2026-12-25T15:04:46+08:00",
+        "to": "2026-12-25T16:22:12+08:00"
+      },
+      "description": "在设置中心“API 服务”分组新增访问地址、访问令牌展示与复制按钮及“轮换令牌”操作（调用 web_panel_rotate_token），补充 11 语言文案与组件/工具测试；更新 API/Web/接口/用户指南/README/CL-027 与测试文档，locale chunk 预算按实测更新；重建 ARM64 未签名测试包 dist-installer/KmasterMgr-1.1.0-arm64-setup.exe（18,822,550 字节，SHA-256 E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76）；提交 eeb195a8。验证：前端定向 19 文件/346 用例通过、vue-tsc/ESLint/Prettier/静态门禁/build:frontend 通过；宿主 391 passed/5 ignored 与 clippy/fmt 保持通过（Rust 未改动）。",
+      "status": "done",
+      "related_files": [
+        "src/pages/settings/components/md-api-server-settings.vue",
+        "src/pages/settings/components/md-api-server-settings.test.ts",
+        "src/lib/services/web-panel/web-panel-service.ts",
+        "src/locales/",
+        "scripts/check-build-output.mjs",
+        "docs/changes/CL-027-api-server-bind-config/",
+        "docs/web-api.md",
+        "docs/user-guide.md",
+        "README.md"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0055",
+        "INT-0056"
+      ],
+      "synced_docs": [
+        ".dev/changed-log.md",
+        ".dev/docs-index.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md",
+        "docs/api/API_DOC.md",
+        "docs/web-api.md",
+        "docs/interfaces.md",
+        "docs/user-guide.md",
+        "docs/changes/CL-027-api-server-bind-config/INVESTIGATION.md",
+        "docs/changes/CL-027-api-server-bind-config/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-027-api-server-bind-config/TEST-PLAN.md",
+        "docs/test-report.md",
+        "docs/test-plan.md",
+        "README.md",
+        "README.zh-CN.md"
+      ],
+      "source_job_id": "JOB-20261225-153210-0011-P",
+      "created_at": "2026-12-25T16:35:00+08:00",
+      "updated_at": "2026-12-25T16:35:00+08:00"
     }
   ]
 }

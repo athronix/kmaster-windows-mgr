@@ -312,3 +312,12 @@
 - 验证：`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr --lib --tests -- -D warnings` 通过；`cargo test -p kmastermgr --lib` 391 passed / 5 ignored；前端定向 19 文件 / 346 用例通过（新增 7 用例）；`vue-tsc --noEmit`、ESLint、Prettier、静态门禁、`pnpm build:frontend` 通过。
 - 产物：ARM64 未签名 release/NSIS 构建通过；`KmasterMgr.exe` 46,511,616 字节；`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`，`NotSigned`；未 push/未发布 Release。
 - 限制：真实桌面默认监听/设置中心热切换/失败回滚行为、真实 UAC 高权限清理与启动项变更待用户人工验证；x64 未构建。
+
+## CL-028 v1.1.0 GitHub/Gitee 发布与公开镜像同步
+
+- 日期：2026-12-25
+- 类型：release / docs / chore
+- 状态：已完成
+- 变更：GitHub 推送 `main` 至 `eeb195a8`（CL-026/CL-027 提交），创建 tag 与 Release `v1.1.0` 并上传 `dist-installer/KmasterMgr-1.1.0-arm64-setup.exe`（18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`）；按既有公开镜像规范同步 `C:\Users\User\Projects\KmasterMgr-public`（仅源码、文档、release；排除 `.dev`/`.github`/tests/测试文件/`docs/changes`/handover/research/development-guide/AGENTS/CONTRIBUTING/vitest 配置；公开 README 与文档索引移除指向被排除文档的链接），提交公开快照 `07db9f2` 并 push 到 Gitee `sanway-tech/KmasterMgr`（使用 sanway-tech 账号 token），创建 tag 与 Release `v1.1.0` 并上传同安装包；Gitee 树校验 2069 文件无禁止路径、公开文档相对链接 0 缺失。
+- 产物：GitHub Release <https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.1.0>；Gitee Release <https://gitee.com/sanway-tech/KmasterMgr/releases/tag/v1.1.0>；公开快照 `sanway-tech/KmasterMgr` main `07db9f2`。
+- 限制：公开快照不含研发过程文件；未 push 到其他远程；本地 `dist-installer/` 与安装包保持未签名内部构建。

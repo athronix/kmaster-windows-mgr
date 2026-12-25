@@ -65,3 +65,5 @@
 - CL-024 已完成全套产品文档完善：README（含 README.zh-CN.md）、产品功能详细说明、产品使用手册、PRD/产品设计、测试方案、测试点、测试用例、产品测试文档同步至 v1.0.1，并更新文档中心与 `.dev` 索引；未改变源码行为。
 
 - CL-025 已创建公开仓库 <https://gitee.com/sanway-tech/KmasterMgr> 并推送 v1.0.1 公开快照（源码、文档、release；排除 `.dev`/test 等研发过程文件），创建 tag 与 Release 并上传 ARM64 安装包附件；GitHub main 已同步至 `4a4e6035`。
+
+- CL-028 已推送 v1.1.0 到 GitHub（`eeb195a8`，tag/Release `v1.1.0`）并按公开镜像规范同步 Gitee `sanway-tech/KmasterMgr`（sanway-tech 账号，main `07db9f2`，tag/Release `v1.1.0`，仅源码/文档/release，含 ARM64 安装包 18,822,550 字节 SHA-256 `E0565D62...3DC1B76`）。
