@@ -330,4 +330,5 @@
 - 范围：产品说明（`docs/product-features.md`）、产品使用手册（`docs/user-guide.md`）、README（`README.md`/`README.zh-CN.md` 及多语言指针）、产品测试文档（`docs/test-plan.md`/`docs/test-points.md`/`docs/test-cases.md`/`docs/product-testing.md`/`docs/test-report.md`）、文档中心（`docs/README.md`）与 `.dev` 索引/台账。
 - 重点：新增“自 v1.0.1 以来更新（v1.1.0）”章节（CL-026 概览常驻服务 API、CL-027 API Server 绑定 IP/端口配置中心化与访问地址/令牌展示轮换）；为各功能补齐使用步骤；更新 README 下载/验证状态为 GitHub/Gitee v1.1.0 与最新源码/文档；测试方案/测试点/用例新增 API 配置热切换/失败回滚/令牌展示轮换/鉴权并发等条目（TP-SVC-014~018、TC-WEB-010~014）；同步 v1.1.0 包大小/SHA-256 与未验证范围。
 - 附带：修正 `src/locales/en-US.json` 中 `settings.apiServer.failed` 末尾句点以满足 i18n 紧凑文案门禁（仅文案标点，无行为变化）。
+- 提交与发布：GitHub main 已推送 `869f8abd`（CL-029 文档提交）；Gitee 公开镜像 `sanway-tech/KmasterMgr`（sanway-tech 账号）已推送公开快照文档提交 `a0bd61c`（仅源码/文档/release，公开文档链接 68 个 0 缺失）；未重新打包安装包。
 - 验证：文档相对链接 99 个 0 缺失；`pnpm test` 全量 265 文件 / 2825 用例通过；`check:i18n`/`check:identity`/`check:source-language`/Prettier 通过；`ledger.mjs validate` 通过；未重建安装包。

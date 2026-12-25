@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-25T16:46:12+08:00",
+  "updated_at": "2026-12-25T17:20:00+08:00",
   "meta": {
     "next_intent_seq": 62,
     "processed_input_ids": [
@@ -2682,13 +2682,13 @@
       "supersedes": [],
       "incorporation_docs": [],
       "implementation": {
-        "status": "pending",
-        "note": "正在提交与推送文档更新",
+        "status": "done",
+        "note": "CL-029 文档提交已 push GitHub main（869f8abd）并同步 Gitee 公开镜像 sanway-tech/KmasterMgr main（a0bd61c，仅源码/文档/release）。",
         "docs": []
       },
       "source_job_id": "JOB-20261225-164004-0016-I",
       "created_at": "2026-12-25T16:55:00+08:00",
-      "updated_at": "2026-12-25T16:55:00+08:00"
+      "updated_at": "2026-12-25T17:20:00+08:00"
     }
   ]
 }

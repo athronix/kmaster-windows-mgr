@@ -50,6 +50,8 @@
 
 | CL-029 / T29 | v1.1.0 发布前文档完善：产品说明/使用手册/README/测试方案/测试点/测试用例/产品测试说明/测试报告，重点补充 v1.0.1 以来 CL-026/CL-027 变化 | 已完成（文档链接 99 个 0 缺失；产品说明含使用步骤与 API/Token 操作；测试点新增 TP-SVC-014~018、用例新增 TC-WEB-010~014；版本/哈希一致为 v1.1.0；未改源码/安装包） |
 
+- CL-029 文档完善已提交 GitHub main `869f8abd` 并同步 Gitee 公开镜像 `sanway-tech/KmasterMgr`（sanway-tech 账号）main `a0bd61c`，仅更新文档与一处 locale 标点，未重建安装包。
+
 ## 已知限制
 
 - `KMasterPrivileged` 已升级为协议 v2 任务框架，注册只读 `cpuTemperature` 与修改类 `boost`/`optimization` 任务能力；boost 按管道客户端 SID/会话过滤目标进程，optimization 仅允许规则文件声明的 HKLM 白名单根路径。
