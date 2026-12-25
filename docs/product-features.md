@@ -270,13 +270,15 @@
   - 除静态页面/图标外 API 均需 `Authorization: Bearer <token>`；无令牌或错误令牌返回 401；token 仅存进程内存，重启重新生成。
 - **接口**：
   - `GET /api/v1/health`：服务与能力清单；
+  - `GET /api/v1/overview/cards`：“我的电脑”4 个卡片聚合数据（设备状态、设备信息、启动项统计、磁盘空间）；
+  - `POST /api/v1/overview/smart-boost/run`、`GET /api/v1/overview/smart-boost/status`、`POST /api/v1/overview/smart-boost/cancel`：一键加速按钮的常驻服务 API（并行内存整理、C 盘深度清理智能推荐、启动项智能推荐清理，返回分项结果，支持进度轮询/取消；并发返回 409 `operation_busy`）；
   - `GET /api/v1/monitor/snapshot`：CPU/内存/C 盘容量/网速等实时快照；
   - `GET /api/v1/boost/config`：策略/阈值/能力；
   - `GET /api/v1/boost/plan`：默认加速计划（仅内存工作集整理）；
   - `POST /api/v1/boost/run`：执行加速，默认内存整理；`processCleanup=true` 需显式确认且仅处理当前用户会话/属主可清理进程；返回状态、步骤、释放量、耗时与操作后 `monitor`；
   - `GET /api/v1/boost/last`：最近结果 + 当前 `monitor`；
-  - 错误格式 `{"error":{"code":"...","message":"..."}}`；常见 400/401/404/405/500。
-- **本地等价命令**：`boost_monitor_snapshot`、`boost_plan`、`boost_run`、`boost_last_result`、`web_panel_status`、`web_panel_set_enabled`、`web_panel_rotate_token`。
+  - 错误格式 `{"error":{"code":"...","message":"..."}}`；常见 400/401/404/405/409/500。
+- **本地等价命令**：`overview_get_cards`、`overview_smart_boost_run`、`overview_smart_boost_status`、`overview_smart_boost_cancel`、`boost_monitor_snapshot`、`boost_plan`、`boost_run`、`boost_last_result`、`web_panel_status`、`web_panel_set_enabled`、`web_panel_rotate_token`。
 - **安全**：仅在可信私有网络启用，不使用公网端口映射；HTTP 无 TLS；轮换 token 后旧 token 失效。
 
 ## 12. 任务中心、操作历史与通知

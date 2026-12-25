@@ -20,6 +20,7 @@ pub(crate) mod permanent_delete;
 pub(crate) mod privacy;
 pub(crate) mod privileged_tasks;
 pub(crate) mod resident;
+pub(crate) mod smart_boost;
 pub(crate) mod startup;
 pub(crate) mod system_maintenance;
 pub(crate) mod system_overview;

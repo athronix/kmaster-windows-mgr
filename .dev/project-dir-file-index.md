@@ -31,6 +31,11 @@
 | `docs/architecture/service-upgrade.md` | 服务执行框架与 UI 展示框架升级设计 | v2.0 |
 | `src/lib/utils/startup/startup-draft.ts` | 启动项草稿状态机与预置方案解析 | v1.0 |
 | `src-tauri/src/services/cleanup_helper.rs` | 一次性高权限深度清理助手协议与执行接线 | v1.0 |
+| `src-tauri/src/services/smart_boost.rs` | 概览一键智能加速常驻服务编排（并行/进度/取消/分项结果） | v1.0 |
+| `src-tauri/src/services/scan_exclusions.rs` | 常驻服务读取 `scanExclusionPreferences`（fail-closed） | v1.0 |
+| `src-tauri/crates/kmastermgr-core/src/startup/recommendation.rs` | 启动项智能推荐与卡片统计规则（Rust 权威实现） | v1.0 |
+| `src-tauri/crates/kmastermgr-core/src/cleanup/recommendation.rs` | 清理智能推荐规则选择语义 | v1.0 |
+| `src/lib/services/system-resources/overview-service.ts` | 前端调用概览常驻服务 API（cards / smart-boost） | v1.0 |
 
 ## 文档索引
 
@@ -54,3 +59,4 @@
 - `docs/changes/CL-022-cleanup-startup-fixes/`：CL-022 深度清理与启动项清理修复调研、技术方案与测试文档。
 - `docs/changes/CL-023-tray-icons-hover/`：CL-023 Windows 托盘图标与悬浮弹窗修复调研、技术方案与测试文档。
 - `docs/test-points.md`：v1.0.1 全量产品测试点、优先级与用例映射。
+- `docs/changes/CL-026-overview-service-apis/`：CL-026 概览常驻服务 API（一键加速按钮 API、我的电脑 4 卡片聚合 API）调研、技术方案与测试计划。

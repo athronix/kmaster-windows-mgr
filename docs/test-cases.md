@@ -206,6 +206,9 @@
 | TC-SVC-008 | P0 | privileged 单测 | 运行任务运行时/能力/身份隔离/取消/缓存测试 | 任务状态机、事件序号、容量上限、取消、owner 隔离与 fake boost/optimization 通过；44 passed/2 ignored（忽略项说明原因） |
 | TC-SVC-009 | P1 | 服务未安装/停止/协议不兼容 | 调用服务相关功能/任务中心 | UI 明示错误并优雅降级；不崩溃；其他本地功能可用 |
 | TC-SVC-010 | P1 | 已安装真实服务（待补环境） | 管理员/普通用户双会话提交 boost/温度/优化任务并检查 HKLM 白名单恢复 | 任务仅返回给 owner；boost 仅作用于请求者 SID/会话；优化仅白名单 HKLM 且可备份/恢复（真实服务冒烟待手工） |
+| TC-WEB-007 | P0 | 服务启用/本地单测 | 调用 `overview_get_cards` 与 `GET /api/v1/overview/cards` | 返回 schemaVersion 1 的设备状态/设备信息/启动项统计/磁盘空间；缺失字段为 null；启动项统计 enabled/disabled/leftover/recommendedDisableCount 正确 |
+| TC-WEB-008 | P0 | 服务启用/本地单测 | 调用 `overview_smart_boost_run` 或 `POST /api/v1/overview/smart-boost/run`；运行中查询 status/cancel；并发再次 run | 返回快照含 status/progress/steps/result 分项结果；status 可轮询；cancel 置 cancelRequested 并使总体 cancelled；并发 run 返回 HTTP 409 operation_busy / Tauri operationBusy |
+| TC-WEB-009 | P0 | Core/宿主单测 | 运行 `startup::recommendation`、`cleanup::recommendation`、`scan_exclusions` 单测 | 智能推荐规则与前端一致（保护系统/安全/输入法/驱动/Windows 路径/系统分组）；清除项仅推荐且可选；无效排除偏好 fail-closed 返回错误 |
 
 ## 14. 安全、隐私与数据一致性
 

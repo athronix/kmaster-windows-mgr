@@ -29,8 +29,12 @@
 第三方远程 App 可通过以下接口完成概览、监控与一键加速：
 
 1. `GET /api/v1/overview`：获取概览页的设备状态、设备信息、空间清理摘要、磁盘空间与 7/30/90 天清理历史。
-2. `GET /api/v1/monitor/snapshot`：获取当前 CPU、内存、C 盘容量和网速使用情况。
-3. `POST /api/v1/boost/run`：执行一键加速，返回清理效用数据、耗时以及操作后的同类使用情况快照。
+2. `GET /api/v1/overview/cards`：获取“我的电脑”4 个卡片聚合数据（设备状态、设备信息、启动项统计、磁盘空间）。
+3. `POST /api/v1/overview/smart-boost/run`：执行“我的电脑/一键加速”按钮的智能加速流程（并行内存整理、C 盘深度清理智能推荐、启动项智能推荐清理），返回最终分项结果。
+4. `GET /api/v1/overview/smart-boost/status`：轮询当前/最近一次智能加速进度与结果。
+5. `POST /api/v1/overview/smart-boost/cancel`：请求取消正在运行的智能加速。
+6. `GET /api/v1/monitor/snapshot`：获取当前 CPU、内存、C 盘容量和网速使用情况。
+7. `POST /api/v1/boost/run`：执行一键加速（旧的默认内存整理/可选进程清理流程），返回清理效用数据、耗时以及操作后的同类使用情况快照。
 
 请求头均需携带 `Authorization: Bearer <token>`。示例：
 
@@ -59,6 +63,8 @@ curl -X POST \
   "version": "1.0.0",
   "capabilities": {
     "canOverview": true,
+    "canOverviewCards": true,
+    "canSmartBoost": true,
     "canBoost": true,
     "canSample": true,
     "canConfigureBoost": true,
@@ -67,6 +73,10 @@ curl -X POST \
   "endpoints": [
     "/api/v1/health",
     "/api/v1/overview",
+    "/api/v1/overview/cards",
+    "/api/v1/overview/smart-boost/run",
+    "/api/v1/overview/smart-boost/status",
+    "/api/v1/overview/smart-boost/cancel",
     "/api/v1/monitor/snapshot",
     "/api/v1/boost/config",
     "/api/v1/boost/plan",
@@ -76,11 +86,31 @@ curl -X POST \
 }
 ```
 
-### 概览数据
+### 概览数据（旧契约，保持兼容）
 
 `GET /api/v1/overview`
 
 一次性返回概览页的结构化数据：`deviceStatus`（CPU/内存/GPU/CPU 温度/网速/磁盘 IO）、`deviceInfo`（设备名/CPU/内存/GPU/系统/运行时间）、`spaceCleanup`（最近一次清理扫描摘要）、`diskSpace`（系统卷与全部卷）、`cleanupHistory`（7/30/90 天按日聚合清理历史）。缺失数据以 `null` 返回，不伪造零值。完整字段示例见 [docs/api/API_DOC.md](api/API_DOC.md)。
+
+### 四卡片聚合 API
+
+`GET /api/v1/overview/cards`
+
+返回“我的电脑”其余 4 个卡片数据（`schemaVersion: 1`）：`deviceStatus`、`deviceInfo`、`startup`（`total`/`enabled`/`disabled`/`leftover`/`recommendedDisableCount` 与 catalog 元信息，缺失为 `null`）、`diskSpace`（`systemVolume`/`volumes`）。启动项统计复用 30 秒内缓存；否则只读触发一次启动项扫描，扫描忙/失败时退回缓存或 `null`。字段示例见 [docs/api/API_DOC.md](api/API_DOC.md)。
+
+### 一键智能加速 API
+
+- `POST /api/v1/overview/smart-boost/run`
+- `GET /api/v1/overview/smart-boost/status`
+- `POST /api/v1/overview/smart-boost/cancel`
+
+`run` 固定执行“智能推荐”安全方案（并行内存整理、C 盘深度清理智能推荐、启动项智能推荐清理），阻塞返回 `SmartBoostSnapshot`（含 `status`/`progress`/`steps`/`result` 分项结果：`memory`、`deepCleanup`、`startup`）。运行中可通过 `status` 轮询进度（`progress` 0–100、步骤状态）并通过 `cancel` 请求取消；同一时刻仅允许一个运行，重复调用 `run` 返回 HTTP 409：
+
+```json
+{ "error": { "code": "operation_busy", "message": "smart boost is already running" } }
+```
+
+深度清理使用清理作用域扫描排除项（`scanExclusionPreferences`），偏好损坏时 fail-closed 使该步骤失败；启动项沿用与桌面端一致的智能推荐规则。`result` 仅在运行结束后非空；取消不回滚已完成变更。完整快照示例见 [docs/api/API_DOC.md](api/API_DOC.md)。
 
 ### 监控快照
 
@@ -240,6 +270,8 @@ HTTP 状态码非 2xx 时返回：
 - `bad_request`（400）：HTTP 请求格式错误
 - `not_found`（404）：未知路由
 - `method_not_allowed`（405）：方法不支持
+- `operation_busy`（409）：智能加速正在运行
+- `boost.unavailable`（500）：智能加速执行失败
 - `monitor.unavailable`（500）：监控状态不可用
 - `overview.unavailable`（500）：概览快照生成失败
 
@@ -247,6 +279,10 @@ HTTP 状态码非 2xx 时返回：
 
 GUI 侧栏一键加速卡与远程面板共享同一套核心与响应结构，本地插件/桌面端可通过 `invoke` 调用：
 - `overview_get_snapshot`：读取概览页数据，字段与 `GET /api/v1/overview` 一致。
+- `overview_get_cards`：读取 4 卡片聚合数据，字段与 `GET /api/v1/overview/cards` 一致。
+- `overview_smart_boost_run`：执行一键智能加速并返回 `SmartBoostSnapshot`，字段与 `POST /api/v1/overview/smart-boost/run` 一致；并发返回 `operationBusy`。
+- `overview_smart_boost_status`：查询智能加速进度/结果快照，字段与 `GET /api/v1/overview/smart-boost/status` 一致。
+- `overview_smart_boost_cancel`：请求取消智能加速并返回当前快照，字段与 `POST /api/v1/overview/smart-boost/cancel` 一致。
 - `boost_monitor_snapshot`：读取监控快照，字段与 `GET /api/v1/monitor/snapshot` 一致（CPU、内存容量、C 盘容量、网速上下行）。
 - `boost_run`：执行一键加速，返回 `BoostRunResponse`（`BoostOutcome` 全部字段 + `monitor` 使用情况快照），字段与 `POST /api/v1/boost/run` 一致。
 - `boost_last_result`：读取最近一次 `BoostRunResponse`，尚未执行过返回 `null`。

@@ -295,3 +295,17 @@
   - T26.2 生成 Gitee 公开快照（过滤 `.dev`/tests/内部过程文档，加入 release 安装包与 Release Notes）
   - T26.3 创建 public 仓库并推送 main/tag v1.0.1，校验树无禁止路径与文档链接
   - T26.4 创建 Gitee Release v1.0.1 并上传 ARM64 安装包附件
+
+## T27 CL-026 概览常驻服务 API（一键加速 + 四卡片聚合）
+
+- `task_uuid`: t-027
+- `task_node_id`: T27
+- `goal`: 将“我的电脑/一键加速”按钮能力与其余 4 个卡片数据（设备状态、设备信息、启动项统计、磁盘空间）抽取为基于常驻服务的 2 个 service-api，在 Tauri 命令与内嵌 Web HTTP 同步暴露，前端接入新 API，并完成测试、验证与小版本提交
+- `status`: completed
+- `children`:
+  - T27.1 调研现状、API 契约与 CL-026 文档（INVESTIGATION / TECHNICAL-SOLUTION / TEST-PLAN）
+  - T27.2 Core 规则：启动项智能推荐/卡片统计、清理推荐规则选择、启动项缓存会话读取
+  - T27.3 宿主服务层：扫描排除项读取（fail-closed）、智能加速并行状态机与取消/进度、卡片聚合与 Tauri 命令
+  - T27.4 内嵌 Web HTTP 路由、health 能力与错误码（409 busy）
+  - T27.5 前端接入：OverviewService、smart-boost-store、概览页卡片与刷新
+  - T27.6 测试、格式化/Clippy/门禁、文档索引/台账同步与小版本提交

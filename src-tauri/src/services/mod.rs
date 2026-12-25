@@ -11,6 +11,8 @@ pub(crate) mod explorer_integration;
 pub(crate) mod feedback;
 pub(crate) mod native_labels;
 pub(crate) mod privileged_boost;
+pub(crate) mod scan_exclusions;
+pub(crate) mod smart_boost;
 
 pub(crate) mod windows_monitoring;
 

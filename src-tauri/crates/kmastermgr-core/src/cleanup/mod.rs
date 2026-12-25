@@ -6,6 +6,7 @@ mod exclusions;
 pub(crate) mod measurement;
 mod models;
 mod plan;
+mod recommendation;
 mod rule_execution;
 pub(crate) mod rules;
 mod scan;
@@ -25,5 +26,6 @@ pub use models::{
     CUSTOM_CLEANUP_RULE_SCHEMA_VERSION,
 };
 pub use plan::CleanupPlanService;
+pub use recommendation::recommended_cleanup_rule_ids;
 pub use scan::CleanupScanService;
 pub use service::CleanupService;

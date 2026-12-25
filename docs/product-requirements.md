@@ -99,6 +99,7 @@ MangoDisk / KMaster 是一套跨平台磁盘清理与系统分析工具。为满
 
 - Web 服务默认关闭；启用后默认端口 47810，LAN 模式绑定私有地址；访问 URL 带 token、页面无令牌输入框；API 需 Bearer token（401 未授权）；错误格式统一。
 - 核心 API：monitor/snapshot、boost/run；辅助：health/config/plan/last；本地 Tauri 命令与 Web API 字段语义一致；token 仅内存可轮换。
+- 概览服务 API：将“我的电脑/一键加速”按钮能力抽取为独立常驻服务 API（等价覆盖并行内存清理、C 盘深度清理智能推荐、启动项智能推荐清理，支持进度/取消/分项结果）；将“我的电脑”其余 4 个卡片数据（设备状态、设备信息、启动项统计、磁盘空间）聚合为单个常驻服务 API（来源：INT-0051、INT-0052）。
 - 当前界面移除 `W` 快捷入口；文档与发布说明如实说明启用方式与限制。
 - CLI `kmaster clean` 默认只读，支持 `--apply`、`--selection`、`--dry-run`、`--format json`、`--yes` 等。
 

@@ -1,7 +1,7 @@
 # 虚拟机管家 API 文档
 
-- 版本：v1.0（产品改名同步 + 概览/监控/加速 API 扩展）
-- 更新：2026-12-22
+- 版本：v1.1（新增概览常驻服务 API：四卡片聚合与一键智能加速）
+- 更新：2026-12-25
 - 产品身份：中文名 `虚拟机管家`，英文/包名 `KmasterMgr`；Web 面板标题使用 `虚拟机管家`，日志/User-Agent 使用 `KmasterMgr/`
 - 适用范围：Web HTTP API、Tauri 本地 API、特权服务协议摘要
 - 快速参考：`docs/web-api.md`
@@ -34,6 +34,8 @@
   "apiVersion": "v1",
   "capabilities": {
     "canOverview": true,
+    "canOverviewCards": true,
+    "canSmartBoost": true,
     "canBoost": true,
     "canSample": true,
     "canConfigureBoost": true,
@@ -42,6 +44,10 @@
   "endpoints": [
     "/api/v1/health",
     "/api/v1/overview",
+    "/api/v1/overview/cards",
+    "/api/v1/overview/smart-boost/run",
+    "/api/v1/overview/smart-boost/status",
+    "/api/v1/overview/smart-boost/cancel",
     "/api/v1/monitor/snapshot",
     "/api/v1/boost/config",
     "/api/v1/boost/plan",
@@ -281,6 +287,135 @@
 - `cleanupHistory.ranges` 固定包含 `7`、`30`、`90` 天窗口，按本地日期聚合实际清理字节数；干跑记录不计入。
 - 这是只读接口，不会触发扫描或清理。
 
+### 2.8.1 `GET /api/v1/overview/cards`
+
+“我的电脑”其余 4 个卡片数据的常驻服务聚合 API（设备状态、设备信息、启动项统计、磁盘空间）。响应 `schemaVersion: 1`，缺失值为 `null`，不伪造 0：
+
+```json
+{
+  "schemaVersion": 1,
+  "generatedAtMs": 1730000000000,
+  "observedAtMs": 1730000000000,
+  "deviceStatus": {
+    "cpuPercent": 31.0,
+    "memoryPercent": 86.0,
+    "gpuPercent": 13.0,
+    "cpuTemperatureCelsius": 61.0,
+    "network": { "interfaceName": "Wi-Fi", "uploadBytesPerSecond": 45000.0, "downloadBytesPerSecond": 1250000.0 },
+    "diskIo": { "readBytesPerSecond": 43400000.0, "writeBytesPerSecond": 1350000.0 }
+  },
+  "deviceInfo": {
+    "hostName": "PC-NAME",
+    "cpuModel": "Example CPU",
+    "cpuNominalFrequencyMhz": 3600.0,
+    "memoryTotalBytes": 68719476736,
+    "gpuName": "Example GPU",
+    "operatingSystem": "Windows",
+    "osVersion": "11",
+    "architecture": "x86_64",
+    "uptimeSeconds": 1303680
+  },
+  "startup": {
+    "total": 12,
+    "enabled": 8,
+    "disabled": 3,
+    "leftover": 1,
+    "recommendedDisableCount": 2,
+    "scanId": "startup-...",
+    "catalogRevision": "...",
+    "scannedAtMs": 1730000000000,
+    "complete": true
+  },
+  "diskSpace": {
+    "systemVolume": {
+      "name": "C:",
+      "mountPoint": "C:\\",
+      "totalBytes": 994660000000,
+      "availableBytes": 115320000000,
+      "usedBytes": 879340000000
+    },
+    "volumes": []
+  }
+}
+```
+
+- `deviceStatus` / `deviceInfo` 与旧 `/api/v1/overview` 同名字段结构一致。
+- `startup` 数据来自当前启动项 catalog：30 秒内缓存视为新鲜；过期/无缓存时触发一次只读扫描，扫描失败或与其他扫描冲突时退回已有缓存，仍不可用则为 `null`。
+- 启动项统计：`leftover` 为可移除孤立项或手工清理项；`enabled`/`disabled` 仅统计可管理且非 leftover 项；`total = enabled + disabled + leftover`；`recommendedDisableCount` 为“智能推荐”可禁用项数量。
+
+### 2.8.2 概览一键智能加速 API
+
+将“我的电脑 / 一键加速”按钮能力抽取为常驻服务 API，固定执行“智能推荐”安全方案（并行内存整理、C 盘深度清理智能推荐、启动项智能推荐清理），不接受调用方传入规则名或路径：
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | `/api/v1/overview/smart-boost/run` | 执行一次智能加速并阻塞返回最终快照 |
+| GET | `/api/v1/overview/smart-boost/status` | 查询当前/最近一次运行快照（进度、步骤状态、结果） |
+| POST | `/api/v1/overview/smart-boost/cancel` | 请求取消当前运行并返回当前快照 |
+
+- 同一时刻只允许一个运行；运行中再次调用 `run` 返回 HTTP 409，错误体 `{ "error": { "code": "operation_busy", "message": "smart boost is already running" } }`。
+- 取消语义：置取消标记并调用清理扫描/清理执行/清理助手/启动项扫描/启动项变更取消；已完成的清理或启动项变更不自动回滚；内存整理一旦开始原生调用不会被中途打断。
+
+`SmartBoostSnapshot`：
+
+```json
+{
+  "schemaVersion": 1,
+  "jobId": "smart-boost-...",
+  "status": "completed",
+  "progress": 100,
+  "cancelRequested": false,
+  "startedAtMs": 1730000000000,
+  "finishedAtMs": 1730000002400,
+  "durationMs": 2400,
+  "steps": {
+    "memory": "completed",
+    "deepCleanup": "completed",
+    "startup": "completed"
+  },
+  "result": {
+    "schemaVersion": 1,
+    "status": "completed",
+    "memoryFreedBytes": 1449172992,
+    "memoryItems": 1,
+    "deepFreedBytes": 123456,
+    "deepItems": 3,
+    "startupItems": 2,
+    "totalItems": 6,
+    "durationMs": 2400,
+    "memory": {
+      "status": "completed",
+      "items": 1,
+      "observedReductionBytes": 1449172992,
+      "durationMs": 2120
+    },
+    "deepCleanup": {
+      "status": "completed",
+      "items": 3,
+      "releasedBytes": 123456,
+      "failedItems": 0,
+      "ruleIds": ["..."],
+      "durationMs": 1800
+    },
+    "startup": {
+      "status": "completed",
+      "items": 2,
+      "plannedItems": 2,
+      "failedItems": 0,
+      "itemIds": ["..."],
+      "durationMs": 500
+    }
+  }
+}
+```
+
+- `status`：`idle`（从未运行）/ `running` / `completed` / `cancelled` / `failed`；`result` 仅在运行结束后非空。
+- 步骤状态：`pending` / `running` / `completed` / `cancelled` / `unsupported` / `failed` / `busy`。
+- `progress`：开始 5；内存步骤终止 +25、深度清理终止 +40、启动项终止 +25；结束后 100（运行中最高 95）。
+- 总体状态：存在取消请求为 `cancelled`；否则任一步骤 `completed` 为 `completed`；全部失败/取消/忙且无成功步骤为 `failed`。
+- 深度清理读取 `settings.json` 的 `scanExclusionPreferences`（`cleanup` 作用域）；偏好存在但无效时深度清理步骤 `failed`（fail-closed），不会以空排除项执行。Windows 非管理员优先通过既有高权限清理助手执行，失败按既有语义回退 Core。
+-  启动项步骤使用与桌面端一致的智能推荐规则（Core `startup::recommendation`）：仅禁用已启用、可管理的启动文件夹/计划任务/高级自动运行用户项；保留系统/安全/输入法/驱动/Windows 路径等受保护项。
+
 ### 2.9 错误格式
 
 ```json
@@ -295,6 +430,8 @@
 | 401 | `unauthorized` | 缺少/错误 Bearer token |
 | 404 | `not_found` | 未知路由 |
 | 405 | `method_not_allowed` | 路径存在但方法不支持 |
+| 409 | `operation_busy` | 已有智能加速任务在运行 |
+| 500 | `boost.unavailable` | 智能加速执行失败 |
 | 500 | `monitor.unavailable` | 监控状态不可用 |
 | 500 | `overview.unavailable` | 概览快照生成失败 |
 
@@ -316,6 +453,16 @@ curl -sS -X POST \
   -H "Content-Type: application/json" \
   -d '{"memoryRelease":true,"processCleanup":false}' \
   "${BASE}/api/v1/boost/run"
+
+# 4) 我的电脑 4 卡片聚合数据
+curl -sS -H "Authorization: Bearer ${TOKEN}" "${BASE}/api/v1/overview/cards"
+
+# 5) 一键智能加速（阻塞返回最终快照）
+curl -sS -X POST -H "Authorization: Bearer ${TOKEN}" "${BASE}/api/v1/overview/smart-boost/run"
+
+# 6) 查询进度 / 取消
+curl -sS -H "Authorization: Bearer ${TOKEN}" "${BASE}/api/v1/overview/smart-boost/status"
+curl -sS -X POST -H "Authorization: Bearer ${TOKEN}" "${BASE}/api/v1/overview/smart-boost/cancel"
 ```
 
 ## 3. Tauri 本地 API（invoke）
@@ -328,8 +475,12 @@ curl -sS -X POST \
 | `boost_last_result` | 无 | `BoostRunResponse \| null` | 最近结果 + 当前 `monitor` |
 | `system_overview_info` | 无 | `DeviceOverviewInfo` | 设备名称/系统/架构/运行时间 |
 | `overview_get_snapshot` | 无 | `OverviewSnapshot` | 与 `GET /api/v1/overview` 相同结构 |
+| `overview_get_cards` | 无 | `OverviewCardsSnapshot` | 与 `GET /api/v1/overview/cards` 相同结构（4 卡片聚合） |
+| `overview_smart_boost_run` | 无 | `SmartBoostSnapshot` | 与 `POST /api/v1/overview/smart-boost/run` 相同；并发返回 `operationBusy` |
+| `overview_smart_boost_status` | 无 | `SmartBoostSnapshot` | 与 `GET /api/v1/overview/smart-boost/status` 相同 |
+| `overview_smart_boost_cancel` | 无 | `SmartBoostSnapshot` | 与 `POST /api/v1/overview/smart-boost/cancel` 相同 |
 | `web_panel_status` | 无 | `WebPanelStatus` | 面板状态/URL/token |
-| `web_panel_set_enabled` | `{ enabled, lan?, port? }` | `WebPanelStatus` | 启停/绑定；LAN 模式绑定私有地址 |
+| `web_panel_set_enabled` | `{ enabled, lan?, port? }` | `WebPanelStatus` | 启停/绑定；LAN 模式绑定私有地址（内部持有 `AppHandle` 供常驻服务 API 使用） |
 | `web_panel_rotate_token` | 无 | `WebPanelStatus` | 轮换 token |
 
 `BoostOptions`：`{ memoryRelease?: boolean; processCleanup?: boolean }`（默认 true/false）。
@@ -350,6 +501,6 @@ curl -sS -X POST \
 
 ## 5. 版本与兼容策略
 
-- 当前 API `apiVersion: "v1"`，快照 `schemaVersion: 1`；新增字段保持向后兼容。
+- 当前 API `apiVersion: "v1"`，快照 `schemaVersion: 1`；新增字段保持向后兼容；CL-026 新增 `/api/v1/overview/cards` 与 `/api/v1/overview/smart-boost/*`，旧 `/api/v1/overview`、`/api/v1/boost/*` 契约不变。
 - 客户端应容忍未知/新增字段，对 `null` 做降级处理；不要根据自由文本推断状态。
 - 修改接口契约必须同步更新本文件、`docs/interfaces.md`、`docs/web-api.md`（Web 变更）与相关测试。

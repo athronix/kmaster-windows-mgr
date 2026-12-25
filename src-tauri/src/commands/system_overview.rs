@@ -6,12 +6,13 @@ use std::{
 
 use chrono::{DateTime, Datelike, Local, Utc};
 use kmastermgr_core::{
+    startup_card_stats,
     system_resources::{
         metrics::{MetricReading, MetricStatus},
         readings::ResourceReadings,
     },
     CleanupScanResult, HistoryService, OperationCategory, OperationDetails, OperationRecord,
-    VolumeInfo,
+    StartupService, VolumeInfo,
 };
 use kmastermgr_platform::{current_platform, Platform};
 use serde::Serialize;
@@ -21,8 +22,10 @@ use super::error::{run_blocking_value, CommandResult};
 use crate::resident::runtime::ResidentState;
 
 pub(crate) const OVERVIEW_SCHEMA_VERSION: u32 = 1;
+pub(crate) const OVERVIEW_CARDS_SCHEMA_VERSION: u32 = 1;
 const OVERVIEW_HISTORY_DAYS: [u32; 3] = [7, 30, 90];
 const DAY_MS: u64 = 24 * 60 * 60 * 1000;
+const STARTUP_CARD_CACHE_FRESH_MS: u64 = 30 * 1000;
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -117,6 +120,32 @@ pub struct OverviewCleanupHistory {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
+pub struct OverviewStartupCard {
+    pub total: u64,
+    pub enabled: u64,
+    pub disabled: u64,
+    pub leftover: u64,
+    pub recommended_disable_count: u64,
+    pub scan_id: Option<String>,
+    pub catalog_revision: Option<String>,
+    pub scanned_at_ms: Option<u64>,
+    pub complete: Option<bool>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OverviewCardsSnapshot {
+    pub schema_version: u32,
+    pub generated_at_ms: u64,
+    pub observed_at_ms: u64,
+    pub device_status: OverviewDeviceStatus,
+    pub device_info: OverviewDeviceInfo,
+    pub startup: Option<OverviewStartupCard>,
+    pub disk_space: OverviewDiskSpace,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct OverviewSnapshot {
     pub schema_version: u32,
     pub generated_at_ms: u64,
@@ -167,7 +196,7 @@ fn last_cleanup_scan() -> OverviewSpaceCleanup {
         })
 }
 
-fn now_ms() -> u64 {
+pub(crate) fn now_ms() -> u64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_millis() as u64)
@@ -186,7 +215,7 @@ fn cached_value<T>(reading: &MetricReading<T>, observed_at_ms: u64) -> Option<&T
     reading.value.as_ref()
 }
 
-fn device_status(resources: &ResourceReadings) -> OverviewDeviceStatus {
+pub(crate) fn device_status(resources: &ResourceReadings) -> OverviewDeviceStatus {
     let observed_at_ms = resources.observed_at_ms;
     let cpu = cached_value(&resources.cpu, observed_at_ms).map(|value| value.used_percent);
     let memory = cached_value(&resources.memory, observed_at_ms).map(|value| &value.memory);
@@ -212,7 +241,7 @@ fn device_status(resources: &ResourceReadings) -> OverviewDeviceStatus {
     }
 }
 
-fn device_info(resources: &ResourceReadings) -> OverviewDeviceInfo {
+pub(crate) fn device_info(resources: &ResourceReadings) -> OverviewDeviceInfo {
     let identity = kmastermgr_platform::system_identity::current();
     let observed_at_ms = resources.observed_at_ms;
     let cpu_identity = resources.cpu_identity.as_ref();
@@ -238,7 +267,7 @@ fn device_info(resources: &ResourceReadings) -> OverviewDeviceInfo {
     }
 }
 
-fn disk_space() -> OverviewDiskSpace {
+pub(crate) fn disk_space() -> OverviewDiskSpace {
     let platform = current_platform();
     let system_volume = platform
         .system_volume()
@@ -368,6 +397,62 @@ pub(crate) fn overview_snapshot(resident: &ResidentState) -> OverviewSnapshot {
     }
 }
 
+fn startup_card() -> Option<OverviewStartupCard> {
+    let now = now_ms();
+    let cached = StartupService::catalog_snapshot();
+    let fresh = cached.as_ref().is_some_and(|catalog| {
+        now.saturating_sub(catalog.scanned_at_ms) < STARTUP_CARD_CACHE_FRESH_MS
+    });
+    let catalog = if fresh {
+        cached
+    } else {
+        match StartupService::scan() {
+            Ok(catalog) => Some(catalog),
+            Err(error) => {
+                // The cards API is read-only; a concurrent scan or scan
+                // failure falls back to the previous catalog instead of
+                // fabricating zero counts or failing the whole snapshot.
+                log::warn!(
+                    "overview_startup_card_scan_unavailable code={:?} error={}",
+                    error.code(),
+                    kmastermgr_platform::diagnostics::text(&error)
+                );
+                cached.or_else(StartupService::catalog_snapshot)
+            }
+        }
+    }?;
+    let stats = startup_card_stats(&catalog);
+    Some(OverviewStartupCard {
+        total: stats.total,
+        enabled: stats.enabled,
+        disabled: stats.disabled,
+        leftover: stats.leftover,
+        recommended_disable_count: stats.recommended_disable_count,
+        scan_id: Some(catalog.scan_id),
+        catalog_revision: Some(catalog.catalog_revision),
+        scanned_at_ms: Some(catalog.scanned_at_ms),
+        complete: Some(catalog.complete),
+    })
+}
+
+pub(crate) fn overview_cards_snapshot(resident: &ResidentState) -> OverviewCardsSnapshot {
+    let reading = resident
+        .published_reading
+        .lock()
+        .unwrap_or_else(|error| error.into_inner())
+        .clone();
+    let generated_at_ms = now_ms();
+    OverviewCardsSnapshot {
+        schema_version: OVERVIEW_CARDS_SCHEMA_VERSION,
+        generated_at_ms,
+        observed_at_ms: reading.resources.observed_at_ms,
+        device_status: device_status(&reading.resources),
+        device_info: device_info(&reading.resources),
+        startup: startup_card(),
+        disk_space: disk_space(),
+    }
+}
+
 #[tauri::command]
 pub async fn system_overview_info() -> CommandResult<SystemOverviewInfo> {
     run_blocking_value("system_overview_info", || {
@@ -390,6 +475,17 @@ pub async fn overview_get_snapshot(
     let resident = state.inner().clone();
     run_blocking_value("overview_get_snapshot", move || {
         overview_snapshot(&resident)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn overview_get_cards(
+    state: State<'_, std::sync::Arc<ResidentState>>,
+) -> CommandResult<OverviewCardsSnapshot> {
+    let resident = state.inner().clone();
+    run_blocking_value("overview_get_cards", move || {
+        overview_cards_snapshot(&resident)
     })
     .await
 }

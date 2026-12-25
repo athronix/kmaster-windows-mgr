@@ -85,6 +85,10 @@
 ### 4.2.1 概览数据（Web API / 常驻进程）
 - `commands::system_overview::overview_snapshot` 聚合 `ResidentState.published_reading`、平台设备身份/卷信息、最近一次清理扫描摘要和 `HistoryService` 7/30/90 天清理历史，返回 `OverviewSnapshot`（camelCase JSON，缺失值为 `null`）。
 - 该函数由用户会话常驻的 `KmasterMgr.exe` 内嵌 HTTP 服务（`web_panel`）和 Tauri 命令 `overview_get_snapshot` 共用；HTTP 服务监听与鉴权边界保持不变。特权服务不监听网络、不直接承载 HTTP API。
+- 概览常驻服务 API（CL-026）：
+  - `commands::system_overview::overview_cards_snapshot` 聚合 4 卡片（`deviceStatus`/`deviceInfo`/`startup`/`diskSpace`），启动项统计来自 Core `startup_card_stats` 与当前 catalog 会话（30 秒新鲜缓存，否则只读扫描并安全回退）；由 Tauri `overview_get_cards` 与 `GET /api/v1/overview/cards` 共用。
+  - `services::smart_boost` 实现“一键加速”按钮的常驻编排：并行内存整理（`resident::memory_release`）、C 盘深度清理智能推荐（`services::scan_exclusions` fail-closed 读取 `scanExclusionPreferences` → Core 标准扫描 → `recommended_cleanup_rule_ids` → 高权限清理助手/Core 执行）、启动项智能推荐清理（Core `recommended_startup_disable_item_ids` → `StartupService::prepare_change`/`execute_change`）；持有单实例状态机、进度计算与取消入口，由 Tauri `overview_smart_boost_*` 与 `/api/v1/overview/smart-boost/{run,status,cancel}` 共用。
+  - 智能推荐规则在 Core 中实现并有单测（`startup::recommendation`、`cleanup::recommendation`），与前端既有 TypeScript 规则语义保持一致。
 
 ### 4.3 常驻监控
 - `resident` 协调采样器（`sampling_workers`/`coordinator`）按周期采集 CPU、GPU、内存、网络、磁盘等，写入 `published_reading`。

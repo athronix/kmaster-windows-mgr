@@ -8,9 +8,10 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tauri::State;
 
 use crate::commands::boost::{last_result_with_monitor, monitor_snapshot, run_with_monitor};
-use crate::commands::system_overview::overview_snapshot;
+use crate::commands::system_overview::{overview_cards_snapshot, overview_snapshot};
 use crate::resident::runtime::ResidentState;
-use kmastermgr_core::{boost_policy, build_boost_plan, BoostOptions};
+use crate::services::smart_boost;
+use kmastermgr_core::{boost_policy, build_boost_plan, BoostOptions, CoreErrorCode};
 
 static ENABLED: AtomicBool = AtomicBool::new(false);
 static LAN_ENABLED: AtomicBool = AtomicBool::new(false);
@@ -108,6 +109,14 @@ mod tests {
         let url = access_url("172.19.0.1", 47810, "abc123");
         assert_eq!(url, "http://172.19.0.1:47810/?token=abc123");
     }
+
+    #[test]
+    fn smart_boost_conflict_uses_the_documented_status_and_error_code() {
+        assert_eq!(reason_phrase(409), "Conflict");
+        let body = error_body("operation_busy", "smart boost is already running");
+        let value: serde_json::Value = serde_json::from_str(&body).expect("error body is JSON");
+        assert_eq!(value["error"]["code"], "operation_busy");
+    }
 }
 
 #[tauri::command]
@@ -128,6 +137,7 @@ pub fn web_panel_set_enabled(
     enabled: bool,
     lan: Option<bool>,
     port: Option<u16>,
+    app: tauri::AppHandle,
     state: State<'_, Arc<ResidentState>>,
 ) -> Result<WebPanelStatus, String> {
     let lan = lan.unwrap_or(false);
@@ -153,7 +163,8 @@ pub fn web_panel_set_enabled(
         LAN_ENABLED.store(lan, Ordering::Relaxed);
         ENABLED.store(true, Ordering::Relaxed);
         let resident = state.inner().clone();
-        std::thread::spawn(move || serve(listener, resident));
+        let app = app.clone();
+        std::thread::spawn(move || serve(listener, resident, app));
     } else {
         ENABLED.store(false, Ordering::Relaxed);
         LAN_ENABLED.store(false, Ordering::Relaxed);
@@ -161,13 +172,14 @@ pub fn web_panel_set_enabled(
     Ok(status_value())
 }
 
-fn serve(listener: TcpListener, resident: Arc<ResidentState>) {
+fn serve(listener: TcpListener, resident: Arc<ResidentState>, app: tauri::AppHandle) {
     while ENABLED.load(Ordering::Relaxed) {
         match listener.accept() {
             Ok((stream, _)) => {
                 let resident = resident.clone();
+                let app = app.clone();
                 std::thread::spawn(move || {
-                    let _ = handle_connection(stream, resident);
+                    let _ = handle_connection(stream, resident, app);
                 });
             }
             Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
@@ -186,6 +198,7 @@ fn reason_phrase(status: u16) -> &'static str {
         401 => "Unauthorized",
         404 => "Not Found",
         405 => "Method Not Allowed",
+        409 => "Conflict",
         _ => "Internal Server Error",
     }
 }
@@ -212,7 +225,11 @@ fn error_body(code: &str, message: &str) -> String {
     serde_json::json!({ "error": { "code": code, "message": message } }).to_string()
 }
 
-fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std::io::Result<()> {
+fn handle_connection(
+    mut stream: TcpStream,
+    resident: Arc<ResidentState>,
+    app: tauri::AppHandle,
+) -> std::io::Result<()> {
     stream.set_read_timeout(Some(Duration::from_secs(3)))?;
     let mut buffer = Vec::new();
     let mut chunk = [0u8; 4096];
@@ -316,6 +333,8 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
                 "apiVersion": "v1",
                 "capabilities": {
                     "canOverview": true,
+                    "canOverviewCards": true,
+                    "canSmartBoost": true,
                     "canBoost": true,
                     "canSample": true,
                     "canConfigureBoost": true,
@@ -324,6 +343,10 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
                 "endpoints": [
                     "/api/v1/health",
                     "/api/v1/overview",
+                    "/api/v1/overview/cards",
+                    "/api/v1/overview/smart-boost/run",
+                    "/api/v1/overview/smart-boost/status",
+                    "/api/v1/overview/smart-boost/cancel",
                     "/api/v1/monitor/snapshot",
                     "/api/v1/boost/config",
                     "/api/v1/boost/plan",
@@ -383,6 +406,53 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
                 ),
             }
         }
+        ("GET", "/api/v1/overview/cards") => {
+            let snapshot = overview_cards_snapshot(&resident);
+            match serde_json::to_string(&snapshot) {
+                Ok(body) => write_json(&mut stream, 200, &body),
+                Err(_) => write_json(
+                    &mut stream,
+                    500,
+                    &error_body("overview.unavailable", "overview cards unavailable"),
+                ),
+            }
+        }
+        ("POST", "/api/v1/overview/smart-boost/run") => {
+            match smart_boost::run(app.clone(), resident.clone()) {
+                Ok(snapshot) => write_json(
+                    &mut stream,
+                    200,
+                    &serde_json::to_string(&snapshot).unwrap_or_default(),
+                ),
+                Err(error) if error.code() == CoreErrorCode::OperationBusy => write_json(
+                    &mut stream,
+                    409,
+                    &error_body("operation_busy", "smart boost is already running"),
+                ),
+                Err(error) => {
+                    log::warn!(
+                        "web_panel_smart_boost_failed code={:?} error={}",
+                        error.code(),
+                        kmastermgr_platform::diagnostics::text(&error)
+                    );
+                    write_json(
+                        &mut stream,
+                        500,
+                        &error_body("boost.unavailable", "smart boost unavailable"),
+                    )
+                }
+            }
+        }
+        ("GET", "/api/v1/overview/smart-boost/status") => write_json(
+            &mut stream,
+            200,
+            &serde_json::to_string(&smart_boost::status_snapshot()).unwrap_or_default(),
+        ),
+        ("POST", "/api/v1/overview/smart-boost/cancel") => write_json(
+            &mut stream,
+            200,
+            &serde_json::to_string(&smart_boost::cancel()).unwrap_or_default(),
+        ),
         ("GET", "/api/v1/monitor/snapshot") => match monitor_snapshot(&resident) {
             Ok(value) => write_json(
                 &mut stream,
@@ -437,6 +507,10 @@ fn handle_connection(mut stream: TcpStream, resident: Arc<ResidentState>) -> std
             _,
             "/api/v1/health"
             | "/api/v1/overview"
+            | "/api/v1/overview/cards"
+            | "/api/v1/overview/smart-boost/run"
+            | "/api/v1/overview/smart-boost/status"
+            | "/api/v1/overview/smart-boost/cancel"
             | "/api/v1/monitor/snapshot"
             | "/api/v1/boost/config"
             | "/api/v1/boost/plan"

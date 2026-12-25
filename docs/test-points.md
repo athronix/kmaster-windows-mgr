@@ -218,6 +218,9 @@
 | TP-SVC-008 | 特权服务任务生命周期、事件序号、取消、有界缓存、按 owner 隔离 | P0 | Rust 测试 | TC-SVC-008 |
 | TP-SVC-009 | 服务不可用/未安装/协议不兼容时 UI 明示并优雅降级 | P1 | 单测/手工 | TC-SVC-009 |
 | TP-SVC-010 | 真实服务管理员/普通用户双会话 SID/会话隔离与 HKLM 白名单恢复 | P1 | 手工/集成 | TC-SVC-010 |
+| TP-SVC-011 | 概览 4 卡片聚合 API（`overview_get_cards`/`GET /api/v1/overview/cards`）返回设备状态、设备信息、启动项统计与磁盘空间，缺失为 null，启动项统计与前端一致 | P0 | Rust 单测/API | TC-WEB-007 |
+| TP-SVC-012 | 一键智能加速 API（`overview_smart_boost_run/status/cancel` 与 `/api/v1/overview/smart-boost/*`）并行执行三项智能任务，返回进度/取消/分项结果；并发返回 409 `operation_busy` | P0 | Rust 单测/API | TC-WEB-008 |
+| TP-SVC-013 | 智能推荐规则与扫描排除 fail-closed：Rust 规则与前端 TS 语义一致；`scanExclusionPreferences` 无效时深度清理步骤失败而非空排除执行 | P0 | Rust 单测 | TC-WEB-009 |
 
 ## 16. 安全、隐私与数据一致性（TP-SEC）
 

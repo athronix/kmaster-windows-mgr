@@ -283,3 +283,18 @@
 - 变更：将本地 main（含 README/产品文档/使用手册/测试文档完善提交 `4a4e6035`）push 至 GitHub origin/main；创建公开仓库 `gitee.com/sanway-tech/KmasterMgr`（public，默认分支 main），推送仅含公开源码、文档与 release 的干净快照提交 `87a498f`（tag `v1.0.1`，单提交无内部历史）；公开快照排除 `.dev/`、全部 `tests/` 与测试文件（`*.test.*`/`*.spec.*`/`*_tests.rs` 等）、`.github/`、`AGENTS.md`、`CONTRIBUTING.md`、`docs/changes/`、`docs/handover.md`、`docs/research-and-enhance-plan.md`、`docs/development-guide.md`、`vitest.config.ts` 与测试脚本；包含 `release/KmasterMgr-1.0.1-arm64-setup.exe`、Release Notes 与 `SHA256SUMS-v1.0.1.txt`；已创建 Gitee Release `v1.0.1` 并上传安装包附件（18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`）。公开仓库树校验无禁止路径，文档本地链接检查 77 个 0 缺失。
 - 产物：GitHub main `4a4e6035`；Gitee public <https://gitee.com/sanway-tech/KmasterMgr>（main `87a498f`，tag `v1.0.1`，Release 附件 `KmasterMgr-1.0.1-arm64-setup.exe`）。
 - 限制：Gitee 公共快照为单提交发布快照，不含研发过程历史/测试与内部文档；未修改应用源码与安装包内容。
+
+## CL-026 概览常驻服务 API（一键加速 + 四卡片聚合）
+
+- 日期：2026-12-25
+- 类型：feat / api / core / frontend
+- 状态：已完成
+- 需求：将“我的电脑/一键加速”按钮功能抽取为常驻服务 API（并行内存清理、C 盘深度清理智能推荐、启动项智能推荐清理，进度/取消/分项结果）；将“我的电脑”其余 4 卡片数据（设备状态、设备信息、启动项统计、磁盘空间）聚合为单个常驻服务 API。
+- 新增：
+  - Core：`src-tauri/crates/kmastermgr-core/src/startup/recommendation.rs`、`src-tauri/crates/kmastermgr-core/src/cleanup/recommendation.rs`；`StartupService::catalog_snapshot`。
+  - 宿主：`src-tauri/src/services/scan_exclusions.rs`、`src-tauri/src/services/smart_boost.rs`、`src-tauri/src/commands/smart_boost.rs`。
+  - 前端：`src/lib/models/system-resources/overview-cards.ts`、`src/lib/services/system-resources/overview-service.ts` 及对应单测；`smart-boost-store`/概览页接入。
+  - API：Tauri `overview_get_cards`、`overview_smart_boost_run/status/cancel`；Web `GET /api/v1/overview/cards`、`POST/GET /api/v1/overview/smart-boost/{run,status,cancel}`；health 增加 `canOverviewCards`/`canSmartBoost`；旧 `/api/v1/overview` 与 `/api/v1/boost/*` 不变。
+- 安全：深度清理读取 `scanExclusionPreferences`（cleanup 作用域），偏好无效 fail-closed；复用 Core 清理/启动项安全边界与 Windows 高权限清理助手；固定智能推荐方案不接受调用方规则/路径参数；并发 run 返回 409/operationBusy。
+- 验证：`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr-core -p kmastermgr --lib --tests -- -D warnings` 通过；`cargo test -p kmastermgr-core --lib` 1049 passed/132 ignored；`cargo test -p kmastermgr --lib` 390 passed/5 ignored；`pnpm test` 263 文件/2818 用例、`pnpm build:frontend`、ESLint/Prettier、静态门禁全部通过。
+- 限制：未执行真实桌面交互式一键智能加速/真实 UAC 清理助手/真实系统启动项变更冒烟；未默认 push，未构建新安装包。

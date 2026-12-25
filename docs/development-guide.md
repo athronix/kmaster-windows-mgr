@@ -30,7 +30,7 @@
 
 ## 3. 文档驱动与计划先行（强制）
 
-遵循仓库 `AGENTS.md` 与 `ddd-skill`（七阶段文档驱动开发）及 `plan-first` 约定（来源：INT-0018）：
+遵循仓库 `AGENTS.md` 与 `ddd-skill`（七阶段文档驱动开发）及 `plan-first` 约定（来源：INT-0018、INT-0053、INT-0054）：先理解、调研、设计，再实现、测试、验证并原子提交小版本；`plan-first` 任务树按深度左序遍历执行，并在 `.dev/tasks-status-context.md` 记录节点状态。
 
 1. 每个需求先建 `.dev` 任务节点（`plan-action-tree-list.md`、`tasks-status-context.md`）与 `docs/changes/CL-xxx/`（调研/方案/测试计划）。
 2. 结构性移动与行为变更尽量分提交；一次提交只做一件事，提交信息 `feat(CL-xxx): ...` / `fix(...)` / `docs(...)`。

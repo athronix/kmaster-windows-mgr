@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-25T10:12:23+08:00",
+  "updated_at": "2026-12-25T12:19:05+08:00",
   "meta": {
     "next_progress_seq": 26,
-    "last_audit_job_id": "JOB-20261225-095929-0003-P",
-    "last_audit_input_id": "IN-20261225-095929-0003",
-    "last_audit_until": "2026-12-25T09:59:29+08:00",
+    "last_audit_job_id": "JOB-20261225-121050-0007-P",
+    "last_audit_input_id": "IN-20261225-121050-0007",
+    "last_audit_until": "2026-12-25T12:10:50+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-25T09:59:29+08:00",
-        "last_audit_input_id": "IN-20261225-095929-0003",
-        "last_audit_job_id": "JOB-20261225-095929-0003-P",
+        "last_audit_until": "2026-12-25T12:10:50+08:00",
+        "last_audit_input_id": "IN-20261225-121050-0007",
+        "last_audit_job_id": "JOB-20261225-121050-0007-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -60,7 +60,8 @@
           "IN-20261224-184120-0008",
           "IN-20261224-191108-0011",
           "IN-20261225-094518-0001",
-          "IN-20261225-095929-0003"
+          "IN-20261225-095929-0003",
+          "IN-20261225-121050-0007"
         ]
       }
     }
@@ -1293,7 +1294,7 @@
         "to": "2026-12-25T10:12:00+08:00"
       },
       "name": "Gitee 公共镜像仓库 v1.0.1 发布",
-      "description": "将 main 4a4e6035 push 至 GitHub origin/main；创建 public 仓库 gitee.com/sanway-tech/KmasterMgr，推送仅含源码/文档/release 的单提交公开快照 87a498f（tag v1.0.1），排除 .dev、tests/test 文件、.github、AGENTS/CONTRIBUTING、docs/changes、docs/handover、docs/research-and-enhance-plan、docs/development-guide、vitest.config 等研发过程文件；加入 release/KmasterMgr-1.0.1-arm64-setup.exe、RELEASE_NOTES 与 SHA256SUMS；Gitee 树校验 2351 项无禁止路径、公开文档链接 77 个 0 缺失；创建 Gitee Release v1.0.1 并上传安装包附件。",
+      "description": "将 main 4a4e6035 push 至 GitHub origin/main；创建 public 仓库 gitee.com/sanway-tech/KmasterMgr，推送仅含源码/文档/release 的单提交公开快照 87a498f（tag v1.0.1），排除 .dev、tests/test 文件、.github、AGENTS/CONTRIBUTING、docs/changes、docs/handover、docs/research-and-enhance-plan、docs/development-guide、vitest.config 等研发过程文件；加入 release/KmasterMgr-1.0.1-arm64-setup.exe、RELEASE_NOTES 与 SHA256SUMS；Gitee 树校验 2351 项无禁止路径、公开文档链接 77 个 0 缺失；创建 Gitee Release v1.0.1 并上传安装包附件。；台账与发布记录提交 ee026ac9 已 push origin/main。",
       "status": "done",
       "related_files": [
         "README.md",
@@ -1310,7 +1311,7 @@
       ],
       "source_job_id": "JOB-20261225-095929-0003-I",
       "created_at": "2026-12-25T10:12:00+08:00",
-      "updated_at": "2026-12-25T10:12:00+08:00"
+      "updated_at": "2026-12-25T12:25:00+08:00"
     }
   ]
 }

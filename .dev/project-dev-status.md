@@ -3,7 +3,7 @@
 - 当前版本：1.0.1
 - 最后更新：2026-12-25
 - 当前场景：B 项目升级 / D 功能新增 / 移交
-- 当前阶段：CL-001 ~ CL-023 与 T18~T24 完成，v1.0.1 已发布 GitHub Release（Windows 托盘仅保留品牌图标、悬浮直接弹出托盘面板）；发布阶段 Authenticode 签名、更新签名产物、管理员安装冒烟、x64 原生构建与真实任务栏/WebView2 冒烟及桌面 UI 人工确认未完成
+- 当前阶段：CL-001 ~ CL-026 与 T18~T27 完成，v1.0.1 已发布 GitHub/Gitee；CL-026 新增概览常驻服务 API（一键加速按钮 API + 我的电脑 4 卡片聚合 API，Tauri + Web HTTP），已通过自动化测试与构建验证，待提交/人工确认是否 push 与打包；发布阶段 Authenticode 签名、更新签名产物、管理员安装冒烟、x64 原生构建与真实任务栏/WebView2 冒烟及桌面 UI 人工确认未完成
 
 - 启动死锁修复（2026-12-24）：CL-019 部署后启动死锁（`boost_ball_set_visible` UI 线程创建 WebView）已改为异步工作线程并推送 `2083d307`；ARM64 未签名安装包已重建（17,311,228 字节，SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`），本地运行验证主窗口渲染、托盘弹窗数据、悬浮球窗口创建与退出正常。
 
@@ -44,6 +44,7 @@
 | CL-023 / T24 | Windows 托盘仅保留品牌图标（移除指标托盘图标）、悬浮品牌图标不显示 tooltip 并直接弹出托盘面板；版本升级 1.0.1 | 已完成并发布（Rust 测试 381 passed/5 ignored、clippy/fmt、前端 261 文件/2811 用例、ARM64 未签名安装包与运行时 tray_handles=1 验证通过；GitHub Release v1.0.1） |
 | CL-024 / T25 | 完善全套产品说明（含详细功能与使用说明）、产品使用手册、README、测试方案、测试点与测试用例 | 已完成（文档 v1.0.1，2026-12-25；`pnpm check:identity`/`check:source-language` 通过） |
 | CL-025 / T26 | Gitee 公共镜像仓库发布（源码/文档/release，排除 `.dev`/tests 等研发过程文件） | 已完成（Gitee public `sanway-tech/KmasterMgr`，main `87a498f`，tag/Release `v1.0.1` 含安装包附件） |
+| CL-026 / T27 | 概览常驻服务 API：一键加速按钮 API（并行/进度/取消/分项结果）与我的电脑 4 卡片聚合 API（Tauri + Web HTTP），Core 智能推荐规则、扫描排除 fail-closed、前端接入 | 已完成（前端 263 文件/2818 用例、Core 1049 passed/132 ignored、宿主 390 passed/5 ignored、clippy/fmt/build:frontend/静态门禁通过；真实桌面一键加速与 UAC 冒烟未验证；未 push/未打包） |
 
 ## 已知限制
 

@@ -1,7 +1,7 @@
 # 虚拟机管家 接口文档
 
-- 版本：v1.0
-- 更新：2026-12-22
+- 版本：v1.1
+- 更新：2026-12-25
 - 关联：[API 文档](api/API_DOC.md)、`docs/web-api.md`、`docs/architecture/service-upgrade.md`
 
 本文件描述跨进程/跨层接口与边界；字段级 HTTP/Tauri JSON 契约见 `docs/api/API_DOC.md`。
@@ -20,13 +20,17 @@
 | GET | `/favicon.ico` | 否 | 站点图标 |
 | GET | `/api/v1/health` | 是 | 服务与能力发现 |
 | GET | `/api/v1/overview` | 是 | 概览页结构化数据（设备状态/设备信息/清理建议/磁盘空间/清理历史） |
+| GET | `/api/v1/overview/cards` | 是 | “我的电脑”4 卡片聚合（设备状态/设备信息/启动项统计/磁盘空间） |
+| POST | `/api/v1/overview/smart-boost/run` | 是 | 执行一键智能加速并返回最终 `SmartBoostSnapshot`（并发 409） |
+| GET | `/api/v1/overview/smart-boost/status` | 是 | 查询一键智能加速当前/最近快照（进度、步骤、结果） |
+| POST | `/api/v1/overview/smart-boost/cancel` | 是 | 请求取消一键智能加速并返回当前快照 |
 | GET | `/api/v1/monitor/snapshot` | 是 | CPU/内存/磁盘/网速快照 |
 | GET | `/api/v1/boost/config` | 是 | 策略、阈值、能力与默认值 |
 | GET | `/api/v1/boost/plan` | 是 | 默认加速计划 |
 | POST | `/api/v1/boost/run` | 是 | 执行加速并返回 `BoostRunResponse` |
 | GET | `/api/v1/boost/last` | 是 | 最近一次结果 + 当前 `monitor` |
 
-- 错误响应：`{"error":{"code":"unauthorized|invalid_request|bad_request|not_found|method_not_allowed|monitor.unavailable|overview.unavailable|request_too_large","message":"..."}}`。
+- 错误响应：`{"error":{"code":"unauthorized|invalid_request|bad_request|not_found|method_not_allowed|operation_busy|monitor.unavailable|overview.unavailable|boost.unavailable|request_too_large","message":"..."}}`（`operation_busy` 为 HTTP 409）。
 - 约束：单请求 body/头总缓冲 ≤ 64 KiB；3 秒读超时；`Content-Type: application/json`（对外文档约定）。
 
 ## 2. Tauri 本地命令接口（IPC）
@@ -42,8 +46,13 @@
 | `boost_last_result` | 无 | `BoostRunResponse \| null` |
 | `system_overview_info` | 无 | `DeviceOverviewInfo` |
 | `overview_get_snapshot` | 无（注入 `State<Arc<ResidentState>>`） | `OverviewSnapshot` |
+| `overview_get_cards` | 无（注入 `State<Arc<ResidentState>>`） | `OverviewCardsSnapshot`（4 卡片聚合） |
+| `overview_smart_boost_run` | 无（注入 `AppHandle` + `State<Arc<ResidentState>>`） | `SmartBoostSnapshot`（并发返回 `operationBusy`） |
+| `overview_smart_boost_status` | 无 | `SmartBoostSnapshot` |
+| `overview_smart_boost_cancel` | 无 | `SmartBoostSnapshot` |
 
 - Windows 下 `boost_run`（以及 Web API 的 `/api/v1/boost/run`）优先通过 `KMasterPrivileged` 服务 `boost` 任务能力执行；服务不可用或未注册该能力时回退到用户态 Core，避免损失现有功能。服务任务一旦接受不会在本地重复执行。
+- `overview_smart_boost_run` 与 Web 的 `/api/v1/overview/smart-boost/*` 共用 `services::smart_boost`：并行执行内存整理、C 盘深度清理智能推荐与启动项智能推荐清理，提供进度/取消/分项结果；深度清理沿用高权限清理助手与 Core 安全边界，扫描排除项读取失败时 fail-closed。
 
 ### 2.2 Web 面板管理
 | 命令 | 参数 | 返回 |
@@ -88,7 +97,11 @@
 ### 4.2 BoostRunResponse
 `BoostOutcome` 全字段（`schemaVersion,status,steps,totalObservedReductionBytes,memory,durationMs`）+ `monitor: BoostMonitorSnapshot | null`。
 
-### 4.3 文件/路径/规则接口
+### 4.3 OverviewCardsSnapshot / SmartBoostSnapshot
+- `OverviewCardsSnapshot`：`schemaVersion, generatedAtMs, observedAtMs, deviceStatus, deviceInfo, startup, diskSpace`；`startup` 为 `null` 或 `{ total, enabled, disabled, leftover, recommendedDisableCount, scanId, catalogRevision, scannedAtMs, complete }`。
+- `SmartBoostSnapshot`：`schemaVersion, jobId, status(idle|running|completed|cancelled|failed), progress, cancelRequested, startedAtMs, finishedAtMs, durationMs, steps{memory,deepCleanup,startup}, result`；`result` 为 `null` 或包含顶层摘要（`memoryFreedBytes,memoryItems,deepFreedBytes,deepItems,startupItems,totalItems,durationMs`）与分项 `memory`、`deepCleanup`、`startup`。
+
+### 4.4 文件/路径/规则接口
 - Core 规则资源：`rules/boost/policy.toml`（阈值/白名单/边界）、`rules/optimization/rules.toml`（HKLM 低风险规则）。
 - 优化备份：`%ProgramData%\KMaster\optimization-backup.json`。
 - 清理规则：core 资源目录下 TOML/说明资源；UI 文案在 locales；规则 ID 稳定。

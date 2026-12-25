@@ -7,13 +7,13 @@ import MdCopyButton from '@/components/custom/md-copy-button.vue';
 import MdPageShell from '@/components/custom/md-page-shell.vue';
 import MdTooltip from '@/components/custom/md-tooltip.vue';
 import MdIcon from '@/components/icons/md-icon.vue';
-import type { DeviceOverviewInfo } from '@/lib/models/system-resources/device-overview';
+import type { OverviewCardsSnapshot } from '@/lib/models/system-resources/overview-cards';
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
 import { PAGE_IDS, type PageId } from '@/lib/models/shell/application-shell';
 import type { VolumeInfo } from '@/lib/models/storage/volume';
 import { LOG_DOMAINS, LOG_EVENTS } from '@/lib/models/diagnostics/telemetry';
 import { STANDARD_CLEANUP_SCAN_SCOPE } from '@/lib/models/cleanup/cleanup';
-import { DeviceOverviewService } from '@/lib/services/system-resources/device-overview-service';
+import { OverviewService } from '@/lib/services/system-resources/overview-service';
 import { LoggerService } from '@/lib/services/diagnostics/logger-service';
 import { FormatService } from '@/lib/services/presentation/format-service';
 import { ResidentService } from '@/lib/services/resident/resident-service';
@@ -46,8 +46,8 @@ const smartBoostStore = useSmartBoostStore();
 const startupStore = useStartupStore();
 const trayStore = useTrayPanelStore();
 
-const deviceInfo = ref<DeviceOverviewInfo | null>(null);
-const deviceInfoLoading = ref(false);
+const cards = ref<OverviewCardsSnapshot | null>(null);
+const cardsLoading = ref(false);
 let stopReading: (() => void) | null = null;
 let connecting = false;
 let disposed = false;
@@ -55,14 +55,23 @@ let disposed = false;
 const reading = computed(() => trayStore.reading);
 const memory = computed(() => cachedMetricValue(reading.value.memory, reading.value.observedAtMs)?.memory ?? null);
 const cpuPercent = computed(
-  () => cachedMetricValue(reading.value.cpu, reading.value.observedAtMs)?.usedPercent ?? null
+  () =>
+    cachedMetricValue(reading.value.cpu, reading.value.observedAtMs)?.usedPercent ??
+    cards.value?.deviceStatus.cpuPercent ??
+    null
 );
-const memoryPercent = computed(() => memory.value?.usedPercent ?? null);
+const memoryPercent = computed(() => memory.value?.usedPercent ?? cards.value?.deviceStatus.memoryPercent ?? null);
 const gpuPercent = computed(
-  () => cachedMetricValue(reading.value.gpu, reading.value.observedAtMs)?.usedPercent ?? null
+  () =>
+    cachedMetricValue(reading.value.gpu, reading.value.observedAtMs)?.usedPercent ??
+    cards.value?.deviceStatus.gpuPercent ??
+    null
 );
 const cpuTemperature = computed(
-  () => cachedMetricValue(reading.value.cpuTemperature, reading.value.observedAtMs)?.celsius ?? null
+  () =>
+    cachedMetricValue(reading.value.cpuTemperature, reading.value.observedAtMs)?.celsius ??
+    cards.value?.deviceStatus.cpuTemperatureCelsius ??
+    null
 );
 
 interface StatusMetric {
@@ -102,34 +111,45 @@ const statusMetrics = computed<StatusMetric[]>(() => [
 const networkValues = computed(() => {
   const value = cachedMetricValue(reading.value.network, reading.value.observedAtMs);
   return {
-    download: formatRate(value?.receivedBytesPerSecond ?? null),
-    upload: formatRate(value?.transmittedBytesPerSecond ?? null),
+    download: formatRate(
+      value?.receivedBytesPerSecond ?? cards.value?.deviceStatus.network.downloadBytesPerSecond ?? null
+    ),
+    upload: formatRate(
+      value?.transmittedBytesPerSecond ?? cards.value?.deviceStatus.network.uploadBytesPerSecond ?? null
+    ),
   };
 });
 
 const diskValues = computed(() => {
   const value = cachedMetricValue(reading.value.diskIo, reading.value.observedAtMs);
   return {
-    read: formatRate(value?.readBytesPerSecond ?? null),
-    write: formatRate(value?.writtenBytesPerSecond ?? null),
+    read: formatRate(value?.readBytesPerSecond ?? cards.value?.deviceStatus.diskIo.readBytesPerSecond ?? null),
+    write: formatRate(value?.writtenBytesPerSecond ?? cards.value?.deviceStatus.diskIo.writeBytesPerSecond ?? null),
   };
 });
 
-const deviceCpu = computed(() => cpuIdentityLabel(reading.value.cpuIdentity) || '—');
-const deviceMemory = computed(() => (memory.value ? ByteSizeService.memory(memory.value.totalBytes) : '—'));
+const deviceCpu = computed(
+  () => cpuIdentityLabel(reading.value.cpuIdentity) || cards.value?.deviceInfo.cpuModel || '—'
+);
+const deviceMemory = computed(() => {
+  if (memory.value) return ByteSizeService.memory(memory.value.totalBytes);
+  const total = cards.value?.deviceInfo.memoryTotalBytes;
+  return total == null ? '—' : ByteSizeService.memory(total);
+});
 const deviceGpu = computed(
   () =>
     cachedMetricValue(reading.value.gpu, reading.value.observedAtMs)?.adapterName ??
     reading.value.gpuAdapters[0]?.name ??
+    cards.value?.deviceInfo.gpuName ??
     '—'
 );
 const deviceSystem = computed(() => {
-  const info = deviceInfo.value;
+  const info = cards.value?.deviceInfo;
   if (!info) return '—';
-  return [info.operatingSystem, info.version, info.architecture].filter(Boolean).join(' · ') || '—';
+  return [info.operatingSystem, info.osVersion, info.architecture].filter(Boolean).join(' · ') || '—';
 });
-const deviceUptime = computed(() => formatUptime(deviceInfo.value?.uptimeSeconds ?? null));
-const deviceName = computed(() => deviceInfo.value?.hostName?.trim() || '—');
+const deviceUptime = computed(() => formatUptime(cards.value?.deviceInfo.uptimeSeconds ?? null));
+const deviceName = computed(() => cards.value?.deviceInfo.hostName?.trim() || '—');
 
 const deviceInfoText = computed(() =>
   [
@@ -142,7 +162,9 @@ const deviceInfoText = computed(() =>
   ].join('\n')
 );
 
-const selectedDisk = computed<VolumeInfo | null>(() => props.disk ?? props.disks[0] ?? null);
+const selectedDisk = computed<VolumeInfo | null>(
+  () => props.disk ?? cards.value?.diskSpace.systemVolume ?? props.disks[0] ?? cards.value?.diskSpace.volumes[0] ?? null
+);
 const diskUsedPercent = computed(() => {
   const disk = selectedDisk.value;
   if (!disk || disk.totalBytes <= 0) return 0;
@@ -150,14 +172,26 @@ const diskUsedPercent = computed(() => {
 });
 
 const startupStats = computed(() => {
-  const artifacts = startupStore.catalog?.artifacts ?? [];
-  const leftover = artifacts.filter(isLeftoverStartupArtifact).length;
-  const manageable = artifacts.filter(
-    artifact => canManageStartupArtifact(artifact) && !isLeftoverStartupArtifact(artifact)
-  );
-  const enabled = manageable.filter(artifact => artifact.configuredState === 'enabled').length;
-  const disabled = manageable.filter(artifact => artifact.configuredState === 'disabled').length;
-  const total = enabled + disabled + leftover;
+  const card = cards.value?.startup;
+  let total: number;
+  let enabled: number;
+  let disabled: number;
+  let leftover: number;
+  if (card) {
+    total = card.total;
+    enabled = card.enabled;
+    disabled = card.disabled;
+    leftover = card.leftover;
+  } else {
+    const artifacts = startupStore.catalog?.artifacts ?? [];
+    leftover = artifacts.filter(isLeftoverStartupArtifact).length;
+    const manageable = artifacts.filter(
+      artifact => canManageStartupArtifact(artifact) && !isLeftoverStartupArtifact(artifact)
+    );
+    enabled = manageable.filter(artifact => artifact.configuredState === 'enabled').length;
+    disabled = manageable.filter(artifact => artifact.configuredState === 'disabled').length;
+    total = enabled + disabled + leftover;
+  }
   const share = (value: number) => (total > 0 ? `${(value / total) * 100}%` : '0%');
   return {
     total,
@@ -178,7 +212,9 @@ const deepCleanupStats = computed(() => {
   };
 });
 
-const startupRecommendedCount = computed(() => recommendedStartupDisableItemIds(startupStore.catalog).length);
+const startupRecommendedCount = computed(
+  () => cards.value?.startup?.recommendedDisableCount ?? recommendedStartupDisableItemIds(startupStore.catalog).length
+);
 
 const discovered = computed(() => {
   const memoryItems = 1;
@@ -244,19 +280,35 @@ async function openSystemStatus() {
   }
 }
 
-async function loadDeviceInfo() {
-  if (deviceInfoLoading.value) return;
-  deviceInfoLoading.value = true;
+async function loadCards() {
+  if (cardsLoading.value) return;
+  cardsLoading.value = true;
   try {
-    deviceInfo.value = await DeviceOverviewService.info();
+    cards.value = await OverviewService.cards();
   } catch (error) {
     LoggerService.warn(LOG_DOMAINS.applicationShell, LOG_EVENTS.operationFailed, {
-      operation: 'system_overview_info',
+      operation: 'overview_get_cards',
       error,
     });
   } finally {
-    deviceInfoLoading.value = false;
+    cardsLoading.value = false;
   }
+}
+
+async function waitForStartupScanIdle() {
+  const deadline = Date.now() + 15_000;
+  while (startupStore.scanning && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+}
+
+async function refreshStartupCards() {
+  if (startupStore.scanning) {
+    await waitForStartupScanIdle();
+  } else if (!startupStore.catalog) {
+    await startupStore.scan();
+  }
+  await loadCards();
 }
 
 async function connectReading() {
@@ -288,14 +340,19 @@ function startDiscovery() {
   if (!cleanupStore.scan && !cleanupStore.loading) {
     void cleanupStore.scanCandidates(STANDARD_CLEANUP_SCAN_SCOPE);
   }
-  if (!startupStore.catalog && !startupStore.scanning) {
-    void startupStore.scan();
-  }
+  void refreshStartupCards();
 }
 
 async function startBoost() {
   if (boostRunning.value) return;
   await smartBoostStore.run();
+  if (smartBoostStore.status === 'completed' || smartBoostStore.status === 'cancelled') {
+    if (!cleanupStore.loading) {
+      void cleanupStore.scanCandidates(STANDARD_CLEANUP_SCAN_SCOPE);
+    }
+    if (!startupStore.scanning) await startupStore.scan();
+    await loadCards();
+  }
 }
 
 async function cancelBoost() {
@@ -304,7 +361,6 @@ async function cancelBoost() {
 
 onMounted(() => {
   void connectReading();
-  void loadDeviceInfo();
   void trayStore.load();
   startDiscovery();
 });
@@ -312,13 +368,7 @@ onMounted(() => {
 onActivated(() => {
   void connectReading();
   void trayStore.load();
-  if (!deviceInfo.value) void loadDeviceInfo();
-  if (!cleanupStore.scan && !cleanupStore.loading) {
-    void cleanupStore.scanCandidates(STANDARD_CLEANUP_SCAN_SCOPE);
-  }
-  if (!startupStore.catalog && !startupStore.scanning) {
-    void startupStore.scan();
-  }
+  startDiscovery();
 });
 
 onDeactivated(disconnectReading);
@@ -522,7 +572,7 @@ onBeforeUnmount(() => {
               <span class="card-icon" aria-hidden="true"><MdIcon :name="ICON_NAMES.home" :size="18" /></span>
               <h2>{{ t('overview.deviceInfo') }}</h2>
             </span>
-            <MdCopyButton :text="deviceInfoText" :active="!deviceInfoLoading" />
+            <MdCopyButton :text="deviceInfoText" :active="!cardsLoading" />
           </header>
           <dl class="device-info">
             <div class="info-cell">

@@ -76,6 +76,18 @@ impl StartupService {
         OperationCancellationToken::startup_change().cancel();
     }
 
+    /// Returns the catalog produced by the last completed scan or change.
+    ///
+    /// Read-only adapters such as the overview cards service reuse this
+    /// snapshot to avoid starting a duplicate scan while another operation
+    /// owns the startup scan contract.
+    pub fn catalog_snapshot() -> Option<StartupCatalog> {
+        catalog_session()
+            .lock()
+            .ok()
+            .and_then(|session| session.as_ref().map(|session| session.catalog.clone()))
+    }
+
     pub fn scan() -> CoreResult<StartupCatalog> {
         remove_legacy_recovery_data();
         let operation = OperationGuard::start(CoordinatedOperationKind::StartupScan)?;

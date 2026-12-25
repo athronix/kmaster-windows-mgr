@@ -58,6 +58,9 @@ pub use boost::{
     MemoryReclaimPolicy, ProcessCleanupPolicy,
 };
 pub use cleanup::{
+    recommended_cleanup_rule_ids, CleanupPlanService, CleanupScanService, CleanupService,
+};
+pub use cleanup::{
     CleanupActionKind, CleanupActionReason, CleanupActionResult, CleanupActionStatus,
     CleanupApplicationCloseIdentity, CleanupApplicationCloseRequest, CleanupApplicationIcon,
     CleanupAutomationProfile, CleanupCategory, CleanupExecutionProgress, CleanupExecutionStage,
@@ -67,7 +70,6 @@ pub use cleanup::{
     ScanItemStatus, ScanRuleResult, CLEANUP_AUTOMATION_PROFILE_SCHEMA_VERSION,
     CLEANUP_PLAN_SCHEMA_VERSION, CUSTOM_CLEANUP_RULE_SCHEMA_VERSION,
 };
-pub use cleanup::{CleanupPlanService, CleanupScanService, CleanupService};
 pub use filesystem::{
     metadata::diagnostic_path, DirectorySelectionOutcome, DirectorySelectionService,
     PermanentDeleteBatchResult, PermanentDeleteCandidate, PermanentDeleteFailure,
@@ -111,10 +113,16 @@ pub use shared::{
     TraversalProgress, TraversalStage,
 };
 pub use startup::{
-    StartupAggregateConfiguredState, StartupAggregateControlState, StartupArtifact, StartupCatalog,
-    StartupCatalogSummary, StartupChangeFailureReason, StartupChangeItemResult,
-    StartupChangeOutcomeStatus, StartupChangePlan, StartupChangePlanItem, StartupChangeResult,
-    StartupChangeSelection, StartupChangeSkipReason, StartupChangeSkippedItem,
+    is_leftover_startup_artifact, is_protected_startup_artifact,
+    is_smart_recommended_startup_disable, is_update_related_startup,
+    recommended_startup_disable_item_ids, startup_card_stats,
+    update_related_recommended_startup_ids,
+};
+pub use startup::{
+    StartupAggregateConfiguredState, StartupAggregateControlState, StartupArtifact,
+    StartupCardStats, StartupCatalog, StartupCatalogSummary, StartupChangeFailureReason,
+    StartupChangeItemResult, StartupChangeOutcomeStatus, StartupChangePlan, StartupChangePlanItem,
+    StartupChangeResult, StartupChangeSelection, StartupChangeSkipReason, StartupChangeSkippedItem,
     StartupChangeWarning, StartupConfiguredState, StartupControlCapability, StartupCoverageReason,
     StartupCoverageStatus, StartupDesiredState, StartupDiagnosticCode, StartupIdentityConfidence,
     StartupOwnerGroup, StartupRuntimeState, StartupScope, StartupService, StartupSourceCoverage,

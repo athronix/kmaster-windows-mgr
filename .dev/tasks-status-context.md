@@ -1,7 +1,7 @@
 # Tasks Status Context
 
 - 最后更新：2026-12-25
-- 当前执行节点：T26（已完成）；CL-001 ~ CL-025 与 T18~T26 已完成，v1.0.1 已发布 GitHub 与 Gitee 公共仓库
+- 当前执行节点：T27（已完成）；CL-001 ~ CL-026 与 T18~T27 已完成，v1.0.1 已发布 GitHub 与 Gitee 公共仓库，CL-026 待提交/人工决定 push 与打包
 
 ## 任务状态
 
@@ -35,6 +35,7 @@
 | T24 | t-024 | completed | CL-023 Windows 托盘仅保留品牌图标与悬浮直接弹出托盘面板；`cargo test -p kmastermgr --lib` 381 passed/5 ignored、clippy/fmt、`pnpm test` 261 文件/2811 用例、ARM64 未签名安装包 18,839,602 字节 SHA-256 `583D9CEF...C794` 与运行时 `tray_handles=1` 验证通过；GitHub Release v1.0.1 已发布 |
 | T25 | t-025 | completed | CL-024 全套产品文档与测试文档完善：README/产品功能/使用手册/PRD/设计/测试方案/测试点/测试用例/产品测试文档同步至 v1.0.1；文档链接与 `check:identity`/`check:source-language` 验证通过，未改源码 |
 | T26 | t-026 | completed | CL-025 Gitee 公共镜像发布：GitHub main 4a4e6035；Gitee public sanway-tech/KmasterMgr main 87a498f tag/Release v1.0.1（源码/文档/release，排除 .dev/tests/内部过程文件，安装包附件 18,839,602 字节 SHA-256 583D9CEF...C794） |
+| T27 | t-027 | completed | CL-026 概览常驻服务 API：新增一键加速按钮 API（Tauri `overview_smart_boost_run/status/cancel` + Web `/api/v1/overview/smart-boost/*`）与 4 卡片聚合 API（`overview_get_cards` + `/api/v1/overview/cards`）；Core 智能推荐规则、扫描排除 fail-closed、前端接入；`pnpm test` 263 文件/2818 用例、core 1049 passed/132 ignored、宿主 390 passed/5 ignored、clippy/fmt/build:frontend/静态门禁通过；未 push/未打包，真实桌面一键加速/UAC 未验证 |
 
 ## 检查点
 
