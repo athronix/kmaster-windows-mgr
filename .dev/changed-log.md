@@ -321,3 +321,13 @@
 - 变更：GitHub 推送 `main` 至 `eeb195a8`（CL-026/CL-027 提交），创建 tag 与 Release `v1.1.0` 并上传 `dist-installer/KmasterMgr-1.1.0-arm64-setup.exe`（18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`）；按既有公开镜像规范同步 `C:\Users\User\Projects\KmasterMgr-public`（仅源码、文档、release；排除 `.dev`/`.github`/tests/测试文件/`docs/changes`/handover/research/development-guide/AGENTS/CONTRIBUTING/vitest 配置；公开 README 与文档索引移除指向被排除文档的链接），提交公开快照 `07db9f2` 并 push 到 Gitee `sanway-tech/KmasterMgr`（使用 sanway-tech 账号 token），创建 tag 与 Release `v1.1.0` 并上传同安装包；Gitee 树校验 2069 文件无禁止路径、公开文档相对链接 0 缺失。
 - 产物：GitHub Release <https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.1.0>；Gitee Release <https://gitee.com/sanway-tech/KmasterMgr/releases/tag/v1.1.0>；公开快照 `sanway-tech/KmasterMgr` main `07db9f2`。
 - 限制：公开快照不含研发过程文件；未 push 到其他远程；本地 `dist-installer/` 与安装包保持未签名内部构建。
+
+## CL-029 v1.1.0 发布前文档完善
+
+- 日期：2026-12-25
+- 类型：docs / plan
+- 状态：已完成
+- 范围：产品说明（`docs/product-features.md`）、产品使用手册（`docs/user-guide.md`）、README（`README.md`/`README.zh-CN.md` 及多语言指针）、产品测试文档（`docs/test-plan.md`/`docs/test-points.md`/`docs/test-cases.md`/`docs/product-testing.md`/`docs/test-report.md`）、文档中心（`docs/README.md`）与 `.dev` 索引/台账。
+- 重点：新增“自 v1.0.1 以来更新（v1.1.0）”章节（CL-026 概览常驻服务 API、CL-027 API Server 绑定 IP/端口配置中心化与访问地址/令牌展示轮换）；为各功能补齐使用步骤；更新 README 下载/验证状态为 GitHub/Gitee v1.1.0 与最新源码/文档；测试方案/测试点/用例新增 API 配置热切换/失败回滚/令牌展示轮换/鉴权并发等条目（TP-SVC-014~018、TC-WEB-010~014）；同步 v1.1.0 包大小/SHA-256 与未验证范围。
+- 附带：修正 `src/locales/en-US.json` 中 `settings.apiServer.failed` 末尾句点以满足 i18n 紧凑文案门禁（仅文案标点，无行为变化）。
+- 验证：文档相对链接 99 个 0 缺失；`pnpm test` 全量 265 文件 / 2825 用例通过；`check:i18n`/`check:identity`/`check:source-language`/Prettier 通过；`ledger.mjs validate` 通过；未重建安装包。

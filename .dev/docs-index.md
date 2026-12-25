@@ -1,6 +1,6 @@
 # 文档索引
 
-- 版本：v1.0.1
+- 版本：v1.1.0
 - 最后更新：2026-12-25
 
 ## 项目文档
@@ -71,11 +71,13 @@
 | 2026-12-25 | `docs/changes/CL-027-api-server-bind-config/`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/user-guide.md`、`docs/deployment-operations.md`、`docs/test-report.md`、`README.md`、`README.zh-CN.md` | CL-027 API Server 绑定 IP/端口在设置中心配置（默认 127.0.0.1:8765），保存后立即热应用（失败回滚旧监听），启动自动监听；版本升级 1.1.0 并构建 ARM64 未签名测试包 | agent |
 
 | 2026-12-25 | GitHub Release `v1.1.0`、Gitee `sanway-tech/KmasterMgr`（main `07db9f2`、tag/Release `v1.1.0`）、`docs/deployment-operations.md` | 推送 v1.1.0 到 GitHub 与 Gitee 公开镜像（仅源码/文档/release），上传 ARM64 安装包 | agent |
+| CL-029 | `docs/changes/CL-029-v1.1.0-docs/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`README.md`、`README.zh-CN.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md`、`docs/test-report.md` | 已完成（发布前文档完善：重点补充 v1.0.1 以来 CL-026/CL-027 变化、API 配置与 Token、使用步骤与测试点/用例；文档链接、版本/门禁与台账校验通过） |
 
 ## 更新记录
 
 | 日期 | 文档 | 变更内容 | 作者 |
 |------|------|----------|------|
+| 2026-12-25 | `README.md`、`README.zh-CN.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md` | CL-029 发布前文档完善：重点补充 v1.0.1 以来 CL-026/CL-027 变化（概览常驻服务 API、API Server 绑定 IP/端口热应用、访问地址/令牌展示与轮换），补齐产品功能使用步骤、使用手册 API 操作与排障、测试方案/测试点/测试用例（TC-WEB-007~014）与 v1.1.0 验证基线 | agent |
 | 2026-12-17 | `docs/architecture/service-upgrade.md` 等 | 完成 CL-001 服务升级调研、总体设计与测试方案，初始化 .dev 索引 | agent |
 | 2026-12-17 | `docs/changes/CL-010-optimization-rules/` | 完成 CL-010 可恢复系统优化规则调研、技术方案、测试方案与实现验证索引 | agent |
 | 2026-12-18 | CL-011 安装器旧版本检测与原地升级 | 完成旧版本目录检测、原地升级脚本与构建验证 | agent |
@@ -95,3 +97,7 @@
 | 2026-12-25 | `README.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/product-requirements.md`、`docs/product-design.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md` | 完善 v1.0.1 全套产品说明、使用手册、README 与测试文档（测试方案/测试点/测试用例），同步当前功能与已知限制 | agent |
 | 2026-12-25 | `https://gitee.com/sanway-tech/KmasterMgr`（公开 Gitee 镜像） | 创建 public 仓库并推送 v1.0.1 公开快照（源码/文档/release，排除 `.dev`/tests 等研发过程文件），创建 tag 与 Release 并上传安装包附件 | agent |
 | 2026-12-25 | `docs/product-requirements.md`、`docs/development-guide.md` | 登记两个常驻服务 API 需求（一键加速按钮 API、我的电脑 4 卡片聚合 API）与本轮 ddd-skill/plan-first 流程要求（INT-0051~INT-0054） | agent |
+| 2026-12-25 | `docs/changes/CL-026-overview-service-apis/`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/product-features.md`、`docs/test-report.md` | CL-026 概览常驻服务 API（一键加速按钮 API、我的电脑 4 卡片聚合 API）与测试验证；提交 `9e42327a` | agent |
+| 2026-12-25 | `docs/changes/CL-027-api-server-bind-config/`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/user-guide.md`、`docs/deployment-operations.md`、`docs/test-report.md`、`README.md`、`README.zh-CN.md` | CL-027 API Server 绑定 IP/端口配置中心化（默认 127.0.0.1:8765，保存后立即热应用/失败回滚）、访问地址/令牌展示与轮换；版本升级 1.1.0 并构建 ARM64 未签名包 | agent |
+| 2026-12-25 | GitHub Release `v1.1.0`、Gitee `sanway-tech/KmasterMgr`（main `b76ca0a`、tag/Release `v1.1.0`）、`docs/deployment-operations.md` | 推送 v1.1.0 到 GitHub 与 Gitee 公开镜像（仅源码/文档/release，sanway-tech 账号），上传 ARM64 安装包 | agent |
+| 2026-12-25 | `README.md`、`README.zh-CN.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md`、`docs/test-report.md` | CL-029 发布前文档完善：重点补充自 v1.0.1 以来 CL-026/CL-027 变化（概览常驻服务 API、API Server 绑定配置/热应用、访问地址/令牌展示与轮换），补充使用步骤、API/Token 操作与测试点/用例（TC-WEB-007~014） | agent |

@@ -1,0 +1,21 @@
+{
+  "job_id": "JOB-20261225-163418-0014-P",
+  "task": "progress",
+  "status": "done",
+  "created_at": "2026-12-25T16:34:18+08:00",
+  "updated_at": "2026-12-25T16:34:18+08:00",
+  "input_id": "IN-20261225-163418-0014",
+  "input_ts": "2026-12-25T16:34:18+08:00",
+  "kind_hint": "normal",
+  "since": "2026-12-25T16:22:12+08:00",
+  "until": "2026-12-25T16:34:18+08:00",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "transcript_paths": [
+    "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl"
+  ],
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-25T16:40:16+08:00",
+  "summary": "记录 v1.1.0 GitHub/Gitee 发布、sanway-tech 账号推送与公开镜像同步（PRG-0029）"
+}

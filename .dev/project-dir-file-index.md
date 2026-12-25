@@ -64,3 +64,4 @@
 - `docs/test-points.md`：v1.0.1 全量产品测试点、优先级与用例映射。
 - `docs/changes/CL-026-overview-service-apis/`：CL-026 概览常驻服务 API（一键加速按钮 API、我的电脑 4 卡片聚合 API）调研、技术方案与测试计划。
 - `docs/changes/CL-027-api-server-bind-config/`：CL-027 API Server 绑定 IP/端口配置中心化与热应用调研、技术方案与测试计划。
+- `docs/changes/CL-029-v1.1.0-docs/`：CL-029 v1.1.0 发布前产品说明/使用手册/README/测试文档完善调研、方案与测试计划。

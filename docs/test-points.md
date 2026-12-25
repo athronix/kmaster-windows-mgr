@@ -221,6 +221,11 @@
 | TP-SVC-011 | 概览 4 卡片聚合 API（`overview_get_cards`/`GET /api/v1/overview/cards`）返回设备状态、设备信息、启动项统计与磁盘空间，缺失为 null，启动项统计与前端一致 | P0 | Rust 单测/API | TC-WEB-007 |
 | TP-SVC-012 | 一键智能加速 API（`overview_smart_boost_run/status/cancel` 与 `/api/v1/overview/smart-boost/*`）并行执行三项智能任务，返回进度/取消/分项结果；并发返回 409 `operation_busy` | P0 | Rust 单测/API | TC-WEB-008 |
 | TP-SVC-013 | 智能推荐规则与扫描排除 fail-closed：Rust 规则与前端 TS 语义一致；`scanExclusionPreferences` 无效时深度清理步骤失败而非空排除执行 | P0 | Rust 单测 | TC-WEB-009 |
+| TP-SVC-014 | API Server 启动自动监听默认 `127.0.0.1:8765`；`api-server.json` 配置持久化、重启恢复；启动绑定失败写入 `lastError` 且不阻塞主应用启动 | P0 | Rust 单测/运行时 | TC-WEB-010 |
+| TP-SVC-015 | 设置中心“API 服务”配置绑定 IP/端口（IPv4/IPv6、1–65535 校验），应用成功后立即热切换监听、无需重启，旧地址停止、新地址可访问 | P0 | 组件/运行时 | TC-WEB-011 |
+| TP-SVC-016 | 绑定失败（端口占用）或持久化失败时旧监听保持/恢复可用，命令返回错误，设置页显示本地化错误并保留输入草稿；非法输入本地校验不调用后端 | P0 | 单测/运行时 | TC-WEB-012 |
+| TP-SVC-017 | 设置中心展示并复制访问地址与访问令牌；令牌每次启动随机、仅内存、不落盘/不写日志；轮换令牌后旧 token 立即 401、新 token 可用 | P0 | 组件/Rust/运行时 | TC-WEB-013 |
+| TP-SVC-018 | API 鉴权/并发/错误语义：无/错 token 401；并发 smart boost run 返回 409 `operation_busy`；health 能力与 endpoints 包含新接口；PowerShell token 需加引号 | P0 | 单测/curl | TC-WEB-014 |
 
 ## 16. 安全、隐私与数据一致性（TP-SEC）
 

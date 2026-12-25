@@ -2620,7 +2620,7 @@
       "restartHint": "Changes take effect immediately after saving without restarting the application",
       "invalidIp": "Enter a valid IP address",
       "invalidPort": "Enter a port between 1 and 65535",
-      "failed": "Failed to apply the API server address. Check that the IP and port are valid and the port is available."
+      "failed": "Failed to apply the API server address. Check that the IP and port are valid and the port is available"
     },
     "title": "Settings Center",
     "generalSection": "General",

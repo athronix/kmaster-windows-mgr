@@ -209,6 +209,11 @@
 | TC-WEB-007 | P0 | 服务启用/本地单测 | 调用 `overview_get_cards` 与 `GET /api/v1/overview/cards` | 返回 schemaVersion 1 的设备状态/设备信息/启动项统计/磁盘空间；缺失字段为 null；启动项统计 enabled/disabled/leftover/recommendedDisableCount 正确 |
 | TC-WEB-008 | P0 | 服务启用/本地单测 | 调用 `overview_smart_boost_run` 或 `POST /api/v1/overview/smart-boost/run`；运行中查询 status/cancel；并发再次 run | 返回快照含 status/progress/steps/result 分项结果；status 可轮询；cancel 置 cancelRequested 并使总体 cancelled；并发 run 返回 HTTP 409 operation_busy / Tauri operationBusy |
 | TC-WEB-009 | P0 | Core/宿主单测 | 运行 `startup::recommendation`、`cleanup::recommendation`、`scan_exclusions` 单测 | 智能推荐规则与前端一致（保护系统/安全/输入法/驱动/Windows 路径/系统分组）；清除项仅推荐且可选；无效排除偏好 fail-closed 返回错误 |
+| TC-WEB-010 | P0 | 首次启动/无配置 | 启动应用检查默认监听；在设置中心成功应用配置后重启应用 | 默认自动监听 `127.0.0.1:8765`，`web_panel_status` 返回 `enabled=true`、`bindIp=127.0.0.1`、`port=8765`、带 token 访问地址；配置持久化到 `api-server.json`，重启后恢复；损坏配置回退默认；启动端口占用时 `lastError` 有值且主应用正常 |
+| TC-WEB-011 | P0 | 服务运行中 | 在设置中心修改绑定 IP/端口（含合法 IPv6/其他端口）并点击“应用配置” | 提示“已立即生效，无需重启应用”；旧地址停止监听、新地址立即可访问；应用无需重启；访问地址同步更新 |
+| TC-WEB-012 | P0 | 服务运行中/输入校验 | 输入非法 IP、0/65536/非数字端口；占用目标端口后应用配置；模拟持久化失败 | 非法输入本地提示、不调用 `web_panel_set_config`、不改变监听；端口占用/持久化失败显示本地化错误、保留草稿、旧监听保持可用并返回错误 |
+| TC-WEB-013 | P0 | 服务运行中 | 查看/复制“访问地址”和“访问令牌”；用该 token 调用 health/cards；点击“轮换令牌”后用旧/新 token 分别调用 | 地址/令牌展示正确且可复制；旧 token 轮换后请求 401、新 token 请求 200；token 每次启动随机、仅进程内存，不落盘不写入日志 |
+| TC-WEB-014 | P0 | 服务运行中 | 不带/错误 token、PowerShell 未加引号导致空 token 请求；运行 smart boost 时并发再次 run；检查 health 响应；用 `curl.exe -H "Authorization: Bearer $TOKEN"` 调用 cards/smart-boost status/cancel | 无/错/空 token 均 401；并发 run 返回 HTTP 409 `operation_busy`；health 能力含 `canOverviewCards/canSmartBoost` 且 endpoints 列出新路由；正确 token 下 cards/status/cancel 正常；使用 `$TOKEN = "..."` 后调用成功 |
 
 ## 14. 安全、隐私与数据一致性
 

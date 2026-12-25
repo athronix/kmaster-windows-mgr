@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261225-163529-0015-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-25T16:35:29+08:00",
+  "input_id": "IN-20261225-163529-0015",
+  "input_ts": "2026-12-25T16:35:29+08:00",
+  "kind_hint": "interjection_or_approval",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-25T16:40:16+08:00",
+  "summary": "已登记文档重点体现 v1.0.1 后改动约束（INT-0060），已在各文档新增 v1.1.0 变更章节"
+}

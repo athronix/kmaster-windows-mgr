@@ -16,7 +16,7 @@
 | 设计 | [产品设计文档](product-design.md) | 信息架构、页面/交互、状态与反馈、无障碍、响应式设计 |
 | 设计 | [UI 功能分类导航](ui-design/功能分类导航.md) | 概览、清理加速、系统工具、软件管理等页面与功能分类设计笔记 |
 | 设计 | [高保真 UI 设计资产](ui-design/高保真/README.md) | Figma 高保真导出、离线解析数据、HTML 页面集、截图与图层规范 |
-| 功能 | [产品功能详细说明](product-features.md) | 全部功能模块、行为边界、使用流程与数据/安全约束（含 CL-020~CL-023） |
+| 功能 | [产品功能详细说明](product-features.md) | 全部功能模块、行为边界、使用步骤与数据/安全约束（含 CL-026/CL-027 及自 v1.0.1 以来更新） |
 | 使用 | [产品使用手册](user-guide.md) | 安装、界面、逐页操作、悬浮球、托盘/任务栏、设置、AI、Web API/CLI、FAQ |
 | 测试 | [测试方案](test-plan.md) | 测试目标、范围、分层、环境、命令、进入/退出准则、缺陷管理 |
 | 测试 | [测试点](test-points.md) | 按功能域的全量产品测试点、优先级、验证方式与用例映射 |
@@ -31,16 +31,22 @@
 | API | [Web API 文档](web-api.md) | 局域网 Web 面板/API 使用说明与第三方调用示例 |
 | 接口 | [接口文档](interfaces.md) | 进程/IPC/命令/资源边界与扩展接口约定 |
 | 交接 | [项目移交书](handover.md) | 开发背景、进度、现状、后续计划、经验与避坑 |
-| 变更 | [变更记录索引](../.dev/changed-log.md) | CL-001 ~ CL-023 原子变更记录与发布记录 |
+| 变更 | [变更记录索引](../.dev/changed-log.md) | CL-001 ~ CL-029 原子变更记录与发布记录 |
 
 ## 与上游文档的关系
 
-产品整体改造自 MangoDisk / KMaster 3.0.1。除“一键智能加速/悬浮球（boost/boost-ball）”、特权服务与 elevation 清理助手、局域网 Web 面板/API、安装器升级、UI/高保真重构与本次文档完善外，部分通用模块能力参考上游设计与文档：
+产品整体改造自 MangoDisk / KMaster 3.0.1。除“一键智能加速/悬浮球（boost/boost-ball）”、特权服务与 elevation 清理助手、局域网 Web 面板/API（含 v1.1.0 概览常驻服务 API 与 API Server 绑定配置/令牌展示）、安装器升级、UI/高保真重构与文档完善外，部分通用模块能力参考上游设计与文档：
 
 - 上游产品文档：<https://mangodisk.app/zh/docs>
 - 上游仓库基线：MangoDisk 3.0.1 / harry0703/KMaster（GPL-3.0-only）
 
 阅读本仓库文档时请以本目录和 `docs/changes/CL-*` 记录为准；涉及品牌、路径、域名、安装方式、Windows 服务、托盘/任务栏行为时以本仓库实现和测试报告为准。
+
+## 自 v1.0.1 以来更新（v1.1.0）
+
+- **CL-026 概览常驻服务 API**：一键智能加速 API（`overview_smart_boost_run/status/cancel`、`/api/v1/overview/smart-boost/{run,status,cancel}`）与“我的电脑”4 卡片聚合 API（`overview_get_cards`、`/api/v1/overview/cards`）；Core 启动项/清理智能推荐规则、扫描排除 fail-closed、前端接入。
+- **CL-027 API Server 配置中心化与令牌展示**：启动自动监听（默认 `127.0.0.1:8765`）、`api-server.json` 持久化、设置中心“API 服务”修改绑定 IP/端口后立即热应用（失败回滚旧监听）、访问地址/令牌展示复制与轮换。
+- **CL-028/CL-029**：GitHub/Gitee v1.1.0 发布与公开镜像同步；产品说明、使用手册、README 与测试文档完善。
 
 ## 当前版本关键约束速览（v1.1.0）
 

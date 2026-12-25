@@ -6,13 +6,13 @@
 
 ## 1. 测试目标
 
-验证虚拟机管家（KmasterMgr）v1.0.1 在产品声明范围内的功能正确性、安全边界、数据一致性、多语言与发布产物一致性：
+验证虚拟机管家（KmasterMgr）v1.1.0 在产品声明范围内的功能正确性、安全边界、数据一致性、多语言与发布产物一致性：
 
 1. 导航、我的电脑、清理加速（7 个标签）、系统工具、软件管理、设置中心、悬浮加速球、托盘/任务栏/悬浮监控、AI 解读、操作历史/任务中心均可正常使用。
 2. 高危操作（清理、完全删除、卸载、启动项修改、系统优化/维护）具备只读预览/确认/取消/验证/历史记录与安全边界。
-3. 深度清理关闭应用、高权限清理助手、启动项草稿方案与待应用标签、Windows 托盘仅品牌图标与悬浮弹窗等 CL-020~CL-023 行为符合需求。
-4. 一键智能加速与 Web/本地 boost API 语义清晰、结果一致、不伪造收益。
-5. 高权限服务协议 v2、请求者隔离、能力白名单、Web API 鉴权与错误处理正确。
+3. 深度清理关闭应用、高权限清理助手、启动项草稿方案与待应用标签、Windows 托盘仅品牌图标与悬浮弹窗等 CL-020~CL-023 行为符合需求；自 v1.0.1 以来的 CL-026 概览常驻服务 API（一键加速/4 卡片聚合）与 CL-027 API Server 绑定配置/令牌展示行为符合需求。
+4. 一键智能加速与 Web/本地 boost/概览常驻服务 API 语义清晰、结果一致、不伪造收益；旧 `/api/v1/overview` 与 `/api/v1/boost/*` 保持兼容。
+5. 高权限服务协议 v2、请求者隔离、能力白名单、Web API 鉴权与错误处理正确；API Server 默认 `127.0.0.1:8765` 自动监听，设置中心配置绑定 IP/端口后立即热应用（失败回滚），访问地址/令牌可复制与轮换。
 6. 构建门禁、ARM64 安装包/Release 资产大小与 SHA-256、文档/台账一致；未验证范围如实记录。
 
 ## 2. 测试范围
@@ -22,7 +22,7 @@
 - 桌面 UI：全部页面、组件、状态与交互（Windows 主验证环境）。
 - Rust Core：清理规则与执行、启动项、存储分析、重复文件、应用卸载、文件系统安全、监控投影、历史/报告。
 - Rust Platform：Windows 监控、系统维护/优化、elevation cleanup helper、Explorer 集成、WebView2 检测、启动项/进程/服务操作边界。
-- Tauri 适配层：命令、事件、窗口、托盘/任务栏/悬浮窗/悬浮加速球、Web 面板/API。
+- Tauri 适配层：命令、事件、窗口、托盘/任务栏/悬浮窗/悬浮加速球、设置中心 API 服务（绑定 IP/端口/访问地址/令牌/轮换）、Web 面板/API。
 - 构建与发布：静态门禁、前端测试/覆盖率/构建预算、Rust fmt/clippy/check/test、ARM64 NSIS 构建与哈希校验。
 - 文档与台账：README、docs 全套、`.dev` 索引/计划树/台账。
 
@@ -34,6 +34,7 @@
 - 真实物理机系统托盘悬浮（Enter）/点击交互（由 TrayIconEvent 接线、单元测试与运行时日志 `tray_handles=1` 覆盖；CDP 无法触发系统托盘事件）。
 - x64 原生构建、macOS/Linux 目标发布与实机验收；ARM64 虚拟机无 CPU 温度传感器。
 - 真实清理/启动项写入等破坏性宿主操作（测试使用只读扫描、临时隔离数据或取消确认，避免修改宿主状态）。
+- CL-026 一键智能加速真实桌面交互执行（含真实 UAC 高权限清理助手/真实系统启动项变更）与 CL-027 设置中心热切换/端口占用回滚的真实网络行为（由服务层/Core 单测、前端定向测试与代码路径覆盖，待人工桌面冒烟补充结论）。
 
 ## 3. 测试分层与工具
 
@@ -41,14 +42,14 @@
 |------|------|-----------|----------|
 | 静态门禁 | 规则源、源码语言、生成 UI 边界、产品身份、i18n、样式系统、源码架构 | `pnpm check:rule-sources`、`check:source-language`、`check:generated-ui`、`check:identity`、`check:i18n`、`check:style-system`、`check:source-architecture` | 全部退出码 0 |
 | 前端类型/构建 | Vue/TS 类型、Vite 生产构建、chunk 预算 | `pnpm exec vue-tsc --build --force`、`pnpm build:frontend` | 类型无错；chunk/locale 在预算内 |
-| 前端单元/组件 | 工具函数、Pinia Store、组件、服务与本地化 | `pnpm test`、`pnpm test:coverage`（Vitest） | 全部通过；全量基线 263 文件 / 2818 用例（CL-026）；CL-027 定向 19 文件 / 346 用例通过（新增 2 文件 / 7 用例） |
+| 前端单元/组件 | 工具函数、Pinia Store、组件、服务与本地化 | `pnpm test`、`pnpm test:coverage`（Vitest） | 全部通过；当前基线 265 文件 / 2825 用例（CL-026 全量 263/2818；CL-027 新增 2 文件/7 用例，定向 19 文件/346 用例） |
 | Core 单测 | 规则解析/扫描/清理安全、大文件/重复/空间分析、应用/启动项/隐私/监控/boost/AI | `cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core --lib` | 全部通过；忽略项限于真实环境/凭据（当前记录 1049 passed / 132 ignored） |
 | Platform/协议/服务 | elevation helper、协议 v2 编解码与校验、任务运行时/能力/隔离/优化规则 | `cargo test -p kmastermgr-platform --lib`、`cargo test -p kmastermgr-privileged-protocol --lib`、`cargo test -p kmastermgr-privileged --lib` | 通过；协议 13、服务 44 passed / 2 ignored（依赖本机签名/PawnIO 的项忽略并说明） |
 | 宿主单测 | Tauri 命令、监控投影、Web 面板、清理 helper、托盘/面板/悬浮球逻辑 | `cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr --lib` | 全部通过；当前 391 passed / 5 ignored |
 | Rust 静态检查 | 格式、Clippy、全 workspace 检查 | `cargo fmt --all -- --check`、`cargo clippy --workspace --all-targets -- -D warnings`、`cargo check --workspace --all-targets` | 无错误/告警（ARM64 环境使用 clang-cl 配置） |
 | 运行时交互 | release exe + WebView2 CDP：页面/弹窗/状态/标签/日志 | 本地 ARM64 release exe + CDP/日志（见测试报告） | 交互与日志符合预期 |
 | 系统与集成 | 真实托盘/悬浮球/任务栏、Web API/curl、特权服务双会话、安装升级 | 手工 + 工具（浏览器/curl/PowerShell/安装器） | 关键路径通过或如实记录未验证 |
-| 发布校验 | 安装包文件名/大小/SHA-256、Release 资产/说明 | `Get-FileHash`、`gh release view`、`Get-AuthenticodeSignature` | 本地/远端一致；限制说明完整 |
+| 发布校验 | 安装包文件名/大小/SHA-256、Release 资产/说明与 Gitee 公开镜像 | `Get-FileHash`、`gh release view v1.1.0`、Gitee Release/仓库文件校验 | 本地/远端一致；公开镜像仅源码/文档/release；限制说明完整 |
 
 ## 4. 测试环境
 
@@ -109,8 +110,10 @@ pnpm check
 pnpm tauri:build:arm64
 
 # 产物与发布核对
-Get-FileHash dist-installer/KmasterMgr-1.0.1-arm64-setup.exe -Algorithm SHA256
-gh release view v1.0.1 --json tagName,name,url,isDraft,isPrerelease,assets
+Get-FileHash dist-installer/KmasterMgr-1.1.0-arm64-setup.exe -Algorithm SHA256
+gh release view v1.1.0 --json tagName,name,url,isDraft,isPrerelease,assets
+# Gitee Release：https://gitee.com/sanway-tech/KmasterMgr/releases/tag/v1.1.0
+# 公开镜像仓库：https://gitee.com/sanway-tech/KmasterMgr（sanway-tech 账号，仅源码/文档/release）
 
 # 台账校验
 node "<plugin_root>/scripts/ledger.mjs" validate --project .
@@ -132,6 +135,13 @@ node "<plugin_root>/scripts/ledger.mjs" validate --project .
 ### 7.3 安装/升级/服务（待补环境）
 
 - 干净 Windows VM 上验证全新安装、旧版检测原地升级、保留历史数据、服务注册/启动、卸载清理、ARM64 WebView2 检测；管理员/标准用户分别验证权限提示与降级路径。
+
+### 7.4 API Server 配置与令牌手工验证（v1.1.0）
+
+1. 启动应用，在“设置中心 → API 服务”确认默认 `127.0.0.1:8765`；使用组内“访问地址”打开 Web 面板；复制“访问令牌”，在 PowerShell 中用带引号赋值（`$TOKEN = "..."`）执行健康检查、`GET /api/v1/overview/cards` 与 `POST /api/v1/overview/smart-boost/run`。
+2. 修改端口/绑定 IP 并点击“应用配置”：确认提示“已立即生效，无需重启应用”、旧地址停止、新地址可访问、无需重启应用；重启应用后读取 `api-server.json` 恢复配置。
+3. 占用目标端口后再次应用配置或修改为非法 IP/端口：确认显示本地化错误、草稿保留、旧监听仍可用；非法值不调用后端。
+4. 点击“轮换令牌”：确认页面令牌与访问地址更新、旧 token 请求返回 401、新 token 可访问；检查日志/应用数据目录无 token 落盘。
 
 ## 8. 进入与退出准则
 

@@ -158,3 +158,11 @@
 - 验证：`cargo test -p kmastermgr --lib` 391 passed / 5 ignored；`cargo clippy -p kmastermgr --lib --tests -- -D warnings`、`cargo fmt --all -- --check` 通过；前端定向 19 文件 / 346 用例通过（含新增 7 用例）；`vue-tsc --noEmit`、ESLint、Prettier、静态门禁与 `pnpm build:frontend` 通过（locale chunk 预算按实测更新）。
 - 打包：版本 1.1.0；ARM64 未签名 release/NSIS 构建通过；`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`（`NotSigned`）；`KmasterMgr.exe` 46,511,616 字节。
 - 限制：未在真实桌面验证默认自动监听、设置中心热切换/失败回滚的真实网络行为；x64 未构建；未 push/未发布 GitHub Release。
+
+## 11. CL-029 v1.1.0 发布前文档完善（2026-12-25）
+
+- 范围：完善发布前文档体系，重点补充自 v1.0.1 以来的 v1.1.0 改动（CL-026 概览常驻服务 API、CL-027 API Server 绑定 IP/端口配置热应用与访问地址/令牌展示轮换）。
+- 更新内容：`README.md`/`README.zh-CN.md`（v1.1.0 更新章节、API/Token 配置与调用、GitHub/Gitee Release v1.1.0 下载与最新验证状态）；`docs/product-features.md`（自 v1.0.1 更新、概览常驻服务 API 使用、各功能使用步骤、设置中心 API 服务、完整 API 表与 v1.1.0 安装/升级/限制）；`docs/user-guide.md`（v1.1.0 变化、安装包 v1.1.0、API 服务配置/Token 获取/curl 示例/接口速查/数据位置/401/409 等 FAQ）；`docs/test-plan.md`、`docs/test-points.md`（新增 TP-SVC-014~018）、`docs/test-cases.md`（新增 TC-WEB-010~014）、`docs/product-testing.md`（v1.1.0 基线、发布前清单、文档检查）；`docs/README.md` 与 `.dev` 索引/台账。
+- 附带修正：`src/locales/en-US.json` 中 `settings.apiServer.failed` 去掉末尾句点以通过 i18n 紧凑文案门禁（无行为变化）。
+- 验证：`pnpm test` 全量 265 文件 / 2825 用例通过（修复前已跑出 1 个 i18n 标点失败并修正后复验）；`pnpm check:i18n`/`check:identity`/`check:source-language` 与 Prettier 通过；文档相对链接 99 个 0 缺失；`ledger.mjs validate` 通过。
+- 说明：本轮仅文档与一处 locale 标点，未修改产品行为或重建安装包；v1.1.0 安装包 SHA-256 仍为 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`。
