@@ -1,7 +1,7 @@
 # 用户意图台账（自动生成，请勿手改；源：intent-ledger.json）
 
-- 生成时间：2026-12-24T19:48:06+08:00
-- 条目统计：总 48 / enable 48 / disable 0
+- 生成时间：2026-12-25T09:55:24+08:00
+- 条目统计：总 49 / enable 49 / disable 0
 
 | ID | 意图名称 | 分类 | 来源 | 状态 | 纳入文档 | 实现 |
 |---|---|---|---|---|---|---|
@@ -53,6 +53,7 @@
 | INT-0046 | 移除 Windows 托盘指标图标 | 项目需求/界面需求 | user | enable | docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md<br>docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md<br>docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | done |
 | INT-0047 | 悬浮托盘图标直接显示托盘弹窗 | 项目需求/界面需求 | user | enable | docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md<br>docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md<br>docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | done |
 | INT-0048 | CL-023 完善后提交 push 并打包发布新版本 | 项目需求/部署需求 | user | enable | docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md<br>docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md<br>docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | done |
+| INT-0049 | 完善全套产品说明、使用手册、README 与测试文档 | 规范/文档规范 | user | enable | README.md<br>README.zh-CN.md<br>docs/README.md<br>docs/product-requirements.md<br>docs/product-design.md<br>docs/product-features.md<br>docs/user-guide.md<br>docs/test-plan.md<br>docs/test-points.md<br>docs/test-cases.md<br>docs/product-testing.md | done |
 
 ## 明细
 
@@ -297,7 +298,7 @@
 - 时间：2026-12-24T09:35:33+08:00｜分类：项目需求/功能需求｜来源：user｜状态：enable
 - 内容：修复部署后打开应用时主界面打不开、托盘弹窗没有数据（托盘指标可显示）、托盘弹窗 Quit 与右键托盘“退出”均无响应的启动阻塞缺陷，确保主界面、托盘弹窗数据与退出功能恢复正常。
 - 原文：「部署完成后打开应用，主界面打不开，托盘弹窗没有数据，托盘指标可以显示」 「点击托盘弹窗quit也退不出来」 「右键托盘图标，点击 “退出” 也没响应」
-- 关联：INT-0022(supplements)、INT-0027(supplemented_by)、INT-0046(supplemented_by)、INT-0047(supplemented_by)
+- 关联：INT-0022(supplements)、INT-0027(supplemented_by)、INT-0046(supplemented_by)、INT-0047(supplemented_by)、INT-0049(supplemented_by)
 - 纳入文档：—
 - 实现：done — 已定位为 boost_ball_set_visible 同步 Tauri 命令在 UI 线程创建悬浮球 WebView 造成主线程死锁；改为 async + run_blocking 工作线程并提交推送 2083d307；重建 ARM64 安装包后本地运行时回归通过：主窗口渲染概览、托盘弹窗显示 CPU 与应用数据、boost-ball 窗口创建可见、resident_quit 退出 exit_code=0。
 
@@ -474,3 +475,11 @@
 - 关联：INT-0025(supplements)
 - 纳入文档：docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md、docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md、docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
 - 实现：done — CL-023 已提交并 push main（18cc3ea8），版本 1.0.1 已构建 ARM64 未签名安装包并发布 GitHub Release v1.0.1（PRG-0023）。
+
+### INT-0049 完善全套产品说明、使用手册、README 与测试文档
+- 时间：2026-12-25T10:05:00+08:00｜分类：规范/文档规范｜来源：user｜状态：enable
+- 内容：生成/更新完善完整的 v1.0.1 产品说明（包含所有详细的功能和使用说明）、产品使用手册、README 文档与产品测试文档（测试方案、测试点、测试用例），并同步文档索引与台账。
+- 原文：「帮我生成/更新完善完整的产品的产品说明（包含所有的详细的功能和使用说明）文档、产品使用手册，readme文档、和产品测试文档（产品测试方案、产品测试点、测试用例）」
+- 关联：INT-0026(supplements)
+- 纳入文档：README.md、README.zh-CN.md、docs/README.md、docs/product-requirements.md、docs/product-design.md、docs/product-features.md、docs/user-guide.md、docs/test-plan.md、docs/test-points.md、docs/test-cases.md、docs/product-testing.md
+- 实现：done — CL-024 已完成：重写 README.md/README.zh-CN.md，完善 docs/product-features.md、docs/user-guide.md、docs/product-requirements.md、docs/product-design.md、docs/README.md；重写 docs/test-plan.md、docs/test-cases.md、docs/product-testing.md 并新增 docs/test-points.md；同步 .dev 索引/状态/台账，链接/身份/语言/台账校验通过。

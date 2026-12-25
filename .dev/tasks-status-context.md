@@ -1,7 +1,7 @@
 # Tasks Status Context
 
-- 最后更新：2026-12-24
-- 当前执行节点：T24（已完成）；CL-001 ~ CL-023 与 T18~T24 已完成，v1.0.1 已发布
+- 最后更新：2026-12-25
+- 当前执行节点：T25（已完成）；CL-001 ~ CL-024 与 T18~T25 已完成，v1.0.1 已发布
 
 ## 任务状态
 
@@ -33,6 +33,7 @@
 | T22 | t-022 | completed | CL-021 交互缺陷修复：启动项过期会话自动重扫重试、悬浮球整球拖动/右键原生菜单/隐藏同步/双击仅安全内存整理、内存清理方案状态机与开关/移除 W、主题颜色“经典”；前端测试/门禁/构建与运行时 CDP 回归通过；ARM64 未签名包 18,666,621 字节 SHA-256 `A5A44A0C...1E3C04` 已重建 |
 | T23 | t-023 | completed | CL-022 深度清理/启动项清理修复：启动项预置方案与待应用标签页、深度清理确认框预选与高权限清理助手、移除软件管理标签栏提示；pnpm test 261 文件/2811 用例、门禁/构建、Rust protocol 4 与宿主 380 passed/5 ignored、ARM64 未签名包 18,720,159 字节 SHA-256 `52D6E3EB...CA56DE`、运行时 CDP 回归通过；真实 UAC 端到端未验证 |
 | T24 | t-024 | completed | CL-023 Windows 托盘仅保留品牌图标与悬浮直接弹出托盘面板；`cargo test -p kmastermgr --lib` 381 passed/5 ignored、clippy/fmt、`pnpm test` 261 文件/2811 用例、ARM64 未签名安装包 18,839,602 字节 SHA-256 `583D9CEF...C794` 与运行时 `tray_handles=1` 验证通过；GitHub Release v1.0.1 已发布 |
+| T25 | t-025 | completed | CL-024 全套产品文档与测试文档完善：README/产品功能/使用手册/PRD/设计/测试方案/测试点/测试用例/产品测试文档同步至 v1.0.1；文档链接与 `check:identity`/`check:source-language` 验证通过，未改源码 |
 
 ## 检查点
 

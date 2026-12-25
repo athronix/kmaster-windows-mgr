@@ -1,483 +1,203 @@
 <h1 align="center">
-  <img src="public/mangodisk.svg" width="40" alt="虚拟机管家 应用图标"> 虚拟机管家 - 磁盘清理
+  <img src="public/kmaster.png" width="44" alt="虚拟机管家 应用图标"> 虚拟机管家（KmasterMgr）
 </h1>
 
-<p align="center">适用于 <b>macOS</b>、<b>Windows</b> 和 <b>Linux</b> 的开源磁盘清理与空间分析工具</p>
+<p align="center">面向 Windows 的磁盘清理、空间分析、系统优化与实时资源监控桌面工具</p>
 
 <p align="center">
-  <a href="README.md">English</a> · 简体中文 · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.ru.md">Русский</a> · <a href="README.pt-BR.md">Português (Brasil)</a>
+  <b>当前版本：v1.0.1</b> · Windows ARM64（未签名内部构建）· Tauri 2 + Rust + Vue 3
 </p>
 
-<p align="center">
-  <a href="https://github.com/harry0703/KMaster/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/harry0703/KMaster?display_name=tag&sort=semver"></a>
-  <img alt="支持 macOS" src="https://img.shields.io/badge/macOS-supported-111827?logo=apple&logoColor=white">
-  <img alt="支持 Windows" src="https://img.shields.io/badge/Windows-supported-2563eb?logo=windows&logoColor=white">
-  <img alt="支持 Linux" src="https://img.shields.io/badge/Linux-supported-f59e0b?logo=linux&logoColor=white">
-  <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white">
-  <img alt="Rust Core" src="https://img.shields.io/badge/core-Rust-b7410e?logo=rust&logoColor=white">
-</p>
+> 当前版本的完整产品文档、使用手册与测试文档见 [`docs/README.md`](docs/README.md)。本文是项目总览与快速入口；历史英文/多语言 README 可能滞后，以本文件与 `docs/` 为准。
 
-<p align="center">
-  <a href="https://sanway.tech/zh">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-00-overview.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-00-overview.jpg?ver=3.0.0">
-      <img src="https://assets.sanway.tech/images/screenshots/zh/light-00-overview.jpg?ver=3.0.0" width="1200" alt="KMaster 概览界面">
-    </picture>
-  </a>
-</p>
+## 这是什么
 
-<p align="center">
-  <a href="https://sanway.tech/zh/download">
-    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20KMaster-238636?style=for-the-badge" alt="下载 KMaster">
-  </a>
-  <br>
-  <a href="https://github.com/harry0703/KMaster/releases/latest">GitHub 发布版本</a> · <a href="#下载与安装">安装指南</a>
-</p>
+虚拟机管家（英文名 **KmasterMgr**，包标识 `tech.sanway.kmaster`）是基于 MangoDisk / KMaster 3.0.1（GPL-3.0-only）改造的 Windows 桌面工具，由晟为数科（深圳）科技有限公司 / Sanway Tech Ltd. 维护。应用使用 Rust Core 负责文件系统访问、扫描、清理、启动项、监控与高权限任务边界，Vue 3 前端只负责用户交互与展示。
 
-## KMaster 能做什么
+核心目标：
 
-### 存储空间
+- **安全清理**：扫描默认只读，清理前展示预览与确认，执行后验证并写入操作历史；保护路径、系统关键进程与用户数据。
+- **一目了然**：CPU、GPU、内存、网络、磁盘与温度/功耗/电池/磁盘健康等实时状态，支持托盘弹窗、任务栏显示、桌面悬浮窗与桌面悬浮加速球。
+- **Windows 体验**：启动项清理支持预置方案与“待应用启动配置项”；深度清理支持关闭阻塞应用与受控高权限清理助手；软件卸载支持自动扫描与残留清理。
+- **可验证交付**：前端 Vitest、Rust 单元/协议测试、静态门禁、ARM64 NSIS 安装包与 GitHub Release 资产均记录大小与 SHA-256。
 
-#### 1. 深度清理
+## 功能总览
 
-日常应用、开发工具和 AI 工具留下的缓存、构建产物与本地模型，常常散落在各处，不知不觉就占用大量磁盘空间。KMaster 把它们集中找出来，省去逐个翻找隐藏目录的麻烦：
+### 我的电脑与一键智能加速
 
-- **系统与用户缓存**：清理系统临时文件、诊断数据和可重新生成的缓存，释放长期占用的空间。
-- **应用缓存**：清理常用应用的缓存、日志、更新包和临时文件，避免它们越积越多。
-- **浏览器数据**：清理 Chrome、Edge、Firefox、Brave、Arc、Opera 等浏览器的缓存和临时网页数据。
-- **开发工具与 Xcode**：清理包管理器、IDE、编译工具产生的缓存，以及 Xcode 开发数据，快速释放空间。
-- **容器缓存**：清理 Docker 等容器工具的闲置构建缓存和可重新生成的数据。
-- **项目构建产物**：清理 Node.js、Rust、Gradle、Swift、Python、.NET、Godot、CMake 等项目中可重新生成的依赖、缓存和构建目录。
-- **AI 工具**：清理 ChatGPT、Codex、Claude 等工具留下的缓存、旧日志和临时下载文件，无需逐个查找数据目录。
-- **AI 模型**：查看 Ollama、LM Studio、Hugging Face、ComfyUI 等本地模型占用的空间，删除不再需要的模型。模型需手动选择；清理后如需再次使用，要重新下载。
-- **应用优化**：在不影响正常使用的前提下，减小受支持应用的体积。
+- 顶部电脑加速主视觉：显示可加速项数量、预计释放内存与磁盘空间，提供一键加速、进行中进度与取消、完成摘要。
+- 一键智能加速并行执行三项：内存清理（安全内存工作集整理）、C 盘深度清理（智能推荐安全规则）、启动项清理（智能推荐安全方案，仅禁用纯用户应用启动项，保留系统/安全/输入法/驱动/注册表等受保护项）。
+- 设备状态卡片：CPU、GPU、内存、CPU 温度、当前网速（上/下行）、磁盘读写。
+- 设备信息卡片：设备名称、CPU、内存、GPU、系统版本与架构、运行时间，可一键复制。
+- 启动项卡片：启动项总数、已启用/已禁用/残留项统计。
+- 磁盘空间卡片：系统盘使用率、进度条、已用/可用/总容量，可进入空间分析。
 
-智能推荐可帮你快速选出适合清理的项目。你也可以逐项确认，并在清理前查看预计可释放的空间。
+### 清理加速
 
-#### 2. 大文件清理
-
-快速找出最占空间的大文件，集中查看旧安装包、视频、归档文件等，不用再逐层翻目录。
-
-#### 3. 重复文件清理
-
-根据文件内容识别重复项，避免把同名但内容不同的文件误判为重复。智能选择会为每组至少保留一份，方便清理多余副本。
-
-#### 4. 磁盘空间分析
-
-##### 空间分布
-
-直观看清磁盘空间的去向。可在**矩形图**和**旭日图**之间切换，自定义显示层级，并结合文件列表逐层浏览，快速找到最占空间的目录和文件。
-
-##### 空间变化
-
-磁盘空间突然少了？开启扫描记录后，对比同一磁盘或文件夹的两次扫描，就能看到哪些文件和文件夹的占用发生了变化、变化了多少。清理后再扫一次，还能确认空间是从哪里腾出来的。
-
-### 隐私与安全
-
-#### 5. 隐私清理
-
-清理浏览记录、搜索记录、Cookie、最近使用项目和剪贴板内容，减少浏览器、应用和系统留下的使用痕迹，降低个人隐私泄露的风险。
+- **内存清理**：摘要显示内存占用与可释放估算；进程列表展示内存占用、清理建议与开关；清理方案包含“智能清理”“同时清理高占用进程”“用户自定义”。当前应用、文件资源管理器与系统进程始终保留；所选进程先请求正常退出，再整理内存工作集。
+- **深度清理**：按系统缓存、浏览器数据、开发工具、项目构建产物、AI 工具与本地模型等分类扫描（372 个规则源文件，规则声明式 TOML，文案多语言）。支持选择清理来源、权限/读取受限提示、AI 解读与操作历史。确认框打开时默认预选阻塞清理的运行中应用，标题为“需要关闭运行中的应用”，主按钮显示“关闭 N 个应用并继续”；结果存在失败项时提供“重新清理未完成项”。普通权限进程的标准深度清理通过受控高权限执行助手运行（首次触发一次 Windows UAC 授权；已提权进程直接本地执行；启动前取消授权或启动失败回退本地；启动后失败不重试，避免重复删除）。
+- **大文件清理**：按最小文件大小、位置与文件类型筛选，扫描并排序大文件，支持定位文件与批量彻底删除（删除前确认，受保护/无法访问的文件自动跳过）。
+- **重复文件清理**：按文件内容精确识别重复项（不使用文件名猜测，不混入相似图片语义）；智能选择每组至少保留一份，支持保留规则（路径最短/文件名最短/最早修改/最近修改）、受保护位置保护与批量删除确认。
+- **磁盘空间分析**：矩形图 / 旭日图切换、层级深度调整、目录钻取与文件列表、大小/占比排序、选择并彻底删除、导出分析结果（格式/深度/条目上限可调）、重新扫描与扫描排除。
+- **隐私数据清理**：覆盖浏览器活动/账户状态、应用活动、系统活动等分类；支持时间范围（最近 1 小时/今天/最近 7 天/全部时间）、来源与 Profile 选择、智能推荐/全部/手动选择、权限受限提示、清理确认与执行结果。
+- **启动项清理**：管理启动文件夹、计划任务、注册表启动、服务、高级自动运行、商店应用任务等来源；支持全部/已启用/已禁用/残留项筛选、显示系统项、详情/复制/定位、查看配置与备份恢复（备份值 `KMasterStartupRestoreV1`）。底栏清理方案提供“保持当前选择”（系统现状）与“智能推荐”（仅禁用纯用户应用的启动文件夹、计划任务、高级自动运行及更新相关项，保留系统服务、安全防护、输入法、驱动、系统计划任务、注册表启动等）；手动调整开关与预设集合不同时自动出现并选中“自定义”，改回一致集合后“自定义”消失。存在待改动时，清理加速与系统工具标签栏动态显示“待应用启动配置项”标签页（带数量），进入待应用视图查看待启用/待停用项并按禁用/启用分批应用更改；启动项 catalog 会话过期会自动刷新重试一次。
 
 ### 系统工具
 
-#### 6. 应用卸载与残留清理
+- **系统优化**：顶部标签栏包含“待应用更改配置项”、性能响应、效率体验、隐私与干扰、存储维护、游戏体验、外观偏好，并直接显示对应数量；提供保持当前设置、智能推荐、性能优先、隐私优先、自定义方案。扫描只读；应用前展示风险/高影响确认（智能推荐不会自动选择高影响项），支持管理员授权取消的已变更提示、重新检查与“恢复优化前设置”。另有受控特权优化规则（仅低风险 HKLM 白名单，备份位于 `%ProgramData%\KMaster\optimization-backup.json`）。
+- **系统维护**：包含系统修复、网络维护、搜索与界面等分类；扫描只读，执行前确认与管理员授权提示，支持进度/步骤/耗时显示、取消等待、停止、重试、需重新检查提示与诊断错误信息（如工具不可用、权限不足、超时等）。
 
-卸载应用时一并清理相关缓存、设置和残留文件，避免应用删了，空间却没真正释放出来。对可能包含个人文件的内容会谨慎处理，降低误删风险。
+### 软件管理
 
-#### 7. 启动项管理
+- 标签页包含应用市场、应用分类、应用更新、**应用卸载**；应用市场/分类/更新为暂未开放占位，标签栏不再显示“应用市场、分类和更新暂未开放”提示。
+- 应用卸载在无有效缓存时自动扫描，缓存有效期 1 天；卸载、记录移除、重新扫描等行为更新缓存。
+- 支持搜索、按卸载状态筛选、按名称/状态/大小排序、查看应用与组件详情、定位文件、选择并批量卸载；卸载前预检应用是否变化、需要时先关闭运行中的应用、管理员授权提示（取消授权不会删除应用）；支持部分完成/失败结果与操作历史，以及已卸载应用残留扫描与彻底删除。
 
-关闭不必要的启动项，减少开机等待和后台资源占用；需要时可随时恢复。
+### 桌面悬浮加速球
 
-#### 8. 系统优化
+- 独立透明置顶窗口（`boost-ball`），按高保真设计为 56×280 深色竖版胶囊：盾牌拖拽、内存占比环、下载/上传速率、CPU 占用与温度、火箭点火动效与整理浮层。
+- 整球可按住拖动；双击内存占用环仅执行安全内存释放（`releaseMemory`），不触发磁盘/启动项清理；右键原生菜单可打开主界面、进入设置或隐藏悬浮球。
+- 设置中心提供“隐藏桌面悬浮加速球”开关（隐藏后仍可重新显示）以及悬浮窗外观/行为设置：布局（横向/纵向）、字号、加粗、分隔线、背景、不透明度、置顶、锁定、贴边吸附、全屏隐藏、鼠标穿透（穿透后可通过托盘菜单关闭）。
 
-调整影响性能或日常使用的不必要设置，兼顾性能、隐私和个人习惯，让系统更流畅、更顺手。
+### 系统监控、托盘、任务栏与托盘弹窗
 
-#### 9. 系统维护
+- 实时监控 CPU/GPU/内存/网络/磁盘/电池与温度/功耗/风扇/磁盘健康等；不可用/未连接/已过期等状态如实显示占位，不伪造 0。
+- **Windows 托盘（v1.0.1）**：仅保留虚拟机管家品牌图标，不再生成 D / 网络上下行 / M / C 等指标托盘图标；鼠标悬浮品牌图标不显示原生 tooltip 摘要，直接弹出托盘弹窗；左键点击切换弹窗；重复悬浮不会关闭已打开面板；托盘右键菜单提供打开主界面、设置、鼠标穿透开关与退出。
+- **托盘弹窗**：包含概览、CPU、GPU、内存、磁盘、网络、电源等标签页（无电池时自动去掉电源页），显示资源详情、趋势、应用资源列表，并提供内存释放按钮与释放设置（自动释放开关、检查间隔、内存阈值、跳过前台应用、排除应用）、打开主界面/设置/退出入口。
+- **显示与外观设置**：显示模式（Windows：任务栏/悬浮窗/两者；macOS：菜单栏/悬浮窗/两者；Linux：托盘/悬浮窗/两者）；显示项选择与拖动排序、Logo 开关；颜色提示条件与颜色规则；任务栏对齐方式（自动/靠左/靠右）、显示器选择/识别、紧凑模式、显示背景；GPU/磁盘/网络接口/风扇选择；CPU 温度 Windows 温度服务/驱动管理与安全降级（当前 ARM64 虚拟机无传感器时显示“—”）。
+- Windows 任务栏布局空间不足、不受支持或 Explorer 未就绪时使用安全降级状态（不再产生指标托盘图标），可通过品牌托盘弹窗查看监控。
 
-修复搜索异常、图标错乱、无声或网络连接异常等常见问题，无需手动排查或输入复杂命令。
+### 设置中心、AI、历史与反馈
 
-#### 10. 右键菜单（Windows）
+- **设置中心**：界面语言（11 种语言）、显示主题（亮色/暗色/跟随系统）、主题颜色（经典/暖灰）、隐藏桌面悬浮加速球、开机启动、文件夹右键菜单集成（“使用 虚拟机管家 分析空间”）、系统状态/悬浮窗/任务栏显示配置、扫描排除、AI 功能开关与配置、忽略清理读取失败提示、完全磁盘访问权限引导、诊断日志文件夹、问题反馈、关于/版本/软件更新/项目链接/第三方许可证。
+- **AI管家与 AI 解读**：左侧 AI管家 导航为暂未开放占位；AI 解读集成在深度清理、启动项、系统优化/维护等条目旁，支持官方免费服务与 OpenAI 兼容自定义服务（Base URL、模型、API Key、自定义请求头、推理模式、温度/Max Tokens），可停止生成并反馈评价；AI 仅提供解释，不直接获得执行权限，发送条目名称/用途/完整路径而不发送文件内容。
+- **任务中心与操作历史**：任务中心显示特权服务任务状态（排队中/执行中/已完成/部分完成/失败/已取消），可刷新与取消；操作历史记录清理、隐私清理、大文件/重复文件/空间分析删除、应用卸载、启动项修改、系统优化等结果、预计/实际释放空间、成功/失败明细与筛选，支持清空确认。
+- **通知与反馈**：后台更新检查在设置中心显示提示，关于对话框支持检查更新、下载/安装/重启（需签名/更新配置）；问题反馈可导出诊断日志归档（注意个人路径）；日志路径 `%LOCALAPPDATA%\tech.sanway.kmaster\logs\KmasterMgr.log`（按大小轮转，不含 token/密码/文档内容）。
 
-按菜单位置或所属应用查看条目，可禁用、恢复或删除可管理的菜单项，也能按文件类型分别调整，让右键菜单更清爽。
+### 局域网 Web 面板与开放 API
 
-还可添加复制路径、打开终端等常用操作，以及系统工具入口。
+- Web HTTP 服务与 API 仍随应用保留：默认关闭，启用后默认端口 `47810`，绑定本机私有地址；访问 URL 为 `http://{ip}:{port}/?token={token}`，页面无令牌输入框，从 URL 读取 token。
+- 当前界面已移除内存清理页的 `W` 快捷入口；需要时可通过既有 Tauri 命令/开发接口（`web_panel_set_enabled` 等）启用与轮换令牌。
+- 主要接口（均需 `Authorization: Bearer <token>`）：`GET /api/v1/health`、`GET /api/v1/monitor/snapshot`、`GET /api/v1/boost/config`、`GET /api/v1/boost/plan`、`POST /api/v1/boost/run`、`GET /api/v1/boost/last`；第三方 App 可仅用 `monitor/snapshot` 与 `boost/run` 完成监控与一键加速。
+- 安全建议：仅在可信私有网络启用，不要映射到公网；HTTP 不带 TLS；token 仅存进程内存。
 
-### 活动记录
+### Windows 右键菜单与 Explorer 集成
 
-#### 11. 操作历史
+- 设置中心“文件夹右键菜单”开关可在文件夹右键菜单中显示“使用 虚拟机管家 分析空间”，从菜单触发后会在主窗口中排队/打开空间分析；开关失败可重试并查看日志。
+- 系统优化中提供 Windows Explorer 相关选项（例如使用经典右键菜单、移除“投射到设备”等），需按风险提示逐项确认。
 
-每次清理和系统调整都有记录，方便查看释放了多少空间、哪些操作已完成，以及是否有需要处理的问题。
+### CLI
 
-## 系统监控
+仓库保留独立命令行工具 `kmaster`（crate `kmastermgr-cli`），与桌面应用共享 Core 清理引擎：
 
-实时监控 CPU、GPU、内存、网络和磁盘状态，了解资源占用情况及变化趋势。在支持的设备上，还可查看温度、功耗、电池状态和磁盘健康信息。
+```sh
+# 扫描并显示可清理内容，不修改任何文件
+kmaster clean
 
-无需打开主窗口，通过菜单栏、任务栏、系统托盘或桌面悬浮窗即可查看电脑状态，显示内容与外观均可自定义。
+# 使用与桌面应用一致的智能推荐执行清理
+kmaster clean --apply
 
-## AI 解读
+# 预览所有可选内容但不删除
+kmaster clean --apply --selection all --dry-run
 
-看不懂某个条目，或不确定操作后的影响？AI 解读会结合条目说明和当前扫描结果，说明用途与注意事项，帮你判断是否需要处理。
+# 机器可读 JSON 输出
+kmaster clean --format json --no-progress
+```
 
-深度清理内置规则、隐私清理、启动项管理、系统优化和系统维护均支持在条目旁查看。
+非交互环境执行清理需显式传入 `--yes`；完整选项见 `kmaster clean --help`。CLI 需从源码构建：`pnpm cli:build`（产物位于 Cargo 目标目录）。
 
-## 界面预览
-
-<p align="center">
-  <strong>深度清理</strong><br>
-  <sub>清理积累的缓存、构建产物和不再需要的 AI 模型，为需要的内容腾出空间</sub>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-01-deep-cleanup.jpg?ver=3.0.0">
-    <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-01-deep-cleanup.jpg?ver=3.0.0">
-    <img src="https://assets.sanway.tech/images/screenshots/zh/light-01-deep-cleanup.jpg?ver=3.0.0" width="1200" alt="KMaster 深度清理界面">
-  </picture>
-</p>
-
-<p align="center">
-  <strong>空间分布</strong><br>
-  <sub>直观看清空间去向，快速定位占用最多的内容</sub>
-</p>
-
-<p align="center">
-  <a href="https://assets.sanway.tech/images/screenshots/zh/light-05-disk-space-analysis.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-05-disk-space-analysis.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-05-disk-space-analysis.jpg?ver=3.0.0">
-      <img src="https://assets.sanway.tech/images/screenshots/zh/light-05-disk-space-analysis.jpg?ver=3.0.0" width="1200" alt="KMaster 磁盘空间分析界面">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <strong>空间变化</strong><br>
-  <sub>对比两次扫描，看清哪些文件和文件夹的占用增加或减少</sub>
-</p>
-
-<p align="center">
-  <a href="https://assets.sanway.tech/images/screenshots/zh/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
-      <img src="https://assets.sanway.tech/images/screenshots/zh/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" width="1200" alt="KMaster 空间变化界面的扫描对比结果">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <strong>系统监控</strong><br>
-  <sub>CPU、内存、网络和磁盘状态一目了然</sub>
-</p>
-
-<p align="center">
-  <a href="https://assets.sanway.tech/images/screenshots/zh/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
-      <img src="https://assets.sanway.tech/images/screenshots/zh/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" width="1200" alt="macOS 菜单栏与 KMaster 的 CPU、内存和磁盘监控面板">
-    </picture>
-  </a>
-</p>
-
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <strong>大文件清理</strong><br>
-      <sub>快速锁定最占空间的文件，避免逐层翻找</sub><br><br>
-      <a href="https://assets.sanway.tech/images/screenshots/zh/light-02-large-file-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-02-large-file-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-02-large-file-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.sanway.tech/images/screenshots/zh/light-02-large-file-cleanup.jpg?ver=3.0.0" width="100%" alt="KMaster 大文件清理界面">
-        </picture>
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <strong>重复文件清理</strong><br>
-      <sub>清理重复副本，智能选择为每组至少保留一份</sub><br><br>
-      <a href="https://assets.sanway.tech/images/screenshots/zh/light-03-duplicate-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-03-duplicate-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-03-duplicate-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.sanway.tech/images/screenshots/zh/light-03-duplicate-cleanup.jpg?ver=3.0.0" width="100%" alt="KMaster 重复文件清理界面">
-        </picture>
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <strong>启动项管理</strong><br>
-      <sub>减少不必要的自启动程序，加快登录并降低后台占用</sub><br><br>
-      <a href="https://assets.sanway.tech/images/screenshots/zh/light-06-startup-items.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-06-startup-items.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-06-startup-items.jpg?ver=3.0.0">
-          <img src="https://assets.sanway.tech/images/screenshots/zh/light-06-startup-items.jpg?ver=3.0.0" width="100%" alt="KMaster 启动项管理界面">
-        </picture>
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <strong>应用卸载与残留清理</strong><br>
-      <sub>卸载应用并清理关联残留，释放更多磁盘空间</sub><br><br>
-      <a href="https://assets.sanway.tech/images/screenshots/zh/light-04-app-uninstaller.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-04-app-uninstaller.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-04-app-uninstaller.jpg?ver=3.0.0">
-          <img src="https://assets.sanway.tech/images/screenshots/zh/light-04-app-uninstaller.jpg?ver=3.0.0" width="100%" alt="KMaster 应用卸载界面">
-        </picture>
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <strong>系统优化</strong><br>
-      <sub>兼顾性能、隐私和使用习惯，让系统更流畅、更顺手</sub><br><br>
-      <a href="https://assets.sanway.tech/images/screenshots/zh/light-07-system-optimization.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-07-system-optimization.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-07-system-optimization.jpg?ver=3.0.0">
-          <img src="https://assets.sanway.tech/images/screenshots/zh/light-07-system-optimization.jpg?ver=3.0.0" width="100%" alt="KMaster 系统优化界面">
-        </picture>
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <strong>系统维护</strong><br>
-      <sub>修复常见系统问题，省去手动排查的麻烦</sub><br><br>
-      <a href="https://assets.sanway.tech/images/screenshots/zh/light-08-system-maintenance.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-08-system-maintenance.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-08-system-maintenance.jpg?ver=3.0.0">
-          <img src="https://assets.sanway.tech/images/screenshots/zh/light-08-system-maintenance.jpg?ver=3.0.0" width="100%" alt="KMaster 系统维护界面">
-        </picture>
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <strong>隐私清理</strong><br>
-      <sub>减少活动痕迹留存，更好地保护日常隐私</sub><br><br>
-      <a href="https://assets.sanway.tech/images/screenshots/zh/light-09-privacy-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.sanway.tech/images/screenshots/zh/dark-09-privacy-cleanup.jpg?ver=3.0.0">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.sanway.tech/images/screenshots/zh/light-09-privacy-cleanup.jpg?ver=3.0.0">
-          <img src="https://assets.sanway.tech/images/screenshots/zh/light-09-privacy-cleanup.jpg?ver=3.0.0" width="100%" alt="KMaster 隐私清理界面">
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
-
-## 安全与清理规则
+## 安全与数据边界
 
 > [!IMPORTANT]
-> **KMaster 始终将数据安全置于清理效果之上。**
->
-> 所有清理规则和系统优化项，都必须明确安全边界并通过真实系统验证，才会纳入正式版本。
+> 清理、彻底删除、卸载和系统优化可能不可恢复。执行前请确认所选项目并备份重要数据。
 
-KMaster 默认以只读方式扫描。通过界面进行清理、删除文件、卸载应用或修改系统设置前，会先列出相关内容，确认后才执行；操作结果保存在历史记录中。
-
-系统优化只执行内置且经过验证的设置项，不支持任意注册表路径、终端命令或脚本。更改后会重新读取系统状态；高风险、需要管理员权限或重启的项目会提前提示。
-
-KMaster 独立维护清理规则。第三方项目仅作为线索；候选规则必须核对可靠来源、明确安全边界，并通过真实系统验证后才会收录。无法确认安全的内容不会加入规则库。
-
-完整规则库及修改记录均公开可查：[查看 KMaster 清理规则库](https://github.com/harry0703/KMaster/tree/main/src-tauri/crates/mangodisk-core/rules)。
-
-### 使用注意事项
-
-> [!CAUTION]
->
-> 1. 清理、彻底删除和卸载后可能无法恢复。操作前请确认所选内容，并备份重要数据。
-> 2. 执行系统维护、修改启动项或系统设置前，请确认相关项目的用途和影响。
-> 3. 部分系统优化可能影响系统安全、隐私、续航或更新策略。
+- 扫描默认只读；交互式清理/删除/卸载/系统修改前显示预览或确认；永久删除不可撤销。
+- 清理规则与系统优化规则声明在 Core 资源目录；清理执行受受保护路径、排除项、reparse point/链接策略、取消与验证边界约束。
+- 高权限操作：`KMasterPrivileged` Windows 服务仅通过本地命名管道通信，使用协议 v2（长度前缀 JSON 帧、能力白名单、任务隔离）；当前注册能力为 `cpuTemperature`、`boost`、`optimization`。深度清理使用受控 elevation broker 启动一次性高权限清理助手（摘要/nonce 校验、取消与父进程存活检测、Core 清理流程）；取消 UAC 或启动前失败会安全回退本地流程。
+- 启动项关闭只影响以后自动启动，不会停止当前运行中的程序或服务；部分服务可能受系统权限限制无法更改。
+- 不可用指标显示 `—`/`--`/`null`，不伪造 0；观测释放量为系统级前后采样差值，不代表逐进程精确相加。
+- 日志不记录 token、密码或文档内容；原始机器日志与私有数据不提交仓库。
 
 ## 下载与安装
 
-可从 [官网下载页](https://sanway.tech/zh/download) 或 [GitHub Releases](https://github.com/harry0703/KMaster/releases/latest) 下载安装包，按你的系统选择安装方式。
+### 最新版本 v1.0.1
 
-### macOS
+- GitHub Release：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.1>
+- 资产：`KmasterMgr-1.0.1-arm64-setup.exe`（Windows ARM64，内部未签名构建）
+- 大小：18,839,602 字节
+- SHA-256：`583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`
+- 本地副本：`dist-installer/KmasterMgr-1.0.1-arm64-setup.exe`
+- 当前未提供 x64 原生安装包；x64 MSVC 工具链未在本机验证。安装包与二进制均为 `NotSigned`，Windows 可能提示未知发布者，请先核对 SHA-256。
 
-**系统要求：** macOS Monterey 12.5 或更高版本。
+### 安装步骤
 
-**Homebrew 安装：**
+1. 下载对应架构安装包（当前发布 ARM64 原生包）。
+2. 运行安装程序，按提示完成安装（默认当前用户安装目录 `%APPDATA%\kmaster-windows-manager`）；注册 `KMasterPrivileged` 服务需要管理员权限。
+3. 已有旧版本时安装器会检测原安装目录并原地更新，保留历史数据并跳过旧卸载页。
+4. 启动 `KmasterMgr.exe`。主窗口左侧为一级导航（我的电脑、清理加速、系统工具、AI管家、软件管理、设置中心），底部为任务中心、操作历史与收起/展开侧边栏。
+5. 按需在“设置中心”配置语言、主题、开机启动、扫描排除、显示项与托盘/任务栏/悬浮窗行为。
 
-```sh
-brew install --cask harry0703/tap/mangodisk
-```
+### 系统要求
 
-**手动安装：** 从 [官网下载页](https://sanway.tech/zh/download) 下载 DMG 文件，打开后将 KMaster 拖入“应用程序”文件夹。
+- Windows 10 / 11（Windows 11 ARM64 为当前验证环境，Build 26200）。
+- WebView2 Runtime ≥ 111。
+- 需要管理员权限的功能：服务注册、部分系统优化/维护项、启动项/服务修改、深度清理 UAC 助手等。
+- 当前 ARM64 虚拟机/无温度传感器环境无法读取真实 CPU 温度，界面显示“—”；需受支持的硬件并在设置中启用 Windows 温度能力。
 
-### Windows
+## 文档导航
 
-**系统要求：** 64 位 Windows 10 或更高版本。
+| 文档 | 内容 |
+|------|------|
+| [文档中心](docs/README.md) | 文档总索引、版本与约束 |
+| [产品功能详细说明](docs/product-features.md) | 全部功能模块、行为、限制与使用流程 |
+| [产品使用手册](docs/user-guide.md) | 安装、界面、逐页操作、设置、托盘/悬浮球、Web/API、FAQ |
+| [产品需求文档（PRD）](docs/product-requirements.md) | 产品目标、范围、需求与验收标准 |
+| [产品设计文档](docs/product-design.md) | 信息架构、交互设计、状态与视觉规范 |
+| [技术架构](docs/architecture.md) / [技术实现](docs/technical-implementation.md) | 分层、模块边界、关键实现 |
+| [测试方案](docs/test-plan.md) | 测试策略、分层、环境、门禁与退出准则 |
+| [测试点](docs/test-points.md) | 全产品测试点清单与优先级 |
+| [测试用例](docs/test-cases.md) | 可执行测试用例与验收判据 |
+| [产品测试说明](docs/product-testing.md) | 产品验收、发布前检查、回归与缺陷分级 |
+| [测试报告](docs/test-report.md) | 最新验证结果、ARM64 安装包大小与 SHA-256、限制 |
+| [部署运维文档](docs/deployment-operations.md) | 构建、打包、发布、安装、服务、日志与排障 |
+| [Web API 文档](docs/web-api.md) / [API 文档](docs/api/API_DOC.md) | 局域网 API、Tauri 本地 API 与示例 |
+| [开发指南](docs/development-guide.md) | 环境、命令、规范与提交流程 |
+| [项目移交书](docs/handover.md) | 开发背景、当前状态、后续计划与避坑 |
+| [变更记录](.dev/changed-log.md) | CL-001 至今的原子变更记录 |
 
-**PowerShell 安装：**
-
-```powershell
-irm https://get.sanway.tech | iex
-```
-
-**WinGet 安装（官方源）：**
-
-```powershell
-winget install --id KMaster.KMaster --exact --source winget
-```
-
-**手动安装：** 从 [官网下载页](https://sanway.tech/zh/download) 下载 Windows 安装程序，按提示完成安装。
-
-### Linux
-
-**推荐系统：** Ubuntu 22.04 LTS 或更高版本，支持 x64 和 ARM64。
-
-提供 `.deb` 和 AppImage 安装包；其他发行版能否正常运行，取决于系统库和桌面环境。
-
-**Homebrew 安装：** 需要较新版本的 Homebrew 和桌面环境。
-
-```sh
-brew install --cask harry0703/tap/mangodisk
-```
-
-**终端安装（Debian/Ubuntu）：** 自动识别系统架构，安装对应的最新版 `.deb` 包。
-
-```sh
-curl -fsSL https://get.sanway.tech/linux | bash
-```
-
-**手动安装：** 从 [官网下载页](https://sanway.tech/zh/download) 选择对应架构的安装包。
-
-- **Debian/Ubuntu**：安装对应架构的 `.deb` 包。
-- **其他发行版**：可尝试 AppImage，添加执行权限后直接运行。
-
-## 命令行版（CLI）
-
-适合在终端或脚本中使用，与桌面版共用同一套安全清理引擎。
-
-### macOS
-
-**Homebrew 安装：**
-
-```sh
-brew install harry0703/tap/mangodisk-cli
-```
-
-### Windows
-
-**PowerShell 安装：**
-
-```powershell
-irm https://get.sanway.tech/cli | iex
-```
-
-**WinGet 安装（官方源）：**
-
-```powershell
-winget install --id KMaster.CLI --exact --source winget
-```
-
-### Linux
-
-暂未提供独立 CLI 预编译包，可按照下方 [从源码构建](#从源码构建) 的步骤自行构建。
-
-### 使用示例
-
-安装后如果无法识别 `mangodisk` 命令，请重新打开终端，再检查版本：
-
-```sh
-mangodisk --version
-```
-
-常用命令：
-
-```sh
-# 扫描并列出可清理内容，不做修改
-mangodisk clean
-
-# 按桌面版的智能推荐执行清理
-mangodisk clean --apply
-
-# 预览全部可选内容，不删除文件
-mangodisk clean --apply --selection all --dry-run
-
-# 输出 JSON，便于脚本处理
-mangodisk clean --format json --no-progress
-```
-
-`mangodisk clean` 默认只扫描，不修改文件。在非交互环境中执行清理时，还需传入 `--yes` 明确确认。查看完整选项请运行：
-
-```sh
-mangodisk clean --help
-```
-
-## 支持 KMaster
-
-KMaster 免费、开源、无广告。所有核心功能均可依据 GPL-3.0 免费用于个人和商业用途。
-
-如果 KMaster 对你有帮助，欢迎 [成为支持者](https://sanway.tech/zh/supporter)，支持项目持续开发，并使用 KMaster 的云端 AI 服务。
-
-## 从源码构建
+## 构建与验证
 
 ### 环境要求
 
-- Node.js 24 LTS
-- pnpm 11.13.1
-- Stable Rust
+- Node.js 24 LTS、pnpm 11.13.1、Rust 1.99（`aarch64-pc-windows-msvc` 用于 ARM64）、MSVC 14.44 + Windows SDK 10.0.26100（ARM64 构建使用便携 msvc-kit 与 LLVM `clang-cl`）、NSIS 3.13。
+- 低内存/磁盘环境使用 `CARGO_BUILD_JOBS=1/2`；Windows 内部未签名构建需提供占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND`（`["node","-e","0","{file}"]`），仅用于本地验证。
 
-平台依赖请参考 [Tauri 2 前置依赖说明](https://v2.tauri.app/start/prerequisites/)。
-
-### 获取源码并启动桌面应用
+### 常用命令
 
 ```sh
-git clone https://github.com/harry0703/KMaster.git
-cd KMaster
 pnpm install --frozen-lockfile
-pnpm tauri:dev
+pnpm check                 # 规则/身份/语言/样式/架构门禁 + 前端测试/覆盖率/构建 + Rust fmt/clippy/check/test
+pnpm test                  # 仅前端 Vitest（当前基线 261 文件 / 2811 用例）
+cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core
+
+# 前端生产构建（vue-tsc + Vite + chunk 预算校验）
+pnpm build:frontend
+
+# ARM64 原生构建与 NSIS 打包（需 ARM64 MSVC/SDK/LLVM/NSIS 环境）
+pnpm tauri:build:arm64
 ```
 
-### 运行必要检查
+ARM64 产物使用 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis --config <override.json>` 并将 `target/aarch64-pc-windows-msvc/release/bundle/nsis/KmasterMgr_1.0.1_arm64-setup.exe` 复制到 `dist-installer/KmasterMgr-1.0.1-arm64-setup.exe`。更详细的构建环境、发布清单与已知坑见 [部署运维文档](docs/deployment-operations.md) 与 [开发指南](docs/development-guide.md)。
 
-```sh
-pnpm check
-cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core
-```
+### 已验证状态（v1.0.1）
 
-### 构建桌面安装包
+- 前端：`pnpm test` 261 文件 / 2811 用例通过；ESLint/Prettier/i18n/身份/规则源/样式/架构等门禁通过。
+- Rust：`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr --lib -- -D warnings`、`cargo test -p kmastermgr --lib`（381 passed / 5 ignored）、协议/服务/Core 测试按测试报告记录。
+- 运行时：本地 ARM64 release exe 日志确认 `application_started version=1.0.1` 与 `resident_runtime_summary tray_handles=1`（仅品牌托盘图标）；CL-022/CL-023 的 CDP 交互回归见测试报告。
+- 未验证范围：安装包签名、真实 UAC 高权限深度清理端到端、管理员安装/升级/卸载与服务冒烟、x64 原生构建、真实托盘悬浮人工确认等。
 
-```sh
-pnpm tauri:build
-```
+## 许可证与上游
 
-### 构建 CLI
-
-```sh
-pnpm cli:build
-```
-
-本地构建产物不含正式发布版的签名、公证和更新元数据，仅供本地开发与验证。
-
-## 参与贡献
-
-欢迎反馈问题，也欢迎贡献清理规则、代码修复和新功能。开始前请先阅读
-[`CONTRIBUTING.md`](CONTRIBUTING.md) 和 [`AGENTS.md`](AGENTS.md)。
-
-常规清理功能优先使用经过构建期校验的声明式 TOML 规则。规则结构、安全约束和验证方法请参阅
-[`src-tauri/crates/mangodisk-core/rules/README.md`](src-tauri/crates/mangodisk-core/rules/README.md)。
-
-提交修改前，请至少运行：
-
-```sh
-pnpm check
-cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core
-```
-
-发现安全问题时，请按照 [`SECURITY.md`](SECURITY.md) 通过 GitHub Security Advisories 私下报告，不要创建公开 Issue。
-
-## 技术栈
-
-- [Tauri 2](https://tauri.app/)：桌面运行时与系统集成
-- [Rust](https://www.rust-lang.org/)：扫描、文件系统、安全校验与清理执行
-- [Vue 3](https://vuejs.org/) 与 [TypeScript](https://www.typescriptlang.org/)：桌面交互界面
-
-## 许可证
-
-KMaster 基于 [GNU General Public License v3.0](https://github.com/harry0703/KMaster/blob/main/LICENSE) 开源。第三方组件继续遵循各自的许可证。
+- 本项目基于 MangoDisk 3.0.1 / KMaster（GPL-3.0-only）改造，保留上游版权与许可声明；详细第三方组件见应用“关于 → 第三方许可证”。
+- 许可证：[GNU General Public License v3.0](LICENSE)。
+- 版权：Copyright © 2026 晟为数科（深圳）科技有限公司（Sanway Tech Ltd.）；上游版权归原项目作者所有。

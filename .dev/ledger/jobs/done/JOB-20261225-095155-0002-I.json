@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261225-095155-0002-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-25T09:51:55+08:00",
+  "input_id": "IN-20261225-095155-0002",
+  "input_ts": "2026-12-25T09:51:55+08:00",
+  "kind_hint": "interjection_or_approval",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-25T09:55:12+08:00",
+  "summary": "输入仅为未完成的"
+}

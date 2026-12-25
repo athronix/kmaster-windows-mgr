@@ -263,3 +263,13 @@
 - 验证：`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr --lib -- -D warnings` 通过；`cargo test -p kmastermgr --lib` 381 passed/5 ignored；`pnpm test` 261 文件/2811 用例、`pnpm check:i18n`、Prettier 通过；ARM64 release/NSIS 构建通过；本地 release exe 日志确认 `version=1.0.1`、`resident_runtime_summary tray_handles=1`（仅 1 个品牌托盘图标，旧版 6 个）。
 - 产物：`dist-installer/KmasterMgr-1.0.1-arm64-setup.exe`，18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`；`KmasterMgr.exe` 46,381,056 字节（版本 1.0.1，ARM64）；未签名（NotSigned）；GitHub Release `v1.0.1` 已发布：https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.1（提交 `18cc3ea8`）。
 - 限制：系统托盘悬浮/点击未能在 CDP 中自动触发（由 Enter 接线与单元测试覆盖）；未执行签名、管理员安装/升级/卸载与 x64 构建。
+
+
+## CL-024 全套产品文档与测试文档完善
+
+- 日期：2026-12-25
+- 类型：docs
+- 状态：已完成
+- 变更：重写 README.md 并同步 README.zh-CN.md（产品总览、完整功能、安全边界、安装包 v1.0.1 信息、构建验证、文档导航、CLI 与许可；其他语言 README 顶部增加以当前文档为准的提示）；完善 docs/product-features.md（全部功能模块、行为边界、使用流程与限制）、docs/user-guide.md（安装、逐页操作、悬浮球、托盘/任务栏/托盘弹窗、设置、AI、Web API/CLI、FAQ）、docs/product-requirements.md、docs/product-design.md、docs/README.md；重写 docs/test-plan.md 与 docs/test-cases.md、更新 docs/product-testing.md，并新增 docs/test-points.md（按功能域的全量测试点、优先级、验证方式与用例映射）；同步 `.dev` 文档索引/项目状态/计划树/任务状态/文件索引与台账。
+- 文件：`README.md`、`README.zh-CN.md`、`README.ja.md`、`README.ko.md`、`README.pt-BR.md`、`README.ru.md`、`README.zh-TW.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/product-requirements.md`、`docs/product-design.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md`、`.dev/docs-index.md`、`.dev/project-dev-status.md`、`.dev/plan-action-tree-list.md`、`.dev/tasks-status-context.md`、`.dev/project-dir-file-index.md`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/ledger/`。
+- 验证：`pnpm check:identity`、`pnpm check:source-language` 通过；文档内部相对链接存在性检查通过；`ledger.mjs validate` 通过（以最终校验结果为准）；未修改应用源码、未重建安装包。

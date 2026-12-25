@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261225-094518-0001-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-25T09:45:18+08:00",
+  "input_id": "IN-20261225-094518-0001",
+  "input_ts": "2026-12-25T09:45:18+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-25T09:55:11+08:00",
+  "summary": "录入 CL-024 文档完善意图：生成/更新 v1.0.1 全套产品功能说明、使用手册、README 与测试方案/测试点/测试用例并同步索引"
+}

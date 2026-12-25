@@ -268,3 +268,17 @@
   - T24.3 监听品牌图标 `Enter` 异步 `hover_from`，重复悬浮不切换已打开面板
   - T24.4 版本号升级 1.0.1、ARM64 release/NSIS 构建与运行时日志验证（tray_handles=1）
   - T24.5 文档/台账更新、提交 push 与 GitHub Release v1.0.1 发布
+
+
+## T25 CL-024 全套产品文档与测试文档完善
+
+- `task_uuid`: t-025
+- `task_node_id`: T25
+- `goal`: 生成/更新完整的 v1.0.1 产品说明（详细功能与使用说明）、产品使用手册、README 与测试文档（测试方案、测试点、测试用例）
+- `status`: completed
+- `children`:
+  - T25.1 重写 README.md 并同步 README.zh-CN.md，其他语言 README 标注以当前文档为准
+  - T25.2 完善 docs/product-features.md 与 docs/product-requirements.md/product-design.md 至 v1.0.1
+  - T25.3 完善 docs/user-guide.md（安装、逐页操作、悬浮球、托盘/任务栏、设置、AI、FAQ）
+  - T25.4 更新 docs/test-plan.md/test-cases.md/product-testing.md，新增 docs/test-points.md
+  - T25.5 更新 docs/README.md 与 .dev 索引/状态/台账并验证链接/身份/台账

@@ -1,26 +1,28 @@
 # 文档索引
 
-- 版本：v1.0
-- 最后更新：2026-12-24
+- 版本：v1.0.1
+- 最后更新：2026-12-25
 
 ## 项目文档
 
 | 文档 | 说明 | 版本 | 状态 |
 |------|------|------|------|
-| `docs/README.md` | 文档中心与导航 | v1.0 | 当前 |
-| `docs/product-requirements.md` | 产品需求文档（PRD） | v1.0 | 当前 |
-| `docs/product-design.md` | 产品设计文档 | v1.0 | 当前 |
+| `README.md` | 项目总览与快速入口（功能总览、安装包、构建验证、文档导航） | v1.0.1 | 当前 |
+| `docs/README.md` | 文档中心与导航 | v1.0.1 | 当前 |
+| `docs/product-requirements.md` | 产品需求文档（PRD） | v1.0.1 | 当前 |
+| `docs/product-design.md` | 产品设计文档 | v1.0.1 | 当前 |
 | `docs/ui-design/功能分类导航.md` | 概览/清理加速/系统工具/软件管理 UI 功能分类导航设计笔记 | v1.0 | 当前 |
 | `docs/ui-design/高保真/` | Figma 高保真设计导出（README、截图、specs、parsed、html、.fig 源文件） | v1.0 | 当前 |
-| `docs/product-features.md` | 产品功能详细说明 | v1.0 | 当前 |
+| `docs/product-features.md` | 产品功能详细说明（全部功能、行为与使用流程） | v1.0.1 | 当前 |
 | `docs/architecture.md` | 技术架构文档 | v1.0 | 当前 |
 | `docs/technical-implementation.md` | 技术实现文档 | v1.0 | 当前 |
 | `docs/development-guide.md` | 开发指南 | v1.0 | 当前 |
-| `docs/test-plan.md` | 测试方案 | v1.0 | 当前 |
-| `docs/test-cases.md` | 测试用例 | v1.0 | 当前 |
+| `docs/test-plan.md` | 测试方案 | v1.0.1 | 当前 |
+| `docs/test-points.md` | 产品测试点（全量测试点、优先级、验证方式与用例映射） | v1.0.1 | 当前 |
+| `docs/test-cases.md` | 测试用例 | v1.0.1 | 当前 |
 | `docs/test-report.md` | 测试报告 | v1.0 | 当前 |
-| `docs/product-testing.md` | 产品测试/验收文档 | v1.0 | 当前 |
-| `docs/user-guide.md` | 产品使用说明 | v1.0 | 当前 |
+| `docs/product-testing.md` | 产品测试/验收文档 | v1.0.1 | 当前 |
+| `docs/user-guide.md` | 产品使用手册 | v1.0.1 | 当前 |
 | `docs/deployment-operations.md` | 部署运维文档 | v1.0 | 当前 |
 | `docs/api/API_DOC.md` | API 文档（Web/Tauri/服务协议摘要） | v1.0 | 当前 |
 | `docs/interfaces.md` | 接口文档 | v1.0 | 当前 |
@@ -60,6 +62,8 @@
 | CL-023 | `docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；Windows 托盘仅保留品牌图标、移除指标托盘图标、悬浮品牌图标直接显示托盘弹窗、版本 1.0.1 | 已完成并发布 GitHub Release v1.0.1 |
 | CL-018 | `docs/changes/CL-018-merge-branch-overview-ui/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`docs/ui-design/功能分类导航.md`、`docs/ui-design/高保真/`；远端分支合并与冲突处理 | 合并完成（前端与 Rust 基础验证通过） |
 
+| CL-024 | `README.md`、`docs/README.md`、`docs/product-requirements.md`、`docs/product-design.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md`、`README.zh-CN.md` | 已完成（全套产品说明/使用手册/README/测试文档完善） |
+
 ## 更新记录
 
 | 日期 | 文档 | 变更内容 | 作者 |
@@ -80,3 +84,4 @@
 | 2026-12-24 | `docs/changes/CL-021-ui-fixes/`、`docs/user-guide.md`、`docs/product-features.md`、`docs/test-report.md`、`docs/handover.md` | CL-021 交互缺陷修复：启动项 catalog 会话过期自动重扫重试、悬浮球整球拖动/右键原生菜单/隐藏同步/双击仅内存整理、内存清理方案状态机与移除 W、主题颜色“经典”、CPU 温度限制登记 | agent |
 | 2026-12-24 | `docs/changes/CL-022-cleanup-startup-fixes/`、`docs/user-guide.md`、`docs/product-features.md`、`docs/test-report.md`、`docs/handover.md`、`docs/deployment-operations.md`、`.dev/*` | CL-022 深度清理/启动项清理修复：启动项预置方案（保持当前选择/智能推荐/自定义）、待应用启动配置项标签页、深度清理关闭应用确认与高权限清理助手、移除软件管理标签栏提示 | agent |
 | 2026-12-24 | `docs/changes/CL-023-tray-icons-hover/`、`docs/user-guide.md`、`docs/product-features.md`、`docs/test-report.md`、`docs/handover.md`、`docs/deployment-operations.md`、`.dev/*` | CL-023 Windows 托盘图标与悬浮弹窗修复，版本 1.0.1 打包并发布 GitHub Release v1.0.1 | agent |
+| 2026-12-25 | `README.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/product-requirements.md`、`docs/product-design.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md` | 完善 v1.0.1 全套产品说明、使用手册、README 与测试文档（测试方案/测试点/测试用例），同步当前功能与已知限制 | agent |

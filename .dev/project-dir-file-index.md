@@ -1,7 +1,7 @@
 # 项目目录与文件索引
 
 - 当前版本：1.0.0
-- 最后更新：2026-12-24
+- 最后更新：2026-12-25
 - 文档版本：v1.0
 
 ## 核心目录
@@ -53,3 +53,4 @@
 - `src/components/custom/md-page-tabs.vue`、`src/layouts/components/md-cleanup-tabs.vue`、`src/layouts/components/md-system-tools-tabs.vue`：页面标签栏组件。
 - `docs/changes/CL-022-cleanup-startup-fixes/`：CL-022 深度清理与启动项清理修复调研、技术方案与测试文档。
 - `docs/changes/CL-023-tray-icons-hover/`：CL-023 Windows 托盘图标与悬浮弹窗修复调研、技术方案与测试文档。
+- `docs/test-points.md`：v1.0.1 全量产品测试点、优先级与用例映射。
