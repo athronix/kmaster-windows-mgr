@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261225-100532-0004-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-25T10:05:32+08:00",
+  "input_id": "IN-20261225-100532-0004",
+  "input_ts": "2026-12-25T10:05:32+08:00",
+  "kind_hint": "interjection_or_approval",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-25T10:12:23+08:00",
+  "summary": "用户告知凭据配置文件位置，属操作信息，不新增业务意图"
+}

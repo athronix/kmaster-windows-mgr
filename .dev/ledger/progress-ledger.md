@@ -1,7 +1,7 @@
 # 项目任务进展台账（自动生成，请勿手改；源：progress-ledger.json）
 
-- 生成时间：2026-12-25T09:55:24+08:00
-- 最近审计：2026-12-25T09:45:18+08:00（job=JOB-20261225-094518-0001-P，input=IN-20261225-094518-0001）
+- 生成时间：2026-12-25T10:12:24+08:00
+- 最近审计：2026-12-25T09:59:29+08:00（job=JOB-20261225-095929-0003-P，input=IN-20261225-095929-0003）
 
 ## 任务树
 - **ROOT** 项目根
@@ -91,6 +91,8 @@
 | PRG-0021 | CL-022 深度清理确认与高权限清理助手 | done | IMP.5 | INT-0042 | .dev/changing-log.md<br>.dev/project-dev-status.md |
 | PRG-0022 | CL-023 Windows 托盘仅品牌图标与悬浮弹窗 | done | IMP.5 | INT-0046,INT-0047 | docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md<br>docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md<br>docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md<br>docs/test-report.md |
 | PRG-0023 | KmasterMgr v1.0.1 版本构建与 GitHub 发布 | done | OPS.6 | INT-0048 | docs/handover.md<br>docs/deployment-operations.md<br>docs/test-report.md<br>.dev/changed-log.md |
+| PRG-0024 | CL-024 全套产品文档与测试文档完善 | done | STD.2 | INT-0049 | README.md<br>README.zh-CN.md<br>docs/README.md<br>docs/product-features.md<br>docs/user-guide.md<br>docs/product-requirements.md<br>docs/product-design.md<br>docs/test-plan.md<br>docs/test-points.md<br>docs/test-cases.md<br>docs/product-testing.md<br>.dev/docs-index.md<br>.dev/changed-log.md |
+| PRG-0025 | Gitee 公共镜像仓库 v1.0.1 发布 | done | OPS.6 | INT-0050 | .dev/changed-log.md<br>.dev/docs-index.md |
 
 ## 进展明细
 
@@ -230,3 +232,15 @@
 - 描述：版本号统一升级至 1.0.1（package.json、tauri.conf.json、Cargo workspace/Cargo.lock），ARM64 release/NSIS 构建通过，安装包 dist-installer/KmasterMgr-1.0.1-arm64-setup.exe 18,839,602 字节 SHA-256 583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794 未签名；提交 18cc3ea8 已 push origin/main；GitHub Release v1.0.1 已发布并上传 ARM64 资产。
 - 文件：package.json、src-tauri/tauri.conf.json、Cargo.toml、Cargo.lock、dist-installer/KmasterMgr-1.0.1-arm64-setup.exe
 - 同步文档：docs/handover.md、docs/deployment-operations.md、docs/test-report.md、.dev/changed-log.md
+
+### PRG-0024 CL-024 全套产品文档与测试文档完善
+- 时间：2026-12-25T10:12:00+08:00｜状态：done｜节点：STD.2｜意图：INT-0049
+- 描述：重写 README.md/README.zh-CN.md（其他语言 README 标注以当前文档为准），完善 docs/product-features.md、docs/user-guide.md、docs/product-requirements.md、docs/product-design.md、docs/README.md，重写 docs/test-plan.md、docs/test-cases.md、docs/product-testing.md 并新增 docs/test-points.md；同步 .dev 文档索引/状态/计划树/台账。验证：文档本地链接 90 个 0 缺失，check:identity、check:source-language、ledger validate 通过；提交 4a4e6035。
+- 文件：README.md、README.zh-CN.md、docs/README.md、docs/product-features.md、docs/user-guide.md、docs/product-requirements.md、docs/product-design.md、docs/test-plan.md、docs/test-points.md、docs/test-cases.md、docs/product-testing.md
+- 同步文档：README.md、README.zh-CN.md、docs/README.md、docs/product-features.md、docs/user-guide.md、docs/product-requirements.md、docs/product-design.md、docs/test-plan.md、docs/test-points.md、docs/test-cases.md、docs/product-testing.md、.dev/docs-index.md、.dev/changed-log.md
+
+### PRG-0025 Gitee 公共镜像仓库 v1.0.1 发布
+- 时间：2026-12-25T10:12:00+08:00｜状态：done｜节点：OPS.6｜意图：INT-0050
+- 描述：将 main 4a4e6035 push 至 GitHub origin/main；创建 public 仓库 gitee.com/sanway-tech/KmasterMgr，推送仅含源码/文档/release 的单提交公开快照 87a498f（tag v1.0.1），排除 .dev、tests/test 文件、.github、AGENTS/CONTRIBUTING、docs/changes、docs/handover、docs/research-and-enhance-plan、docs/development-guide、vitest.config 等研发过程文件；加入 release/KmasterMgr-1.0.1-arm64-setup.exe、RELEASE_NOTES 与 SHA256SUMS；Gitee 树校验 2351 项无禁止路径、公开文档链接 77 个 0 缺失；创建 Gitee Release v1.0.1 并上传安装包附件。
+- 文件：README.md、docs/README.md、release/KmasterMgr-1.0.1-arm64-setup.exe
+- 同步文档：.dev/changed-log.md、.dev/docs-index.md

@@ -1,7 +1,7 @@
 # 用户意图台账（自动生成，请勿手改；源：intent-ledger.json）
 
-- 生成时间：2026-12-25T09:55:24+08:00
-- 条目统计：总 49 / enable 49 / disable 0
+- 生成时间：2026-12-25T10:12:24+08:00
+- 条目统计：总 50 / enable 50 / disable 0
 
 | ID | 意图名称 | 分类 | 来源 | 状态 | 纳入文档 | 实现 |
 |---|---|---|---|---|---|---|
@@ -54,6 +54,7 @@
 | INT-0047 | 悬浮托盘图标直接显示托盘弹窗 | 项目需求/界面需求 | user | enable | docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md<br>docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md<br>docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | done |
 | INT-0048 | CL-023 完善后提交 push 并打包发布新版本 | 项目需求/部署需求 | user | enable | docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md<br>docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md<br>docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md<br>docs/user-guide.md<br>docs/product-features.md | done |
 | INT-0049 | 完善全套产品说明、使用手册、README 与测试文档 | 规范/文档规范 | user | enable | README.md<br>README.zh-CN.md<br>docs/README.md<br>docs/product-requirements.md<br>docs/product-design.md<br>docs/product-features.md<br>docs/user-guide.md<br>docs/test-plan.md<br>docs/test-points.md<br>docs/test-cases.md<br>docs/product-testing.md | done |
+| INT-0050 | 提交 push 并创建 Gitee 公开仓库发布项目 | 项目需求/部署需求 | user | enable | .dev/changed-log.md<br>.dev/docs-index.md | done |
 
 ## 明细
 
@@ -472,7 +473,7 @@
 - 时间：2026-12-24T19:20:00+08:00｜分类：项目需求/部署需求｜来源：user｜状态：enable
 - 内容：完成托盘图标与悬浮弹窗修复并验证后，提交本地改动、push main、构建 ARM64 安装包并发布新版本（版本号 1.0.1），发布说明如实标注未签名与未验证范围。
 - 原文：「完善后 提交 push 并 打包 发布 一个新版」
-- 关联：INT-0025(supplements)
+- 关联：INT-0025(supplements)、INT-0050(supplemented_by)
 - 纳入文档：docs/changes/CL-023-tray-icons-hover/INVESTIGATION.md、docs/changes/CL-023-tray-icons-hover/TECHNICAL-SOLUTION.md、docs/changes/CL-023-tray-icons-hover/TEST-PLAN.md、docs/user-guide.md、docs/product-features.md
 - 实现：done — CL-023 已提交并 push main（18cc3ea8），版本 1.0.1 已构建 ARM64 未签名安装包并发布 GitHub Release v1.0.1（PRG-0023）。
 
@@ -483,3 +484,11 @@
 - 关联：INT-0026(supplements)
 - 纳入文档：README.md、README.zh-CN.md、docs/README.md、docs/product-requirements.md、docs/product-design.md、docs/product-features.md、docs/user-guide.md、docs/test-plan.md、docs/test-points.md、docs/test-cases.md、docs/product-testing.md
 - 实现：done — CL-024 已完成：重写 README.md/README.zh-CN.md，完善 docs/product-features.md、docs/user-guide.md、docs/product-requirements.md、docs/product-design.md、docs/README.md；重写 docs/test-plan.md、docs/test-cases.md、docs/product-testing.md 并新增 docs/test-points.md；同步 .dev 索引/状态/台账，链接/身份/语言/台账校验通过。
+
+### INT-0050 提交 push 并创建 Gitee 公开仓库发布项目
+- 时间：2026-12-25T10:12:00+08:00｜分类：项目需求/部署需求｜来源：user｜状态：enable
+- 内容：完成文档后提交 push 当前仓库；创建公开仓库 gitee.com/sanway-tech/KmasterMgr，推送源码、文档与 release，不推送 .dev、test 等研发过程目录与文件；发布 v1.0.1 安装包与 Release。
+- 原文：「完成后，提交push一版。 然后创建一个gitee.com/sanway-tech/KmasterMgr public repo , push 本项目（源码，文档， release， 不要push .dev, test 等研发过程目录与文件）」
+- 关联：INT-0048(supplements)
+- 纳入文档：.dev/changed-log.md、.dev/docs-index.md
+- 实现：done — 已 push GitHub main 至 4a4e6035；创建 Gitee public sanway-tech/KmasterMgr，推送公开快照 main 87a498f/tag v1.0.1（排除 .dev/tests 等研发过程文件，含 release 安装包与 SHA256SUMS），创建 Gitee Release v1.0.1 并上传安装包附件；树校验无禁止路径。

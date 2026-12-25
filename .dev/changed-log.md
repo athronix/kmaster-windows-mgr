@@ -273,3 +273,13 @@
 - 变更：重写 README.md 并同步 README.zh-CN.md（产品总览、完整功能、安全边界、安装包 v1.0.1 信息、构建验证、文档导航、CLI 与许可；其他语言 README 顶部增加以当前文档为准的提示）；完善 docs/product-features.md（全部功能模块、行为边界、使用流程与限制）、docs/user-guide.md（安装、逐页操作、悬浮球、托盘/任务栏/托盘弹窗、设置、AI、Web API/CLI、FAQ）、docs/product-requirements.md、docs/product-design.md、docs/README.md；重写 docs/test-plan.md 与 docs/test-cases.md、更新 docs/product-testing.md，并新增 docs/test-points.md（按功能域的全量测试点、优先级、验证方式与用例映射）；同步 `.dev` 文档索引/项目状态/计划树/任务状态/文件索引与台账。
 - 文件：`README.md`、`README.zh-CN.md`、`README.ja.md`、`README.ko.md`、`README.pt-BR.md`、`README.ru.md`、`README.zh-TW.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/product-requirements.md`、`docs/product-design.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md`、`.dev/docs-index.md`、`.dev/project-dev-status.md`、`.dev/plan-action-tree-list.md`、`.dev/tasks-status-context.md`、`.dev/project-dir-file-index.md`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/ledger/`。
 - 验证：`pnpm check:identity`、`pnpm check:source-language` 通过；文档内部相对链接存在性检查通过；`ledger.mjs validate` 通过（以最终校验结果为准）；未修改应用源码、未重建安装包。
+
+
+## CL-025 Gitee 公共镜像仓库发布
+
+- 日期：2026-12-25
+- 类型：release / docs
+- 状态：已完成
+- 变更：将本地 main（含 README/产品文档/使用手册/测试文档完善提交 `4a4e6035`）push 至 GitHub origin/main；创建公开仓库 `gitee.com/sanway-tech/KmasterMgr`（public，默认分支 main），推送仅含公开源码、文档与 release 的干净快照提交 `87a498f`（tag `v1.0.1`，单提交无内部历史）；公开快照排除 `.dev/`、全部 `tests/` 与测试文件（`*.test.*`/`*.spec.*`/`*_tests.rs` 等）、`.github/`、`AGENTS.md`、`CONTRIBUTING.md`、`docs/changes/`、`docs/handover.md`、`docs/research-and-enhance-plan.md`、`docs/development-guide.md`、`vitest.config.ts` 与测试脚本；包含 `release/KmasterMgr-1.0.1-arm64-setup.exe`、Release Notes 与 `SHA256SUMS-v1.0.1.txt`；已创建 Gitee Release `v1.0.1` 并上传安装包附件（18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`）。公开仓库树校验无禁止路径，文档本地链接检查 77 个 0 缺失。
+- 产物：GitHub main `4a4e6035`；Gitee public <https://gitee.com/sanway-tech/KmasterMgr>（main `87a498f`，tag `v1.0.1`，Release 附件 `KmasterMgr-1.0.1-arm64-setup.exe`）。
+- 限制：Gitee 公共快照为单提交发布快照，不含研发过程历史/测试与内部文档；未修改应用源码与安装包内容。

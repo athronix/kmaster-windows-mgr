@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261225-100950-0005-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-25T10:09:50+08:00",
+  "input_id": "IN-20261225-100950-0005",
+  "input_ts": "2026-12-25T10:09:50+08:00",
+  "kind_hint": "interjection_or_approval",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-25T10:12:24+08:00",
+  "summary": "用户补充 Gitee 访问凭据来源，属操作信息且已使用，不写入台账或新增业务意图"
+}

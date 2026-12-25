@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-25T09:55:12+08:00",
+  "updated_at": "2026-12-25T10:12:24+08:00",
   "meta": {
-    "next_intent_seq": 50,
+    "next_intent_seq": 51,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -52,9 +52,13 @@
       "IN-20261224-191108-0011",
       "IN-20261224-191426-0012",
       "IN-20261225-094518-0001",
-      "IN-20261225-095155-0002"
+      "IN-20261225-095155-0002",
+      "IN-20261225-095929-0003",
+      "IN-20261225-100532-0004",
+      "IN-20261225-100950-0005",
+      "IN-20261225-101120-0006"
     ],
-    "last_processed_at": "2026-12-25T10:06:00+08:00"
+    "last_processed_at": "2026-12-25T10:12:24+08:00"
   },
   "intents": [
     {
@@ -2043,6 +2047,10 @@
         {
           "id": "INT-0025",
           "relation": "supplements"
+        },
+        {
+          "id": "INT-0050",
+          "relation": "supplemented_by"
         }
       ],
       "implementation": {
@@ -2092,6 +2100,41 @@
       "implementation": {
         "status": "done",
         "note": "CL-024 已完成：重写 README.md/README.zh-CN.md，完善 docs/product-features.md、docs/user-guide.md、docs/product-requirements.md、docs/product-design.md、docs/README.md；重写 docs/test-plan.md、docs/test-cases.md、docs/product-testing.md 并新增 docs/test-points.md；同步 .dev 索引/状态/台账，链接/身份/语言/台账校验通过。",
+        "docs": []
+      }
+    },
+    {
+      "id": "INT-0050",
+      "timestamp": "2026-12-25T10:12:00+08:00",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261225-095929-0003"
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        ".dev/changed-log.md",
+        ".dev/docs-index.md"
+      ],
+      "source_job_id": "JOB-20261225-095929-0003-I",
+      "created_at": "2026-12-25T10:12:00+08:00",
+      "updated_at": "2026-12-25T10:12:00+08:00",
+      "name": "提交 push 并创建 Gitee 公开仓库发布项目",
+      "content": "完成文档后提交 push 当前仓库；创建公开仓库 gitee.com/sanway-tech/KmasterMgr，推送源码、文档与 release，不推送 .dev、test 等研发过程目录与文件；发布 v1.0.1 安装包与 Release。",
+      "category": "项目需求/部署需求",
+      "source_quotes": [
+        "完成后，提交push一版。 然后创建一个gitee.com/sanway-tech/KmasterMgr public repo , push 本项目（源码，文档， release， 不要push .dev, test 等研发过程目录与文件）"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0048",
+          "relation": "supplements"
+        }
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "已 push GitHub main 至 4a4e6035；创建 Gitee public sanway-tech/KmasterMgr，推送公开快照 main 87a498f/tag v1.0.1（排除 .dev/tests 等研发过程文件，含 release 安装包与 SHA256SUMS），创建 Gitee Release v1.0.1 并上传安装包附件；树校验无禁止路径。",
         "docs": []
       }
     }

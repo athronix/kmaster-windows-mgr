@@ -43,6 +43,7 @@
 | CL-022 / T23 | 深度清理关闭应用确认与高权限清理助手、启动项预置清理方案（保持当前选择/智能推荐/自定义）与“待应用启动配置项”标签页、移除软件管理标签栏提示 | 已完成（前端 261 文件/2811 用例、门禁/构建、Rust 平台协议 4 与宿主 380 passed/5 ignored、ARM64 未签名重建与运行时 CDP 回归通过；真实 UAC 高权限清理未验证） |
 | CL-023 / T24 | Windows 托盘仅保留品牌图标（移除指标托盘图标）、悬浮品牌图标不显示 tooltip 并直接弹出托盘面板；版本升级 1.0.1 | 已完成并发布（Rust 测试 381 passed/5 ignored、clippy/fmt、前端 261 文件/2811 用例、ARM64 未签名安装包与运行时 tray_handles=1 验证通过；GitHub Release v1.0.1） |
 | CL-024 / T25 | 完善全套产品说明（含详细功能与使用说明）、产品使用手册、README、测试方案、测试点与测试用例 | 已完成（文档 v1.0.1，2026-12-25；`pnpm check:identity`/`check:source-language` 通过） |
+| CL-025 / T26 | Gitee 公共镜像仓库发布（源码/文档/release，排除 `.dev`/tests 等研发过程文件） | 已完成（Gitee public `sanway-tech/KmasterMgr`，main `87a498f`，tag/Release `v1.0.1` 含安装包附件） |
 
 ## 已知限制
 
@@ -59,3 +60,5 @@
 - CL-023 已移除 Windows 指标托盘图标，仅保留品牌图标；品牌图标不再显示原生 tooltip，悬浮直接弹出托盘面板；版本 1.0.1 ARM64 未签名包 `dist-installer/KmasterMgr-1.0.1-arm64-setup.exe`（18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`）已发布 GitHub Release `v1.0.1`（https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.1，提交 `18cc3ea8`）；托盘悬浮人工确认、签名/管理员安装/x64 冒烟未执行。
 
 - CL-024 已完成全套产品文档完善：README（含 README.zh-CN.md）、产品功能详细说明、产品使用手册、PRD/产品设计、测试方案、测试点、测试用例、产品测试文档同步至 v1.0.1，并更新文档中心与 `.dev` 索引；未改变源码行为。
+
+- CL-025 已创建公开仓库 <https://gitee.com/sanway-tech/KmasterMgr> 并推送 v1.0.1 公开快照（源码、文档、release；排除 `.dev`/test 等研发过程文件），创建 tag 与 Release 并上传 ARM64 安装包附件；GitHub main 已同步至 `4a4e6035`。

@@ -282,3 +282,16 @@
   - T25.3 完善 docs/user-guide.md（安装、逐页操作、悬浮球、托盘/任务栏、设置、AI、FAQ）
   - T25.4 更新 docs/test-plan.md/test-cases.md/product-testing.md，新增 docs/test-points.md
   - T25.5 更新 docs/README.md 与 .dev 索引/状态/台账并验证链接/身份/台账
+
+
+## T26 CL-025 Gitee 公共镜像仓库发布
+
+- `task_uuid`: t-026
+- `task_node_id`: T26
+- `goal`: 推送 GitHub main，并创建公开 Gitee 仓库 `sanway-tech/KmasterMgr`，仅发布源码、文档与 release（排除 `.dev`/test 等研发过程文件）
+- `status`: completed
+- `children`:
+  - T26.1 提交并 push GitHub main（文档完善提交）
+  - T26.2 生成 Gitee 公开快照（过滤 `.dev`/tests/内部过程文档，加入 release 安装包与 Release Notes）
+  - T26.3 创建 public 仓库并推送 main/tag v1.0.1，校验树无禁止路径与文档链接
+  - T26.4 创建 Gitee Release v1.0.1 并上传 ARM64 安装包附件
