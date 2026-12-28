@@ -351,6 +351,7 @@
 - 状态：已完成
 - 版本：`Cargo.toml`/`Cargo.lock`/`package.json`/`src-tauri/tauri.conf.json` 升至 1.1.1；多语言 README 版本指针同步。
 - 变更：同步更新 README/README.zh-CN/多语言 README、docs/README、产品需求/设计/功能说明、用户使用手册、技术架构/技术实现、API/Web API/接口、部署运维、测试方案/产品测试/测试报告与 `.dev` 索引；发布说明与 `SHA256SUMS` 同步公开镜像 `release/`。
+- 提交：GitHub `main` 提交 `2d4e08e1`、tag `v1.1.1`；Gitee 公开镜像 `sanway-tech/KmasterMgr` main 提交 `a580231`、tag `v1.1.1`；公开镜像 2066 文件、无禁止路径、公开文档相对链接 68 个 0 缺失。
 - 发布：GitHub `main`/tag/Release `v1.1.1` 上传 `KmasterMgr-1.1.1-arm64-setup.exe`（18,854,016 字节，SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`；`KmasterMgr.exe` 46,531,072 字节/SHA-256 `482951151EF88D55DA13DFA6252BEFB00674D2B60E12F670D2A90245A774DF56`）；Gitee 公开镜像 `sanway-tech/KmasterMgr`（sanway-tech 账号）推送源码/文档/release 快照并创建 tag/Release `v1.1.1`、上传同安装包。
 - 验证：前端全量 `pnpm test` 265 文件 / 2833 用例通过、`pnpm build:frontend`（82 JS/11 locale chunks）、静态门禁/ESLint/Prettier 通过；Rust fmt/clippy 与宿主 lib 395 passed / 5 ignored（`web_panel::` 7 passed）通过；公开镜像文档链接与禁止路径校验通过。
 - 限制：安装包未签名、未生成更新签名产物；x64 未构建；真实管理员安装/服务注册/WebView2 与桌面令牌切换冒烟待人工确认。

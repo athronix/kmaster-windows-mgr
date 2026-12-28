@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261228-175403-0004-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-28T17:54:03+08:00",
+  "input_id": "IN-20261228-175403-0004",
+  "input_ts": "2026-12-28T17:54:03+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-28T18:12:32+08:00",
+  "summary": "已登记文档同步与 v1.1.1 发布/公开镜像同步意图（INT-0064）并完成发布"
+}

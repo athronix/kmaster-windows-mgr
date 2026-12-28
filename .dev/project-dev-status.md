@@ -54,7 +54,7 @@
 
 - CL-030 已完成 API Server 默认绑定本地第一块已连接物理以太网卡 IPv4（无可用网卡回退 127.0.0.1）并在设置中心默认配置显示；默认使用内置自定义令牌（可替换/轮换），支持切换动态令牌，两种模式当前令牌均展示/复制；`api-server.json` 升级 schemaVersion 2 并兼容 v1；测试包 `dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,851,377 字节，SHA-256 `8512FD397137D624605DD22E52541A28BCCB1523D6A65166BABD48B9F3289914`（未签名；原 v1.1.0 发布包备份为 `KmasterMgr-1.1.0-arm64-release-setup.exe`）；未发布/未 push。
 
-- CL-031 已发布 v1.1.1：版本 1.1.1；同步产品/技术/API/部署/使用/README/测试文档；ARM64 未签名包 `dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节 SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`（`KmasterMgr.exe` 46,531,072 字节 SHA-256 `48295115...A774DF56`）；GitHub main/tag/Release `v1.1.1` 与 Gitee 公开镜像 `sanway-tech/KmasterMgr` main/tag/Release `v1.1.1`（sanway-tech 账号，仅源码/文档/release）已同步；未签名、x64、管理员安装/真实桌面冒烟未验证。
+- CL-031 已发布 v1.1.1：版本 1.1.1；同步产品/技术/API/部署/使用/README/测试文档；ARM64 未签名包 `dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节 SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`（`KmasterMgr.exe` 46,531,072 字节 SHA-256 `48295115...A774DF56`）；GitHub main `2d4e08e1`/tag/Release `v1.1.1` 与 Gitee 公开镜像 `sanway-tech/KmasterMgr` main `a580231`/tag/Release `v1.1.1`（sanway-tech 账号，仅源码/文档/release）已同步；未签名、x64、管理员安装/真实桌面冒烟未验证。
 
 ## 已知限制
 

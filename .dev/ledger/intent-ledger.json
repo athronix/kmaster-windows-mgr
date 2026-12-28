@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-28T17:23:14+08:00",
+  "updated_at": "2026-12-28T18:12:32+08:00",
   "meta": {
-    "next_intent_seq": 64,
+    "next_intent_seq": 65,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -69,9 +69,10 @@
       "IN-20261225-164004-0016",
       "IN-20261228-152530-0001",
       "IN-20261228-155559-0002",
-      "IN-20261228-170449-0003"
+      "IN-20261228-170449-0003",
+      "IN-20261228-175403-0004"
     ],
-    "last_processed_at": "2026-12-28T17:23:14+08:00"
+    "last_processed_at": "2026-12-28T18:12:32+08:00"
   },
   "intents": [
     {
@@ -2686,6 +2687,10 @@
         {
           "id": "INT-0057",
           "relation": "supplements"
+        },
+        {
+          "id": "INT-0064",
+          "relation": "supplemented_by"
         }
       ],
       "status": "enable",
@@ -2726,6 +2731,10 @@
         },
         {
           "id": "INT-0063",
+          "relation": "implemented_by"
+        },
+        {
+          "id": "INT-0064",
           "relation": "implemented_by"
         }
       ],
@@ -2819,6 +2828,92 @@
       "source_job_id": "JOB-20261228-170449-0003-I",
       "created_at": "2026-12-28T17:20:00+08:00",
       "updated_at": "2026-12-28T17:20:00+08:00"
+    },
+    {
+      "id": "INT-0064",
+      "timestamp": "2026-12-28T17:54:03+08:00",
+      "name": "同步全套文档并发布 v1.1.1 到 GitHub/Gitee 公开镜像",
+      "content": "同步更新产品相关文档、技术方案相关文档、API 接口相关文档、部署运维文档、用户使用手册、README 文档；提交、push 并发布一版；同步最新版（源码、文档、release）到公开项目 repo C:\\Users\\User\\Projects\\KmasterMgr-public，并提交发布一版到 gitee.com/sanway-tech（sanway-tech 账号）。",
+      "category": "项目需求/部署需求",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261228-175403-0004"
+      ],
+      "source_quotes": [
+        "请 同步 更新 产品相关文档、技术方案相关文档，api接口相关文档，部署运维文档，用户使用手册，readme文档 ，并提交push发布一版， 并且记得 同步最新版（源码，文档，release）到  公开项目 repo \"C:\\Users\\User\\Projects\\KmasterMgr-public\" 提交发布一版到 gitee.com/sanway-tech"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0062",
+          "relation": "implements"
+        },
+        {
+          "id": "INT-0061",
+          "relation": "supplements"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "README.md",
+        "README.zh-CN.md",
+        "README.ja.md",
+        "README.ko.md",
+        "README.pt-BR.md",
+        "README.ru.md",
+        "README.zh-TW.md",
+        "docs/README.md",
+        "docs/product-requirements.md",
+        "docs/product-design.md",
+        "docs/product-features.md",
+        "docs/user-guide.md",
+        "docs/api/API_DOC.md",
+        "docs/web-api.md",
+        "docs/interfaces.md",
+        "docs/architecture.md",
+        "docs/technical-implementation.md",
+        "docs/deployment-operations.md",
+        "docs/test-plan.md",
+        "docs/product-testing.md",
+        "docs/test-report.md",
+        "docs/changes/CL-031-v1.1.1-release/INVESTIGATION.md",
+        "docs/changes/CL-031-v1.1.1-release/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-031-v1.1.1-release/TEST-PLAN.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "CL-031 已完成 v1.1.1 发布：文档同步；ARM64 未签名安装包 KmasterMgr-1.1.1-arm64-setup.exe（18,854,016 字节，SHA-256 D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55）；GitHub main 2d4e08e1、tag/Release v1.1.1 与资产；Gitee 公开镜像 sanway-tech/KmasterMgr main a580231、tag/Release v1.1.1 与资产（仅源码/文档/release）。",
+        "docs": [
+          "README.md",
+          "README.zh-CN.md",
+          "README.ja.md",
+          "README.ko.md",
+          "README.pt-BR.md",
+          "README.ru.md",
+          "README.zh-TW.md",
+          "docs/README.md",
+          "docs/product-requirements.md",
+          "docs/product-design.md",
+          "docs/product-features.md",
+          "docs/user-guide.md",
+          "docs/api/API_DOC.md",
+          "docs/web-api.md",
+          "docs/interfaces.md",
+          "docs/architecture.md",
+          "docs/technical-implementation.md",
+          "docs/deployment-operations.md",
+          "docs/test-plan.md",
+          "docs/product-testing.md",
+          "docs/test-report.md",
+          "docs/changes/CL-031-v1.1.1-release/INVESTIGATION.md",
+          "docs/changes/CL-031-v1.1.1-release/TECHNICAL-SOLUTION.md",
+          "docs/changes/CL-031-v1.1.1-release/TEST-PLAN.md"
+        ]
+      },
+      "source_job_id": "JOB-20261228-175403-0004-I",
+      "created_at": "2026-12-28T18:30:00+08:00",
+      "updated_at": "2026-12-28T18:30:00+08:00"
     }
   ]
 }

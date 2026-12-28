@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-28T17:23:15+08:00",
+  "updated_at": "2026-12-28T18:12:32+08:00",
   "meta": {
-    "next_progress_seq": 32,
-    "last_audit_job_id": "JOB-20261228-170449-0003-P",
-    "last_audit_input_id": "IN-20261228-170449-0003",
-    "last_audit_until": "2026-12-28T17:04:49+08:00",
+    "next_progress_seq": 33,
+    "last_audit_job_id": "JOB-20261228-175403-0004-P",
+    "last_audit_input_id": "IN-20261228-175403-0004",
+    "last_audit_until": "2026-12-28T17:54:03+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-28T17:04:49+08:00",
-        "last_audit_input_id": "IN-20261228-170449-0003",
-        "last_audit_job_id": "JOB-20261228-170449-0003-P",
+        "last_audit_until": "2026-12-28T17:54:03+08:00",
+        "last_audit_input_id": "IN-20261228-175403-0004",
+        "last_audit_job_id": "JOB-20261228-175403-0004-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -69,7 +69,8 @@
           "IN-20261225-163418-0014",
           "IN-20261228-152530-0001",
           "IN-20261228-155559-0002",
-          "IN-20261228-170449-0003"
+          "IN-20261228-170449-0003",
+          "IN-20261228-175403-0004"
         ]
       }
     }
@@ -1590,6 +1591,37 @@
       "source_job_id": "JOB-20261228-170449-0003-P",
       "created_at": "2026-12-28T17:20:00+08:00",
       "updated_at": "2026-12-28T17:20:00+08:00"
+    },
+    {
+      "id": "PRG-0032",
+      "name": "CL-030 v1.1.0 测试包构建与台账记录",
+      "timestamp": "2026-12-28T18:30:00+08:00",
+      "period": {
+        "from": "2026-12-28T17:04:49+08:00",
+        "to": "2026-12-28T17:54:03+08:00"
+      },
+      "description": "完成 CL-030 v1.1.0 ARM64 未签名测试包构建：dist-installer/KmasterMgr-1.1.0-arm64-setup.exe 18,851,377 字节 SHA-256 8512FD397137D624605DD22E52541A28BCCB1523D6A65166BABD48B9F3289914（KmasterMgr.exe 46,534,656 字节 SHA-256 17AAB015201F950CAEEF3B41F40E6B89234291E6F11B23E07771851F052175FB）；原 v1.1.0 发布包备份为 KmasterMgr-1.1.0-arm64-release-setup.exe；更新测试报告、变更/开发状态记录并处理意图/进展台账（INT-0063、PRG-0031）。",
+      "status": "done",
+      "related_files": [
+        "dist-installer/KmasterMgr-1.1.0-arm64-setup.exe",
+        "dist-installer/KmasterMgr-1.1.0-arm64-release-setup.exe",
+        "docs/test-report.md",
+        "README.md"
+      ],
+      "task_node_code": "OPS.6",
+      "intent_ids": [
+        "INT-0063"
+      ],
+      "synced_docs": [
+        "docs/test-report.md",
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md"
+      ],
+      "source_job_id": "JOB-20261228-175403-0004-P",
+      "created_at": "2026-12-28T18:30:00+08:00",
+      "updated_at": "2026-12-28T18:30:00+08:00"
     }
   ]
 }
