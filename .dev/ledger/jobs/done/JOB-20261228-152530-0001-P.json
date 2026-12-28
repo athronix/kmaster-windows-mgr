@@ -1,0 +1,21 @@
+{
+  "job_id": "JOB-20261228-152530-0001-P",
+  "task": "progress",
+  "status": "done",
+  "created_at": "2026-12-28T15:25:30+08:00",
+  "updated_at": "2026-12-28T15:55:59+08:00",
+  "input_id": "IN-20261228-155559-0002",
+  "input_ts": "2026-12-28T15:55:59+08:00",
+  "kind_hint": "normal",
+  "since": "2026-12-25T16:34:18+08:00",
+  "until": "2026-12-28T15:55:59+08:00",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "transcript_paths": [
+    "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl"
+  ],
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-28T16:44:23+08:00",
+  "summary": "记录 CL-029 文档推送 GitHub/Gitee、公开镜像同步与全量测试收尾（PRG-0030）"
+}

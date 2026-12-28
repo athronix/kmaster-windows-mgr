@@ -208,7 +208,7 @@
 
 | 编号 | 测试点 | 优先级 | 验证方式 | 关联 |
 |------|--------|--------|----------|------|
-| TP-SVC-001 | API Server 启动自动监听默认 `127.0.0.1:8765`；设置中心可配置绑定 IP/端口（默认 `127.0.0.1:8765`），保存后立即热应用无需重启，失败回滚旧监听并提示 | P0 | 单测/API 测试 | TC-WEB-001 |
+| TP-SVC-001 | API Server 启动自动监听（默认第一块以太网卡 IPv4、无可用网卡回退 `127.0.0.1`，端口 `8765`）；设置中心可配置绑定 IP/端口，保存后立即热应用无需重启，失败回滚旧监听并提示 | P0 | 单测/API 测试 | TC-WEB-001 |
 | TP-SVC-002 | 无/错误 token API 401；正确 Bearer token health/monitor/config/plan/run/last 200 | P0 | 单测/curl | TC-WEB-002 |
 | TP-SVC-003 | 面板页面无令牌输入框；无 token 提示且不轮询；带 token 正常展示与刷新 | P0 | 单测/浏览器 | TC-WEB-003 |
 | TP-SVC-004 | boost/run 默认仅内存整理；高级进程清理仅当前用户可清理进程并返回 monitor | P0 | 单测/API | TC-WEB-004 |
@@ -221,11 +221,13 @@
 | TP-SVC-011 | 概览 4 卡片聚合 API（`overview_get_cards`/`GET /api/v1/overview/cards`）返回设备状态、设备信息、启动项统计与磁盘空间，缺失为 null，启动项统计与前端一致 | P0 | Rust 单测/API | TC-WEB-007 |
 | TP-SVC-012 | 一键智能加速 API（`overview_smart_boost_run/status/cancel` 与 `/api/v1/overview/smart-boost/*`）并行执行三项智能任务，返回进度/取消/分项结果；并发返回 409 `operation_busy` | P0 | Rust 单测/API | TC-WEB-008 |
 | TP-SVC-013 | 智能推荐规则与扫描排除 fail-closed：Rust 规则与前端 TS 语义一致；`scanExclusionPreferences` 无效时深度清理步骤失败而非空排除执行 | P0 | Rust 单测 | TC-WEB-009 |
-| TP-SVC-014 | API Server 启动自动监听默认 `127.0.0.1:8765`；`api-server.json` 配置持久化、重启恢复；启动绑定失败写入 `lastError` 且不阻塞主应用启动 | P0 | Rust 单测/运行时 | TC-WEB-010 |
-| TP-SVC-015 | 设置中心“API 服务”配置绑定 IP/端口（IPv4/IPv6、1–65535 校验），应用成功后立即热切换监听、无需重启，旧地址停止、新地址可访问 | P0 | 组件/运行时 | TC-WEB-011 |
+| TP-SVC-014 | API Server 无配置时默认绑定第一块已连接物理以太网卡 IPv4（跳过虚拟/断开/链路本地，无可用网卡回退 `127.0.0.1`）；`api-server.json` schemaVersion 2 持久化/重载、兼容 v1；启动绑定失败写入 `lastError` 且不阻塞主应用启动 | P0 | Rust 单测/运行时 | TC-WEB-010、TC-WEB-015 |
+| TP-SVC-015 | 设置中心“API 服务”配置绑定 IP/端口（IPv4/IPv6、1–65535 校验）并在默认配置中显示探测到的以太网卡 IP，应用成功后立即热切换监听、无需重启，旧地址停止、新地址可访问 | P0 | 组件/运行时 | TC-WEB-011、TC-WEB-015 |
 | TP-SVC-016 | 绑定失败（端口占用）或持久化失败时旧监听保持/恢复可用，命令返回错误，设置页显示本地化错误并保留输入草稿；非法输入本地校验不调用后端 | P0 | 单测/运行时 | TC-WEB-012 |
-| TP-SVC-017 | 设置中心展示并复制访问地址与访问令牌；令牌每次启动随机、仅内存、不落盘/不写日志；轮换令牌后旧 token 立即 401、新 token 可用 | P0 | 组件/Rust/运行时 | TC-WEB-013 |
+| TP-SVC-017 | 默认自定义令牌模式（内置默认令牌可替换）与动态令牌模式（每次启动随机、仅内存）可切换；两种模式当前令牌均在设置中心显示复制；自定义令牌持久化重启保留；轮换后旧 token 立即 401、新 token 可用；日志不记录 | P0 | 组件/Rust/运行时 | TC-WEB-013、TC-WEB-016、TC-WEB-017 |
 | TP-SVC-018 | API 鉴权/并发/错误语义：无/错 token 401；并发 smart boost run 返回 409 `operation_busy`；health 能力与 endpoints 包含新接口；PowerShell token 需加引号 | P0 | 单测/curl | TC-WEB-014 |
+| TP-SVC-019 | 自定义令牌校验：非空、1–256 个可见 ASCII、无空白；后端拒绝非法模式/非法令牌，设置中心非法草稿本地提示且不调用后端；令牌配置保存失败不改运行时且保留草稿 | P0 | 组件/Rust 单测 | TC-WEB-016、TC-WEB-018 |
+| TP-SVC-020 | 配置兼容：`api-server.json` schemaVersion 1 按默认自定义令牌读取，保存为 schemaVersion 2（bindIp/port/tokenMode/customToken）；绑定配置保存保留当前令牌设置 | P0 | Rust 单测/运行时 | TC-WEB-018 |
 
 ## 16. 安全、隐私与数据一致性（TP-SEC）
 
@@ -235,7 +237,7 @@
 | TP-SEC-002 | 所有破坏性操作有明确确认/取消路径，取消不产生删除 | P0 | 组件/单测 | TC-SEC-002 |
 | TP-SEC-003 | 系统关键进程/当前应用/受保护启动项不被误杀或误改 | P0 | 单测 | TC-SEC-003 |
 | TP-SEC-004 | 监控不可用/空值返回 `null`/`—`，不伪造 0；加速释放量不虚报 | P0 | 单测/API | TC-SEC-004 |
-| TP-SEC-005 | Web token 不落盘、不出现在日志；日志脱敏/控制字符转义/长度受限 | P0 | 单测/审查 | TC-SEC-005 |
+| TP-SEC-005 | 动态令牌不落盘、自定义令牌仅存于 `api-server.json` 配置且不出现在日志；日志脱敏/控制字符转义/长度受限 | P0 | 单测/审查 | TC-SEC-005 |
 | TP-SEC-006 | 离线/更新/外链协议白名单与单实例启动保护（不误启动外部危险 URL） | P1 | 单测/审查 | TC-SEC-006 |
 | TP-SEC-007 | 应用不覆盖/修改无关用户文件，历史数据迁移兼容 | P1 | 单测/审查 | TC-SEC-007 |
 | TP-SEC-008 | 并发互斥：加速串行、清理/卸载不重叠执行、忙碌返回 busy/禁用 | P0 | 单测/运行时 | TC-SEC-008 |

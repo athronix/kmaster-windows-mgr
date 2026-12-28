@@ -159,24 +159,22 @@ const localeChunkLimitOverrides = new Map([
   // CL-020 high-fidelity overview, memory cleanup, boost ball and smart startup copy
   // are measured per locale and rounded to 32 raw / 16 gzip bytes; application budgets stay fixed.
   // CL-027 API server settings add 13 localized labels per locale, plus access URL/token
-  // labels and copy/rotate actions. Measured values are rounded to 32 raw / 16 gzip
-  // bytes. Previous CL-027 measurement comment retained below for reference.
-  // CL-027 API server settings add 13 localized labels per locale. Re-measured
-  // raw/gzip bytes: fr 351981/70865, de 340995/71364, es 342785/69071,
-  // pt 335795/67996, ko 334972/67583, ja 365115/70359, ru 441485/79273,
-  // zh-cn 289043/65092, zh-tw 294138/65695, tr 329579/66790.
+  // labels and copy/rotate actions. CL-030 adds token mode, custom token and apply-token
+  // labels; measured raw/gzip bytes: fr 353547/71296, de 342590/71790, es 344320/69475,
+  // pt 337339/68396, ko 336640/67985, ja 366905/70816, ru 443515/79692,
+  // zh-cn 290462/65479, zh-tw 295542/66126, tr 331129/67152.
   // Round only measured locale limits to 32 raw / 16 gzip bytes; application
   // and unaffected locale budgets remain fixed.
-  ['fr-fr', { bytes: 352608, gzipBytes: 71056 }],
-  ['de-de', { bytes: 341600, gzipBytes: 71536 }],
-  ['es-es', { bytes: 343392, gzipBytes: 69248 }],
-  ['pt-br', { bytes: 336384, gzipBytes: 68176 }],
-  ['ko-kr', { bytes: 335616, gzipBytes: 67776 }],
-  ['ja-jp', { bytes: 365792, gzipBytes: 70544 }],
-  ['ru-ru', { bytes: 442208, gzipBytes: 79456 }],
-  ['zh-cn', { bytes: 289600, gzipBytes: 65264 }],
-  ['zh-tw', { bytes: 294688, gzipBytes: 65888 }],
-  ['tr-tr', { bytes: 330176, gzipBytes: 66944 }],
+  ['fr-fr', { bytes: 353568, gzipBytes: 71296 }],
+  ['de-de', { bytes: 342592, gzipBytes: 71792 }],
+  ['es-es', { bytes: 344320, gzipBytes: 69488 }],
+  ['pt-br', { bytes: 337376, gzipBytes: 68400 }],
+  ['ko-kr', { bytes: 336640, gzipBytes: 68000 }],
+  ['ja-jp', { bytes: 366912, gzipBytes: 70816 }],
+  ['ru-ru', { bytes: 443520, gzipBytes: 79696 }],
+  ['zh-cn', { bytes: 290464, gzipBytes: 65488 }],
+  ['zh-tw', { bytes: 295552, gzipBytes: 66128 }],
+  ['tr-tr', { bytes: 331136, gzipBytes: 67152 }],
 ]);
 
 function fail(message) {

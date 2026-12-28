@@ -1,7 +1,7 @@
 # 虚拟机管家 产品测试文档
 
-- 版本：v1.1.0
-- 更新：2026-12-25
+- 版本：v1.1.1
+- 更新：2026-12-28
 - 适用：产品验收、发布前检查、回归测试与手工冒烟
 - 关联：[测试方案](test-plan.md) · [测试点](test-points.md) · [测试用例](test-cases.md) · [测试报告](test-report.md)
 
@@ -15,7 +15,7 @@
 
 ## 2. 产品验收范围
 
-1. **安装与升级**：v1.1.0 ARM64 安装包/Release 资产一致性（GitHub/Gitee v1.1.0）、全新安装、旧版本检测/原地升级、服务注册、卸载与数据保留、未签名提示。
+1. **安装与升级**：v1.1.1 ARM64 安装包/Release 资产一致性（GitHub/Gitee v1.1.1）、全新安装、旧版本检测/原地升级、服务注册、卸载与数据保留、未签名提示。
 2. **品牌与身份**：窗口标题/图标/关于页/安装器/日志路径/版本号；`check:identity`。
 3. **导航与概览**：一级导航与底部入口、我的电脑主视觉/卡片、一键智能加速（并行三项/取消/结果/重试）、设备信息复制、磁盘空间。
 4. **清理加速**：内存清理方案与受保护进程；深度清理扫描/选择/确认框默认预选关闭应用/高权限清理助手/UAC 取消回退/结果重试；大文件清理；重复文件精确去重与保留规则；空间分析图表/钻取/删除/导出；隐私数据清理分类/时间范围/权限；启动项草稿方案（保持当前选择/智能推荐/自定义）、待应用标签页与分批应用、会话过期重试、备份恢复。
@@ -24,17 +24,17 @@
 7. **桌面悬浮加速球**：56×280 外观、整球拖动、双击仅安全内存整理、右键菜单、隐藏持久化、外观/行为/穿透设置。
 8. **监控与常驻**：Windows 托盘仅品牌图标（`tray_handles=1`）、无原生 tooltip、悬浮直接弹出托盘弹窗、点击切换、托盘菜单、托盘弹窗标签与内存释放/自动释放设置；显示模式/显示项/排序/颜色/任务栏对齐/显示器/紧凑/背景/CPU 温度能力/降级状态。
 9. **设置中心、AI、历史与反馈**：语言/主题/颜色主题/隐藏悬浮球/开机启动/文件夹右键菜单/扫描排除/AI 配置/忽略警告/权限引导/日志/反馈/关于/更新；AI 解读与隐私披露；任务中心；操作历史与清空；通知与错误提示。
-10. **Web 面板/API 与 CLI**：默认绑定 `127.0.0.1:8765` 自动监听、设置中心“API 服务”配置绑定 IP/端口并立即热应用（失败回滚、草稿保留）、访问地址/访问令牌展示复制与轮换、Bearer 鉴权、monitor/boost/概览常驻服务 API（cards、smart-boost run/status/cancel）、错误码（401/409/500）、`api-server.json` 持久化、本地 API 对等、安全建议；CLI `kmaster clean` 参数与只读默认。
-11. **安全与隐私**：受保护路径/进程、reparse point/链接策略、确认/取消、token 不落盘、日志脱敏、并发互斥、不伪造指标/收益。
+10. **Web 面板/API 与 CLI**：默认绑定第一块已连接物理以太网卡 IPv4（无可用网卡回退 `127.0.0.1`）与 `8765` 自动监听、设置中心默认显示探测地址并可配置绑定 IP/端口并立即热应用（失败回滚、草稿保留）、默认自定义令牌/动态令牌模式切换与自定义令牌保存/校验/轮换、访问地址/访问令牌展示复制、Bearer 鉴权、monitor/boost/概览常驻服务 API（cards、smart-boost run/status/cancel）、错误码（401/409/500）、`api-server.json` schemaVersion 2 持久化与 v1 兼容、本地 API 对等、安全建议；CLI `kmaster clean` 参数与只读默认。
+11. **安全与隐私**：受保护路径/进程、reparse point/链接策略、确认/取消、自定义令牌仅明文存于 `api-server.json` 且动态令牌不落盘、日志不记录令牌、并发互斥、不伪造指标/收益。
 12. **文档与台账**：README、docs 全套（产品功能/使用手册/PRD/设计/测试/部署/API/交接）、`.dev` 六索引/计划树/台账同步。
 
-## 3. 当前版本验证基线（v1.1.0）
+## 3. 当前版本验证基线（v1.1.1）
 
-- 前端：`pnpm test` 265 个文件 / 2825 个用例通过（CL-026 全量 263/2818；CL-027 新增 2 文件/7 用例并完成 19 文件/346 用例定向回归）；`pnpm test:coverage`（CL-026）通过阈值 Statements 87.58% / Branches 85.69% / Functions 92.34% / Lines 89.75%；静态门禁、ESLint/Prettier、`pnpm build:frontend`（82 JS chunks / 11 locale chunks）通过。
-- Rust：`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr-core -p kmastermgr --lib --tests -- -D warnings` 通过；`cargo test -p kmastermgr --lib` 391 passed / 5 ignored；`cargo test -p kmastermgr-core --lib` 1049 passed / 132 ignored；协议 13、服务 44 passed / 2 ignored（详见测试报告）。
-- 构建与发布：ARM64 release/NSIS 构建通过；`KmasterMgr-1.1.0-arm64-setup.exe` 18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`，未签名；GitHub Release 与 Gitee Release（sanway-tech 账号）`v1.1.0` 已上传；Gitee 公开镜像仅源码/文档/release。
-- 运行时：v1.0.1 的 release exe 日志与 CL-022/CL-023 的 CDP 回归记录见测试报告；CL-026 概览常驻服务 API 与 CL-027 热切换/回滚/令牌的真实桌面交互待人工冒烟补充。
-- 未验证：CL-026 一键智能加速真实桌面执行与真实 UAC 高权限清理/启动项变更、CL-027 设置中心热切换与端口占用回滚的真实网络行为、管理员安装/升级/卸载与服务真实冒烟、系统托盘悬浮/点击人工确认、x64 原生构建、签名/在线更新。
+- 前端：`pnpm test` 265 个文件 / 2833 个用例通过（CL-026 全量 263/2818；CL-027 新增 2 文件/7 用例；CL-030 修改 API 配置/设置组件测试新增 7 用例）；`pnpm test:coverage`（CL-026）通过阈值 Statements 87.58% / Branches 85.69% / Functions 92.34% / Lines 89.75%；静态门禁、ESLint/Prettier、`pnpm build:frontend`（82 JS chunks / 11 locale chunks）通过。
+- Rust：`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr-core -p kmastermgr --lib --tests -- -D warnings` 通过；`cargo test -p kmastermgr --lib` 395 passed / 5 ignored（CL-030 web_panel 新增 4 项）；`cargo test -p kmastermgr-core --lib` 1049 passed / 132 ignored；协议 13、服务 44 passed / 2 ignored（详见测试报告）。
+- 构建与发布：ARM64 release/NSIS 构建通过；`KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节，SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`，未签名；GitHub Release 与 Gitee Release（sanway-tech 账号）`v1.1.1` 已上传；Gitee 公开镜像同步源码/文档/release。
+- 运行时：v1.0.1 的 release exe 日志与 CL-022/CL-023 的 CDP 回归记录见测试报告；CL-026 概览常驻服务 API、CL-027/CL-030 热切换/回滚/令牌模式与自定义令牌的真实桌面交互待人工冒烟补充。
+- 未验证：CL-026 一键智能加速真实桌面执行与真实 UAC 高权限清理/启动项变更、CL-027/CL-030 设置中心热切换与端口占用回滚/令牌切换的真实网络行为、管理员安装/升级/卸载与服务真实冒烟、系统托盘悬浮/点击人工确认、x64 原生构建、签名/在线更新。
 
 ## 4. 发布前验收清单
 
@@ -48,7 +48,7 @@
 - [ ] `pnpm check:style-system`
 - [ ] `pnpm check:source-architecture`
 - [ ] `pnpm lint` / `pnpm format:check`
-- [ ] `pnpm test`（P0：全部通过，基线 265 文件/2825 用例）
+- [ ] `pnpm test`（P0：全部通过，基线 265 文件/2833 用例）
 - [ ] `pnpm build:frontend`（类型、构建、chunk 预算）
 - [ ] `cargo fmt --all -- --check`
 - [ ] `cargo clippy --workspace --all-targets -- -D warnings`
@@ -79,18 +79,18 @@
 - [ ] 悬浮球：外观、拖动、双击仅内存整理、右键菜单、隐藏/重新显示。
 - [ ] 托盘：托盘仅品牌图标（日志 `tray_handles=1`）、无原生 tooltip、悬浮/点击打开托盘弹窗、右键菜单、托盘弹窗标签与内存释放设置。
 - [ ] 显示设置：显示模式/显示项排序/颜色/任务栏对齐/显示器/紧凑/背景/温度能力/降级状态。
-- [ ] 设置中心：隐藏悬浮球、开机启动、文件夹右键菜单、API 服务（绑定 IP/端口立即应用/失败回滚/访问地址与令牌复制/轮换）、扫描排除、AI 开关/配置、日志/反馈/关于/更新。
+- [ ] 设置中心：隐藏悬浮球、开机启动、文件夹右键菜单、API 服务（默认第一以太网卡 IP 显示、绑定 IP/端口立即应用/失败回滚、自定义/动态令牌模式与自定义令牌保存校验、访问地址与令牌复制/轮换）、扫描排除、AI 开关/配置、日志/反馈/关于/更新。
 - [ ] AI 解读：配置校验、生成/停止/重试、隐私披露、无执行权限。
 - [ ] 操作历史/任务中心：记录类型与结果、清空确认、任务状态/取消/服务不可用降级。
-- [ ] Web 面板/API：默认 `127.0.0.1:8765` 自动监听、设置中心修改 IP/端口立即生效（无需重启）、非法输入校验、端口占用/持久化失败回滚且旧监听可用、访问地址/令牌展示复制与轮换（旧 token 401）、Bearer 401/200、无令牌页面提示、monitor/boost/概览/cards/smart-boost API 结果、并发 smart boost run 409 operation_busy。
+- [ ] Web 面板/API：默认绑定第一块以太网卡 IPv4（无可用网卡回退 `127.0.0.1`）与 `8765` 自动监听、设置中心默认显示探测地址并修改 IP/端口立即生效（无需重启）、非法输入校验、端口占用/持久化失败回滚且旧监听可用、默认自定义令牌/动态令牌切换与自定义令牌保存校验（schemaVersion 2 兼容 v1）、两种模式访问地址/令牌展示复制与轮换（旧 token 401）、Bearer 401/200、无令牌页面提示、monitor/boost/概览/cards/smart-boost API 结果、并发 smart boost run 409 operation_busy。
 - [ ] 安全：确认/取消不删除、受保护项跳过、空值不伪造、日志无凭据、并发互斥。
 - [ ] 托盘悬浮/点击等系统级交互在真实桌面人工确认并记录结果。
 
 ### 4.4 文档与台账
 
 - [ ] README、docs/README 与全套产品/使用/测试文档链接有效、版本一致。
-- [ ] 产品功能详细说明、使用手册覆盖所有已实现功能与已知限制（含自 v1.0.1 以来的 CL-026/CL-027 变化），不含过时“默认关闭/47810/旧包哈希”等当前指南描述。
-- [ ] 测试方案/测试点/测试用例/测试报告/产品测试说明一致且更新（含 CL-026/CL-027 测试点与 TC-WEB-007~014）。
+- [ ] 产品功能详细说明、使用手册覆盖所有已实现功能与已知限制（含自 v1.0.1 以来的 CL-026/CL-027/CL-030 变化），不含过时“默认关闭/47810/旧包哈希/固定回环默认/令牌仅动态”等当前指南描述。
+- [ ] 测试方案/测试点/测试用例/测试报告/产品测试说明一致且更新（含 CL-026/CL-027/CL-030 测试点与 TC-WEB-007~018）。
 - [ ] `.dev` 六索引、计划树、任务状态、变更日志与文档索引同步；`ledger.mjs validate` 通过。
 
 ## 5. 回归测试策略

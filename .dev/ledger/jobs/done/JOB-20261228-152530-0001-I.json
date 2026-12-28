@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261228-152530-0001-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-28T15:25:30+08:00",
+  "input_id": "IN-20261228-152530-0001",
+  "input_ts": "2026-12-28T15:25:30+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-28T16:44:22+08:00",
+  "summary": "已登记 CL-030 API 默认以太网卡 IP 与自定义/动态令牌意图（INT-0062）并完成实现与文档"
+}

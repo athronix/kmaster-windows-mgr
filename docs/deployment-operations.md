@@ -1,7 +1,7 @@
 # 虚拟机管家 部署运维文档
 
-- 版本：v1.0
-- 更新：2026-12-23
+- 版本：v1.1.1
+- 更新：2026-12-28
 
 ## 1. 环境要求
 
@@ -101,6 +101,8 @@ Get-FileHash "dist-installer/KmasterMgr-1.0.0-*-setup.exe" -Algorithm SHA256
 8. 2026-12-24 CL-019 启动死锁修复（`2083d307`，`boost_ball_set_visible` 改为异步工作线程）后重建 ARM64 未签名安装包：`dist-installer/KmasterMgr-1.0.0-arm64-setup.exe` 17,311,228 字节，SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`；`KmasterMgr.exe` 44,426,752 字节、`KMasterPrivileged.exe` 5,164,032 字节、`KMasterExplorer.dll` 114,688 字节均为 ARM64；本地运行 release 目录 exe 验证主窗口显示、托盘弹窗数据与退出正常。
 9. 2026-12-25 CL-026/CL-027 合并为 v1.1.0 ARM64 未签名测试包：`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`；`KmasterMgr.exe` 46,511,616 字节（版本 1.1.0）。已 push GitHub `main`（`eeb195a8`）、tag/Release `v1.1.0`（附件同安装包）；Gitee 公开镜像 `gitee.com/sanway-tech/KmasterMgr`（sanway-tech 账号）快照提交 `07db9f2`、tag/Release `v1.1.0` 并上传同安装包，公开快照仅含源码/文档/release（排除 `.dev`/tests/内部过程文件）。
 
+13. 2026-12-28 CL-030 / v1.1.1（API 默认第一以太网卡 IP + 自定义/动态令牌）ARM64 未签名构建：`dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节，SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`；`KmasterMgr.exe` 46,531,072 字节（版本 1.1.1，SHA-256 `482951151EF88D55DA13DFA6252BEFB00674D2B60E12F670D2A90245A774DF56`）；安装包与二进制均为 `NotSigned`。发布到 GitHub `main`/tag/Release `v1.1.1` 与 Gitee 公开镜像 `gitee.com/sanway-tech/KmasterMgr`（sanway-tech 账号，源码/文档/release；详细提交见测试报告与发布记录）。
+
 ## 4. 安装与运行
 
 - 安装包需要管理员权限以安装到用户选择的目录并注册 `KMasterPrivileged` 服务。
@@ -125,10 +127,10 @@ Get-FileHash "dist-installer/KmasterMgr-1.0.0-*-setup.exe" -Algorithm SHA256
 
 ## 6. 局域网 Web 面板运维
 
-- 启用：应用启动时自动按保存配置启动（默认 `127.0.0.1:8765`）；设置中心“API 服务”可修改绑定 IP/端口并立即热应用；旧 `web_panel_set_enabled` 兼容保留。
-- 默认绑定：`127.0.0.1:8765`；配置持久化在应用数据目录 `api-server.json`（键 `config`，schemaVersion 1）；绑定 IP 改为非回环地址时确保仅可信私有网络访问。
+- 启用：应用启动时自动按保存配置启动；无配置时默认绑定本机第一块已连接物理以太网卡的 IPv4（无可用网卡回退 `127.0.0.1`）与端口 `8765`；设置中心“API 服务”可修改绑定 IP/端口、令牌模式与自定义令牌并立即热应用；旧 `web_panel_set_enabled` 兼容保留。
+- 默认绑定与配置：默认第一块以太网卡 IPv4:8765，属于局域网暴露面，请确保仅可信私有网络可访问；配置持久化在应用数据目录 `api-server.json`（键 `config`，schemaVersion 2：`bindIp`/`port`/`tokenMode`/`customToken`，兼容读取 v1）。
 - 防火墙：不自动添加公网规则；如需局域网访问，确保 Windows 防火墙允许私有网络下该端口/应用；**禁止将端口暴露到公网**。
-- 安全：HTTP 明文 + Bearer token；token 仅内存；重启后重新生成；可用 `web_panel_rotate_token` 轮换。
+- 安全：HTTP 明文 + Bearer token；默认自定义令牌长期有效并明文保存在 `api-server.json`，可替换或轮换；动态令牌仅内存且每次启动重新生成；日志不记录 token；可用 `web_panel_rotate_token` 或设置中心轮换/替换。
 - 排障：
   - 打不开：确认服务已启用、监听地址/端口、防火墙、URL 格式 `http://ip:port/?token=...`；
   - 401：token 过期/复制错误/轮换后需使用新 URL；
@@ -148,7 +150,7 @@ Get-FileHash "dist-installer/KmasterMgr-1.0.0-*-setup.exe" -Algorithm SHA256
   - locale chunk 超限：按 `scripts/check-build-output.mjs` 实测值规则调整局部预算；
   - 测试编译缺环境：release 测试需 `KMASTERMGR_EXPLORER_SIGN_COMMAND`；
   - 数据库/锁文件：确认无残留进程占用端口 8765（或设置中心配置的端口）或应用文件。
-- **安全事件**：若 token 泄露，轮换 token 并关闭面板；检查日志中是否有异常访问来源（当前 HTTP 服务不记录访问日志，必要时关闭 LAN 模式）。
+- **安全事件**：若 token 泄露，立即在设置中心替换自定义令牌或轮换动态令牌并关闭/改回回环绑定；检查日志中是否有异常访问来源（当前 HTTP 服务不记录访问日志，必要时关闭 LAN 访问）。
 
 ## 8. 发布检查清单
 

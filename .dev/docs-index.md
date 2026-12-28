@@ -1,7 +1,7 @@
 # 文档索引
 
-- 版本：v1.1.0
-- 最后更新：2026-12-25
+- 版本：v1.1.1
+- 最后更新：2026-12-28
 
 ## 项目文档
 
@@ -72,11 +72,15 @@
 
 | 2026-12-25 | GitHub Release `v1.1.0`、Gitee `sanway-tech/KmasterMgr`（main `07db9f2`、tag/Release `v1.1.0`）、`docs/deployment-operations.md` | 推送 v1.1.0 到 GitHub 与 Gitee 公开镜像（仅源码/文档/release），上传 ARM64 安装包 | agent |
 | CL-029 | `docs/changes/CL-029-v1.1.0-docs/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`README.md`、`README.zh-CN.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md`、`docs/test-report.md` | 已完成（发布前文档完善：重点补充 v1.0.1 以来 CL-026/CL-027 变化、API 配置与 Token、使用步骤与测试点/用例；文档链接、版本/门禁与台账校验通过） |
+| CL-030 | `docs/changes/CL-030-api-default-ip-token-modes/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`README.md`、`README.zh-CN.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/product-requirements.md`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/technical-implementation.md`、`docs/deployment-operations.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md`、`docs/test-report.md` | 已完成（API Server 默认第一块以太网卡 IPv4、设置中心默认配置显示、自定义/动态令牌模式与持久化、访问令牌展示复制；配置 schemaVersion 2 兼容 v1；测试与文档同步） |
+| CL-031 | `docs/changes/CL-031-v1.1.1-release/INVESTIGATION.md`、`TECHNICAL-SOLUTION.md`、`TEST-PLAN.md`；`README.md`、`README.zh-CN.md`、`README.*.md`、`docs/README.md`、`docs/product-*.md`、`docs/user-guide.md`、`docs/architecture.md`、`docs/technical-implementation.md`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/deployment-operations.md`、`docs/test-plan.md`、`docs/product-testing.md`、`docs/test-report.md` | 已完成（版本 1.1.1 发布：CL-030 默认以太网卡 IP/自定义与动态令牌；文档同步；ARM64 未签名安装包；GitHub/Gitee Release 与公开镜像同步） |
 
 ## 更新记录
 
 | 日期 | 文档 | 变更内容 | 作者 |
 |------|------|----------|------|
+| 2026-12-28 | `README.md`、`README.zh-CN.md`、`README.*.md`、`docs/README.md`、`docs/product-requirements.md`、`docs/product-design.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/technical-implementation.md`、`docs/deployment-operations.md`、`docs/test-plan.md`、`docs/product-testing.md`、`docs/test-report.md` | CL-031 v1.1.1 发布：版本升起 1.1.1、CL-030 功能随包发布、安装包大小/SHA-256 与 GitHub/Gitee Release/公开镜像同步记录 | agent |
+| 2026-12-28 | `README.md`、`README.zh-CN.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/product-requirements.md`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/technical-implementation.md`、`docs/deployment-operations.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md`、`docs/test-report.md` | CL-030：API Server 默认绑定本机第一块以太网卡 IPv4（无可用网卡回退 127.0.0.1）并在设置中心默认配置显示；默认自定义令牌（内置默认值、可替换/轮换）与动态令牌切换，两种模式当前令牌均展示复制；`api-server.json` schemaVersion 2 兼容 v1；新增 TP-SVC-019~020、TC-WEB-015~018 | agent |
 | 2026-12-25 | `README.md`、`README.zh-CN.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md` | CL-029 发布前文档完善：重点补充 v1.0.1 以来 CL-026/CL-027 变化（概览常驻服务 API、API Server 绑定 IP/端口热应用、访问地址/令牌展示与轮换），补齐产品功能使用步骤、使用手册 API 操作与排障、测试方案/测试点/测试用例（TC-WEB-007~014）与 v1.1.0 验证基线 | agent |
 | 2026-12-17 | `docs/architecture/service-upgrade.md` 等 | 完成 CL-001 服务升级调研、总体设计与测试方案，初始化 .dev 索引 | agent |
 | 2026-12-17 | `docs/changes/CL-010-optimization-rules/` | 完成 CL-010 可恢复系统优化规则调研、技术方案、测试方案与实现验证索引 | agent |

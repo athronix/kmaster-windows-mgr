@@ -1,7 +1,7 @@
 # 虚拟机管家 技术架构文档
 
-- 版本：v1.0
-- 更新：2026-12-22
+- 版本：v1.1.1
+- 更新：2026-12-28
 - 关联：`docs/architecture/service-upgrade.md`（服务化升级详细设计）
 
 ## 1. 总体分层
@@ -37,7 +37,7 @@
 | `KmasterMgr.exe` | 当前登录用户 | 主窗口、托盘、常驻采样、Web 面板（用户态）、调用本地 Core/Tauri 命令 | 不加载 SYSTEM 权限；高权限操作经命名管道交给服务 |
 | `KMasterPrivileged.exe` | LocalSystem（Windows 服务） | 本地命名管道 IPC、能力白名单、任务调度、受控高权限执行 | 不监听网络、不运行 UI、不接收任意命令/路径 |
 | `KMasterService.exe` | 系统服务（安装器/监控辅助） | 安装/监控相关服务入口（Windows monitoring） | 由安装/服务模块管理 |
-| Web 面板 HTTP 线程 | 用户进程内 | 静态页面与 JSON API；同进程调用 Core/ResidentState | 仅绑定回环或当前私有网段 IP，Bearer token 鉴权 |
+| Web 面板 HTTP 线程 | 用户进程内 | 静态页面与 JSON API；同进程调用 Core/ResidentState | 默认绑定第一块以太网卡 IPv4 或回环，可配置私有/回环 IP，Bearer token 鉴权 |
 
 ### 2.1 特权服务安全不变量
 
@@ -85,7 +85,7 @@
 ### 4.2.1 概览数据（Web API / 常驻进程）
 - `commands::system_overview::overview_snapshot` 聚合 `ResidentState.published_reading`、平台设备身份/卷信息、最近一次清理扫描摘要和 `HistoryService` 7/30/90 天清理历史，返回 `OverviewSnapshot`（camelCase JSON，缺失值为 `null`）。
 - 该函数由用户会话常驻的 `KmasterMgr.exe` 内嵌 HTTP 服务（`web_panel`）和 Tauri 命令 `overview_get_snapshot` 共用；HTTP 服务监听与鉴权边界保持不变。特权服务不监听网络、不直接承载 HTTP API。
-- API Server 绑定配置：`web_panel` 在应用启动时从 `api-server.json` 读取绑定 IP/端口（默认 `127.0.0.1:8765`）并自动启动监听；设置中心“API 服务”调用 `web_panel_set_config` 后先停旧监听、再绑定新地址与启动新线程，成功则持久化，失败则回滚恢复旧监听，因此配置修改直接生效无需重启应用。
+- API Server 绑定配置：`web_panel` 在应用启动时从 `api-server.json` 读取绑定 IP/端口/令牌模式（schemaVersion 2 兼容 v1）；无配置时通过平台 `NetworkReader` 选择第一块已连接物理以太网卡的 IPv4（无可用网卡回退 `127.0.0.1`），端口默认 `8765`；设置中心“API 服务”调用 `web_panel_set_config` 后先停旧监听、再绑定新地址与启动新线程，成功则持久化，失败则回滚恢复旧监听，因此配置修改直接生效无需重启应用。令牌支持长期有效的自定义令牌（默认，持久化于 `api-server.json`）与启动随机生成的动态令牌（仅内存），通过 `web_panel_set_token_config` 保存后即时切换。
 - 概览常驻服务 API（CL-026）：
   - `commands::system_overview::overview_cards_snapshot` 聚合 4 卡片（`deviceStatus`/`deviceInfo`/`startup`/`diskSpace`），启动项统计来自 Core `startup_card_stats` 与当前 catalog 会话（30 秒新鲜缓存，否则只读扫描并安全回退）；由 Tauri `overview_get_cards` 与 `GET /api/v1/overview/cards` 共用。
   - `services::smart_boost` 实现“一键加速”按钮的常驻编排：并行内存整理（`resident::memory_release`）、C 盘深度清理智能推荐（`services::scan_exclusions` fail-closed 读取 `scanExclusionPreferences` → Core 标准扫描 → `recommended_cleanup_rule_ids` → 高权限清理助手/Core 执行）、启动项智能推荐清理（Core `recommended_startup_disable_item_ids` → `StartupService::prepare_change`/`execute_change`）；持有单实例状态机、进度计算与取消入口，由 Tauri `overview_smart_boost_*` 与 `/api/v1/overview/smart-boost/{run,status,cancel}` 共用。
@@ -114,7 +114,7 @@
 | 应用配置/窗口状态 | Tauri Store / `tech.sanway.kmaster` 应用数据目录 |
 | 操作历史与用量 | Core 持久化文件/SQLite（见 core storage/history 模块） |
 | 优化备份 | `%ProgramData%\KMaster\optimization-backup.json` |
-| Web token | 进程内存（`OnceLock<Mutex<String>>`），不落盘 |
+| Web token | 自定义/动态令牌状态：自定义令牌明文保存于 `api-server.json`，动态令牌仅进程内存；日志不记录令牌 |
 | 任务/事件缓存 | 特权服务内存（有界） |
 | 日志 | `%LOCALAPPDATA%\tech.sanway.kmaster\logs\KMaster.log` + 轮转 |
 

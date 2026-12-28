@@ -1,30 +1,32 @@
 # 虚拟机管家 产品使用手册
 
-- 版本：v1.1.0
-- 更新：2026-12-25
+- 版本：v1.1.1
+- 更新：2026-12-28
 - 适用：Windows 10/11 用户（当前发布为 ARM64 未签名安装包；代码保留 macOS/Linux 适配路径）
 - 配套文档：[产品功能详细说明](product-features.md) · [测试报告](test-report.md) · [常见问题与 API](api/API_DOC.md)
 
 > 使用前请阅读“安全须知”：清理、彻底删除、卸载和系统优化可能不可恢复，请先确认所选内容并备份重要数据。
 
-## 0. 自 v1.0.1 以来变化（v1.1.0）
+## 0. 自 v1.0.1 以来变化（v1.1.0 / v1.1.1）
 
 - **新增概览常驻服务 API（CL-026）**：可在“我的电脑”通过常驻服务 API 获取 4 卡片数据（`overview_get_cards` / `GET /api/v1/overview/cards`），以及调用一键智能加速（`overview_smart_boost_run/status/cancel` / `/api/v1/overview/smart-boost/*`）；支持进度轮询、取消与分项结果，并发返回 409。旧 `/api/v1/overview`、`/api/v1/boost/*` 仍兼容。
-- **新增 API 服务配置与 Token 获取（CL-027）**：应用启动自动监听，默认 `127.0.0.1:8765`；**设置中心 → API 服务**可修改绑定 IP/端口并**立即生效无需重启**（失败回滚旧监听）；同组可查看/复制“访问地址”和“访问令牌”并“轮换令牌”。详见第 11 节。
+- **新增 API 服务配置与 Token 获取（CL-027）**：应用启动自动监听；**设置中心 → API 服务**可修改绑定 IP/端口并**立即生效无需重启**（失败回滚旧监听）；同组可查看/复制“访问地址”和“访问令牌”并“轮换令牌”。
+- **API 默认网卡与自定义/动态令牌（CL-030）**：无配置时默认绑定本机第一块已连接物理以太网卡的 IPv4 地址（例如本机 `172.16.100.2`，无可用网卡回退 `127.0.0.1`）；默认使用长期有效的自定义令牌（内置默认自定义令牌，可在设置中心替换），也可切换为每次启动随机生成的动态令牌；两种模式下当前访问令牌均在设置中心显示并可复制。详见第 11 节。
+- **版本说明**：以下第 1.1 节安装包为最新 v1.1.1 资产（包含 CL-026/CL-027/CL-030 全部能力）。
 - 其他 v1.0.1 功能（我的电脑、清理加速、系统工具、软件管理、悬浮球、系统监控/托盘、设置、AI、历史）保持原有操作方式。
 
 ## 1. 安装与启动
 
 ### 1.1 下载与校验
 
-1. 访问 GitHub Release：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.1.0> 或 Gitee Release：<https://gitee.com/sanway-tech/KmasterMgr/releases/tag/v1.1.0>（Gitee 公开镜像仓库：<https://gitee.com/sanway-tech/KmasterMgr>）。
-2. 下载 `KmasterMgr-1.1.0-arm64-setup.exe`。
-   - 大小：18,822,550 字节
-   - SHA-256：`E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`
+1. 访问 GitHub Release：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.1.1> 或 Gitee Release：<https://gitee.com/sanway-tech/KmasterMgr/releases/tag/v1.1.1>（Gitee 公开镜像仓库：<https://gitee.com/sanway-tech/KmasterMgr>）。
+2. 下载 `KmasterMgr-1.1.1-arm64-setup.exe`。
+   - 大小：18,854,016 字节
+   - SHA-256：`D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`
 3. 可在 PowerShell 校验文件哈希：
 
 ```powershell
-Get-FileHash .\KmasterMgr-1.1.0-arm64-setup.exe -Algorithm SHA256
+Get-FileHash .\KmasterMgr-1.1.1-arm64-setup.exe -Algorithm SHA256
 ```
 
 ### 1.2 安装步骤
@@ -265,7 +267,7 @@ Get-FileHash .\KmasterMgr-1.1.0-arm64-setup.exe -Algorithm SHA256
 - **隐藏桌面悬浮加速球**：打开后隐藏，关闭后在桌面重新显示。
 - **开机启动**：登录系统时启动虚拟机管家（遵循系统启动项管理）。
 - **文件夹右键菜单**：开启后文件夹右键出现“使用 虚拟机管家 分析空间”；失败可重试并查看日志；切换语言会更新菜单标题。
-- **API 服务**：查看/配置绑定 IP 与端口（默认 `127.0.0.1:8765`）、查看/复制访问地址与访问令牌、轮换令牌（详见第 11 节）。
+- **API 服务**：查看/配置绑定 IP 与端口（默认本机第一块以太网卡 IPv4 与 `8765`，无可用网卡回退 `127.0.0.1`）、选择自定义/动态令牌并设置自定义令牌、查看/复制访问地址与当前访问令牌、轮换令牌（详见第 11 节）。
 - **系统状态/悬浮窗配置**：见第 8.3 节。
 
 ### 9.2 扫描与分析
@@ -297,25 +299,28 @@ Get-FileHash .\KmasterMgr-1.1.0-arm64-setup.exe -Algorithm SHA256
 
 ### 11.1 配置绑定 IP/端口（立即生效）
 
-1. 打开 **设置中心 → API 服务**。默认显示绑定 IP `127.0.0.1`、端口 `8765`（可修改为合法 IPv4/IPv6 字面量与 1–65535 端口）。
+1. 打开 **设置中心 → API 服务**。默认显示本机第一块已连接物理以太网卡的 IPv4 地址（例如 `172.16.100.2`；无可用网卡时为 `127.0.0.1`）与端口 `8765`（可修改为合法 IPv4/IPv6 字面量与 1–65535 端口）。
 2. 修改后点击“应用配置”：**保存后立即生效，无需重启应用**。
    - 成功：提示“已立即生效，无需重启应用”，访问地址同步更新，配置写入应用数据目录 `api-server.json`，下次启动自动恢复；
    - 失败：如端口被占用、非法 IP/端口或保存失败，页面显示本地化错误并保留输入草稿；后端回滚并继续使用旧监听；
    - 如启动时绑定失败，页面显示错误，主应用仍可正常使用。
-3. 需要局域网访问时，将绑定 IP 改为本机局域网地址；仅在可信私有网络使用。
+3. 默认绑定以太网卡 IP 属于局域网暴露面，仅在可信私有网络使用并配置 Windows 防火墙；如仅需本机访问，可将绑定 IP 改为 `127.0.0.1`。
 
-### 11.2 获取与轮换 Token
+### 11.2 选择令牌模式、获取与轮换 Token
 
-1. 在“API 服务”分组下方查看“访问地址”（`http://{绑定IP}:{端口}/?token=<令牌>`）与“访问令牌”（32 位十六进制），均可点击复制。
-2. 点击“轮换令牌”立即生成新令牌并使旧令牌失效；旧地址/旧 token 随即不可用（需使用新的访问地址/令牌）。
-3. token 每次应用启动随机生成，仅保存在应用进程内存中，不写入日志或磁盘。
+1. 在“API 服务”分组的“令牌模式”中选择：
+   - **自定义令牌**（默认）：使用内置默认自定义令牌，长期有效直到被替换；在“自定义令牌”输入框填写新令牌（1–256 个可见 ASCII 字符，不含空格）后点击“应用令牌”；
+   - **动态令牌**：每次应用启动随机生成，切换到此模式或点击“轮换令牌”会生成新的动态令牌；仅保存在进程内存。
+2. 无论哪种模式，在分组下方查看当前生效的“访问地址”（`http://{绑定IP}:{端口}/?token=<令牌>`）与“访问令牌”，均可点击复制。
+3. 点击“轮换令牌”：自定义模式下生成并保存新的自定义令牌，动态模式下轮换内存动态令牌；旧令牌立即失效（需使用新的访问地址/令牌）。
+4. 自定义令牌以明文保存在 `%APPDATA%\tech.sanway.kmaster\api-server.json`（不要分享该文件）；动态令牌不写入磁盘；两者均不写入日志。令牌保存失败时页面提示错误并保留草稿，当前令牌不变。
 
 ### 11.3 调用 API（PowerShell / curl）
 
 > PowerShell 中给 `$TOKEN` 赋值时**必须加引号**（`$TOKEN = "..."` 或 `'...'`），否则会被当作命令执行导致 `$TOKEN` 为空并返回 401。
 
 ```powershell
-$BASE = "http://127.0.0.1:8765"
+$BASE = "http://172.16.100.2:8765"   # 按设置中心实际绑定 IP/端口替换
 $TOKEN = "从设置中心复制的访问令牌"
 
 # 健康检查
@@ -359,7 +364,7 @@ curl.exe -sS -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: applica
 - 错误格式 `{"error":{"code":"...","message":"..."}}`：`400 invalid_request/bad_request/request_too_large`、`401 unauthorized`、`404 not_found`、`405 method_not_allowed`、`409 operation_busy`、`500 monitor.unavailable/overview.unavailable/boost.unavailable`。
 - 智能加速状态说明：`status` 为 `idle/running/completed/cancelled/failed`；`progress` 运行开始 5，内存/深度清理/启动项完成分别 +25/+40/+25，结束 100；`result` 仅在结束后非空，含 `memoryFreedBytes/memoryItems/deepFreedBytes/deepItems/startupItems/totalItems` 及 `memory/deepCleanup/startup` 分项；取消不回滚已完成变更，内存原生调用不可中途打断。
 - 完整字段、示例与本地 Tauri 等价命令见 [Web API 文档](web-api.md) / [API 文档](api/API_DOC.md)。
-- 安全建议：默认仅监听回环地址；如配置为非回环 IP，仅在可信私有局域网使用，不要把 API 端口映射到公网；服务使用 HTTP，不带 TLS。
+- 安全建议：默认绑定本机第一块以太网卡 IPv4，请仅在可信私有局域网使用并配置防火墙，不要把 API 端口映射到公网；服务使用 HTTP，不带 TLS；自定义令牌以明文保存在应用数据文件，动态令牌仅存进程内存，泄露后请立即在设置中心替换或轮换。
 
 ## 12. CLI（可选）
 
@@ -383,8 +388,8 @@ kmaster clean --help                # 查看全部选项
 | KMasterPrivileged 服务 | `C:\Program Files\KMasterPrivileged\KMasterPrivileged.exe`（LocalSystem 服务，本地命名管道，不监听网络） |
 | 应用日志 | `%LOCALAPPDATA%\tech.sanway.kmaster\logs\KmasterMgr.log`（按大小轮转） |
 | 优化规则备份 | `%ProgramData%\KMaster\optimization-backup.json` |
-| API Server 配置 | `%APPDATA%\tech.sanway.kmaster\api-server.json`（`schemaVersion: 1`，`bindIp`/`port`） |
-| Web token | 仅进程内存，不落盘；设置中心“API 服务”查看/复制/轮换 |
+| API Server 配置 | `%APPDATA%\tech.sanway.kmaster\api-server.json`（`schemaVersion: 2`，`bindIp`/`port`/`tokenMode`/`customToken`，兼容 v1） |
+| Web token | 自定义令牌明文保存在 `api-server.json`（默认长期有效，可替换/轮换）；动态令牌仅进程内存；设置中心“API 服务”均显示/复制，不写入日志 |
 | 诊断归档 | 反馈时按需生成，提交前请检查个人路径信息 |
 
 - 日志不记录 token、密码、文档内容；日志字段包含对象、阶段、错误码与结果，便于定位问题。
@@ -413,12 +418,14 @@ kmaster clean --help                # 查看全部选项
 | 加速后 CPU 没明显下降 | 概览一键加速/内存整理主要整理内存工作集，不保证 CPU 百分比下降；高占用进程可在内存清理方案中选择高占用进程或自行关闭 |
 | 加速结果没有释放量 | 系统观测前后差值 ≤0 或不可用时不会显示虚假释放量；查看结果状态/日志 |
 | AI 解读不可用/认证失败 | 检查 AI 是否启用、免费额度或自定义 Base URL/模型/API Key/请求头；超时/限流可稍后重试 |
-| Web 面板/API 打不开或无法访问 | 确认设置中心“API 服务”中的绑定 IP/端口与状态（默认 `127.0.0.1:8765`）；使用带 token 完整 URL；如改绑非回环地址检查防火墙/私有网络；仅可信局域网使用 |
-| API 返回 401 unauthorized | 检查 `$TOKEN` 是否加了引号、是否复制了当前令牌（应用重启或轮换令牌后旧令牌失效），请求头是否为 `Authorization: Bearer <token>`；可在设置中心“API 服务”重新复制或轮换令牌 |
-| 找不到 API Token | 打开 **设置中心 → API 服务**，查看“访问地址/访问令牌”；若界面没有该分组，说明安装的是旧包（请使用 v1.1.0 最新包 `KmasterMgr-1.1.0-arm64-setup.exe`） |
+| Web 面板/API 打不开或无法访问 | 确认设置中心“API 服务”中的绑定 IP/端口与状态（默认显示本机第一块以太网卡 IPv4，例如 `172.16.100.2`，无可用网卡回退 `127.0.0.1`）；使用带 token 完整 URL；检查 Windows 防火墙/私有网络设置；仅可信局域网使用 |
+| API 返回 401 unauthorized | 检查 `$TOKEN` 是否加了引号、是否复制了当前模式（自定义/动态）下的当前令牌、请求头是否为 `Authorization: Bearer <token>`；动态模式重启应用、任一轮换或更换自定义令牌后旧令牌失效；可在设置中心“API 服务”重新复制或轮换令牌 |
+| 找不到 API Token | 打开 **设置中心 → API 服务**，查看“访问地址/访问令牌”；若界面没有该分组，说明安装的是旧包（请使用包含 API 服务分组的 v1.1.1 或更新构建） |
+| 自定义令牌如何长期使用 | 选择“自定义令牌”模式并填写/保存自己的令牌；它保存在 `api-server.json` 中直到被替换或点击“轮换令牌”；切换到动态令牌后再切回可恢复已保存的自定义令牌 |
+| 修改令牌失败/未生效 | 检查令牌为 1–256 个可见 ASCII 字符且不含空格；保存失败时保留草稿且当前令牌不变，修正后重试；自定义令牌需点击“应用令牌”后生效，动态模式切换即时生成新令牌 |
 | 智能加速 API 返回 409 / Tauri operationBusy | 已有一键智能加速在运行；先用 `status` 轮询或 `cancel` 请求取消，等待结束后再调用 `run` |
 | 修改 API 绑定 IP/端口失败 | 检查 IP 为合法 IPv4/IPv6 字面量、端口 1–65535 且未被占用；失败时旧监听保持可用，修正后重试 |
-| API 配置重启后未恢复 | 确认上次“应用配置”提示成功（配置写入 `%APPDATA%\tech.sanway.kmaster\api-server.json`）；若端口被占用启动失败，状态会记录 `lastError` 并保留配置值 |
+| API 配置重启后未恢复 | 确认上次“应用配置”/“应用令牌”提示成功（配置写入 `%APPDATA%\tech.sanway.kmaster\api-server.json`，schemaVersion 2）；若端口被占用启动失败，状态会记录 `lastError` 并保留配置值；旧 schemaVersion 1 配置会按自定义令牌默认值读取 |
 | 服务相关功能失败/任务中心加载失败 | 确认 `KMasterPrivileged` 服务已安装并运行（管理员权限）；查看应用日志与任务中心错误；服务不可用时界面会优雅降级 |
 | 日志/数据在哪里 | 日志 `%LOCALAPPDATA%\tech.sanway.kmaster\logs\KmasterMgr.log`；安装目录默认 `%APPDATA%\kmaster-windows-manager`；优化备份 `%ProgramData%\KMaster\optimization-backup.json` |
 

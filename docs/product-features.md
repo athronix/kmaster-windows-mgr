@@ -1,15 +1,15 @@
 # 虚拟机管家 产品功能详细说明
 
-- 版本：v1.1.0
-- 更新：2026-12-25
+- 版本：v1.1.1
+- 更新：2026-12-28
 - 产品：虚拟机管家（英文：KmasterMgr）
 - 适用：Windows 10/11（当前发布 ARM64 未签名构建；代码保留 macOS/Linux 适配路径）
 
-> 本文档描述当前版本 v1.1.0（CL-001 ~ CL-027）的完整功能、行为边界与使用方式。除标注“继承上游”的模块外，均按本仓库实现与验证结果整理；除本仓库明确实现的功能外，不应假设上游其余功能已完整移植。
+> 本文档描述当前版本 v1.1.1（CL-001 ~ CL-030）的完整功能、行为边界与使用方式。除标注“继承上游”的模块外，均按本仓库实现与验证结果整理；除本仓库明确实现的功能外，不应假设上游其余功能已完整移植。
 
-## 0. 自 v1.0.1 以来更新（v1.1.0）
+## 0. 自 v1.0.1 以来更新（v1.1.0 / v1.1.1）
 
-> v1.0.1（CL-023 及之前）的功能与界面行为保持不变；以下为 v1.1.0 新增内容，详细操作见第 3、9、11 节与 [使用手册](user-guide.md)。
+> v1.0.1（CL-023 及之前）的功能与界面行为保持不变；以下为 v1.1.0/v1.1.1 新增内容，详细操作见第 3、9、11 节与 [使用手册](user-guide.md)。
 
 ### 0.1 概览常驻服务 API（CL-026）
 
@@ -24,12 +24,13 @@
   - 旧 `GET /api/v1/overview`、`overview_get_snapshot` 与 `/api/v1/boost/*` 契约保持不变。
 - **实现与前端接入**：Core 新增启动项智能推荐/卡片统计与清理推荐规则（Rust 单测覆盖，与前端规则一致）；前端 `smart-boost-store` 与“我的电脑”页卡片数据改由新常驻 API 驱动。
 
-### 0.2 API Server 绑定配置与 Token 展示（CL-027）
+### 0.2 API Server 绑定配置与 Token 展示（CL-027，CL-030 扩展）
 
-- **自动监听与持久化**：应用启动时自动按 `api-server.json` 启动 API Server，默认绑定 `127.0.0.1:8765`；配置文件位于应用数据目录 `%APPDATA%\tech.sanway.kmaster\api-server.json`（`schemaVersion: 1`，字段 `bindIp`/`port`）。
+- **自动监听与持久化**：应用启动时自动按 `api-server.json` 启动 API Server，默认绑定本机第一块已连接物理以太网卡的 IPv4 地址（CL-030；无可用网卡回退 `127.0.0.1`）、端口 `8765`；配置文件位于应用数据目录 `%APPDATA%\tech.sanway.kmaster\api-server.json`（`schemaVersion: 2`，字段 `bindIp`/`port`/`tokenMode`/`customToken`，兼容读取 v1）。
 - **设置中心 → API 服务**：可修改绑定 IP（合法 IPv4/IPv6 字面量）与端口（1–65535）；点击“应用配置”后**立即热切换监听，无需重启应用**；绑定失败（如端口被占用）或持久化失败时回滚保留旧监听并显示本地化错误提示，输入草稿保留供重试；旧命令 `web_panel_set_enabled` 保持兼容。
-- **访问地址与访问令牌**：同组展示当前“访问地址”（`http://{bindIp}:{port}/?token=<token>`）与“访问令牌”（32 位十六进制），均支持复制；“轮换令牌”立即生成新 token 并使旧 token 失效。token 每次启动随机生成，仅保存在应用进程内存中，不落盘、不写入日志。
-- **错误与状态**：`web_panel_status` 返回 `enabled/lanEnabled/bindIp/port/bindAddress/accessUrl/token/lastError`；启动绑定失败时 `lastError` 记录错误且不阻塞主应用启动。
+- **访问地址与访问令牌**：同组展示当前“访问地址”（`http://{bindIp}:{port}/?token=<token>`）与当前“访问令牌”；支持自定义令牌（默认长期有效，内置默认值，可在设置中心替换或“轮换令牌”生成新的自定义令牌并持久化）与动态令牌（每次启动随机生成 64 位十六进制，仅保存在进程内存）；两种模式下令牌均显示并可复制；“轮换令牌”在动态模式下轮换内存令牌并使旧 token 立即失效。日志不记录任何 token。
+- **错误与状态**：`web_panel_status` 返回 `enabled/lanEnabled/bindIp/defaultBindIp/port/bindAddress/accessUrl/token/tokenMode/customToken/lastError`；启动绑定失败时 `lastError` 记录错误且不阻塞主应用启动。
+- **CL-030 默认值细节**：默认使用内置自定义令牌（`tokenMode: "custom"`），设置中心“绑定 IP”默认显示探测到的以太网卡 IP（例如本机 `172.16.100.2`），并展示“令牌模式/自定义令牌/访问令牌”配置与复制入口。
 
 ## 1. 产品定位与整体架构
 
@@ -100,7 +101,7 @@
 
 ### 3.4 概览常驻服务 API 使用说明
 
-1. 启动应用（默认自动监听 `127.0.0.1:8765`）；在 **设置中心 → API 服务** 可修改绑定 IP/端口并复制“访问地址/访问令牌”。
+1. 启动应用（默认自动监听本机第一块以太网卡 IPv4 的 `8765` 端口，无可用网卡回退 `127.0.0.1`）；在 **设置中心 → API 服务** 可修改绑定 IP/端口、选择自定义/动态令牌并复制“访问地址/访问令牌”。
 2. 获取“我的电脑”4 卡片数据：调用 `GET /api/v1/overview/cards`（或 Tauri `overview_get_cards`），返回 `deviceStatus`、`deviceInfo`、`startup`、`diskSpace`；字段缺失为 `null`。
 3. 执行一键智能加速：`POST /api/v1/overview/smart-boost/run`（或 `overview_smart_boost_run`）阻塞返回最终快照；运行中可并行调用 `GET /api/v1/overview/smart-boost/status` 获取进度、`POST /api/v1/overview/smart-boost/cancel` 请求取消；并发 `run` 返回 HTTP 409 `operation_busy`。
 4. 结果与限制：取消不回滚已完成的清理/启动项变更，内存原生整理不可中断；并发状态、错误码与完整字段见第 11 节与 [API 文档](api/API_DOC.md) / [Web API 文档](web-api.md)。
@@ -273,7 +274,7 @@
 
 ## 9. 设置中心
 
-- **使用步骤**：打开左侧 **设置中心**，按分组调整：常规（语言/主题/颜色/悬浮球/开机启动/右键菜单/显示设置）、API 服务（绑定 IP/端口/访问地址/令牌/轮换）、扫描与分析（扫描排除/AI/忽略警告/权限引导）、支持与关于（日志/反馈/关于/更新/许可证）；多数选项保存即生效。
+- **使用步骤**：打开左侧 **设置中心**，按分组调整：常规（语言/主题/颜色/悬浮球/开机启动/右键菜单/显示设置）、API 服务（绑定 IP/端口/令牌模式/自定义令牌/访问地址/令牌复制/轮换）、扫描与分析（扫描排除/AI/忽略警告/权限引导）、支持与关于（日志/反馈/关于/更新/许可证）；多数选项保存即生效。
 
 ### 9.1 常规
 
@@ -287,10 +288,11 @@
 
 ### 9.2 API 服务
 
-- **绑定 IP / 端口**：默认 `127.0.0.1` / `8765`；支持合法 IPv4/IPv6 字面量与 1–65535 端口。输入需满足格式（不支持主机名/带空格）；点击“应用配置”保存并立即热切换监听，无需重启应用；保存成功提示“已立即生效，无需重启应用”。
+- **绑定 IP / 端口**：默认绑定 IP 为本机第一块已连接物理以太网卡的 IPv4 地址（例如 `172.16.100.2`；无可用网卡回退 `127.0.0.1`），默认端口 `8765`；支持合法 IPv4/IPv6 字面量与 1–65535 端口。输入需满足格式（不支持主机名/带空格）；点击“应用配置”保存并立即热切换监听，无需重启应用；保存成功提示“已立即生效，无需重启应用”。
 - **失败处理**：非法 IP/端口在本地校验阶段提示且不调用后端；端口被占用、绑定失败或配置持久化失败时显示本地化错误并保留输入草稿；后端回滚并继续使用旧监听。
-- **访问地址与访问令牌**：展示当前“访问地址”（`http://{bindIp}:{port}/?token=<token>`）和“访问令牌”，均提供复制按钮；“轮换令牌”调用 `web_panel_rotate_token` 立即生成新令牌并使旧令牌失效。
-- **持久化**：成功应用的配置写入 `api-server.json`，下次启动自动恢复；启动绑定失败时状态保留 `lastError`，主应用继续运行。
+- **令牌模式与自定义令牌**：默认“自定义令牌”模式，使用内置默认自定义令牌（长期有效，除非替换）；可在输入框指定新的自定义令牌并点击“应用令牌”保存（1–256 个可见 ASCII 字符且不含空格），或选择“动态令牌”并应用（每次启动随机生成，切换时生成新的动态令牌）；令牌设置保存失败时保留草稿且不改变当前令牌。
+- **访问地址与访问令牌**：无论自定义还是动态模式，均展示当前生效的“访问地址”（`http://{bindIp}:{port}/?token=<token>`）和“访问令牌”，均提供复制按钮；“轮换令牌”调用 `web_panel_rotate_token`：自定义模式下生成并持久化新的自定义令牌，动态模式下轮换内存动态令牌，旧令牌立即失效。
+- **持久化**：成功应用的配置写入 `api-server.json`（`schemaVersion: 2`，`bindIp`/`port`/`tokenMode`/`customToken`），下次启动自动恢复；兼容读取旧 `schemaVersion: 1`（默认自定义令牌）；自定义令牌以明文保存在该应用数据文件，不写入日志；启动绑定失败时状态保留 `lastError`，主应用继续运行。
 
 ### 9.3 扫描与分析
 
@@ -303,7 +305,7 @@
 
 - **诊断日志**：打开日志文件夹（`%LOCALAPPDATA%\tech.sanway.kmaster\logs`）；日志按大小轮转、不含凭据。
 - **问题反馈**：打开反馈对话框，填写问题描述并导出诊断日志归档；提示检查是否含个人路径。
-- **关于与软件更新**：显示版本（v1.1.0）、项目链接（官网/GitHub/GPL-3.0）、第三方许可证；点击关于/检查更新打开更新对话框，支持检查更新、下载、安装并重启；后台更新发现新版本时在设置导航显示提示红点（当前构建未配置签名/更新签名产物，实际在线更新能力受发布配置限制）。
+- **关于与软件更新**：显示版本（v1.1.1）、项目链接（官网/GitHub/GPL-3.0）、第三方许可证；点击关于/检查更新打开更新对话框，支持检查更新、下载、安装并重启；后台更新发现新版本时在设置导航显示提示红点（当前构建未配置签名/更新签名产物，实际在线更新能力受发布配置限制）。
 
 ## 10. AI 解读
 
@@ -318,14 +320,14 @@
 ## 11. 局域网 Web 面板与开放 API
 
 - **使用步骤**：
-  1. 启动应用（默认自动监听 `127.0.0.1:8765`）；如需修改绑定地址，进入 **设置中心 → API 服务**，填写 IP/端口并点击“应用配置”，**立即生效无需重启**（失败时保留旧监听并提示错误）。
-  2. 在同一分组查看/复制“访问地址”与“访问令牌”；如怀疑令牌泄露点击“轮换令牌”（旧 token 立即失效）。
+  1. 启动应用（默认自动监听本机第一块以太网卡 IPv4 的 `8765` 端口，无可用网卡回退 `127.0.0.1`）；如需修改绑定地址，进入 **设置中心 → API 服务**，填写 IP/端口并点击“应用配置”，**立即生效无需重启**（失败时保留旧监听并提示错误）。
+  2. 在同一分组选择“自定义令牌”（默认，内置默认令牌可直接复制或替换为新令牌并点击“应用令牌”）或“动态令牌”（每次启动随机生成）；查看/复制当前“访问地址”与“访问令牌”；如怀疑令牌泄露点击“轮换令牌”（旧 token 立即失效）。
   3. 使用浏览器打开访问地址进入 Web 面板，或使用 curl/第三方 App 调用下列 API（请求头 `Authorization: Bearer <token>`）。
-- **服务与配置**：内置本机/局域网常驻 API Server 与 Web 面板页面；应用启动时自动监听，默认绑定 `127.0.0.1:8765`；配置持久化在应用数据目录 `api-server.json`（`schemaVersion: 1`，`bindIp`/`port`）；启动绑定失败时 `lastError` 记录错误且不阻塞主应用启动。当前界面已移除内存清理页 `W` 快捷入口，旧命令 `web_panel_set_enabled` 保持兼容（LAN 模式映射私有 IP，停用停止监听）。
+- **服务与配置**：内置本机/局域网常驻 API Server 与 Web 面板页面；应用启动时自动监听，默认绑定本机第一块已连接物理以太网卡 IPv4（无可用网卡回退 `127.0.0.1`）、端口 `8765`；配置持久化在应用数据目录 `api-server.json`（`schemaVersion: 2`，`bindIp`/`port`/`tokenMode`/`customToken`，兼容 v1）；启动绑定失败时 `lastError` 记录错误且不阻塞主应用启动。当前界面已移除内存清理页 `W` 快捷入口，旧命令 `web_panel_set_enabled` 保持兼容（LAN 模式映射私有 IP，停用停止监听）。
 - **访问与鉴权**：
   - 访问 URL `http://{ip}:{port}/?token={token}`（IPv6 使用方括号，如 `http://[::1]:8765/?token=...`）；页面从 URL 查询参数读取 token，不显示令牌输入框；无 token 提示使用带令牌地址且不轮询；
-  - 除静态页面/图标外 API 均需 `Authorization: Bearer <token>`；无令牌或错误令牌返回 401；token 每次启动随机生成且仅保存在进程内存，不写入磁盘/日志；
-  - `WebPanelStatus`：`enabled/lanEnabled/bindIp/port/bindAddress/accessUrl/token/lastError`。
+  - 除静态页面/图标外 API 均需 `Authorization: Bearer <token>`；无令牌或错误令牌返回 401；默认使用长期有效的自定义令牌（明文保存在 `api-server.json`，可在设置中心替换/轮换），也可切换为每次启动随机生成的动态令牌（仅保存在进程内存）；日志不记录令牌；
+  - `WebPanelStatus`：`enabled/lanEnabled/bindIp/defaultBindIp/port/bindAddress/accessUrl/token/tokenMode/customToken/lastError`。
 - **接口速查**：
 
 | 方法 | 路径 | 说明 |
@@ -347,7 +349,7 @@
 - **调用示例（PowerShell，token 必须加引号）**：
 
 ```powershell
-$BASE = "http://127.0.0.1:8765"
+$BASE = "http://172.16.100.2:8765"   # 按设置中心实际绑定 IP/端口替换
 $TOKEN = "从设置中心复制的访问令牌"
 curl.exe -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/health"
 curl.exe -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/overview/cards"
@@ -356,8 +358,8 @@ curl.exe -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/overview/smart-boost/st
 curl.exe -X POST -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/overview/smart-boost/cancel"
 ```
 
-- **本地等价命令**：`overview_get_cards`、`overview_smart_boost_run`、`overview_smart_boost_status`、`overview_smart_boost_cancel`、`boost_monitor_snapshot`、`boost_plan`、`boost_run`、`boost_last_result`、`web_panel_status`、`web_panel_set_config`、`web_panel_set_enabled`、`web_panel_rotate_token`；旧 `overview_get_snapshot`/`system_overview_info` 保留。
-- **安全**：默认仅监听回环地址；如配置为非回环 IP，仅在可信私有网络使用，不使用公网端口映射；HTTP 无 TLS；轮换 token 后旧 token 失效；日志不记录 token。
+- **本地等价命令**：`overview_get_cards`、`overview_smart_boost_run`、`overview_smart_boost_status`、`overview_smart_boost_cancel`、`boost_monitor_snapshot`、`boost_plan`、`boost_run`、`boost_last_result`、`web_panel_status`、`web_panel_set_config`、`web_panel_set_token_config`、`web_panel_set_enabled`、`web_panel_rotate_token`；旧 `overview_get_snapshot`/`system_overview_info` 保留。
+- **安全**：默认绑定本机第一块以太网卡 IPv4（属于局域网暴露面），请仅在可信私有网络使用并配置防火墙，不使用公网端口映射；HTTP 无 TLS；自定义令牌明文保存在 `api-server.json`，动态令牌仅内存；轮换 token 后旧 token 失效；日志不记录 token。
 
 ## 12. 任务中心、操作历史与通知
 
@@ -367,7 +369,7 @@ curl.exe -X POST -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/overview/smart-
 
 ## 13. 安装、升级、数据与限制
 
-- **安装包**：NSIS；当前 v1.1.0 未签名安装包 `KmasterMgr-1.1.0-arm64-setup.exe`（18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`）；GitHub Release 与 Gitee Release（sanway-tech 账号）`v1.1.0` 均已上传该 ARM64 资产；未提供 x64 安装包。上一版本 v1.0.1 安装包为 `KmasterMgr-1.0.1-arm64-setup.exe`（18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`）。
+- **安装包**：NSIS；当前 v1.1.1 未签名安装包 `KmasterMgr-1.1.1-arm64-setup.exe`（18,854,016 字节，SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`）；GitHub Release 与 Gitee Release（sanway-tech 账号）`v1.1.1` 均已上传该 ARM64 资产；未提供 x64 安装包。上一版本 v1.1.0 安装包为 `KmasterMgr-1.1.0-arm64-setup.exe`（18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`）；更早 v1.0.1 为 `KmasterMgr-1.0.1-arm64-setup.exe`（18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`）。
 - **升级**：已有旧版本时读取注册表产品键与卸载项 `InstallLocation`，确认 `KmasterMgr.exe` 存在后原地更新、跳过旧卸载页并保留用户数据；全新安装默认目录 `%APPDATA%\kmaster-windows-manager`。
 - **卸载**：运行卸载程序移除程序/服务/快捷方式，用户数据按卸载器选项处理（待真实环境冒烟）。
 - **数据位置**：
@@ -378,8 +380,8 @@ curl.exe -X POST -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/overview/smart-
 | `KMasterPrivileged` 服务 | `C:\Program Files\KMasterPrivileged\KMasterPrivileged.exe` |
 | 应用日志 | `%LOCALAPPDATA%\tech.sanway.kmaster\logs\KmasterMgr.log` |
 | 优化规则备份 | `%ProgramData%\KMaster\optimization-backup.json` |
-| API Server 配置 | `%APPDATA%\tech.sanway.kmaster\api-server.json`（`schemaVersion: 1`，`bindIp`/`port`） |
-| API Server token | 仅进程内存；设置中心“API 服务”可查看/复制/轮换，不写入磁盘或日志 |
+| API Server 配置 | `%APPDATA%\tech.sanway.kmaster\api-server.json`（`schemaVersion: 2`，`bindIp`/`port`/`tokenMode`/`customToken`，兼容 v1） |
+| API Server token | 自定义令牌明文保存在 `api-server.json`（默认长期有效，可替换/轮换）；动态令牌仅进程内存（每次启动重新生成）；设置中心“API 服务”均显示/复制，不写入日志 |
 
-- **版本升级记录**：CL-019 导航/悬浮球/应用卸载缓存；CL-020 高保真 UI 与并行智能加速/启动项智能推荐；CL-021 启动项会话过期自愈/悬浮球交互/内存清理方案/主题颜色“经典”/CPU 温度限制；CL-022 深度清理关闭应用与高权限助手/启动项预置方案与待应用标签/软件管理提示移除；CL-023 Windows 托盘仅品牌图标 + 悬浮直接弹出托盘面板；v1.0.1 版本号与发布；**v1.1.0（自 v1.0.1 后）**：CL-026 概览常驻服务 API（一键智能加速与 4 卡片聚合、Core 智能推荐规则、扫描排除 fail-closed、前端接入）；CL-027 API Server 绑定 IP/端口配置中心化（默认 `127.0.0.1:8765`，保存后立即热应用、失败回滚、启动自动监听）、访问地址/令牌展示复制与轮换；CL-028 GitHub/Gitee v1.1.0 发布与公开镜像同步。
-- **已知限制**：安装包与二进制未签名，未生成 Tauri 更新签名产物；x64 原生构建未验证；管理员安装/升级/卸载与服务注册/WebView2 真实冒烟未执行；真实 UAC 高权限深度清理成功路径与取消授权回退路径未端到端验证；系统托盘悬浮/点击交互未在自动化环境直接触发（由代码与单测覆盖）；CL-026 一键智能加速真实桌面执行与 CL-027 设置中心热切换/端口占用回滚的真实网络行为待人工验证（自动化单测与定向回归已覆盖规则/状态/错误路径）；当前 ARM64 虚拟机无 CPU 温度传感器显示“—”；其他平台（macOS/Linux）代码路径保留但主要验证 Windows。
+- **版本升级记录**：CL-019 导航/悬浮球/应用卸载缓存；CL-020 高保真 UI 与并行智能加速/启动项智能推荐；CL-021 启动项会话过期自愈/悬浮球交互/内存清理方案/主题颜色“经典”/CPU 温度限制；CL-022 深度清理关闭应用与高权限助手/启动项预置方案与待应用标签/软件管理提示移除；CL-023 Windows 托盘仅品牌图标 + 悬浮直接弹出托盘面板；v1.0.1 版本号与发布；**v1.1.0（自 v1.0.1 后）**：CL-026 概览常驻服务 API（一键智能加速与 4 卡片聚合、Core 智能推荐规则、扫描排除 fail-closed、前端接入）；CL-027 API Server 绑定 IP/端口配置中心化（保存后立即热应用、失败回滚、启动自动监听）、访问地址/令牌展示复制与轮换；CL-028 GitHub/Gitee v1.1.0 发布与公开镜像同步；CL-030 API Server 默认绑定本机第一块以太网卡 IPv4（无可用网卡回退 `127.0.0.1`）、自定义/动态令牌模式（默认自定义令牌、可替换/切换/轮换，配置 schemaVersion 2 兼容 v1）；CL-031 v1.1.1 发布与 GitHub/Gitee 公开镜像同步。
+- **已知限制**：安装包与二进制未签名，未生成 Tauri 更新签名产物；x64 原生构建未验证；管理员安装/升级/卸载与服务注册/WebView2 真实冒烟未执行；真实 UAC 高权限深度清理成功路径与取消授权回退路径未端到端验证；系统托盘悬浮/点击交互未在自动化环境直接触发（由代码与单测覆盖）；CL-026 一键智能加速真实桌面执行、CL-027/CL-030 设置中心热切换/端口占用回滚/令牌切换的真实桌面网络行为待人工验证（自动化单测与定向回归已覆盖规则/状态/错误路径）；当前 ARM64 虚拟机无 CPU 温度传感器显示“—”；其他平台（macOS/Linux）代码路径保留但主要验证 Windows；CL-030 已随 v1.1.1 发布，真实桌面令牌切换/热切换冒烟仍待人工验证。

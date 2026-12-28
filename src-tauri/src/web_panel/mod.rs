@@ -1,13 +1,17 @@
 //! Embedded LAN web panel exposing monitoring and one-click boost over HTTP.
+use kmastermgr_platform::system_resources::network::{
+    InterfaceKind, InterfaceSample, NetworkReader,
+};
 use serde::Serialize;
 use std::io::{Read, Write};
 use std::net::{IpAddr, Ipv4Addr, SocketAddr, TcpListener, TcpStream, UdpSocket};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::thread::JoinHandle;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::Duration;
 use tauri::{Manager, State};
 use tauri_plugin_store::StoreExt;
+use uuid::Uuid;
 
 use crate::commands::boost::{last_result_with_monitor, monitor_snapshot, run_with_monitor};
 use crate::commands::system_overview::{overview_cards_snapshot, overview_snapshot};
@@ -17,38 +21,94 @@ use kmastermgr_core::{boost_policy, build_boost_plan, BoostOptions, CoreErrorCod
 
 const API_SERVER_CONFIG_FILE: &str = "api-server.json";
 const API_SERVER_CONFIG_KEY: &str = "config";
-const DEFAULT_API_SERVER_BIND_IP: IpAddr = IpAddr::V4(Ipv4Addr::LOCALHOST);
+const API_SERVER_CONFIG_SCHEMA_VERSION: u64 = 2;
+const FALLBACK_API_SERVER_BIND_IP: IpAddr = IpAddr::V4(Ipv4Addr::LOCALHOST);
 const DEFAULT_API_SERVER_PORT: u16 = 8765;
+const DEFAULT_CUSTOM_TOKEN: &str = "968cc3f4b52bc84878226b8ba2609845";
+const MAX_CUSTOM_TOKEN_BYTES: usize = 256;
 
-static TOKEN: OnceLock<Mutex<String>> = OnceLock::new();
 static SERVER: OnceLock<Mutex<ServerRuntime>> = OnceLock::new();
 
-fn token_slot() -> &'static Mutex<String> {
-    TOKEN.get_or_init(|| Mutex::new(generate_token()))
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ApiServerTokenMode {
+    Custom,
+    Dynamic,
+}
+
+impl ApiServerTokenMode {
+    fn parse(value: &str) -> Result<Self, String> {
+        match value.trim() {
+            "custom" => Ok(Self::Custom),
+            "dynamic" => Ok(Self::Dynamic),
+            _ => Err("api server token mode is invalid".to_string()),
+        }
+    }
+
+    fn as_str(self) -> &'static str {
+        match self {
+            Self::Custom => "custom",
+            Self::Dynamic => "dynamic",
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct ApiServerConfig {
+    bind_ip: IpAddr,
+    port: u16,
+    token_mode: ApiServerTokenMode,
+    custom_token: String,
 }
 
 fn generate_token() -> String {
-    let nanos = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|value| value.as_nanos())
-        .unwrap_or_default();
-    let mut state = (nanos as u64) ^ (u64::from(std::process::id()) << 32);
-    let mut out = String::with_capacity(32);
-    for _ in 0..32 {
-        state = state
-            .wrapping_mul(6364136223846793005)
-            .wrapping_add(1442695040888963407);
-        let nibble = ((state >> 60) & 0xf) as u8;
-        out.push(char::from_digit(u32::from(nibble), 16).unwrap_or('0'));
-    }
-    out
+    format!("{}{}", Uuid::new_v4().simple(), Uuid::new_v4().simple())
 }
 
-fn current_token() -> String {
-    token_slot()
-        .lock()
-        .map(|value| value.clone())
-        .unwrap_or_default()
+fn resolve_default_bind_ip() -> IpAddr {
+    NetworkReader::default()
+        .read()
+        .ok()
+        .and_then(|samples| first_ethernet_ipv4(&samples))
+        .unwrap_or(FALLBACK_API_SERVER_BIND_IP)
+}
+
+fn first_ethernet_ipv4(samples: &[InterfaceSample]) -> Option<IpAddr> {
+    samples
+        .iter()
+        .filter(|sample| {
+            let interface = &sample.interface;
+            interface.kind == InterfaceKind::Ethernet && interface.connected && interface.physical
+        })
+        .find_map(|sample| {
+            sample
+                .interface
+                .details
+                .as_ref()?
+                .addresses
+                .iter()
+                .filter_map(|address| address.parse::<IpAddr>().ok())
+                .find(|ip| match ip {
+                    IpAddr::V4(v4) => {
+                        !v4.is_loopback() && !v4.is_link_local() && !v4.is_unspecified()
+                    }
+                    IpAddr::V6(_) => false,
+                })
+        })
+}
+
+fn validate_custom_token(value: &str) -> Result<String, String> {
+    let token = value.trim();
+    if token.is_empty() {
+        return Err("api server custom token must not be empty".to_string());
+    }
+    if token.len() > MAX_CUSTOM_TOKEN_BYTES {
+        return Err("api server custom token is too long".to_string());
+    }
+    if !token.bytes().all(|byte| (0x21..=0x7e).contains(&byte)) {
+        return Err("api server custom token must use visible ASCII characters".to_string());
+    }
+    Ok(token.to_string())
 }
 
 fn primary_private_ip() -> Option<IpAddr> {
@@ -70,10 +130,13 @@ pub struct WebPanelStatus {
     pub enabled: bool,
     pub lan_enabled: bool,
     pub bind_ip: String,
+    pub default_bind_ip: String,
     pub port: u16,
     pub bind_address: Option<String>,
     pub access_url: Option<String>,
     pub token: String,
+    pub token_mode: ApiServerTokenMode,
+    pub custom_token: String,
     pub last_error: Option<String>,
 }
 
@@ -83,18 +146,45 @@ struct ServerRuntime {
     enabled: bool,
     bind_ip: IpAddr,
     port: u16,
+    default_bind_ip: IpAddr,
+    token_mode: ApiServerTokenMode,
+    custom_token: String,
+    dynamic_token: String,
     last_error: Option<String>,
 }
 
 impl Default for ServerRuntime {
     fn default() -> Self {
+        let default_bind_ip = resolve_default_bind_ip();
         Self {
             stop: None,
             thread: None,
             enabled: false,
-            bind_ip: DEFAULT_API_SERVER_BIND_IP,
+            bind_ip: default_bind_ip,
             port: DEFAULT_API_SERVER_PORT,
+            default_bind_ip,
+            token_mode: ApiServerTokenMode::Custom,
+            custom_token: DEFAULT_CUSTOM_TOKEN.to_string(),
+            dynamic_token: generate_token(),
             last_error: None,
+        }
+    }
+}
+
+impl ServerRuntime {
+    fn effective_token(&self) -> &str {
+        match self.token_mode {
+            ApiServerTokenMode::Custom => &self.custom_token,
+            ApiServerTokenMode::Dynamic => &self.dynamic_token,
+        }
+    }
+
+    fn config(&self) -> ApiServerConfig {
+        ApiServerConfig {
+            bind_ip: self.bind_ip,
+            port: self.port,
+            token_mode: self.token_mode,
+            custom_token: self.custom_token.clone(),
         }
     }
 }
@@ -109,7 +199,27 @@ fn lock_server() -> std::sync::MutexGuard<'static, ServerRuntime> {
         .unwrap_or_else(std::sync::PoisonError::into_inner)
 }
 
+fn current_token() -> String {
+    lock_server().effective_token().to_string()
+}
+
+fn encode_query_value(value: &str) -> String {
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    let mut encoded = String::with_capacity(value.len());
+    for byte in value.bytes() {
+        if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
+            encoded.push(char::from(byte));
+        } else {
+            encoded.push('%');
+            encoded.push(char::from(HEX[usize::from(byte >> 4)]));
+            encoded.push(char::from(HEX[usize::from(byte & 0x0f)]));
+        }
+    }
+    encoded
+}
+
 fn access_url(address: &str, port: u16, token: &str) -> String {
+    let token = encode_query_value(token);
     if address.contains(':') {
         format!("http://[{address}]:{port}/?token={token}")
     } else {
@@ -118,19 +228,22 @@ fn access_url(address: &str, port: u16, token: &str) -> String {
 }
 
 fn status_from_runtime(runtime: &ServerRuntime) -> WebPanelStatus {
-    let token = current_token();
+    let token = runtime.effective_token().to_string();
     let bind = runtime.bind_ip.to_string();
     let bind_address = runtime.enabled.then(|| bind.clone());
     WebPanelStatus {
         enabled: runtime.enabled,
         lan_enabled: !runtime.bind_ip.is_loopback(),
         bind_ip: bind.clone(),
+        default_bind_ip: runtime.default_bind_ip.to_string(),
         port: runtime.port,
         access_url: bind_address
             .as_ref()
             .map(|address| access_url(address, runtime.port, &token)),
         bind_address,
         token,
+        token_mode: runtime.token_mode,
+        custom_token: runtime.custom_token.clone(),
         last_error: runtime.last_error.clone(),
     }
 }
@@ -139,7 +252,7 @@ fn status_value() -> WebPanelStatus {
     status_from_runtime(&lock_server())
 }
 
-fn parse_bind_config(value: &serde_json::Value) -> Result<(IpAddr, u16), String> {
+fn parse_config(value: &serde_json::Value) -> Result<ApiServerConfig, String> {
     let object = value
         .as_object()
         .ok_or_else(|| "api server config is not an object".to_string())?;
@@ -147,7 +260,7 @@ fn parse_bind_config(value: &serde_json::Value) -> Result<(IpAddr, u16), String>
         .get("schemaVersion")
         .and_then(serde_json::Value::as_u64)
         .ok_or_else(|| "api server config schema version is missing".to_string())?;
-    if schema_version != 1 {
+    if schema_version != 1 && schema_version != API_SERVER_CONFIG_SCHEMA_VERSION {
         return Err("unsupported api server config schema version".to_string());
     }
     let bind_ip = object
@@ -161,11 +274,37 @@ fn parse_bind_config(value: &serde_json::Value) -> Result<(IpAddr, u16), String>
         .and_then(serde_json::Value::as_u64)
         .filter(|port| (1..=u64::from(u16::MAX)).contains(port))
         .ok_or_else(|| "api server port is invalid".to_string())? as u16;
-    Ok((bind_ip, port))
+    let token_mode = match object.get("tokenMode") {
+        Some(value) => ApiServerTokenMode::parse(
+            value
+                .as_str()
+                .ok_or_else(|| "api server token mode is invalid".to_string())?,
+        )?,
+        None => ApiServerTokenMode::Custom,
+    };
+    let custom_token = match object.get("customToken") {
+        Some(value) => validate_custom_token(
+            value
+                .as_str()
+                .ok_or_else(|| "api server custom token is invalid".to_string())?,
+        )?,
+        None => DEFAULT_CUSTOM_TOKEN.to_string(),
+    };
+    Ok(ApiServerConfig {
+        bind_ip,
+        port,
+        token_mode,
+        custom_token,
+    })
 }
 
-fn load_bind_config(app: &tauri::AppHandle) -> (IpAddr, u16) {
-    let fallback = (DEFAULT_API_SERVER_BIND_IP, DEFAULT_API_SERVER_PORT);
+fn load_config(app: &tauri::AppHandle, default_bind_ip: IpAddr) -> ApiServerConfig {
+    let fallback = ApiServerConfig {
+        bind_ip: default_bind_ip,
+        port: DEFAULT_API_SERVER_PORT,
+        token_mode: ApiServerTokenMode::Custom,
+        custom_token: DEFAULT_CUSTOM_TOKEN.to_string(),
+    };
     let store = match app
         .store_builder(API_SERVER_CONFIG_FILE)
         .disable_auto_save()
@@ -181,7 +320,7 @@ fn load_bind_config(app: &tauri::AppHandle) -> (IpAddr, u16) {
         }
     };
     match store.get(API_SERVER_CONFIG_KEY) {
-        Some(value) => match parse_bind_config(&value) {
+        Some(value) => match parse_config(&value) {
             Ok(config) => config,
             Err(error) => {
                 log::warn!(
@@ -195,7 +334,7 @@ fn load_bind_config(app: &tauri::AppHandle) -> (IpAddr, u16) {
     }
 }
 
-fn save_bind_config(app: &tauri::AppHandle, bind_ip: IpAddr, port: u16) -> Result<(), String> {
+fn save_config(app: &tauri::AppHandle, config: &ApiServerConfig) -> Result<(), String> {
     let store = app
         .store_builder(API_SERVER_CONFIG_FILE)
         .disable_auto_save()
@@ -204,9 +343,11 @@ fn save_bind_config(app: &tauri::AppHandle, bind_ip: IpAddr, port: u16) -> Resul
     store.set(
         API_SERVER_CONFIG_KEY,
         serde_json::json!({
-            "schemaVersion": 1,
-            "bindIp": bind_ip.to_string(),
-            "port": port,
+            "schemaVersion": API_SERVER_CONFIG_SCHEMA_VERSION,
+            "bindIp": config.bind_ip.to_string(),
+            "port": config.port,
+            "tokenMode": config.token_mode.as_str(),
+            "customToken": config.custom_token,
         }),
     );
     store
@@ -268,7 +409,7 @@ fn apply_bind_config(
     let previous_enabled = runtime.enabled;
     if previous_enabled && previous_ip == bind_ip && previous_port == port {
         if persist {
-            save_bind_config(app, bind_ip, port)?;
+            save_config(app, &runtime.config())?;
         }
         runtime.last_error = None;
         return Ok(status_from_runtime(&runtime));
@@ -277,7 +418,7 @@ fn apply_bind_config(
     match bind_and_start_locked(&mut runtime, bind_ip, port, resident, app) {
         Ok(()) => {
             if persist {
-                if let Err(error) = save_bind_config(app, bind_ip, port) {
+                if let Err(error) = save_config(app, &runtime.config()) {
                     stop_server_locked(&mut runtime);
                     runtime.bind_ip = previous_ip;
                     runtime.port = previous_port;
@@ -316,21 +457,36 @@ fn apply_bind_config(
     }
 }
 
-/// Starts the resident API server from persisted settings (default 127.0.0.1:8765).
+/// Starts the resident API server from persisted settings.
+///
+/// Without a saved configuration, the bind address defaults to the first
+/// connected physical Ethernet adapter's IPv4 address, falling back to loopback.
 pub fn start_configured(app: &tauri::AppHandle) {
     let resident = app.state::<Arc<ResidentState>>().inner().clone();
-    let (bind_ip, port) = load_bind_config(app);
+    let default_bind_ip = resolve_default_bind_ip();
+    let config = load_config(app, default_bind_ip);
     let mut runtime = lock_server();
     stop_server_locked(&mut runtime);
-    runtime.bind_ip = bind_ip;
-    runtime.port = port;
-    match bind_and_start_locked(&mut runtime, bind_ip, port, &resident, app) {
-        Ok(()) => log::info!("api_server_started bind_ip={bind_ip} port={port}"),
+    runtime.default_bind_ip = default_bind_ip;
+    runtime.bind_ip = config.bind_ip;
+    runtime.port = config.port;
+    runtime.token_mode = config.token_mode;
+    runtime.custom_token = config.custom_token;
+    runtime.dynamic_token = generate_token();
+    match bind_and_start_locked(&mut runtime, config.bind_ip, config.port, &resident, app) {
+        Ok(()) => log::info!(
+            "api_server_started bind_ip={} port={} token_mode={}",
+            config.bind_ip,
+            config.port,
+            config.token_mode.as_str()
+        ),
         Err(error) => {
             runtime.enabled = false;
             runtime.last_error = Some(error.clone());
             log::warn!(
-                "api_server_start_failed bind_ip={bind_ip} port={port} error={}",
+                "api_server_start_failed bind_ip={} port={} error={}",
+                config.bind_ip,
+                config.port,
                 kmastermgr_platform::diagnostics::text(&error)
             );
         }
@@ -340,6 +496,33 @@ pub fn start_configured(app: &tauri::AppHandle) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use kmastermgr_platform::system_resources::network::{
+        NetworkInterface, NetworkInterfaceDetails,
+    };
+
+    fn interface_sample(
+        kind: InterfaceKind,
+        connected: bool,
+        physical: bool,
+        addresses: &[&str],
+    ) -> InterfaceSample {
+        InterfaceSample {
+            interface: NetworkInterface {
+                id: format!("id-{}-{}", addresses.len(), kind as u8),
+                name: "test".to_string(),
+                kind,
+                connected,
+                physical,
+                default_route_metric: None,
+                details: Some(NetworkInterfaceDetails {
+                    addresses: addresses.iter().map(|value| (*value).to_string()).collect(),
+                    hardware_address: None,
+                    wifi: None,
+                }),
+            },
+            counters: None,
+        }
+    }
 
     #[test]
     fn access_url_embeds_the_token_as_a_query_parameter() {
@@ -347,44 +530,143 @@ mod tests {
         assert_eq!(url, "http://172.19.0.1:47810/?token=abc123");
         let ipv6 = access_url("::1", 8765, "abc123");
         assert_eq!(ipv6, "http://[::1]:8765/?token=abc123");
+        let encoded = access_url("172.16.100.2", 8765, "a&b?c#d% e");
+        assert_eq!(
+            encoded,
+            "http://172.16.100.2:8765/?token=a%26b%3Fc%23d%25%20e"
+        );
     }
 
     #[test]
-    fn api_server_bind_config_uses_documented_defaults_and_validates_values() {
-        assert_eq!(DEFAULT_API_SERVER_BIND_IP, IpAddr::V4(Ipv4Addr::LOCALHOST));
-        assert_eq!(DEFAULT_API_SERVER_PORT, 8765);
+    fn first_ethernet_ipv4_skips_virtual_disconnected_and_link_local_addresses() {
+        let samples = vec![
+            interface_sample(InterfaceKind::Virtual, true, false, &["172.19.0.1"]),
+            interface_sample(InterfaceKind::Ethernet, false, true, &["10.0.0.2"]),
+            interface_sample(
+                InterfaceKind::Ethernet,
+                true,
+                true,
+                &["fe80::1", "169.254.1.2", "172.16.100.2"],
+            ),
+            interface_sample(InterfaceKind::Ethernet, true, true, &["192.168.1.10"]),
+        ];
         assert_eq!(
-            parse_bind_config(&serde_json::json!({
-                "schemaVersion": 1,
-                "bindIp": " 192.168.1.20 ",
-                "port": 9000
-            })),
-            Ok(("192.168.1.20".parse::<IpAddr>().unwrap(), 9000))
+            first_ethernet_ipv4(&samples),
+            Some("172.16.100.2".parse::<IpAddr>().expect("valid address"))
         );
-        assert!(parse_bind_config(&serde_json::json!({
+        assert_eq!(first_ethernet_ipv4(&[]), None);
+    }
+
+    #[test]
+    fn api_server_config_loads_v1_defaults_and_v2_token_settings() {
+        let fallback = resolve_default_bind_ip();
+        assert!(fallback.is_loopback() || !fallback.is_unspecified());
+        assert_eq!(FALLBACK_API_SERVER_BIND_IP, IpAddr::V4(Ipv4Addr::LOCALHOST));
+        assert_eq!(DEFAULT_API_SERVER_PORT, 8765);
+        let v1 = parse_config(&serde_json::json!({
+            "schemaVersion": 1,
+            "bindIp": "127.0.0.1",
+            "port": 8765
+        }))
+        .expect("v1 config must still load");
+        assert_eq!(v1.bind_ip, IpAddr::V4(Ipv4Addr::LOCALHOST));
+        assert_eq!(v1.port, 8765);
+        assert_eq!(v1.token_mode, ApiServerTokenMode::Custom);
+        assert_eq!(v1.custom_token, DEFAULT_CUSTOM_TOKEN);
+        let v2 = parse_config(&serde_json::json!({
             "schemaVersion": 2,
+            "bindIp": " 192.168.1.20 ",
+            "port": 9000,
+            "tokenMode": "dynamic",
+            "customToken": " user-token "
+        }))
+        .expect("v2 config must load");
+        assert_eq!(
+            v2.bind_ip,
+            "192.168.1.20".parse::<IpAddr>().expect("valid address")
+        );
+        assert_eq!(v2.port, 9000);
+        assert_eq!(v2.token_mode, ApiServerTokenMode::Dynamic);
+        assert_eq!(v2.custom_token, "user-token");
+        assert!(parse_config(&serde_json::json!({
+            "schemaVersion": 3,
             "bindIp": "127.0.0.1",
             "port": 8765
         }))
         .is_err());
-        assert!(parse_bind_config(&serde_json::json!({
+        assert!(parse_config(&serde_json::json!({
             "schemaVersion": 1,
             "bindIp": "not-an-ip",
             "port": 8765
         }))
         .is_err());
-        assert!(parse_bind_config(&serde_json::json!({
+        assert!(parse_config(&serde_json::json!({
             "schemaVersion": 1,
             "bindIp": "127.0.0.1",
             "port": 0
         }))
         .is_err());
-        assert!(parse_bind_config(&serde_json::json!({
+        assert!(parse_config(&serde_json::json!({
             "schemaVersion": 1,
             "bindIp": "127.0.0.1",
             "port": 65536
         }))
         .is_err());
+        assert!(parse_config(&serde_json::json!({
+            "schemaVersion": 2,
+            "bindIp": "127.0.0.1",
+            "port": 8765,
+            "tokenMode": "unknown"
+        }))
+        .is_err());
+        assert!(parse_config(&serde_json::json!({
+            "schemaVersion": 2,
+            "bindIp": "127.0.0.1",
+            "port": 8765,
+            "customToken": "has space"
+        }))
+        .is_err());
+    }
+
+    #[test]
+    fn custom_tokens_must_be_bounded_visible_ascii_and_not_empty() {
+        assert_eq!(
+            validate_custom_token("  abc-DEF_123  "),
+            Ok("abc-DEF_123".to_string())
+        );
+        assert!(validate_custom_token("").is_err());
+        assert!(validate_custom_token("   ").is_err());
+        assert!(validate_custom_token("two words").is_err());
+        assert!(validate_custom_token(
+            "line
+break"
+        )
+        .is_err());
+        assert!(validate_custom_token(&"a".repeat(MAX_CUSTOM_TOKEN_BYTES + 1)).is_err());
+        assert!(validate_custom_token(&"a".repeat(MAX_CUSTOM_TOKEN_BYTES)).is_ok());
+    }
+
+    #[test]
+    fn runtime_prefers_the_selected_token_mode() {
+        let mut runtime = ServerRuntime::default();
+        assert_eq!(runtime.token_mode, ApiServerTokenMode::Custom);
+        assert_eq!(runtime.custom_token, DEFAULT_CUSTOM_TOKEN);
+        assert_eq!(runtime.effective_token(), DEFAULT_CUSTOM_TOKEN);
+        runtime.dynamic_token = "dynamic-token".to_string();
+        runtime.token_mode = ApiServerTokenMode::Dynamic;
+        assert_eq!(runtime.effective_token(), "dynamic-token");
+        runtime.custom_token = "custom-token".to_string();
+        runtime.token_mode = ApiServerTokenMode::Custom;
+        assert_eq!(runtime.effective_token(), "custom-token");
+    }
+
+    #[test]
+    fn dynamic_tokens_are_fresh_visible_hex_values() {
+        let first = generate_token();
+        let second = generate_token();
+        assert_eq!(first.len(), 64);
+        assert_ne!(first, second);
+        assert!(first.chars().all(|character| character.is_ascii_hexdigit()));
     }
 
     #[test]
@@ -402,11 +684,23 @@ pub fn web_panel_status() -> WebPanelStatus {
 }
 
 #[tauri::command]
-pub fn web_panel_rotate_token() -> WebPanelStatus {
-    if let Ok(mut slot) = token_slot().lock() {
-        *slot = generate_token();
+pub fn web_panel_rotate_token(app: tauri::AppHandle) -> Result<WebPanelStatus, String> {
+    let mut runtime = lock_server();
+    match runtime.token_mode {
+        ApiServerTokenMode::Dynamic => {
+            runtime.dynamic_token = generate_token();
+            Ok(status_from_runtime(&runtime))
+        }
+        ApiServerTokenMode::Custom => {
+            let next_custom = generate_token();
+            let mut next = runtime.config();
+            next.custom_token = next_custom.clone();
+            save_config(&app, &next)?;
+            runtime.custom_token = next_custom;
+            log::info!("api_server_token_rotated mode=custom");
+            Ok(status_from_runtime(&runtime))
+        }
     }
-    status_value()
 }
 
 #[tauri::command]
@@ -431,6 +725,33 @@ pub fn web_panel_set_config(
 }
 
 #[tauri::command]
+pub fn web_panel_set_token_config(
+    mode: String,
+    custom_token: Option<String>,
+    app: tauri::AppHandle,
+) -> Result<WebPanelStatus, String> {
+    let next_mode = ApiServerTokenMode::parse(&mode)?;
+    let mut runtime = lock_server();
+    let mut next = runtime.config();
+    next.token_mode = next_mode;
+    if let Some(value) = custom_token {
+        next.custom_token = validate_custom_token(&value)?;
+    }
+    save_config(&app, &next)?;
+    if next_mode == ApiServerTokenMode::Dynamic && runtime.token_mode != ApiServerTokenMode::Dynamic
+    {
+        runtime.dynamic_token = generate_token();
+    }
+    runtime.token_mode = next.token_mode;
+    runtime.custom_token = next.custom_token;
+    log::info!(
+        "api_server_token_config_applied mode={}",
+        next_mode.as_str()
+    );
+    Ok(status_from_runtime(&runtime))
+}
+
+#[tauri::command]
 pub fn web_panel_set_enabled(
     enabled: bool,
     lan: Option<bool>,
@@ -445,7 +766,7 @@ pub fn web_panel_set_enabled(
                 _ => return Err("no private LAN address is available".to_string()),
             }
         } else {
-            DEFAULT_API_SERVER_BIND_IP
+            FALLBACK_API_SERVER_BIND_IP
         };
         let requested_port = port.unwrap_or_else(|| lock_server().port);
         let status = apply_bind_config(&app, state.inner(), bind_ip, requested_port, true)?;

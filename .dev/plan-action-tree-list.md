@@ -334,3 +334,29 @@
   - T29.3 更新产品使用手册（API 服务配置/令牌/curl/排障/数据位置）
   - T29.4 更新测试方案/测试点/测试用例/产品测试说明与测试报告（新增 TC-WEB-010~014）
   - T29.5 文档链接/门禁/台账校验与提交
+
+## T30 CL-030 API 默认网卡地址与自定义/动态令牌
+
+- `task_uuid`: t-030
+- `task_node_id`: T30
+- `goal`: API Server 默认绑定本地第一块已连接物理以太网卡 IPv4（无可用网卡回退 127.0.0.1）并在设置中心默认配置体现；令牌支持默认自定义令牌（内置默认值、可替换、长期有效）与动态令牌切换，两种模式当前令牌均在设置中心显示复制
+- `status`: completed
+- `children`:
+  - T30.1 调研默认网卡探测与令牌模式/持久化方案
+  - T30.2 后端实现默认以太网卡 IP、schemaVersion 2 配置、自定义/动态令牌与命令
+  - T30.3 设置中心实现令牌模式/自定义令牌/展示复制/校验与错误提示，同步 11 语言
+  - T30.4 补充前后端测试并更新产品/使用/API/测试文档
+  - T30.5 门禁、构建与台账校验
+
+## T31 CL-031 v1.1.1 发布与公开镜像同步
+
+- `task_uuid`: t-031
+- `task_node_id`: T31
+- `goal`: 版本升至 1.1.1，构建 ARM64 未签名安装包，同步产品/技术/API/部署/使用/README/测试文档，提交推送 GitHub 并发布 tag/Release `v1.1.1`，同步源码/文档/release 到公开镜像 `KmasterMgr-public` 并推送 Gitee `sanway-tech/KmasterMgr` tag/Release `v1.1.1`
+- `status`: completed
+- `children`:
+  - T31.1 版本号与锁文件升级、文档同步与 CL-031 变更记录
+  - T31.2 ARM64 v1.1.1 构建与安装包哈希记录
+  - T31.3 GitHub main/tag/Release v1.1.1 发布
+  - T31.4 Gitee 公开镜像快照、tag/Release v1.1.1 发布
+  - T31.5 远端与文档/台账校验

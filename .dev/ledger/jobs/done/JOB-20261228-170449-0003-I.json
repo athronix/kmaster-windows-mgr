@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261228-170449-0003-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-28T17:04:49+08:00",
+  "input_id": "IN-20261228-170449-0003",
+  "input_ts": "2026-12-28T17:04:49+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-28T17:23:14+08:00",
+  "summary": "已登记打包 CL-030 测试安装包意图（INT-0063）并完成 ARM64 未签名测试包构建"
+}

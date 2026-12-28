@@ -1,9 +1,9 @@
 # 项目开发状态
 
-- 当前版本：1.1.0
-- 最后更新：2026-12-25
+- 当前版本：1.1.1
+- 最后更新：2026-12-28
 - 当前场景：B 项目升级 / D 功能新增 / 移交
-- 当前阶段：CL-001 ~ CL-026 与 T18~T27 完成，v1.0.1 已发布 GitHub/Gitee；CL-026 新增概览常驻服务 API（一键加速按钮 API + 我的电脑 4 卡片聚合 API，Tauri + Web HTTP），已通过自动化测试与构建验证，待提交/人工确认是否 push 与打包；发布阶段 Authenticode 签名、更新签名产物、管理员安装冒烟、x64 原生构建与真实任务栏/WebView2 冒烟及桌面 UI 人工确认未完成
+- 当前阶段：CL-001 ~ CL-031 与 T18~T31 完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像（含 CL-030 默认第一以太网卡 IP、设置中心默认显示、自定义/动态令牌与 schemaVersion 2 兼容 v1）；ARM64 未签名安装包 `KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节 SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`；发布阶段 Authenticode 签名、更新签名产物、管理员安装冒烟、x64 原生构建与真实任务栏/WebView2 冒烟及桌面 UI 人工确认未完成
 
 - 启动死锁修复（2026-12-24）：CL-019 部署后启动死锁（`boost_ball_set_visible` UI 线程创建 WebView）已改为异步工作线程并推送 `2083d307`；ARM64 未签名安装包已重建（17,311,228 字节，SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`），本地运行验证主窗口渲染、托盘弹窗数据、悬浮球窗口创建与退出正常。
 
@@ -51,6 +51,10 @@
 | CL-029 / T29 | v1.1.0 发布前文档完善：产品说明/使用手册/README/测试方案/测试点/测试用例/产品测试说明/测试报告，重点补充 v1.0.1 以来 CL-026/CL-027 变化 | 已完成（文档链接 99 个 0 缺失；产品说明含使用步骤与 API/Token 操作；测试点新增 TP-SVC-014~018、用例新增 TC-WEB-010~014；版本/哈希一致为 v1.1.0；未改源码/安装包） |
 
 - CL-029 文档完善已提交 GitHub main `869f8abd` 并同步 Gitee 公开镜像 `sanway-tech/KmasterMgr`（sanway-tech 账号）main `a0bd61c`，仅更新文档与一处 locale 标点，未重建安装包。
+
+- CL-030 已完成 API Server 默认绑定本地第一块已连接物理以太网卡 IPv4（无可用网卡回退 127.0.0.1）并在设置中心默认配置显示；默认使用内置自定义令牌（可替换/轮换），支持切换动态令牌，两种模式当前令牌均展示/复制；`api-server.json` 升级 schemaVersion 2 并兼容 v1；测试包 `dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,851,377 字节，SHA-256 `8512FD397137D624605DD22E52541A28BCCB1523D6A65166BABD48B9F3289914`（未签名；原 v1.1.0 发布包备份为 `KmasterMgr-1.1.0-arm64-release-setup.exe`）；未发布/未 push。
+
+- CL-031 已发布 v1.1.1：版本 1.1.1；同步产品/技术/API/部署/使用/README/测试文档；ARM64 未签名包 `dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节 SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`（`KmasterMgr.exe` 46,531,072 字节 SHA-256 `48295115...A774DF56`）；GitHub main/tag/Release `v1.1.1` 与 Gitee 公开镜像 `sanway-tech/KmasterMgr` main/tag/Release `v1.1.1`（sanway-tech 账号，仅源码/文档/release）已同步；未签名、x64、管理员安装/真实桌面冒烟未验证。
 
 ## 已知限制
 

@@ -1,7 +1,7 @@
 # 虚拟机管家 技术实现文档
 
-- 版本：v1.0
-- 更新：2026-12-22
+- 版本：v1.1.1
+- 更新：2026-12-28
 
 ## 1. 仓库结构
 
@@ -71,10 +71,11 @@
 - 单元测试 `monitor_snapshot_exposes_resource_details_and_network_rates` 覆盖所有容量/速率字段映射。
 
 ### 2.3 Web 面板（`src-tauri/src/web_panel/mod.rs` + `panel.html`）
-- 服务状态：`ENABLED`、`LAN_ENABLED`、`PORT`、`TOKEN: OnceLock<Mutex<String>>`。
-- `generate_token()`：时间纳秒 + PID 伪随机 32 位十六进制串；`access_url(address, port, token)` 生成 `http://{address}:{port}/?token={token}`。
-- 配置与启动：应用启动时 `web_panel::start_configured` 从 plugin-store `api-server.json` 读取绑定配置（默认 `127.0.0.1:8765`，schemaVersion 1，字段 `bindIp`/`port`）并自动启动监听；`serve(listener, resident, app, stop)` 按停止标志循环 accept 并每连接起线程。
-- `web_panel_set_config(bind_ip, port, app, state)`：设置中心“API 服务”热应用入口——先停旧监听并等待线程退出，再绑定新地址启动；绑定失败恢复旧监听并返回错误，成功后才持久化配置（失败不落盘）；`web_panel_status` 返回 `bindIp/port/bindAddress/accessUrl/token/lastError`。
+- 服务状态：`SERVER: OnceLock<Mutex<ServerRuntime>>` 持有监听线程/地址/端口与令牌模式（`tokenMode`/`customToken`/`dynamicToken`）；`resolve_default_bind_ip()` 通过平台 `NetworkReader` 选择第一块已连接物理以太网卡的可用 IPv4，失败回退 `127.0.0.1`。
+- `generate_token()`：`Uuid::new_v4()` 生成 64 位十六进制随机串；`access_url(address, port, token)` 生成 `http://{address}:{port}/?token={token}`，并对 token 查询值做 percent-encoding（自定义令牌可含 URL 保留字符）。
+- 配置与启动：应用启动时 `web_panel::start_configured` 从 plugin-store `api-server.json` 读取配置（schemaVersion 2：`bindIp`/`port`/`tokenMode`/`customToken`，兼容 v1 并以自定义默认令牌读取）；缺少配置时使用探测默认以太网卡 IP 与 `8765` 端口；`serve(listener, resident, app, stop)` 按停止标志循环 accept 并每连接起线程。
+- `web_panel_set_config(bind_ip, port, app, state)`：设置中心“API 服务”热应用入口——先停旧监听并等待线程退出，再绑定新地址启动；绑定失败恢复旧监听并返回错误，成功后才持久化配置（失败不落盘）；`web_panel_status` 返回 `bindIp/defaultBindIp/port/bindAddress/accessUrl/token/tokenMode/customToken/lastError`。
+- `web_panel_set_token_config(mode, customToken?, app)`：校验并持久化后切换 `custom`/`dynamic` 模式或保存自定义令牌（1–256 可见 ASCII、无空格）；保存失败不改变当前运行时令牌。`web_panel_rotate_token(app)` 在自定义模式下生成并持久化新自定义令牌，在动态模式下轮换内存动态令牌。
 - `web_panel_set_enabled(enabled, lan, port, state)`：兼容旧接口；启用时映射为 `127.0.0.1`（LAN 时校验 `primary_private_ip()` 私有地址）并应用配置，停用时停止监听。
 - `handle_connection`：
   - 3 秒读超时；收集请求头/JSON body（>64KiB 拒绝）；
@@ -84,6 +85,7 @@
   - 路由：health、boost/config、monitor/snapshot（`monitor_snapshot`）、boost/plan、POST boost/run（`run_with_monitor`）、boost/last（`last_result_with_monitor`）；其他 404/405。
 - `panel.html`：
   - 启动时 `new URLSearchParams(location.search).get('token') || ''`；
+  - 面板与设置中心只展示/复制当前生效令牌，日志不记录 token；
   - 无 token 显示“请使用带令牌的访问地址”且不轮询；
   - 2 秒轮询 monitor；加速后 `renderOutcome` + 若存在 `outcome.monitor` 则 `renderSnapshot`，并延迟刷新；
   - `setBusy` 切换 `launching` 类触发飞机发射动画；CSS 动画尊重 `prefers-reduced-motion`。

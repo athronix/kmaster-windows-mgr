@@ -227,6 +227,7 @@ pub fn run() {
             web_panel::web_panel_status,
             web_panel::web_panel_rotate_token,
             web_panel::web_panel_set_config,
+            web_panel::web_panel_set_token_config,
             web_panel::web_panel_set_enabled,
             commands::network_addresses::monitoring_network_addresses,
             commands::resident::monitoring_reset_network_traffic,

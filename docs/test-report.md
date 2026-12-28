@@ -1,8 +1,8 @@
 # 虚拟机管家 测试报告
 
-- 版本：v1.0
-- 报告日期：2026-12-24
-- 对应代码：`main` 分支（CL-017 ~ CL-023，含 CL-020 提交 `1a05f7f2`、CL-022 修复与 CL-023 / v1.0.1）
+- 版本：v1.1.1
+- 报告日期：2026-12-28
+- 对应代码：`main` 分支（CL-001 ~ CL-030，v1.1.1 发布）
 
 ## 1. 测试环境
 
@@ -166,3 +166,19 @@
 - 附带修正：`src/locales/en-US.json` 中 `settings.apiServer.failed` 去掉末尾句点以通过 i18n 紧凑文案门禁（无行为变化）。
 - 验证：`pnpm test` 全量 265 文件 / 2825 用例通过（修复前已跑出 1 个 i18n 标点失败并修正后复验）；`pnpm check:i18n`/`check:identity`/`check:source-language` 与 Prettier 通过；文档相对链接 99 个 0 缺失；`ledger.mjs validate` 通过。
 - 说明：本轮仅文档与一处 locale 标点，未修改产品行为或重建安装包；v1.1.0 安装包 SHA-256 仍为 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`。
+
+## 12. CL-030 API 默认以太网卡 IP 与自定义/动态令牌（2026-12-28）
+
+- 需求：API Server 默认绑定 IP 改为本地第一块以太网卡 IPv4（本机 `172.16.100.2`）并通过设置中心默认配置体现，无可用网卡回退 `127.0.0.1`；令牌支持用户自定义令牌（默认启用，内置默认值，可替换，长期有效）与动态令牌切换，两种模式当前令牌均在设置中心显示并可复制。
+- 实现：`src-tauri/src/web_panel/mod.rs` 新增 `resolve_default_bind_ip`/`first_ethernet_ipv4`（基于平台 `NetworkReader` 过滤连接中的物理以太网卡）、配置 schemaVersion 2（`bindIp`/`port`/`tokenMode`/`customToken`，兼容 v1）、`web_panel_set_token_config`、自定义/动态令牌运行时与持久化校验（`web_panel_rotate_token` 按模式处理）；`src-tauri/src/lib.rs` 注册新命令；前端 `api-server-config.ts`/`web-panel-service.ts`/`md-api-server-settings.vue` 增加令牌模式、自定义令牌编辑/应用、令牌展示复制与错误提示；11 种 locale 同步更新。
+- 验证：前端定向测试 2 文件 / 15 用例通过；全量 `pnpm test` 265 文件 / 2833 用例通过；`vue-tsc --build --force`、`pnpm build:frontend`、ESLint、Prettier、`check:i18n`、`check:identity`、`check:source-language`、`check:source-architecture`、`check:style-system` 通过；Rust `cargo fmt --all -- --check` 通过，`cargo test -p kmastermgr --lib web_panel::` 7 passed（宿主 lib 395 passed / 5 ignored）；`cargo clippy -p kmastermgr --lib --tests -- -D warnings` 通过。
+- 构建：ARM64 未签名 release/NSIS 构建通过（`KmasterMgr.exe` 46,534,656 字节，SHA-256 `17AAB015201F950CAEEF3B41F40E6B89234291E6F11B23E07771851F052175FB`）；测试安装包 `dist-installer/KmasterMgr-1.1.0-arm64-setup.exe` 18,851,377 字节，SHA-256 `8512FD397137D624605DD22E52541A28BCCB1523D6A65166BABD48B9F3289914`，`NotSigned`；原 v1.1.0 发布包备份为 `dist-installer/KmasterMgr-1.1.0-arm64-release-setup.exe`（18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`）。
+- 说明：自定义令牌明文保存于应用数据目录 `api-server.json`（用于长期生效与设置中心展示/复制），日志不记录令牌；动态令牌仅进程内存且每次启动随机；CL-030 随后随 CL-031 发布为 v1.1.1（见第 13 节）。
+## 13. CL-031 v1.1.1 发布与公开镜像同步（2026-12-28）
+
+- 版本与范围：版本升至 `1.1.1`（`Cargo.toml`/`Cargo.lock`/`package.json`/`src-tauri/tauri.conf.json`），发布内容包含 CL-030（API 默认第一以太网卡 IP、设置中心默认显示、自定义/动态令牌、schemaVersion 2 兼容 v1、URL token percent-encoding）与既有 CL-026/CL-027。
+- 文档同步：更新 `README.md`/`README.zh-CN.md` 与多语言 README 版本指针、`docs/README.md`、`docs/product-requirements.md`、`docs/product-design.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/technical-implementation.md`、`docs/deployment-operations.md`、`docs/test-plan.md`、`docs/product-testing.md`、`docs/test-report.md` 与 `.dev` 索引。
+- 构建：ARM64 未签名 release/NSIS 构建通过；`KmasterMgr.exe` 46,531,072 字节（版本 1.1.1，SHA-256 `482951151EF88D55DA13DFA6252BEFB00674D2B60E12F670D2A90245A774DF56`）；`dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节，SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`，`NotSigned`。
+- 验证：前端全量 `pnpm test` 265 文件 / 2833 用例通过；`pnpm build:frontend`（82 JS chunks / 11 locale chunks）与静态门禁、ESLint/Prettier 通过；Rust 宿主 lib 395 passed / 5 ignored、`web_panel::` 7 passed、fmt/clippy 通过；发布前版本号与锁文件一致。
+- 发布：GitHub `main` 与 tag/Release `v1.1.1`（资产 `KmasterMgr-1.1.1-arm64-setup.exe`）；Gitee 公开镜像 `gitee.com/sanway-tech/KmasterMgr`（sanway-tech 账号，main 快照 + tag/Release `v1.1.1`，仅源码/文档/release，排除 `.dev`/tests/内部过程文件）同步 latest；公开文档相对链接校验通过。
+- 限制：安装包/二进制未签名、未生成更新签名产物；x64 未构建；真实管理员安装/升级/卸载、服务注册与 WebView2 冒烟、桌面令牌切换/热切换实测仍待人工确认。

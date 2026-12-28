@@ -196,8 +196,8 @@
 
 | ID | 优先级 | 前置 | 步骤 | 预期 |
 |----|--------|------|------|------|
-| TC-WEB-001 | P0 | 默认配置启动 | 启动应用检查默认监听；进入设置中心“API 服务”修改 IP/端口并应用；再尝试占用端口后的失败场景 | 默认自动监听 `127.0.0.1:8765` 并返回带 token 的 `accessUrl`；修改保存后立即切换监听无需重启；失败提示错误且旧监听保持可用；状态含 `bindIp/port/lastError` |
-| TC-WEB-002 | P0 | 服务启用 | 无 Authorization/错误 token/正确 Bearer token 请求 health、monitor、config、plan、run、last | 无/错误 token 401；正确 token 200 且字段符合 API 文档；token 仅在内存 |
+| TC-WEB-001 | P0 | 默认配置启动 | 启动应用检查默认监听；进入设置中心“API 服务”修改 IP/端口并应用；再尝试占用端口后的失败场景 | 默认自动监听第一块已连接物理以太网卡 IPv4（无可用网卡回退 `127.0.0.1`）与 `8765` 并返回带 token 的 `accessUrl`；修改保存后立即切换监听无需重启；失败提示错误且旧监听保持可用；状态含 `bindIp/defaultBindIp/port/lastError` |
+| TC-WEB-002 | P0 | 服务启用 | 无 Authorization/错误 token/正确 Bearer token 请求 health、monitor、config、plan、run、last | 无/错误 token 401；正确 token 200 且字段符合 API 文档；当前生效令牌按模式展示（自定义持久化、动态仅内存） |
 | TC-WEB-003 | P0 | 浏览器访问面板 | 打开带 token URL；打开无 token URL | 无 token 输入框；带 token 页面展示指标/操作/结果且正常轮询；无 token 提示“请使用带令牌的访问地址”且不轮询 |
 | TC-WEB-004 | P0 | API 调用 | POST boost/run 默认与 processCleanup=true（测试环境/模拟） | 默认仅内存整理并返回结果/monitor；进程清理仅处理当前用户会话可清理进程并需确认；不伪造释放量 |
 | TC-WEB-005 | P1 | API 异常场景 | 发送非法 JSON、未知路径、错误方法、超大请求体、轮换 token、无私有地址启用 | 返回对应 400/404/405/401 等错误码；超大请求拒绝；旧 token 立即失效；无私有地址安全报错不绑定 |
@@ -209,11 +209,15 @@
 | TC-WEB-007 | P0 | 服务启用/本地单测 | 调用 `overview_get_cards` 与 `GET /api/v1/overview/cards` | 返回 schemaVersion 1 的设备状态/设备信息/启动项统计/磁盘空间；缺失字段为 null；启动项统计 enabled/disabled/leftover/recommendedDisableCount 正确 |
 | TC-WEB-008 | P0 | 服务启用/本地单测 | 调用 `overview_smart_boost_run` 或 `POST /api/v1/overview/smart-boost/run`；运行中查询 status/cancel；并发再次 run | 返回快照含 status/progress/steps/result 分项结果；status 可轮询；cancel 置 cancelRequested 并使总体 cancelled；并发 run 返回 HTTP 409 operation_busy / Tauri operationBusy |
 | TC-WEB-009 | P0 | Core/宿主单测 | 运行 `startup::recommendation`、`cleanup::recommendation`、`scan_exclusions` 单测 | 智能推荐规则与前端一致（保护系统/安全/输入法/驱动/Windows 路径/系统分组）；清除项仅推荐且可选；无效排除偏好 fail-closed 返回错误 |
-| TC-WEB-010 | P0 | 首次启动/无配置 | 启动应用检查默认监听；在设置中心成功应用配置后重启应用 | 默认自动监听 `127.0.0.1:8765`，`web_panel_status` 返回 `enabled=true`、`bindIp=127.0.0.1`、`port=8765`、带 token 访问地址；配置持久化到 `api-server.json`，重启后恢复；损坏配置回退默认；启动端口占用时 `lastError` 有值且主应用正常 |
+| TC-WEB-010 | P0 | 首次启动/无配置 | 启动应用检查默认监听；在设置中心成功应用配置后重启应用 | 默认自动监听第一块已连接物理以太网卡 IPv4（本机 `172.16.100.2`；无可用网卡回退 `127.0.0.1`）与 `8765`，`web_panel_status` 返回 `enabled=true`、`bindIp`/`defaultBindIp` 为该地址、`port=8765`、带 token 访问地址、`tokenMode=custom`；配置持久化到 `api-server.json`（schemaVersion 2），重启后恢复；损坏配置回退默认；启动端口占用时 `lastError` 有值且主应用正常 |
 | TC-WEB-011 | P0 | 服务运行中 | 在设置中心修改绑定 IP/端口（含合法 IPv6/其他端口）并点击“应用配置” | 提示“已立即生效，无需重启应用”；旧地址停止监听、新地址立即可访问；应用无需重启；访问地址同步更新 |
 | TC-WEB-012 | P0 | 服务运行中/输入校验 | 输入非法 IP、0/65536/非数字端口；占用目标端口后应用配置；模拟持久化失败 | 非法输入本地提示、不调用 `web_panel_set_config`、不改变监听；端口占用/持久化失败显示本地化错误、保留草稿、旧监听保持可用并返回错误 |
-| TC-WEB-013 | P0 | 服务运行中 | 查看/复制“访问地址”和“访问令牌”；用该 token 调用 health/cards；点击“轮换令牌”后用旧/新 token 分别调用 | 地址/令牌展示正确且可复制；旧 token 轮换后请求 401、新 token 请求 200；token 每次启动随机、仅进程内存，不落盘不写入日志 |
+| TC-WEB-013 | P0 | 服务运行中 | 分别处于自定义/动态模式，查看/复制“访问地址”和“访问令牌”；用该 token 调用 health/cards；点击“轮换令牌”后用旧/新 token 分别调用 | 两种模式均显示并复制当前生效令牌；旧 token 轮换后请求 401、新 token 请求 200；自定义模式轮换后新令牌持久化、动态模式轮换后仅内存且每次启动重新随机；日志不记录 token |
 | TC-WEB-014 | P0 | 服务运行中 | 不带/错误 token、PowerShell 未加引号导致空 token 请求；运行 smart boost 时并发再次 run；检查 health 响应；用 `curl.exe -H "Authorization: Bearer $TOKEN"` 调用 cards/smart-boost status/cancel | 无/错/空 token 均 401；并发 run 返回 HTTP 409 `operation_busy`；health 能力含 `canOverviewCards/canSmartBoost` 且 endpoints 列出新路由；正确 token 下 cards/status/cancel 正常；使用 `$TOKEN = "..."` 后调用成功 |
+| TC-WEB-015 | P0 | 无配置首次启动/无以太网卡 | 清空 `api-server.json` 启动应用检查设置中心默认绑定 IP 与 `web_panel_status`；在仅虚拟/断开网卡或读取失败环境重复 | 默认绑定第一块已连接物理以太网卡 IPv4（跳过虚拟/断开/链路本地/非 IPv4，本机为 `172.16.100.2`），设置中心输入框与 `defaultBindIp` 同步显示；无可用以太网卡时回退 `127.0.0.1` 并可正常监听 |
+| TC-WEB-016 | P0 | 服务运行中（默认自定义模式） | 查看默认令牌模式与内置默认自定义令牌；修改为新自定义令牌点击“应用令牌”；输入空/含空格/超长/非 ASCII 令牌；重启应用 | 默认 `tokenMode=custom` 且默认令牌显示/可复制；合法新令牌保存后立即生效、旧令牌 401、新令牌 200，重启后仍保留且 `api-server.json` 记录 `customToken`；非法输入本地提示且不调用后端 |
+| TC-WEB-017 | P0 | 服务运行中 | 切换为“动态令牌”并应用；重启应用；切回“自定义令牌”；点击“轮换令牌”检查旧/新 token | 动态模式切换生成新的 64 位十六进制随机令牌且仅内存，重启后仍为动态模式并重新随机；切回自定义恢复已保存令牌；两种模式轮换后旧 token 立即 401、新 token 200；日志无令牌 |
+| TC-WEB-018 | P0 | 旧配置/保存失败场景 | 提供 schemaVersion 1 的 `api-server.json` 启动；应用绑定配置/令牌配置后检查文件；模拟保存失败 | v1 配置按自定义默认令牌读取；保存后升级为 schemaVersion 2（`bindIp`/`port`/`tokenMode`/`customToken`）且修改绑定不丢令牌设置；保存失败返回错误、当前令牌/监听不变且设置页保留草稿 |
 
 ## 14. 安全、隐私与数据一致性
 
@@ -223,7 +227,7 @@
 | TC-SEC-002 | P0 | 任意破坏性操作 | 触发并取消确认/返回/按 Esc/关闭 | 不执行删除/修改；状态不误提交；重新进入操作正常 |
 | TC-SEC-003 | P0 | 内存清理/启动项/卸载测试 | 检查系统关键进程、当前应用、受保护启动项、系统应用处理 | 不被误杀/误改；只读项不可操作；系统关键项保留 |
 | TC-SEC-004 | P0 | 监控/加速异常场景 | 模拟采样不可用/为 0/差值≤0 | 返回 `null`/`—`/不显示释放量，不伪造 0 或收益；状态文案准确 |
-| TC-SEC-005 | P0 | 日志与 Web token | 搜索日志/磁盘/归档 | token 不落盘、不出现在日志；无密码/文档内容；控制字符转义/长度受限 |
+| TC-SEC-005 | P0 | 日志与 Web token | 搜索日志/磁盘/归档 | 动态令牌不落盘；自定义令牌仅存于 `api-server.json` 配置、不出现在日志；无密码/文档内容；控制字符转义/长度受限 |
 | TC-SEC-006 | P1 | 单实例/外链协议 | 重复启动应用；触发官网/GitHub/许可证外链 | 不重复多开常驻实例；仅白名单协议（http/https 等）打开外部链接，拒绝未知危险协议 |
 | TC-SEC-007 | P1 | 应用运行/升级 | 检查应用数据/历史/设置迁移与无关文件 | 不覆盖/修改无关用户文件；历史与设置兼容读取；升级保留数据 |
 | TC-SEC-008 | P0 | 并发场景 | 加速执行中再次触发；清理/卸载执行中切换页面或触发其他任务 | 全局互斥/按钮禁用；返回 busy 或忽略；不出现重复删除/并发写冲突 |

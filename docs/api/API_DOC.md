@@ -1,7 +1,7 @@
 # 虚拟机管家 API 文档
 
-- 版本：v1.1（新增概览常驻服务 API：四卡片聚合与一键智能加速）
-- 更新：2026-12-25
+- 版本：v1.1（v1.1.1 发布，含 CL-030 API 默认网卡地址与自定义/动态令牌）
+- 更新：2026-12-28
 - 产品身份：中文名 `虚拟机管家`，英文/包名 `KmasterMgr`；Web 面板标题使用 `虚拟机管家`，日志/User-Agent 使用 `KmasterMgr/`
 - 适用范围：Web HTTP API、Tauri 本地 API、特权服务协议摘要
 - 快速参考：`docs/web-api.md`
@@ -10,7 +10,8 @@
 
 - 字段命名：Web API 与 Tauri API 统一 `camelCase` JSON。
 - 认证：Web API 除静态页面/图标外均要求 `Authorization: Bearer <token>`；无/错 token 返回 401。
-- 地址：`http://{bind-ip}:{port}`，默认绑定 `127.0.0.1:8765`；可在设置中心“API 服务”配置绑定 IP 与端口，保存后立即热应用（无需重启），应用启动时按 `api-server.json` 自动监听并返回带 `?token=` 的访问 URL。
+- 地址：`http://{bind-ip}:{port}`，无已保存配置时默认绑定本机第一块已连接物理以太网卡的 IPv4 地址（无可用网卡回退 `127.0.0.1`）与端口 `8765`；可在设置中心“API 服务”配置绑定 IP 与端口，保存后立即热应用（无需重启），应用启动时按 `api-server.json` 自动监听并返回带 `?token=` 的访问 URL。
+- 令牌模式：默认使用长期有效的自定义令牌（内置默认自定义令牌，可在设置中心替换；明文保存于 `api-server.json`），也可切换为每次启动随机生成的动态令牌（仅进程内存）；两种模式下当前令牌均在设置中心展示并复制。`api-server.json` 为 `schemaVersion: 2`（`bindIp`/`port`/`tokenMode`/`customToken`），兼容读取 v1（按自定义令牌默认值）。
 - 空值：采样不可用时字段为 `null`，不伪造 0；`level` 为 `green`/`yellow`/`red`/`unknown`。
 - 时间/单位：`observedAtMs` 毫秒时间戳；字节字段单位 bytes；网速单位 bytes/second；百分比 0–100；耗时 `durationMs` 毫秒。
 - 版本兼容：`apiVersion` 为 `v1`；新增字段保持向后兼容，客户端应忽略未知字段并对 `null` 做降级处理。
@@ -57,7 +58,7 @@
 }
 ```
 
-- 常驻 API Server 在应用启动时按保存的绑定配置（默认 `127.0.0.1:8765`）自动启动；绑定失败时 `WebPanelStatus.lastError` 返回诊断状态且不阻塞主应用启动。设置中心“API 服务”通过 `web_panel_set_config` 提交 `{ bindIp, port }`，成功后立即切换监听，失败时保留旧监听并返回错误。同时展示并允许复制当前访问地址与访问令牌，支持通过 `web_panel_rotate_token` 轮换令牌。
+- 常驻 API Server 在应用启动时按保存的绑定配置（默认本机第一块以太网卡 IPv4 / `8765`，无可用网卡回退 `127.0.0.1`）自动启动；绑定失败时 `WebPanelStatus.lastError` 返回诊断状态且不阻塞主应用启动。设置中心“API 服务”通过 `web_panel_set_config` 提交 `{ bindIp, port }`，成功后立即切换监听，失败时保留旧监听并返回错误。设置中心通过 `web_panel_set_token_config` 选择 `custom`/`dynamic` 模式与自定义令牌（校验 1–256 个可见 ASCII 字符且不含空格，保存失败不改变当前令牌）；同时展示并允许复制当前访问地址与访问令牌，`web_panel_rotate_token` 在自定义模式下替换并持久化新自定义令牌、动态模式下轮换内存动态令牌。
 
 ### 2.3 `GET /api/v1/monitor/snapshot`
 
@@ -440,7 +441,7 @@
 ### 2.10 第三方调用示例
 
 ```bash
-BASE="http://127.0.0.1:8765"
+BASE="http://172.16.100.2:8765"  # 按实际绑定 IP/端口替换
 TOKEN="<token>"
 
 # 1) 获取监控数据
@@ -481,13 +482,14 @@ curl -sS -X POST -H "Authorization: Bearer ${TOKEN}" "${BASE}/api/v1/overview/sm
 | `overview_smart_boost_run` | 无 | `SmartBoostSnapshot` | 与 `POST /api/v1/overview/smart-boost/run` 相同；并发返回 `operationBusy` |
 | `overview_smart_boost_status` | 无 | `SmartBoostSnapshot` | 与 `GET /api/v1/overview/smart-boost/status` 相同 |
 | `overview_smart_boost_cancel` | 无 | `SmartBoostSnapshot` | 与 `POST /api/v1/overview/smart-boost/cancel` 相同 |
-| `web_panel_status` | 无 | `WebPanelStatus` | 状态：`enabled/lanEnabled/bindIp/port/bindAddress/accessUrl/token/lastError` |
+| `web_panel_status` | 无 | `WebPanelStatus` | 状态：`enabled/lanEnabled/bindIp/defaultBindIp/port/bindAddress/accessUrl/token/tokenMode/customToken/lastError` |
 | `web_panel_set_config` | `{ bindIp: string, port: number }` | `WebPanelStatus` | 设置绑定 IP/端口并立即热应用（持久化到 `api-server.json`；失败回滚旧监听返回错误） |
+| `web_panel_set_token_config` | `{ mode: "custom" \| "dynamic", customToken?: string }` | `WebPanelStatus` | 选择令牌模式/保存自定义令牌并立即生效（持久化 schemaVersion 2；失败返回错误且当前令牌不变） |
 | `web_panel_set_enabled` | `{ enabled, lan?, port? }` | `WebPanelStatus` | 启停/绑定；LAN 模式绑定私有地址（内部持有 `AppHandle` 供常驻服务 API 使用） |
-| `web_panel_rotate_token` | 无 | `WebPanelStatus` | 轮换 token |
+| `web_panel_rotate_token` | 无 | `WebPanelStatus` | 轮换 token：自定义模式替换并持久化新自定义令牌，动态模式轮换内存动态令牌 |
 
 `BoostOptions`：`{ memoryRelease?: boolean; processCleanup?: boolean }`（默认 true/false）。
-`WebPanelStatus`：`{ enabled, lanEnabled, bindIp, port, bindAddress, accessUrl, token, lastError }`。
+`WebPanelStatus`：`{ enabled, lanEnabled, bindIp, defaultBindIp, port, bindAddress, accessUrl, token, tokenMode, customToken, lastError }`。`token` 是当前生效令牌（自定义或动态），`defaultBindIp` 为后端探测的默认以太网卡 IP（无可用网卡时为 `127.0.0.1`）。
 
 其他本地命令（清理、分析、应用、隐私、启动项、系统设置、历史、特权任务等）注册于 `src-tauri/src/lib.rs`，参数/返回类型见 `src-tauri/src/commands/` 与前端 `src/lib/services/`；这些模块保持上游语义并已做品牌/身份适配。
 
@@ -504,6 +506,6 @@ curl -sS -X POST -H "Authorization: Bearer ${TOKEN}" "${BASE}/api/v1/overview/sm
 
 ## 5. 版本与兼容策略
 
-- 当前 API `apiVersion: "v1"`，快照 `schemaVersion: 1`；新增字段保持向后兼容；CL-026 新增 `/api/v1/overview/cards` 与 `/api/v1/overview/smart-boost/*`，旧 `/api/v1/overview`、`/api/v1/boost/*` 契约不变。
+- 当前 API `apiVersion: "v1"`，快照 `schemaVersion: 1`；新增字段保持向后兼容；CL-026 新增 `/api/v1/overview/cards` 与 `/api/v1/overview/smart-boost/*`，旧 `/api/v1/overview`、`/api/v1/boost/*` 契约不变；CL-030 扩展 `WebPanelStatus` 字段与 `web_panel_set_token_config`，`api-server.json` 升级 schemaVersion 2 并兼容读取 v1。
 - 客户端应容忍未知/新增字段，对 `null` 做降级处理；不要根据自由文本推断状态。
 - 修改接口契约必须同步更新本文件、`docs/interfaces.md`、`docs/web-api.md`（Web 变更）与相关测试。

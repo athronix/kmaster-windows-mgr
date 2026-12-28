@@ -5,7 +5,7 @@
 <p align="center">面向 Windows 的磁盘清理、空间分析、系统优化与实时资源监控桌面工具</p>
 
 <p align="center">
-  <b>当前版本：v1.1.0</b> · Windows ARM64（未签名内部构建）· Tauri 2 + Rust + Vue 3
+  <b>当前版本：v1.1.1</b> · Windows ARM64（未签名内部构建）· Tauri 2 + Rust + Vue 3
 </p>
 
 > 当前版本的完整产品文档、使用手册与测试文档见 [`docs/README.md`](docs/README.md)。本文是项目总览与快速入口；历史英文/多语言 README 可能滞后，以本文件与 `docs/` 为准。
@@ -21,7 +21,7 @@
 - **Windows 体验**：启动项清理支持预置方案与“待应用启动配置项”；深度清理支持关闭阻塞应用与受控高权限清理助手；软件卸载支持自动扫描与残留清理。
 - **可验证交付**：前端 Vitest、Rust 单元/协议测试、静态门禁、ARM64 NSIS 安装包与 GitHub/Gitee Release 资产均记录大小与 SHA-256。
 
-## 自 v1.0.1 以来的更新（v1.1.0）
+## 自 v1.0.1 以来的更新（v1.1.0 / v1.1.1）
 
 ### 1. 概览常驻服务 API（CL-026）
 
@@ -36,10 +36,16 @@
 
 ### 2. API Server 配置中心化与 Token 展示（CL-027）
 
-- **自动监听与默认值**：API Server 随应用启动自动监听，默认绑定 `127.0.0.1:8765`；配置持久化在应用数据目录 `api-server.json`（`schemaVersion: 1`，`bindIp`/`port`）。
+- **自动监听与默认值**：API Server 随应用启动自动监听；无已保存配置时默认绑定本机第一块已连接物理以太网卡的 IPv4 地址（无可用网卡回退 `127.0.0.1`）、端口 `8765`；配置持久化在应用数据目录 `api-server.json`（`schemaVersion: 2`，`bindIp`/`port`/`tokenMode`/`customToken`，兼容读取 v1）。
 - **设置中心“API 服务”**：可配置绑定 IP（IPv4/IPv6 字面量）与端口（1–65535），点击“应用配置”后**立即热切换监听，无需重启应用**；绑定失败（如端口占用）或持久化失败时回滚保留旧监听并给出本地化错误提示；旧 `web_panel_set_enabled` 保持兼容。
-- **Token 获取与轮换**：设置中心同组展示并支持复制“访问地址”（`http://{bindIp}:{port}/?token=<token>`）与“访问令牌”，支持“轮换令牌”立即失效旧 token；token 每次启动随机生成，仅保存在应用进程内存中，不写入磁盘或日志。
-- **文档与版本**：版本升至 `1.1.0`；同步更新 API/Web/接口/架构/产品/使用/部署/测试文档与 11 种语言文案；自 v1.0.1 起新增上述 API 与配置能力，其他功能保持 v1.0.1 行为。
+- **Token 获取与轮换**：设置中心同组展示并支持复制“访问地址”（`http://{bindIp}:{port}/?token=<token>`）与当前“访问令牌”；支持默认长期有效的自定义令牌（可在设置中心替换）或切换为每次启动随机生成的动态令牌，“轮换令牌”按当前模式替换并持久化自定义令牌或轮换内存动态令牌，旧 token 立即失效；日志不记录令牌。
+- **文档与版本**：版本升至 `1.1.0`（后续 v1.1.1 发布 CL-030）；同步更新 API/Web/接口/架构/产品/使用/部署/测试文档与 11 种语言文案；自 v1.0.1 起新增上述 API 与配置能力，其他功能保持 v1.0.1 行为。
+
+### 3. API 默认网卡地址与自定义/动态令牌（CL-030）
+
+- **默认绑定第一以太网卡 IP**：无已保存配置时，API Server 默认绑定本机第一块已连接物理以太网卡的 IPv4 地址（例如本机 `172.16.100.2`），设置中心“API 服务”的默认绑定 IP 同步显示该地址；无可用以太网卡/读取失败时回退 `127.0.0.1`。
+- **自定义/动态令牌**：默认使用长期有效的自定义令牌（内置默认自定义令牌，可在设置中心替换为新的自定义令牌），也支持切换为每次启动随机生成的动态令牌；两种模式下当前访问令牌都会在设置中心显示并提供复制。
+- **持久化与兼容**：`api-server.json` 升级为 `schemaVersion: 2`（`bindIp`/`port`/`tokenMode`/`customToken`），兼容读取 v1 配置并默认使用自定义令牌；令牌配置保存失败时不改变当前令牌；日志不记录令牌。v1.1.1 发布包已包含 CL-030，v1.1.0 为上一版本。
 
 ## 功能总览
 
@@ -90,15 +96,15 @@
 
 ### 设置中心、AI、历史与反馈
 
-- **设置中心**：界面语言（11 种语言）、显示主题（亮色/暗色/跟随系统）、主题颜色（经典/暖灰）、隐藏桌面悬浮加速球、开机启动、文件夹右键菜单集成（“使用 虚拟机管家 分析空间”）、**API 服务（绑定 IP/端口、访问地址/访问令牌展示复制、轮换令牌）**、系统状态/悬浮窗/任务栏显示配置、扫描排除、AI 功能开关与配置、忽略清理读取失败提示、完全磁盘访问权限引导、诊断日志文件夹、问题反馈、关于/版本/软件更新/项目链接/第三方许可证。
+- **设置中心**：界面语言（11 种语言）、显示主题（亮色/暗色/跟随系统）、主题颜色（经典/暖灰）、隐藏桌面悬浮加速球、开机启动、文件夹右键菜单集成（“使用 虚拟机管家 分析空间”）、**API 服务（默认以太网卡绑定 IP/端口、令牌模式与自定义令牌、访问地址/访问令牌展示复制、轮换令牌）**、系统状态/悬浮窗/任务栏显示配置、扫描排除、AI 功能开关与配置、忽略清理读取失败提示、完全磁盘访问权限引导、诊断日志文件夹、问题反馈、关于/版本/软件更新/项目链接/第三方许可证。
 - **AI管家与 AI 解读**：左侧 AI管家 导航为暂未开放占位；AI 解读集成在深度清理、启动项、系统优化/维护等条目旁，支持官方免费服务与 OpenAI 兼容自定义服务（Base URL、模型、API Key、自定义请求头、推理模式、温度/Max Tokens），可停止生成并反馈评价；AI 仅提供解释，不直接获得执行权限，发送条目名称/用途/完整路径而不发送文件内容。
 - **任务中心与操作历史**：任务中心显示特权服务任务状态（排队中/执行中/已完成/部分完成/失败/已取消），可刷新与取消；操作历史记录清理、隐私清理、大文件/重复文件/空间分析删除、应用卸载、启动项修改、系统优化等结果、预计/实际释放空间、成功/失败明细与筛选，支持清空确认。
 - **通知与反馈**：后台更新检查在设置中心显示提示，关于对话框支持检查更新、下载/安装/重启（需签名/更新配置）；问题反馈可导出诊断日志归档（注意个人路径）；日志路径 `%LOCALAPPDATA%\tech.sanway.kmaster\logs\KmasterMgr.log`（按大小轮转，不含 token/密码/文档内容）。
 
 ### 局域网 Web 面板与开放 API
 
-- 常驻 API Server 随应用启动自动监听，默认绑定 `127.0.0.1:8765`；可在 **设置中心 → API 服务** 配置绑定 IP/端口，保存后**立即生效、无需重启**（绑定失败会回滚旧监听），配置持久化到 `api-server.json`。
-- 访问 URL 为 `http://{ip}:{port}/?token={token}`，页面无令牌输入框，从 URL 读取 token；当前界面已移除内存清理页的 `W` 快捷入口，旧接口 `web_panel_set_enabled` 仍保持兼容。设置中心“API 服务”可查看/复制访问地址与访问令牌，点击“轮换令牌”旧 token 立即失效；token 每次启动随机生成并仅保存在进程内存。
+- 常驻 API Server 随应用启动自动监听；无配置时默认绑定本机第一块以太网卡 IPv4（例如 `172.16.100.2`，无可用网卡回退 `127.0.0.1`）与端口 `8765`；可在 **设置中心 → API 服务** 配置绑定 IP/端口，保存后**立即生效、无需重启**（绑定失败会回滚旧监听），配置持久化到 `api-server.json`（`schemaVersion: 2`）。
+- 访问 URL 为 `http://{ip}:{port}/?token={token}`，页面无令牌输入框，从 URL 读取 token；当前界面已移除内存清理页的 `W` 快捷入口，旧接口 `web_panel_set_enabled` 仍保持兼容。设置中心“API 服务”可选择自定义令牌（默认长期有效，可替换）或动态令牌（每次启动随机生成、仅保存在进程内存），两种模式下当前访问地址与令牌均可查看/复制；点击“轮换令牌”旧 token 立即失效。
 - 主要接口（除静态页外均需 `Authorization: Bearer <token>`）：
   - `GET /api/v1/health`：服务与能力清单；
   - `GET /api/v1/overview/cards`：我的电脑 4 卡片聚合（设备状态/设备信息/启动项统计/磁盘空间）；
@@ -108,7 +114,7 @@
 - PowerShell 测试示例（token 必须加引号）：
 
 ```powershell
-$BASE = "http://127.0.0.1:8765"
+$BASE = "http://172.16.100.2:8765"   # 按实际绑定 IP/端口替换
 $TOKEN = "从设置中心复制的访问令牌"
 curl.exe -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/health"
 curl.exe -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/overview/cards"
@@ -116,7 +122,7 @@ curl.exe -X POST -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/overview/smart-
 ```
 
 - 错误格式 `{"error":{"code":"...","message":"..."}}`；常见 `400 invalid_request`、`401 unauthorized`、`404 not_found`、`405 method_not_allowed`、`409 operation_busy`、`500 overview.unavailable/boost.unavailable/monitor.unavailable`。完整字段与示例见 [Web API 文档](docs/web-api.md) / [API 文档](docs/api/API_DOC.md)。
-- 安全建议：默认仅监听回环地址；仅在可信私有网络使用，不要映射到公网；HTTP 不带 TLS；token 仅存进程内存。
+- 安全建议：默认绑定本机第一块以太网卡 IPv4，请仅在可信私有网络使用并配置 Windows 防火墙，不要映射到公网；HTTP 不带 TLS；自定义令牌以明文保存在应用数据目录 `api-server.json`，动态令牌仅存进程内存，日志均不记录令牌，泄露后请立即轮换。
 
 ### Windows 右键菜单与 Explorer 集成
 
@@ -157,18 +163,18 @@ kmaster clean --format json --no-progress
 
 ## 下载与安装
 
-### 最新版本 v1.1.0
+### 最新版本 v1.1.1
 
-- GitHub Release：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.1.0>
-- Gitee Release：<https://gitee.com/sanway-tech/KmasterMgr/releases/tag/v1.1.0>
+- GitHub Release：<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.1.1>
+- Gitee Release：<https://gitee.com/sanway-tech/KmasterMgr/releases/tag/v1.1.1>
 - Gitee 公开镜像仓库：<https://gitee.com/sanway-tech/KmasterMgr>（仅源码、文档与 `release/`）
-- 资产：`KmasterMgr-1.1.0-arm64-setup.exe`（Windows ARM64，内部未签名构建）
-- 大小：18,822,550 字节
-- SHA-256：`E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`
-- 本地副本：`dist-installer/KmasterMgr-1.1.0-arm64-setup.exe`
-- 本版本包含 CL-026 概览常驻服务 API（一键加速与 4 卡片聚合）、CL-027 API Server 绑定 IP/端口配置中心化与 Token 展示（默认 `127.0.0.1:8765`，保存后立即生效无需重启）。
+- 资产：`KmasterMgr-1.1.1-arm64-setup.exe`（Windows ARM64，内部未签名构建）
+- 大小：18,854,016 字节
+- SHA-256：`D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`
+- 本地副本：`dist-installer/KmasterMgr-1.1.1-arm64-setup.exe`
+- 本版本在 v1.1.0 基础上包含 CL-030：API Server 默认绑定本机第一块以太网卡 IPv4（无可用网卡回退 `127.0.0.1`）并在设置中心默认配置显示、默认自定义令牌（可替换/轮换）与动态令牌切换、访问令牌展示复制、`api-server.json` schemaVersion 2 兼容 v1；继续包含 CL-026 概览常驻服务 API 与 CL-027 API Server 配置/令牌展示。
 - 未构建 x64 原生安装包；安装包与二进制均为 `NotSigned`，Windows 可能提示未知发布者，请先核对 SHA-256。
-- 上一版本：GitHub Release `v1.0.1`（<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.1>，`KmasterMgr-1.0.1-arm64-setup.exe` 18,839,602 字节，SHA-256 `583D9CEF19C7016090F84A44D09F3972AA731BC61E3176BDFF6173208DC4C794`）。
+- 上一版本：v1.1.0（<https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.1.0>，`KmasterMgr-1.1.0-arm64-setup.exe` 18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`）；更早版本 v1.0.1 见 <https://github.com/athronix/kmaster-windows-mgr/releases/tag/v1.0.1>。
 
 ### 安装步骤
 
@@ -218,7 +224,7 @@ kmaster clean --format json --no-progress
 ```sh
 pnpm install --frozen-lockfile
 pnpm check                 # 规则/身份/语言/样式/架构门禁 + 前端测试/覆盖率/构建 + Rust fmt/clippy/check/test
-pnpm test                  # 仅前端 Vitest（当前基线 265 文件 / 2825 用例）
+pnpm test                  # 仅前端 Vitest（当前基线 265 文件 / 2833 用例）
 cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core
 
 # 前端生产构建（vue-tsc + Vite + chunk 预算校验）
@@ -228,14 +234,14 @@ pnpm build:frontend
 pnpm tauri:build:arm64
 ```
 
-ARM64 产物使用 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis --config <override.json>` 并将 `target/aarch64-pc-windows-msvc/release/bundle/nsis/KmasterMgr_1.1.0_arm64-setup.exe` 复制到 `dist-installer/KmasterMgr-1.1.0-arm64-setup.exe`。更详细的构建环境、发布清单与已知坑见 [部署运维文档](docs/deployment-operations.md) 与 [开发指南](docs/development-guide.md)。
+ARM64 产物使用 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis --config <override.json>` 并将 `target/aarch64-pc-windows-msvc/release/bundle/nsis/KmasterMgr_1.1.1_arm64-setup.exe` 复制到 `dist-installer/KmasterMgr-1.1.1-arm64-setup.exe`。更详细的构建环境、发布清单与已知坑见 [部署运维文档](docs/deployment-operations.md) 与 [开发指南](docs/development-guide.md)。
 
-### 已验证状态（v1.1.0）
+### 已验证状态（v1.1.1）
 
-- 前端：`pnpm test` 265 文件 / 2825 用例通过；`pnpm test:coverage` 通过阈值（Statements 87.58%、Branches 85.69%、Functions 92.34%、Lines 89.75%，CL-026 全量；CL-027 定向 19 文件 / 346 用例通过）；ESLint/Prettier/i18n/身份/规则源/样式/架构等门禁与 `pnpm build:frontend` 通过。
-- Rust：`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr-core -p kmastermgr --lib --tests -- -D warnings` 通过；`cargo test -p kmastermgr-core --lib` 1049 passed / 132 ignored；`cargo test -p kmastermgr --lib` 391 passed / 5 ignored；协议/服务测试按测试报告记录。
-- 构建与发布：ARM64 release/NSIS 构建通过；`KmasterMgr.exe` 46,511,616 字节（版本 1.1.0）；`KmasterMgr-1.1.0-arm64-setup.exe` 18,822,550 字节，SHA-256 `E0565D62441487A1B0BBBC7FE27FF5CC9F5F0A63EBA1B487C485FD34D3DC1B76`（未签名）；GitHub/Gitee Release `v1.1.0` 均已上传该资产，Gitee 公开快照 main `b76ca0a`（tag `v1.1.0`）。
-- 运行时：CL-022/CL-023 与 v1.0.1 的 CDP/日志回归见测试报告；CL-026/CL-027 的一键智能加速真实桌面执行、真实 UAC 高权限清理、设置中心热切换/端口占用回滚的真实网络行为待人工验证（详见测试报告的未验证范围）。
+- 前端：`pnpm test` 265 文件 / 2833 用例通过（CL-026 全量 263/2818；CL-027 新增 2 文件/7 用例；CL-030 修改 API 配置与设置组件测试新增 7 用例）；`pnpm test:coverage` 通过阈值（Statements 87.58%、Branches 85.69%、Functions 92.34%、Lines 89.75%，CL-026 全量；CL-027 定向 19 文件 / 346 用例通过）；ESLint/Prettier/i18n/身份/规则源/样式/架构等门禁与 `pnpm build:frontend` 通过。
+- Rust：`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr-core -p kmastermgr --lib --tests -- -D warnings` 通过；`cargo test -p kmastermgr-core --lib` 1049 passed / 132 ignored；`cargo test -p kmastermgr --lib` 395 passed / 5 ignored（CL-030 web_panel 新增 4 项）；协议/服务测试按测试报告记录。
+- 构建与发布：ARM64 release/NSIS 构建通过；`KmasterMgr.exe` 46,531,072 字节（版本 1.1.1，SHA-256 `482951151EF88D55DA13DFA6252BEFB00674D2B60E12F670D2A90245A774DF56`）；`KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节，SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`（未签名）；GitHub/Gitee Release `v1.1.1` 均已上传该资产，Gitee 公开镜像同步源码/文档/release（tag `v1.1.1`）。
+- 运行时：CL-022/CL-023 与 v1.0.1 的 CDP/日志回归见测试报告；CL-026/CL-027/CL-030 的一键智能加速真实桌面执行、真实 UAC 高权限清理、设置中心热切换/端口占用回滚/令牌切换与自定义令牌的真实桌面网络行为待人工验证（详见测试报告的未验证范围）。
 - 未验证范围：安装包签名/在线更新签名、真实管理员安装/升级/卸载与服务冒烟、x64 原生构建、真实托盘悬浮人工确认等。
 
 ## 许可证与上游

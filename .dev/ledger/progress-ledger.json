@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-25T17:05:00+08:00",
+  "updated_at": "2026-12-28T17:23:15+08:00",
   "meta": {
-    "next_progress_seq": 30,
-    "last_audit_job_id": "JOB-20261225-163418-0014-P",
-    "last_audit_input_id": "IN-20261225-163418-0014",
-    "last_audit_until": "2026-12-25T16:34:18+08:00",
+    "next_progress_seq": 32,
+    "last_audit_job_id": "JOB-20261228-170449-0003-P",
+    "last_audit_input_id": "IN-20261228-170449-0003",
+    "last_audit_until": "2026-12-28T17:04:49+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-25T16:34:18+08:00",
-        "last_audit_input_id": "IN-20261225-163418-0014",
-        "last_audit_job_id": "JOB-20261225-163418-0014-P",
+        "last_audit_until": "2026-12-28T17:04:49+08:00",
+        "last_audit_input_id": "IN-20261228-170449-0003",
+        "last_audit_job_id": "JOB-20261228-170449-0003-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -66,7 +66,10 @@
           "IN-20261225-150446-0010",
           "IN-20261225-153210-0011",
           "IN-20261225-162212-0012",
-          "IN-20261225-163418-0014"
+          "IN-20261225-163418-0014",
+          "IN-20261228-152530-0001",
+          "IN-20261228-155559-0002",
+          "IN-20261228-170449-0003"
         ]
       }
     }
@@ -312,7 +315,9 @@
       "parent_code": "IMP",
       "docs": [
         "docs/changes/CL-020-design-alignment/TECHNICAL-SOLUTION.md",
-        "docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md"
+        "docs/changes/CL-022-cleanup-startup-fixes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-030-api-default-ip-token-modes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-030-api-default-ip-token-modes/TEST-PLAN.md"
       ]
     },
     {
@@ -1504,6 +1509,87 @@
       "source_job_id": "JOB-20261225-163418-0014-P",
       "created_at": "2026-12-25T17:05:00+08:00",
       "updated_at": "2026-12-25T17:05:00+08:00"
+    },
+    {
+      "id": "PRG-0030",
+      "name": "CL-029 文档双端同步与台账收尾",
+      "timestamp": "2026-12-28T17:00:00+08:00",
+      "period": {
+        "from": "2026-12-25T16:34:18+08:00",
+        "to": "2026-12-28T15:55:59+08:00"
+      },
+      "description": "完成 CL-029 发布前文档完善收尾并分别推送 GitHub 与 Gitee：GitHub main 推送文档提交 869f8abd 与台账记录 7bd135ae；按公开镜像规范刷新 C:\\Users\\User\\Projects\\KmasterMgr-public 并推送 Gitee sanway-tech/KmasterMgr main a0bd61c（仅源码/文档/release，公开文档相对链接 68 个 0 缺失，核实 sanway-tech 账号）；补充全量测试结果（pnpm test 265 文件/2825 用例通过）与台账意图 INT-0059~INT-0061。",
+      "status": "done",
+      "related_files": [
+        "README.md",
+        "README.zh-CN.md",
+        "docs/README.md",
+        "docs/changes/CL-029-v1.1.0-docs/INVESTIGATION.md",
+        "docs/changes/CL-029-v1.1.0-docs/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-029-v1.1.0-docs/TEST-PLAN.md"
+      ],
+      "task_node_code": "STD.2",
+      "intent_ids": [
+        "INT-0059",
+        "INT-0060",
+        "INT-0061"
+      ],
+      "synced_docs": [
+        ".dev/docs-index.md",
+        ".dev/changed-log.md",
+        ".dev/project-dev-status.md",
+        "README.md",
+        "docs/README.md"
+      ],
+      "source_job_id": "JOB-20261228-152530-0001-P",
+      "created_at": "2026-12-28T17:00:00+08:00",
+      "updated_at": "2026-12-28T17:00:00+08:00"
+    },
+    {
+      "id": "PRG-0031",
+      "name": "CL-030 默认网卡 IP 与自定义/动态令牌实现",
+      "timestamp": "2026-12-28T17:20:00+08:00",
+      "period": {
+        "from": "2026-12-28T15:55:59+08:00",
+        "to": "2026-12-28T17:04:49+08:00"
+      },
+      "description": "完成 CL-030：后端通过平台 NetworkReader 选择第一块已连接物理以太网卡 IPv4（无可用网卡回退 127.0.0.1）并在设置中心默认配置显示；默认自定义令牌（内置默认值，可替换）与动态令牌切换、两种模式当前令牌展示复制；api-server.json 升级 schemaVersion 2 兼容 v1；新增 web_panel_set_token_config 与 URL token 查询编码；前端令牌模式/自定义令牌/校验/错误提示与 11 语言文案；更新产品/使用/API/测试文档与 .dev 索引；验证 pnpm test 265 文件/2833 用例、宿主 395 passed/5 ignored（web_panel 7 passed）、clippy/fmt/vue-tsc/build:frontend/静态门禁通过。",
+      "status": "done",
+      "related_files": [
+        "src-tauri/src/web_panel/mod.rs",
+        "src-tauri/src/lib.rs",
+        "src/lib/utils/settings/api-server-config.ts",
+        "src/lib/services/web-panel/web-panel-service.ts",
+        "src/pages/settings/components/md-api-server-settings.vue",
+        "scripts/check-build-output.mjs",
+        "docs/changes/CL-030-api-default-ip-token-modes/INVESTIGATION.md",
+        "docs/changes/CL-030-api-default-ip-token-modes/TECHNICAL-SOLUTION.md",
+        "docs/changes/CL-030-api-default-ip-token-modes/TEST-PLAN.md"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0062"
+      ],
+      "synced_docs": [
+        "docs/product-features.md",
+        "docs/user-guide.md",
+        "docs/api/API_DOC.md",
+        "docs/web-api.md",
+        "docs/interfaces.md",
+        "docs/test-plan.md",
+        "docs/test-points.md",
+        "docs/test-cases.md",
+        "docs/product-testing.md",
+        "docs/test-report.md",
+        "README.md",
+        "README.zh-CN.md",
+        ".dev/docs-index.md",
+        ".dev/changed-log.md",
+        ".dev/project-dev-status.md"
+      ],
+      "source_job_id": "JOB-20261228-170449-0003-P",
+      "created_at": "2026-12-28T17:20:00+08:00",
+      "updated_at": "2026-12-28T17:20:00+08:00"
     }
   ]
 }
