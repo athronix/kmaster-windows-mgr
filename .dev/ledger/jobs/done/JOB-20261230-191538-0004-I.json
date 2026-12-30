@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261230-191538-0004-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-30T19:15:38+08:00",
+  "input_id": "IN-20261230-191538-0004",
+  "input_ts": "2026-12-30T19:15:38+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-30T19:33:10+08:00",
+  "summary": "记录无新缺陷小时任务检查并按需打包 main 的规则并落地到自动化与开发指南"
+}

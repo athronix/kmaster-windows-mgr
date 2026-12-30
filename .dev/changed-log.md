@@ -412,3 +412,13 @@
 - 范围：TAPD 第 2454 号缺陷；在 `fix/tapd-20261230-1716` 分支处理。
 - 修复：macOS 通用二进制优化（应用优化）规则仅在 `target_os = "macos"` 条件编译下加入 `preview_all` 与 `preview_limited_all`；移除 Windows 上无调用方的 not-applicable 预览分支与未使用导入，避免名称排除模式下该规则转为 excluded 而在 Windows 深度清理界面显示“应用优化”分类。
 - 验证：`cargo test -p kmastermgr-core --lib cleanup::cleaners::tests` 5 passed / 2 ignored（含新增平台过滤回归测试）；`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr-core --lib -- -D warnings` 通过；TAPD 已更新为已解决；未修改前端 locale，未重新打包、未 push。
+
+## CL-038 无新缺陷小时任务打包检查与 CL-037 测试包重建
+
+- 日期：2026-12-30
+- 类型：build / docs / automation
+- 状态：已完成（测试包已更新；未签名）
+- 规则更新：每小时 TAPD 缺陷任务若本轮无新缺陷，则在 `main` 干净（仅允许自动台账元数据）时检查是否存在已合并但尚未打包的修复；若存在则在 `main` 上执行一次测试包构建并更新记录，若测试包已最新则仅汇报无新缺陷。已同步更新自动化 prompt 与 `docs/development-guide.md` 第 8 节。
+- 构建：`pnpm build:frontend` 通过；主分支合并 CL-037 后执行 ARM64 release/NSIS 打包（release 编译约 12m49s）。
+- 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,766,388 字节，SHA-256 `D4C08DC669ACA510AD9B4EBDD75990EDCC54C9BA81EB5DD80CFD67FEE5286E7C`，`NotSigned`；`KmasterMgr.exe` 46,448,640 字节 PE ARM64，SHA-256 `D750294BEE71C7BE912E57943B169F19EB2C647AD71A8855CAD57167A55519C7`；原发布包保留未覆盖。
+- 验证：NSIS hooks 10 passed；产物 ARM64/NotSigned 校验通过；未 push、未发布 Release。

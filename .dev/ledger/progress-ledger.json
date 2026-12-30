@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-30T17:09:22+08:00",
+  "updated_at": "2026-12-30T19:33:10+08:00",
   "meta": {
-    "next_progress_seq": 38,
-    "last_audit_job_id": "JOB-20261230-162225-0003-P",
-    "last_audit_input_id": "IN-20261230-162225-0003",
-    "last_audit_until": "2026-12-30T16:22:25+08:00",
+    "next_progress_seq": 40,
+    "last_audit_job_id": "JOB-20261230-191538-0004-P",
+    "last_audit_input_id": "IN-20261230-191538-0004",
+    "last_audit_until": "2026-12-30T19:15:38+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-30T16:22:25+08:00",
-        "last_audit_input_id": "IN-20261230-162225-0003",
-        "last_audit_job_id": "JOB-20261230-162225-0003-P",
+        "last_audit_until": "2026-12-30T19:15:38+08:00",
+        "last_audit_input_id": "IN-20261230-191538-0004",
+        "last_audit_job_id": "JOB-20261230-191538-0004-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -73,7 +73,8 @@
           "IN-20261228-175403-0004",
           "IN-20261230-115750-0001",
           "IN-20261230-144043-0002",
-          "IN-20261230-162225-0003"
+          "IN-20261230-162225-0003",
+          "IN-20261230-191538-0004"
         ]
       }
     }
@@ -1788,6 +1789,67 @@
       "created_at": "2026-12-30T16:30:00+08:00",
       "updated_at": "2026-12-30T16:30:00+08:00",
       "id": "PRG-0037"
+    },
+    {
+      "name": "CL-036 缺陷修复后 ARM64 测试包构建",
+      "timestamp": "2026-12-30T19:40:00+08:00",
+      "period": {
+        "from": "2026-12-30T16:22:25+08:00",
+        "to": "2026-12-30T19:15:38+08:00"
+      },
+      "description": "在主分支合并 CL-034/CL-035 后执行 pnpm build:frontend 与 ARM64 release/NSIS 打包，生成 dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe（18,771,583 字节，SHA-256 BD2CABCF863BBD4440BE106B848F42DBE8CE6FB35C84EF0553E388D10389A571，NotSigned），KmasterMgr.exe 46,449,152 字节 PE ARM64；NSIS hooks 10 passed；静默安装冒烟因非管理员会话触发 UAC 未完成；同步 docs/test-report.md 与 .dev 记录并提交 94a034fc。",
+      "status": "done",
+      "related_files": [
+        "docs/test-report.md",
+        "dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe"
+      ],
+      "task_node_code": "OPS.6",
+      "intent_ids": [
+        "INT-0067"
+      ],
+      "synced_docs": [
+        "docs/test-report.md",
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/docs-index.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md"
+      ],
+      "source_job_id": "JOB-20261230-191538-0004-P",
+      "created_at": "2026-12-30T19:40:00+08:00",
+      "updated_at": "2026-12-30T19:40:00+08:00",
+      "id": "PRG-0038"
+    },
+    {
+      "name": "CL-037 TAPD 2454 Windows 隐藏 Mac 应用优化",
+      "timestamp": "2026-12-30T19:40:00+08:00",
+      "period": {
+        "from": "2026-12-30T16:22:25+08:00",
+        "to": "2026-12-30T19:15:38+08:00"
+      },
+      "description": "处理 TAPD 2454：将 Core 扫描预览/limited 回退中的 macos_universal_binaries 规则限定为 #[cfg(target_os = \"macos\")]，移除 Windows 上无效的 not-applicable 预览分支及未使用导入，修复名称排除模式下 Windows 深度清理显示“应用优化”分类；新增平台过滤回归测试；cargo test -p kmastermgr-core --lib cleanup::cleaners::tests 5 passed/2 ignored，fmt 与 clippy -D warnings 通过；TAPD 更新为已解决；经 fix/tapd-20261230-1716 提交 3bfcdd7f 并合并 main a148db2c。",
+      "status": "done",
+      "related_files": [
+        "src-tauri/crates/kmastermgr-core/src/cleanup/cleaners/mod.rs",
+        "src-tauri/crates/kmastermgr-core/src/applications/binary_optimization/macos_universal_binaries.rs",
+        "docs/bugs/repairing-log.json"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0065"
+      ],
+      "synced_docs": [
+        "docs/bugs/repairing-log.json",
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/docs-index.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md"
+      ],
+      "source_job_id": "JOB-20261230-191538-0004-P",
+      "created_at": "2026-12-30T19:40:00+08:00",
+      "updated_at": "2026-12-30T19:40:00+08:00",
+      "id": "PRG-0039"
     }
   ]
 }

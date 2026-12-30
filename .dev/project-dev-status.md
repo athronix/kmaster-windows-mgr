@@ -3,7 +3,7 @@
 - 当前版本：1.1.1
 - 最后更新：2026-12-30
 - 当前场景：B 项目升级 / D 功能新增 / 移交
-- 当前阶段：CL-001 ~ CL-037 与 T18~T37 完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像（含 CL-030 默认第一以太网卡 IP、设置中心默认显示、自定义/动态令牌与 schemaVersion 2 兼容 v1）；ARM64 未签名发布包 `KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节 SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`；CL-032/034/035/037 合计 14 个 TAPD 缺陷已修复并记录于 `docs/bugs/repairing-log.json`（另 1 项按产品设计拒绝）；CL-036 测试包 `dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,771,583 字节 SHA-256 `BD2CABCF863BBD4440BE106B848F42DBE8CE6FB35C84EF0553E388D10389A571`，未签名（不含 CL-037 修复）；CL-033 每小时 TAPD 任务分支隔离流程已启用；发布阶段 Authenticode 签名、更新签名产物、管理员安装冒烟、x64 原生构建与真实任务栏/WebView2 冒烟及桌面 UI 人工确认未完成
+- 当前阶段：CL-001 ~ CL-038 与 T18~T38 完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像（含 CL-030 默认第一以太网卡 IP、设置中心默认显示、自定义/动态令牌与 schemaVersion 2 兼容 v1）；ARM64 未签名发布包 `KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节 SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`；CL-032/034/035/037 合计 14 个 TAPD 缺陷已修复并记录于 `docs/bugs/repairing-log.json`（另 1 项按产品设计拒绝）；CL-038 最新测试包 `dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,766,388 字节 SHA-256 `D4C08DC669ACA510AD9B4EBDD75990EDCC54C9BA81EB5DD80CFD67FEE5286E7C`（含 CL-037 修复，未签名）；CL-033 每小时 TAPD 任务分支隔离流程与无缺陷按需打包规则已启用；发布阶段 Authenticode 签名、更新签名产物、管理员安装冒烟、x64 原生构建与真实任务栏/WebView2 冒烟及桌面 UI 人工确认未完成
 
 - 启动死锁修复（2026-12-24）：CL-019 部署后启动死锁（`boost_ball_set_visible` UI 线程创建 WebView）已改为异步工作线程并推送 `2083d307`；ARM64 未签名安装包已重建（17,311,228 字节，SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`），本地运行验证主窗口渲染、托盘弹窗数据、悬浮球窗口创建与退出正常。
 
@@ -66,7 +66,9 @@
 
 - CL-036 缺陷修复后打包验证（2026-12-30）：在 `main` 合并 CL-034/CL-035 后执行前端构建与 ARM64 release/NSIS 打包；生成 `dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe`（18,771,583 字节，SHA-256 `BD2CABCF863BBD4440BE106B848F42DBE8CE6FB35C84EF0553E388D10389A571`，`NotSigned`）；`KmasterMgr.exe` 46,449,152 字节 PE ARM64，SHA-256 `E94CD944D1640245CC63FBA300E0F95124102C80B055F4E0AD45C25063B4D484`；NSIS 安装目录场景测试 10 passed；静默安装冒烟因当前非管理员会话触发 UAC 未完成；原 v1.1.1 发布包保留不变；未 push/未发布 Release。
 
-- CL-037 TAPD 2454 修复（2026-12-30）：Core 的 `special.macos-universal-binaries` 仅限 macOS 条件编译加入扫描/limited 回退，Windows 不再出现“应用优化”分类；`cargo test -p kmastermgr-core --lib cleanup::cleaners::tests` 5 passed / 2 ignored，fmt/clippy 通过；TAPD 已解决；未重新打包。
+- CL-037 TAPD 2454 修复（2026-12-30）：Core 的 `special.macos-universal-binaries` 仅限 macOS 条件编译加入扫描/limited 回退，Windows 不再出现“应用优化”分类；`cargo test -p kmastermgr-core --lib cleanup::cleaners::tests` 5 passed / 2 ignored，fmt/clippy 通过；TAPD 已解决。
+
+- CL-038 无新缺陷小时任务打包检查（2026-12-30）：自动化 prompt 与 `docs/development-guide.md` 增加无缺陷时检查 main 是否干净及是否有未打包合并修复、按需在 main 构建测试包的规则；因 CL-037 合并后尚未打包，已在 main 重建 `dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe`（18,766,388 字节，SHA-256 `D4C08DC669ACA510AD9B4EBDD75990EDCC54C9BA81EB5DD80CFD67FEE5286E7C`，`NotSigned`），`KmasterMgr.exe` 46,448,640 字节 PE ARM64，NSIS hooks 10 passed；未 push/未发布 Release。
 
 ## 已知限制
 

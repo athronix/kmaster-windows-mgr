@@ -191,3 +191,10 @@
 - 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,771,583 字节，SHA-256 `BD2CABCF863BBD4440BE106B848F42DBE8CE6FB35C84EF0553E388D10389A571`，`NotSigned`；`target/aarch64-pc-windows-msvc/release/KmasterMgr.exe` 46,449,152 字节，版本 `1.1.1`，PE ARM64，SHA-256 `E94CD944D1640245CC63FBA300E0F95124102C80B055F4E0AD45C25063B4D484`。保留原 v1.1.1 发布安装包 `dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 不变。
 - 安装器脚本验证：`src-tauri/nsis/test-installer-hooks.ps1` 10 个安装目录/升级场景全部通过。
 - 限制：当前会话非管理员，静默安装到临时目录的冒烟触发 UAC 未完成，未改动现有 `C:\Program Files\KmasterMgr` 安装；未 push/未发布 Release；x64 未构建。
+
+## 15. CL-037 合并后 ARM64 测试包重建（2026-12-30）
+
+- 触发：无新缺陷小时任务检查发现 `main` 已合并 CL-037（TAPD 2454，提交 `a148db2c`）但上一测试包构建早于该修复，按无缺陷打包流程在 `main` 上重建测试包。
+- 构建：`pnpm build:frontend` 通过（82 JS chunks / 11 locale chunks）；使用 ARM64 工具链、现成 PE ARM64 release 特权 helper、占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND` 与关闭 updater 签名产物的临时 override 执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`，release 编译约 12m49s 通过。
+- 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,766,388 字节，SHA-256 `D4C08DC669ACA510AD9B4EBDD75990EDCC54C9BA81EB5DD80CFD67FEE5286E7C`，`NotSigned`；`KmasterMgr.exe` 46,448,640 字节，版本 `1.1.1`，PE ARM64，SHA-256 `D750294BEE71C7BE912E57943B169F19EB2C647AD71A8855CAD57167A55519C7`；原 v1.1.1 发布包 `dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 保留未覆盖。
+- 验证：NSIS 安装目录/升级场景测试 10 passed；产物与 `KmasterMgr.exe` 均确认 ARM64，签名状态 `NotSigned`；未执行管理员安装/UAC 冒烟，未 push/未发布 Release。

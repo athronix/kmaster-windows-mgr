@@ -80,6 +80,7 @@
 
 | 日期 | 文档 | 变更内容 | 作者 |
 |------|------|----------|------|
+| 2026-12-30 | `docs/development-guide.md`、`docs/test-report.md`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/project-dev-status.md`、`.dev/tasks-status-context.md` | CL-038 无新缺陷小时任务打包规则与 CL-037 合并后 ARM64 测试包重建：更新自动化/开发指南，生成新的测试包并记录哈希/验证结果 | agent |
 | 2026-12-30 | `docs/bugs/repairing-log.json`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/project-dev-status.md`、`.dev/tasks-status-context.md` | CL-037 TAPD 2454 缺陷修复：macOS 专属“应用优化”规则仅在 macOS 加入 Core 扫描/回退，Windows 不再展示；记录定向测试与 clippy/fmt 验证 | agent |
 | 2026-12-30 | `docs/test-report.md`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/project-dev-status.md`、`.dev/tasks-status-context.md` | CL-036 缺陷修复合并后 ARM64 测试包构建验证：生成 `KmasterMgr-1.1.1-arm64-test-setup.exe`，记录哈希/架构/NSIS 场景验证与 UAC 冒烟限制 | agent |
 | 2026-12-30 | `docs/bugs/repairing-log.json`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/project-dev-status.md`、`.dev/tasks-status-context.md` | CL-035 TAPD 第三批 3 个缺陷处理：2453 不可清理提示文案与 2451 全选取消修复验证并标记已解决；2450 按产品设计拒绝并设置 resolution=by_design | agent |

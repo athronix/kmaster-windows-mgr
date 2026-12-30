@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-30T17:09:21+08:00",
+  "updated_at": "2026-12-30T19:33:10+08:00",
   "meta": {
-    "next_intent_seq": 68,
+    "next_intent_seq": 69,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -73,9 +73,10 @@
       "IN-20261228-175403-0004",
       "IN-20261230-115750-0001",
       "IN-20261230-144043-0002",
-      "IN-20261230-162225-0003"
+      "IN-20261230-162225-0003",
+      "IN-20261230-191538-0004"
     ],
-    "last_processed_at": "2026-12-30T17:09:21+08:00"
+    "last_processed_at": "2026-12-30T19:33:10+08:00"
   },
   "intents": [
     {
@@ -2939,6 +2940,10 @@
         {
           "id": "INT-0067",
           "relation": "supplemented_by"
+        },
+        {
+          "id": "INT-0068",
+          "relation": "supplemented_by"
         }
       ],
       "status": "enable",
@@ -3045,6 +3050,54 @@
       "source_job_id": "JOB-20261230-162225-0003-I",
       "created_at": "2026-12-30T16:30:00+08:00",
       "updated_at": "2026-12-30T16:50:00+08:00"
+    },
+    {
+      "id": "INT-0068",
+      "timestamp": "2026-12-30T19:15:38+08:00",
+      "name": "无新缺陷小时任务检查并按需打包 main",
+      "content": "每小时 TAPD 缺陷任务若本轮无新缺陷可修复，则检查 main 分支是否干净（自动台账元数据除外）；若 main 上存在已合并但尚未打包的修复，则在 main 上执行一次 ARM64 测试包构建并完成产物校验与文档记录；若测试包已覆盖最新源码则直接汇报本次扫描无新缺陷。",
+      "category": "规范/开发规范",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261230-191538-0004"
+      ],
+      "source_quotes": [
+        "如果哪一次小时任务里没有新缺陷可修复，看看main分支是否干净，并有合并过来的修复没有 打包，那就执行一次 main 分支的 打包"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0065",
+          "relation": "supplements"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/development-guide.md",
+        "docs/test-report.md",
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/docs-index.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "已更新每小时自动化 prompt 与 docs/development-guide.md 第 8 节的无缺陷打包检查规则；因 CL-037 合并后尚未打包，已在 main 重建测试包 dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe（18,766,388 字节，SHA-256 D4C08DC669ACA510AD9B4EBDD75990EDCC54C9BA81EB5DD80CFD67FEE5286E7C，NotSigned），NSIS hooks 10 passed。",
+        "docs": [
+          "docs/development-guide.md",
+          "docs/test-report.md",
+          ".dev/changed-log.md",
+          ".dev/changing-log.md",
+          ".dev/docs-index.md",
+          ".dev/project-dev-status.md",
+          ".dev/tasks-status-context.md"
+        ]
+      },
+      "source_job_id": "JOB-20261230-191538-0004-I",
+      "created_at": "2026-12-30T19:40:00+08:00",
+      "updated_at": "2026-12-30T19:40:00+08:00"
     }
   ]
 }

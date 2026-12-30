@@ -77,9 +77,9 @@
 
 来源：INT-0066（2026-12-30）。每小时自动化缺陷修复任务按以下流程隔离工作区，避免不同小时任务互相影响：
 
-- 先读取 `docs/bugs/repairing-log.json` 并扫描 TAPD 缺陷列表；若本轮无新缺陷或未完成缺陷，不创建分支、不修改工作区，直接汇报“本次扫描无新缺陷”。
-- 存在待处理缺陷时，修改任何文件前确认当前分支为 `main`，且 `git status --porcelain` 除 `.dev/ledger/jobs/pending/` 自动作业文件外无未提交/未跟踪改动；`.dev/ledger/jobs/pending/` 不纳入提交。若 `main` 正在被修改或当前不在 `main`，停止并汇报，不 stash/reset/覆盖他人的改动。
+- 先读取 `docs/bugs/repairing-log.json` 并扫描 TAPD 缺陷列表；若本轮无新缺陷或未完成缺陷，不创建缺陷修复分支、不修改源码，直接汇报“本次扫描无新缺陷”，并按下方“无缺陷打包检查”处理。
+- 存在待处理缺陷时，修改任何文件前确认当前分支为 `main`，且 `git status --porcelain` 除 `.dev/ledger/jobs/pending/` 与 `.dev/ledger/state.json` 自动台账元数据外无未提交/未跟踪改动；`.dev/ledger/jobs/pending/` 不纳入提交。若 `main` 正在被修改或当前不在 `main`，停止并汇报，不 stash/reset/覆盖他人的改动。
 - 记录 `git rev-parse main` 后，从 `main` 创建并切换到本轮专用分支 `fix/tapd-<YYYYMMDD-HHmm>`；本轮代码、测试、文档、TAPD 状态更新与 `docs/bugs/repairing-log.json` 记录均在分支内完成，任务期间不修改 `main`。
 - 只有本轮全部缺陷均完成修复或按规则拒绝并有验证证据后，才在分支提交改动并合并回 `main`；仍有未修复/未验证缺陷时保留分支并汇报，不合并。
 - 合并前确认 `main` 未被他人修改：未前进时直接 `git merge --no-ff`；已前进且干净时先 rebase 到最新 `main` 并重跑受影响验证；有冲突或无法验证时停止合并、保留分支汇报，禁止强制覆盖。合并后删除已合并分支并确认 `main` 工作区干净。
-- 默认不 push、不打包安装包；只有用户明确要求才推送远端。
+- 无缺陷打包检查：无新缺陷时确认当前在 `main` 且工作区仅可能有自动台账元数据；对比 `docs/test-report.md`、`.dev/changed-log.md` 中上次 ARM64 测试包记录与 `main` 最新提交，若存在已合并但尚未打包的缺陷修复/源码改动（或测试包缺失），在 `main` 上执行一次测试包构建：`pnpm build:frontend`，使用 ARM64 工具链、PE ARM64 的 release 特权 helper、占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND` 和关闭 updater 签名产物的临时 override 运行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`；复制为 `dist-installer/KmasterMgr-<version>-arm64-test-setup.exe`（保留正式发布包），校验大小、SHA-256、`NotSigned`、PE ARM64 与 NSIS 安装器测试，更新 `docs/test-report.md`/`.dev` 文档后仅提交文档记录；若测试包已覆盖最新源码则直接汇报“本次扫描无新缺陷”。默认不 push 到远端。
