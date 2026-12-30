@@ -374,3 +374,13 @@
 - 变更：更新每小时 TAPD 缺陷扫描自动化 prompt：先扫描缺陷，无新缺陷不改工作区；有待处理缺陷时确认 `main` 干净且无他人改动，从 `main` 创建 `fix/tapd-<YYYYMMDD-HHmm>` 专用分支，全部缺陷修复/拒绝并验证通过后提交分支并合并回 `main`，合并前处理 `main` 前进/rebase/冲突保护；默认不 push、不打包。同步更新 `docs/development-guide.md`（第 8 节，INT-0066）与 `.dev` 索引/状态记录。
 - 分支与提交：首批 7 个缺陷改动已通过 `fix/tapd-20261230-115750` 分支提交 `368553ad` 并合并到 `main`（`81e86656`）；本轮流程更新在 `chore/tapd-branch-workflow` 分支提交后合并回 `main`。
 - 验证：自动化配置更新成功（`aut_2c52806f9001ZFqKaRiuRnYaQt`，active）；`docs/development-guide.md` 与 `.dev` 文档校验；未修改应用源码/测试，未打包、未 push。
+
+## CL-034 TAPD 第二批缺陷修复（4 项）
+
+- 日期：2026-12-30
+- 类型：fix / test / docs
+- 状态：已完成（定向测试与静态检查通过；未重新打包）
+- 范围：TAPD 第 2447/2445/2444/2442 号缺陷；均在 `fix/tapd-20261230-1515` 分支处理并更新 TAPD 状态。
+- 修复：2447 取消卸载 toast 显式清空 description，避免 vue-sonner 同 id 合并保留旧卸载结果；2445 概览加速按钮使用固定 `--control-primary-foreground`，修复暖灰暗色主题深色文字；2444 反馈端点恢复为可用一线服务 `https://mangodisk.app/api/v1/feedbacks`；2442 修正官网无语言前缀链接、GitHub 仓库/Issues/许可证与 AI 配置指南地址。
+- 验证：前端定向 Vitest 4 文件 / 121 用例通过；`vue-tsc --build --force`、定向 ESLint、Prettier、`check:i18n`、`check:source-language`、`check:style-system` 通过；Rust `cargo fmt --all`、`cargo test -p kmastermgr --lib services::feedback::` 12 passed；实测官网/GitHub/指南链接 200、可用反馈端点返回业务级校验响应。
+- 限制：未构建安装包，未 push；真实桌面提交反馈与页面链接需包含修复的新构建复测。

@@ -1,5 +1,259 @@
 [
   {
+    "bug_id": "1130234906001002447",
+    "title": "[V1.1.0][ARM] 取消卸载应用后,提示弹窗显示错误信息",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002447",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-30T14:33:01+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。截图显示卸载过程中点击取消后，toast 标题为“已取消卸载”，描述却残留上一条结果的“已卸载 1 个 · 预计释放 13.9 MB”。vue-sonner 对同一 id 的 toast 采用对象合并更新，仅取消/取消事件通知未显式提供 description，导致旧 description 被保留。",
+    "status_history": [
+      {
+        "time": "2026-12-30T14:33:01+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-30T14:56:00+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，评论说明同 id toast 合并导致旧描述残留"
+      },
+      {
+        "time": "2026-12-30T15:01:00+08:00",
+        "status": "已解决",
+        "note": "显式清除 description 并完成定向验证"
+      }
+    ],
+    "fix": {
+      "root_cause": "applicationUninstallNotification 在无详情时未包含 description 键，取消卸载事件 toast 也只传 id；vue-sonner 更新相同 id 的 toast 时保留旧 description。",
+      "solution": "通知 options 始终携带 description（无详情为 undefined），取消事件 toast 显式传 description: undefined，覆盖旧描述；更新定向测试断言取消与仅取消结果均清除描述。",
+      "changed_files": [
+        "src/pages/application-uninstall/application-uninstall-notification.ts",
+        "src/pages/application-uninstall/index.vue",
+        "src/pages/application-uninstall/application-uninstall-notification.test.ts"
+      ],
+      "verification": [
+        "定向 Vitest 4 文件 / 121 用例通过",
+        "vue-tsc --build --force、定向 ESLint、Prettier、check:i18n、check:source-language、check:style-system 通过",
+        "未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-30T14:52:00+08:00",
+        "action": "拉取 TAPD 缺陷描述、截图并定位取消卸载通知与 vue-sonner 同 id 合并逻辑"
+      },
+      {
+        "time": "2026-12-30T14:56:00+08:00",
+        "action": "判定为真 bug，在 TAPD 评论判定依据并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-30T14:58:00+08:00",
+        "action": "修复 toast description 清理逻辑并补充回归测试"
+      },
+      {
+        "time": "2026-12-30T15:01:00+08:00",
+        "action": "验证通过后添加修复方案评论并更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-30T15:01:00+08:00",
+    "updated_at": "2026-12-30T15:02:00+08:00"
+  },
+  {
+    "bug_id": "1130234906001002445",
+    "title": "[V1.1.0][ARM] 切换暗色主题下,按钮字体颜色也被改变",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002445",
+    "priority": "low",
+    "severity": "prompt",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-30T14:25:47+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。截图暗色主题下概览页蓝色“再次加速”按钮文字变为深色，与蓝色背景对比度不足。.boost-button 使用固定品牌蓝 --control-primary 背景，却用主题相关的 --primary-foreground 作文字/渐变混色；暖灰暗色主题将 --primary-foreground 设为深色。",
+    "status_history": [
+      {
+        "time": "2026-12-30T14:25:47+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-30T14:56:00+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，评论说明固定控制色与主题前景 token 错配"
+      },
+      {
+        "time": "2026-12-30T15:01:00+08:00",
+        "status": "已解决",
+        "note": "改用固定 --control-primary-foreground 并完成验证"
+      }
+    ],
+    "fix": {
+      "root_cause": ".boost-button 背景固定为 --control-primary，但文字与渐变混色引用主题相关的 --primary-foreground；暖灰暗色主题前景为深色导致不可读。",
+      "solution": ".boost-button 文字及渐变混色改用固定配套前景 --control-primary-foreground（白色），hero 成功对勾同步使用固定前景；新增概览样式对比度回归测试。",
+      "changed_files": [
+        "src/pages/overview/index.vue",
+        "src/pages/overview/overview-boost-contrast.test.ts"
+      ],
+      "verification": [
+        "新增 overview-boost-contrast 测试通过",
+        "定向 Vitest 4 文件 / 121 用例通过",
+        "vue-tsc、定向 ESLint、Prettier、check:style-system、check:i18n 通过",
+        "未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-30T14:52:00+08:00",
+        "action": "查看暗色主题截图并核对主题 token 与概览按钮样式"
+      },
+      {
+        "time": "2026-12-30T14:56:00+08:00",
+        "action": "判定为真 bug，在 TAPD 评论判定依据并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-30T14:58:00+08:00",
+        "action": "将按钮前景切换为固定 control-primary-foreground 并新增对比度测试"
+      },
+      {
+        "time": "2026-12-30T15:01:00+08:00",
+        "action": "验证通过后添加修复方案评论并更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-30T15:01:00+08:00",
+    "updated_at": "2026-12-30T15:02:00+08:00"
+  },
+  {
+    "bug_id": "1130234906001002444",
+    "title": "[V1.1.0][ARM] 提交反馈提示失败",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002444",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-30T14:23:24+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。截图与复现确认设置中心提交反馈提示失败；核对原文：生产端点 https://sanway.tech/api/v1/feedbacks 返回 nginx 404，而上一可用端点 https://mangodisk.app/api/v1/feedbacks 对同契约请求返回业务校验响应。rebrand 时将反馈端点替换到了未部署反馈 API 的域名。",
+    "status_history": [
+      {
+        "time": "2026-12-30T14:23:24+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-30T14:56:00+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，评论说明生产反馈端点 404"
+      },
+      {
+        "time": "2026-12-30T15:01:00+08:00",
+        "status": "已解决",
+        "note": "恢复可用反馈端点并增加回归单测"
+      }
+    ],
+    "fix": {
+      "root_cause": "PRODUCTION_FEEDBACK_URL 被改为 https://sanway.tech/api/v1/feedbacks，该域名未部署反馈接口返回 404。",
+      "solution": "将 PRODUCTION_FEEDBACK_URL 恢复为可用的一线反馈服务 https://mangodisk.app/api/v1/feedbacks，并新增生产端点回归单测。",
+      "changed_files": [
+        "src-tauri/src/services/feedback.rs"
+      ],
+      "verification": [
+        "实测 https://mangodisk.app/api/v1/feedbacks 返回业务级校验响应而非 404",
+        "cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr --lib services::feedback:: → 12 passed",
+        "cargo fmt --all 通过",
+        "未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-30T14:52:00+08:00",
+        "action": "查看反馈失败截图并检查反馈端点与网络响应"
+      },
+      {
+        "time": "2026-12-30T14:56:00+08:00",
+        "action": "判定为真 bug，在 TAPD 评论判定依据并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-30T14:58:00+08:00",
+        "action": "修正生产反馈 URL 并新增端点回归测试"
+      },
+      {
+        "time": "2026-12-30T15:01:00+08:00",
+        "action": "Rust 定向测试通过后添加修复方案评论并更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-30T15:01:00+08:00",
+    "updated_at": "2026-12-30T15:02:00+08:00"
+  },
+  {
+    "bug_id": "1130234906001002442",
+    "title": "[V1.1.0][ARM] 界面提供的链接跳转为空或错误",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002442",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-30T14:21:03+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。截图显示关于对话框“官方网站”打开 https://sanway.tech/zh（404），AI 设置“配置指南”打开 https://sanway.tech/zh/docs/ai#custom-service（404），“前往 GitHub 反馈”打开 https://sanway.tech 而非 GitHub 反馈页；PROJECT_LINKS.repository 也为不存在的 https://sanway.tech/kmaster/source。",
+    "status_history": [
+      {
+        "time": "2026-12-30T14:21:03+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-30T14:56:00+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，评论说明错误域名与不存在语言路径"
+      },
+      {
+        "time": "2026-12-30T15:01:00+08:00",
+        "status": "已解决",
+        "note": "修正官方网站/GitHub/反馈/许可证/指南链接并验证可达"
+      }
+    ],
+    "fix": {
+      "root_cause": "rebrand 将项目链接替换到未部署对应页面的 sanway.tech 子路径，且 projectWebsiteUrl 仍追加不存在的语言前缀；GitHub 反馈/源码/许可证未指向实际仓库。",
+      "solution": "PROJECT_LINKS.repository/issues/license 指向实际 GitHub 仓库及 Issues/LICENSE；新增 aiGuide 指向仓库 docs/user-guide.md 的 AI 章节；projectWebsiteUrl 移除不存在的本地化前缀，保留官网根地址；更新相关测试。",
+      "changed_files": [
+        "src/lib/models/shell/application-shell.ts",
+        "src/lib/utils/shell/project-website.ts",
+        "src/lib/utils/shell/project-website.test.ts",
+        "src/components/custom/md-ai-settings-dialog.vue",
+        "src/components/custom/md-ai-settings-dialog-component.test.ts"
+      ],
+      "verification": [
+        "实测官网根地址、GitHub 仓库/Issues/LICENSE、AI 指南文档地址均返回 HTTP 200",
+        "定向 Vitest 4 文件 / 121 用例通过",
+        "vue-tsc、定向 ESLint、Prettier、check:i18n、check:source-language 通过",
+        "未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-30T14:52:00+08:00",
+        "action": "查看三张链接跳转截图并核对 PROJECT_LINKS、官网路径与 AI 指南链接"
+      },
+      {
+        "time": "2026-12-30T14:56:00+08:00",
+        "action": "判定为真 bug，在 TAPD 评论判定依据并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-30T14:57:00+08:00",
+        "action": "修正 UI 链接常量、官网 URL 生成与 AI 指南链接，更新测试"
+      },
+      {
+        "time": "2026-12-30T15:01:00+08:00",
+        "action": "验证链接可达与测试通过后添加修复方案评论并更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-30T15:01:00+08:00",
+    "updated_at": "2026-12-30T15:02:00+08:00"
+  },
+  {
     "bug_id": "1130234906001002441",
     "title": "[V1.1.0][ARM] 主界面 - 点击\"加速\" 提示报错,但却可以显示加速完成",
     "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002441",

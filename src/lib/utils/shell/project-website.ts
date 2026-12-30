@@ -1,8 +1,9 @@
 import { PROJECT_LINKS } from '@/lib/models/shell/application-shell';
-import { LANGUAGE_OPTIONS } from '@/lib/models/settings/settings';
 
-/** Uses the shared locale registry so desktop help and About links stay aligned. */
-export function projectWebsiteUrl(language: string, path = ''): string {
-  const prefix = LANGUAGE_OPTIONS.find(option => option.id === language)?.websitePath ?? '';
-  return `${PROJECT_LINKS.website}${prefix}${path}`;
+/**
+ * The public website has no localized route prefixes; keep the configured
+ * language in the signature for callers while always producing root-based URLs.
+ */
+export function projectWebsiteUrl(_language: string, path = ''): string {
+  return `${PROJECT_LINKS.website}${path}`;
 }

@@ -52,9 +52,10 @@ export function toggleSidebarLayout(state: SidebarLayoutState): SidebarLayoutSta
 
 export const PROJECT_LINKS = {
   website: 'https://sanway.tech',
-  repository: 'https://sanway.tech/kmaster/source',
-  issues: 'https://sanway.tech',
-  license: 'https://github.com/harry0703/mangodisk/blob/main/LICENSE',
+  repository: 'https://github.com/athronix/kmaster-windows-mgr',
+  issues: 'https://github.com/athronix/kmaster-windows-mgr/issues',
+  license: 'https://github.com/athronix/kmaster-windows-mgr/blob/main/LICENSE',
+  aiGuide: 'https://github.com/athronix/kmaster-windows-mgr/blob/main/docs/user-guide.md#10-ai-%E8%A7%A3%E8%AF%BB',
 } as const;
 
 export const PAGE_IDS = {

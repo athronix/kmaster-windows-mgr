@@ -19,7 +19,7 @@ import { ICON_NAMES } from '@/lib/models/presentation/ui';
 import { AiService, AiSession } from '@/lib/services/ai/ai-service';
 import { LoggerService } from '@/lib/services/diagnostics/logger-service';
 import { LinkService } from '@/lib/services/shell/link-service';
-import { projectWebsiteUrl } from '@/lib/utils/shell/project-website';
+import { PROJECT_LINKS } from '@/lib/models/shell/application-shell';
 import { aiErrorCode } from '@/lib/utils/ai/ai-error';
 import type { AiCustomHeader, AiErrorCode, AiReasoningMode, AiServiceMode, AiQuota } from '@/lib/models/ai/ai';
 import { AI_ERROR_LABELS } from '@/lib/models/ai/ai';
@@ -35,11 +35,11 @@ const { t, locale } = useI18n({ useScope: 'global' });
 // feedback as well as suppressing callbacks that arrive after unmount.
 const notificationId = useId();
 let disposed = false;
-const guideUrl = computed(() => projectWebsiteUrl(locale.value, '/docs/ai#custom-service'));
+const guideUrl = PROJECT_LINKS.aiGuide;
 
 async function openGuide() {
   try {
-    await LinkService.open(guideUrl.value);
+    await LinkService.open(guideUrl);
   } catch {
     // Do not include the editor draft or native error: it may contain private configuration.
     LoggerService.warn('ai', 'configuration_guide_open_failed');

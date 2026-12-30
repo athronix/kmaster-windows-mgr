@@ -459,6 +459,8 @@ watch(
     if (!revision || revision === previousRevision) return;
     toast.info(t('applicationUninstall.cancelledTitle'), {
       id: UNINSTALL_RESULT_TOAST_ID,
+      // Same-id toasts merge options, so clear any description from a prior result.
+      description: undefined,
     });
   }
 );

@@ -1,7 +1,7 @@
 {
-  "active_turn": true,
-  "last_event": "UserPromptSubmit",
-  "last_event_at": "2026-12-30T14:40:43+08:00",
+  "active_turn": false,
+  "last_event": "session.execution.succeeded",
+  "last_event_at": "2026-12-30T14:43:22+08:00",
   "last_input_id": "IN-20261230-144043-0002",
   "seq_date": "20261230",
   "seq_today": 2,
@@ -19,9 +19,9 @@
       "last_input_id": null
     },
     "ses_d6377461dffddEeqdvyEV1lEKK": {
-      "active_turn": true,
-      "last_event": "UserPromptSubmit",
-      "last_event_at": "2026-12-30T14:40:43+08:00",
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-30T14:43:22+08:00",
       "last_input_id": "IN-20261230-144043-0002"
     },
     "ses_d5f70bb89ffdxtT3VS6mwhdIYj": {
