@@ -2173,7 +2173,7 @@
     "nameExampleHint": "Por exemplo, node_modules corresponde a pastas com esse nome em vários projetos. Digite um nome sem caminhos nem curingas",
     "nameLimitReached": "Você pode adicionar até {count} regras de nome",
     "skipped": "Ignorado",
-    "unsupportedCleaner": "Não é possível aplicar exclusões por nome com segurança",
+    "unsupportedCleaner": "Este item de limpeza não oferece suporte a exclusões por nome e foi ignorado",
     "cleanupNamesResultHint": "As exclusões por nome estão ativas. Limpadores incompatíveis e resíduos de aplicativos foram ignorados"
   },
   "largeFiles": {

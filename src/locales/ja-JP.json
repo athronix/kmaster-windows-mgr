@@ -2173,7 +2173,7 @@
     "nameExampleHint": "例：node_modules は各プロジェクトの同名フォルダーに一致します",
     "nameLimitReached": "名前のルールは最大 {count} 件まで追加できます",
     "skipped": "スキップ済み",
-    "unsupportedCleaner": "名前による除外を安全に適用できません",
+    "unsupportedCleaner": "このクリーンアップ項目は名前の除外に対応していないため、スキップされました",
     "cleanupNamesResultHint": "名前による除外を適用しました。非対応のクリーンアップ項目とアプリの残存データはスキップしました"
   },
   "largeFiles": {

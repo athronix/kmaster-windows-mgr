@@ -2173,7 +2173,7 @@
     "nameExampleHint": "例如 node_modules 会匹配各个项目中的同名文件夹，不含路径或通配符",
     "nameLimitReached": "最多可以添加 {count} 条名称规则",
     "skipped": "已跳过",
-    "unsupportedCleaner": "无法安全应用名称排除",
+    "unsupportedCleaner": "该清理项不支持名称排除，已跳过",
     "cleanupNamesResultHint": "已应用名称排除，不支持的清理项和应用残留已跳过"
   },
   "largeFiles": {

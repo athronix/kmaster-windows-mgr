@@ -2173,7 +2173,7 @@
     "nameExampleHint": "Beispielsweise gleicht node_modules projektübergreifend Ordner mit diesem Namen ab. Geben Sie einen Namen ohne Pfad oder Platzhalter ein",
     "nameLimitReached": "Sie können bis zu {count} Namensregeln hinzufügen",
     "skipped": "Übersprungen",
-    "unsupportedCleaner": "Namensausschlüsse können nicht sicher angewendet werden",
+    "unsupportedCleaner": "Dieses Bereinigungselement unterstützt keine Namensausschlüsse und wurde übersprungen",
     "cleanupNamesResultHint": "Namensausschlüsse sind aktiv. Nicht unterstützte Reiniger und Anwendungsreste wurden übersprungen"
   },
   "largeFiles": {
