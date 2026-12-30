@@ -4843,7 +4843,6 @@
   },
   "memoryCleanup": {
     "usageTitle": "Memory usage {percent}",
-    "smartBadge": "Smart cleanup recommended",
     "description": "Smart cleanup only trims memory and is safe and reversible. Enable the option below to also end selected high-usage background processes; save your work first",
     "cleaning": "Cleaning…",
     "cleanAction": "Clean now",

@@ -1,0 +1,449 @@
+[
+  {
+    "bug_id": "1130234906001002441",
+    "title": "[V1.1.0][ARM] 主界面 - 点击\"加速\" 提示报错,但却可以显示加速完成",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002441",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-30T11:52:39+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。截图显示错误 toast“扫描排除已更改/请重新扫描，应用新的排除设置后再清理”与“加速完成”同时出现；历史日志存在 smart_boost_deep_cleanup_failed code=OperationBusy（cleanup_scan 并发占用），且概览自动候选扫描与一键加速深度清理会竞争同一 cleanup_scan 操作锁；前端全局残留错误未在加速开始时清理，导致完成状态与无关错误提示并存。",
+    "status_history": [
+      {
+        "time": "2026-12-30T11:52:39+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-30T12:06:58+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，评论说明并发清理扫描冲突与残留错误提示根因"
+      },
+      {
+        "time": "2026-12-30T13:40:51+08:00",
+        "status": "已解决",
+        "note": "修复并完成定向验证，评论说明修复方案与验证结果"
+      }
+    ],
+    "fix": {
+      "root_cause": "概览后台 cleanupStore.scanCandidates 与 smart boost 深度清理会并发占用 cleanup_scan 操作锁；深度清理遇到 OperationBusy 直接失败，同时前端全局错误状态残留，导致错误 toast 与加速完成提示同时出现。",
+      "solution": "1）smart boost 启动时调用 appStore.clearError() 清理历史全局错误；2）概览 startBoost 启动前若正在后台清理候选扫描则取消该扫描；3）Rust 深度清理扫描遇到 OperationBusy 时在 80×150ms 预算内重试等待并发扫描结束，并新增重试判定单测。",
+      "changed_files": [
+        "src/pages/overview/index.vue",
+        "src/stores/smart-boost-store.ts",
+        "src/stores/smart-boost-store.test.ts",
+        "src-tauri/src/services/smart_boost.rs"
+      ],
+      "verification": [
+        "cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr --lib smart_boost:: → 5 passed",
+        "vitest run src/stores/smart-boost-store.test.ts 等定向测试通过",
+        "未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-30T11:57:50+08:00",
+        "action": "收到缺陷修复任务，拉取并阅读 TAPD 缺陷、截图与相关日志代码"
+      },
+      {
+        "time": "2026-12-30T12:06:58+08:00",
+        "action": "判定为真 bug，在 TAPD 添加判定依据评论并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-30T12:50:00+08:00",
+        "action": "修改前端加速启动错误清理/扫描取消逻辑与 Rust 深度清理扫描重试逻辑，补充单测"
+      },
+      {
+        "time": "2026-12-30T13:40:51+08:00",
+        "action": "添加修复方案与验证结果评论，更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-30T13:40:51+08:00",
+    "updated_at": "2026-12-30T13:45:00+08:00"
+  },
+  {
+    "bug_id": "1130234906001002439",
+    "title": "[V1.1.0][ARM] 清理加速 页面-顶部固定展示栏右侧\"智能清理推荐\"按钮不可点击,且显示无意义",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002439",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-30T11:44:12+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。截图为内存清理摘要右侧非交互的绿色胶囊徽标，页面代码直接渲染 span.summary-badge，无点击事件，视觉上类似按钮且文案“智能清理推荐”无实际含义，容易误导用户。",
+    "status_history": [
+      {
+        "time": "2026-12-30T11:44:12+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-30T12:06:59+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，确认为非交互误导性徽标"
+      },
+      {
+        "time": "2026-12-30T13:40:52+08:00",
+        "status": "已解决",
+        "note": "移除徽标及 11 种语言文案并通过定向测试"
+      }
+    ],
+    "fix": {
+      "root_cause": "memory-cleanup 页面摘要区残留一个无交互的 summary-badge 装饰徽标，并保留对应 locale key memoryCleanup.smartBadge。",
+      "solution": "移除 summary-badge DOM 与 CSS，删除 11 种 locale 中的 memoryCleanup.smartBadge 文案，并新增组件测试断言不渲染该徽标和文案。",
+      "changed_files": [
+        "src/pages/memory-cleanup/index.vue",
+        "src/pages/memory-cleanup/memory-cleanup-page-component.test.ts",
+        "src/locales/de-DE.json",
+        "src/locales/en-US.json",
+        "src/locales/es-ES.json",
+        "src/locales/fr-FR.json",
+        "src/locales/ja-JP.json",
+        "src/locales/ko-KR.json",
+        "src/locales/pt-BR.json",
+        "src/locales/ru-RU.json",
+        "src/locales/tr-TR.json",
+        "src/locales/zh-CN.json",
+        "src/locales/zh-TW.json"
+      ],
+      "verification": [
+        "vitest run src/pages/memory-cleanup/memory-cleanup-page-component.test.ts 通过（断言 .summary-badge 不存在且不包含该文案）",
+        "pnpm check:i18n 通过",
+        "Prettier 检查通过",
+        "未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-30T11:57:50+08:00",
+        "action": "拉取 TAPD 缺陷并查看截图，定位 memory-cleanup 摘要徽标与 11 种语言 key"
+      },
+      {
+        "time": "2026-12-30T12:06:59+08:00",
+        "action": "判定为真 bug，添加判定依据评论并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-30T12:15:00+08:00",
+        "action": "删除徽标、样式及所有 locale 文案，补充组件测试"
+      },
+      {
+        "time": "2026-12-30T13:40:52+08:00",
+        "action": "添加修复方案与验证结果评论，更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-30T13:40:52+08:00",
+    "updated_at": "2026-12-30T13:45:00+08:00"
+  },
+  {
+    "bug_id": "1130234906001002437",
+    "title": "[V1.1.0][ARM] 设置中心-开启\"文件夹右键菜单\"开关报错",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002437",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-30T11:40:43+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。截图日志显示 Explorer identity registration failed HRESULT=0x80040100（DRAGDROP_E_NOTREGISTERED）；Windows 11 分支调用 register_identity 安装未签名稀疏包身份失败后直接返回错误，UI 回退关闭，没有降级到可用的经典 HKCU 右键菜单注册。",
+    "status_history": [
+      {
+        "time": "2026-12-30T11:40:43+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-30T12:06:59+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，确认稀疏包身份注册失败未降级"
+      },
+      {
+        "time": "2026-12-30T13:40:53+08:00",
+        "status": "已解决",
+        "note": "现代注册失败时记录日志并回退经典注册，增加持久化模式"
+      }
+    ],
+    "fix": {
+      "root_cause": "set_enabled_locked 在 Windows 11 只尝试 WinRT PackageManager 注册稀疏 MSIX 身份；未签名内部构建/锁定系统镜像下注册失败即整体报错，未回退经典注册。",
+      "solution": "register_identity 失败时记录 explorer_integration_identity_fallback 警告并降级为 classic HKCU 注册；新增 Modern 注册表值持久化降级选择，后续更新/首次启用不再重复尝试失败模式，禁用时清理两种注册；补充模式选择单测。",
+      "changed_files": [
+        "src-tauri/crates/kmastermgr-platform/src/explorer_integration.rs"
+      ],
+      "verification": [
+        "cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-platform --lib explorer_integration → 4 passed；既有 component_file_uri_preserves_spaces_unicode_and_hash 因当前环境 Uri.Path 百分号编码失败（与本次改动无关）",
+        "cargo fmt --all 通过",
+        "未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-30T11:57:50+08:00",
+        "action": "分析截图 HRESULT 与 explorer_integration 注册流程"
+      },
+      {
+        "time": "2026-12-30T12:06:59+08:00",
+        "action": "判定为真 bug，添加判定依据评论并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-30T12:35:00+08:00",
+        "action": "实现现代身份注册失败降级经典菜单、Modern 持久化标记与单测"
+      },
+      {
+        "time": "2026-12-30T13:40:53+08:00",
+        "action": "添加修复方案与验证结果评论，更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-30T13:40:53+08:00",
+    "updated_at": "2026-12-30T13:45:00+08:00"
+  },
+  {
+    "bug_id": "1130234906001002436",
+    "title": "[V1.1.0][ARM] 左侧边栏-任务中心 显示\"加载失败\",刷新按钮不可点击",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002436",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-30T11:15:29+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。截图任务中心显示“任务加载失败”，服务不可用/未安装时刷新请求失败后错误文案占用空态，且刷新按钮绑定 disabled=\"loading\"，用户感知为加载失败且无法操作/重试。",
+    "status_history": [
+      {
+        "time": "2026-12-30T11:15:29+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-30T12:07:00+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，确认特权服务不可用时的失败态与刷新禁用问题"
+      },
+      {
+        "time": "2026-12-30T13:40:54+08:00",
+        "status": "已解决",
+        "note": "服务不可用降级为空态并保持刷新按钮可点击，补充组件测试"
+      }
+    ],
+    "fix": {
+      "root_cause": "md-task-center 刷新失败时直接设置 loadFailed 错误文案；特权服务未安装/未运行属可选能力不可用，不应显示为异常失败，同时加载中禁用按钮让失败场景难以重试。",
+      "solution": "refresh 失败时清空任务并显示正常空态，记录诊断日志而非 loadFailed；刷新按钮移除 disabled，改用 aria-busy 表示加载中，并加并发保护；新增服务不可用与正常任务渲染组件测试。",
+      "changed_files": [
+        "src/components/tasks/md-task-center.vue",
+        "src/components/tasks/md-task-center-component.test.ts"
+      ],
+      "verification": [
+        "vitest run src/components/tasks/md-task-center-component.test.ts 通过（服务不可用显示空态、刷新按钮无 disabled 且可重复点击；正常渲染任务）",
+        "Prettier/定向 ESLint 通过",
+        "未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-30T11:57:50+08:00",
+        "action": "查看截图与 md-task-center 失败/刷新路径"
+      },
+      {
+        "time": "2026-12-30T12:07:00+08:00",
+        "action": "判定为真 bug，添加判定依据评论并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-30T12:20:00+08:00",
+        "action": "实现服务不可用优雅空态与可点击刷新按钮，新增组件测试"
+      },
+      {
+        "time": "2026-12-30T13:40:54+08:00",
+        "action": "添加修复方案与验证结果评论，更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-30T13:40:54+08:00",
+    "updated_at": "2026-12-30T13:45:00+08:00"
+  },
+  {
+    "bug_id": "1130234906001002434",
+    "title": "[V1.1.0][ARM] \"启动项\" 主页面显示数量与启动项页面显示数不一致",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002434",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-30T11:12:30+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。截图概览卡片显示 11 项（启用 9/禁用 1/残留 1），启动项页显示 84 个（启用 68/禁用 15/残留 1）；两处统计口径不同：Core startup_card_stats 按 artifact 统计，启动项页按 owner 分组统计。",
+    "status_history": [
+      {
+        "time": "2026-12-30T11:12:30+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-30T12:07:01+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，确认前后端启动项计数口径不一致"
+      },
+      {
+        "time": "2026-12-30T13:40:55+08:00",
+        "status": "已解决",
+        "note": "Core 与前端概览 fallback 统一为启动项页分组口径并通过测试"
+      }
+    ],
+    "fix": {
+      "root_cause": "Core startup_card_stats 以 artifact 为单位统计并按 is_manageable 过滤残留；前端启动项页以 displayedStartupGroups 分组为单位统计，并按分组可管理状态/回退展示项及分组残留统计，两者口径不一致。",
+      "solution": "Core startup_card_stats 改为按可见 owner 分组统计：跳过空分组与系统分组，展示项口径对齐 isDisplayedStartupArtifact，按组内可管理项（无则展示项）统计 enabled/disabled，按包含残留项的分组统计 leftover；前端概览无后端卡片数据时也使用 startupFilterCounts(displayedStartupGroups(...))，并补充分组口径与残留双计数测试。",
+      "changed_files": [
+        "src-tauri/crates/kmastermgr-core/src/startup/recommendation.rs",
+        "src/pages/overview/index.vue"
+      ],
+      "verification": [
+        "cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core --lib startup::recommendation → 7 passed（含新增卡片分组口径测试与更新后的前端计数一致性测试）",
+        "未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-30T11:57:50+08:00",
+        "action": "对比截图与 Core startup_card_stats、前端 startup-view 统计逻辑"
+      },
+      {
+        "time": "2026-12-30T12:07:01+08:00",
+        "action": "判定为真 bug，添加判定依据评论并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-30T12:25:00+08:00",
+        "action": "统一 Core 与前端概览统计口径并更新/新增 Core 测试"
+      },
+      {
+        "time": "2026-12-30T13:40:55+08:00",
+        "action": "添加修复方案与验证结果评论，更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-30T13:40:55+08:00",
+    "updated_at": "2026-12-30T13:45:00+08:00"
+  },
+  {
+    "bug_id": "1130234906001002433",
+    "title": "[V1.1.0][ARM] 悬浮球显示 系统资源占用数值 与主界面不同步",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002433",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-30T11:09:30+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。resident presentation 仅向 PANEL_LABEL 和主窗口发送 resident-reading 事件，boost-ball 窗口未在分发列表内，仅挂载时读取一次 trayStore，导致 CPU/内存/网络/温度等读数停留在初始快照。",
+    "status_history": [
+      {
+        "time": "2026-12-30T11:09:30+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-30T12:07:01+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，确认悬浮球窗口未订阅 resident-reading"
+      },
+      {
+        "time": "2026-12-30T13:40:56+08:00",
+        "status": "已解决",
+        "note": "向可见 boost-ball 窗口推送同一份概览读数"
+      }
+    ],
+    "fix": {
+      "root_cause": "presentation 事件分发遗漏 boost-ball 窗口，悬浮球没有持续的 overview 读数来源。",
+      "solution": "在 overview 事件分支中检测 boost-ball 窗口是否可见，若主窗口或悬浮球任一可见则构造摘要读数，并分别 emit_to 主窗口/boost-ball 窗口，确保悬浮球与主界面同步刷新。",
+      "changed_files": [
+        "src-tauri/src/resident/presentation.rs"
+      ],
+      "verification": [
+        "cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr --lib smart_boost:: 编译并执行宿主 lib 通过（5 passed），确认 presentation 改动能通过宿主编译",
+        "cargo fmt --all 通过",
+        "未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-30T11:57:50+08:00",
+        "action": "追踪 resident presentation 事件目标与 boost-ball 标签"
+      },
+      {
+        "time": "2026-12-30T12:07:01+08:00",
+        "action": "判定为真 bug，添加判定依据评论并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-30T12:30:00+08:00",
+        "action": "向可见 boost-ball 窗口发送 overview 摘要读数"
+      },
+      {
+        "time": "2026-12-30T13:40:56+08:00",
+        "action": "添加修复方案与验证结果评论，更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-30T13:40:56+08:00",
+    "updated_at": "2026-12-30T13:45:00+08:00"
+  },
+  {
+    "bug_id": "1130234906001002430",
+    "title": "[V1.1.0][ARM] 设备信息-运行时间 未刷新显示",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002430",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-30T11:06:34+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。概览页 deviceUptime 直接读取 cards.deviceInfo.uptimeSeconds，而 cards 仅在 loadCards 时获取，页面没有定时刷新机制；运行时间停留在加载时快照，不符合实时设备信息预期。",
+    "status_history": [
+      {
+        "time": "2026-12-30T11:06:34+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-30T12:07:01+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，确认为缺少本地定时刷新"
+      },
+      {
+        "time": "2026-12-30T13:40:57+08:00",
+        "status": "已解决",
+        "note": "增加基线本地推进计时器并清理生命周期"
+      }
+    ],
+    "fix": {
+      "root_cause": "设备信息运行时间来自一次性 overview cards 快照，页面没有 interval 或重新计算逻辑。",
+      "solution": "新增 elapsedUptimeSeconds 工具，基于 backend uptimeSeconds + capturedAtMs 与本地 now 计算实时运行时间；概览 applyCards 记录基线，30 秒 interval 更新 now，页面激活启动、失活/卸载停止，复制设备信息同步引用实时值；新增工具单测。",
+      "changed_files": [
+        "src/pages/overview/index.vue",
+        "src/lib/utils/system-resources/uptime.ts",
+        "src/lib/utils/system-resources/uptime.test.ts"
+      ],
+      "verification": [
+        "vitest run src/lib/utils/system-resources/uptime.test.ts 通过（递增/时钟回拨/非法基线）",
+        "相关前端定向测试 7 文件 / 66 用例通过",
+        "Prettier/定向 ESLint 通过",
+        "未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-30T11:57:50+08:00",
+        "action": "检查概览设备信息与卡片加载时机"
+      },
+      {
+        "time": "2026-12-30T12:07:01+08:00",
+        "action": "判定为真 bug，添加判定依据评论并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-30T12:15:00+08:00",
+        "action": "新增运行时间基线计算工具、概览 30 秒更新计时器及生命周期清理，补充单测"
+      },
+      {
+        "time": "2026-12-30T13:40:57+08:00",
+        "action": "添加修复方案与验证结果评论，更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-30T13:40:57+08:00",
+    "updated_at": "2026-12-30T13:45:00+08:00"
+  }
+]

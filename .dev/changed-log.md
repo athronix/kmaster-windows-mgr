@@ -355,3 +355,13 @@
 - 发布：GitHub `main`/tag/Release `v1.1.1` 上传 `KmasterMgr-1.1.1-arm64-setup.exe`（18,854,016 字节，SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`；`KmasterMgr.exe` 46,531,072 字节/SHA-256 `482951151EF88D55DA13DFA6252BEFB00674D2B60E12F670D2A90245A774DF56`）；Gitee 公开镜像 `sanway-tech/KmasterMgr`（sanway-tech 账号）推送源码/文档/release 快照并创建 tag/Release `v1.1.1`、上传同安装包。
 - 验证：前端全量 `pnpm test` 265 文件 / 2833 用例通过、`pnpm build:frontend`（82 JS/11 locale chunks）、静态门禁/ESLint/Prettier 通过；Rust fmt/clippy 与宿主 lib 395 passed / 5 ignored（`web_panel::` 7 passed）通过；公开镜像文档链接与禁止路径校验通过。
 - 限制：安装包未签名、未生成更新签名产物；x64 未构建；真实管理员安装/服务注册/WebView2 与桌面令牌切换冒烟待人工确认。
+
+## CL-032 TAPD 首批缺陷修复（7 项）
+
+- 日期：2026-12-30
+- 类型：fix / test / docs
+- 状态：已完成（定向测试与静态检查通过；未重新打包）
+- 范围：建立每小时 TAPD 缺陷扫描自动化（workspace 30234906）；对首批 7 个缺陷逐一判定为真 bug、更新 TAPD 为接受/处理，完成修复验证后更新为已解决并评论依据；全部活动记录写入 `docs/bugs/repairing-log.json`。
+- 修复：2441 一键加速清理并发冲突与残留错误 toast（取消后台扫描/清理全局错误/深度清理 OperationBusy 重试）；2439 移除内存清理摘要非交互“智能清理推荐”徽标及 11 语言文案；2437 Windows 11 稀疏包身份注册失败时记录日志并回退经典右键菜单注册与持久化模式；2436 任务中心特权服务不可用时空态降级且刷新按钮保持可用；2434 Core 启动项概览统计与启动项页 owner 分组口径一致；2433 resident presentation 向可见 boost-ball 窗口推送 overview 读数；2430 概览设备运行时间以基线 + 本地 30 秒计时器实时刷新。
+- 验证：前端定向 Vitest 7 文件 / 66 用例通过，`pnpm check:i18n`、`check:source-language`、Prettier、定向 ESLint、`vue-tsc --build --force` 通过；Rust `cargo fmt --all`、`kmastermgr-core --lib startup::recommendation` 7 passed、`kmastermgr --lib smart_boost::` 5 passed、`kmastermgr-platform --lib explorer_integration` 4 passed（既有 `component_file_uri_preserves_spaces_unicode_and_hash` 在本机失败，与本次改动无关）。
+- 限制：未构建安装包，未 push；真实桌面右键菜单/任务中心/悬浮球/一键加速端到端需用户使用新构建复测。

@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-28T18:12:32+08:00",
+  "updated_at": "2026-12-30T13:44:45+08:00",
   "meta": {
-    "next_intent_seq": 65,
+    "next_intent_seq": 66,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -70,9 +70,10 @@
       "IN-20261228-152530-0001",
       "IN-20261228-155559-0002",
       "IN-20261228-170449-0003",
-      "IN-20261228-175403-0004"
+      "IN-20261228-175403-0004",
+      "IN-20261230-115750-0001"
     ],
-    "last_processed_at": "2026-12-28T18:12:32+08:00"
+    "last_processed_at": "2026-12-30T13:44:45+08:00"
   },
   "intents": [
     {
@@ -2914,6 +2915,38 @@
       "source_job_id": "JOB-20261228-175403-0004-I",
       "created_at": "2026-12-28T18:30:00+08:00",
       "updated_at": "2026-12-28T18:30:00+08:00"
+    },
+    {
+      "id": "INT-0065",
+      "timestamp": "2026-12-30T11:57:50+08:00",
+      "name": "每小时扫描 TAPD 并修复缺陷",
+      "content": "从当前起每小时扫描 TAPD 项目 30234906 的缺陷列表（confId=1130234906001005386），对新缺陷逐一判定：真 bug 更新状态为接受/处理并说明判定依据，完成修复验证后更新为已解决并说明修复方案；假 bug 更新为已拒绝并说明判定依据；能不用打包验证就不打包；所有缺陷修复活动记录到 docs/bugs/repairing-log.json（一个缺陷一条数据）。",
+      "category": "规范/开发规范",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261230-115750-0001"
+      ],
+      "source_quotes": [
+        "从现在起，我们开修复bug：1. 定时（1个小时一次）扫描 tapd上本项目的缺陷list，https://www.tapd.cn/tapd_fe/30234906/bug/list?confId=1130234906001005386 对新缺陷进行逐一处理；真bug更新状态：接受/处理并说明判定依据，假bug更新状态：已拒绝并说明判定依据；真bug逐一修复并验证后更新状态：已解决并说明修复方案；能不用打包验证就不打包；记录修复缺陷的所有动日志到 docs/bugs/repairing-log.json（一个缺陷一条数据）"
+      ],
+      "related_intents": [],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/bugs/repairing-log.json",
+        ".dev/docs-index.md"
+      ],
+      "implementation": {
+        "status": "partial",
+        "note": "已创建每小时 TAPD 缺陷扫描自动化并完成首批 7 个缺陷的判定、修复、定向验证与 TAPD 已解决更新；后续每小时扫描持续运行。",
+        "docs": [
+          "docs/bugs/repairing-log.json"
+        ]
+      },
+      "source_job_id": "JOB-20261230-115750-0001-I",
+      "created_at": "2026-12-30T13:45:00+08:00",
+      "updated_at": "2026-12-30T13:45:00+08:00"
     }
   ]
 }

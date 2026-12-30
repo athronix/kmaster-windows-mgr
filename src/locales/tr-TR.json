@@ -4843,7 +4843,6 @@
   },
   "memoryCleanup": {
     "usageTitle": "Bellek kullanımı {percent}",
-    "smartBadge": "Akıllı temizlik önerilir",
     "description": "Akıllı temizlik yalnızca belleği boşaltır; güvenli ve geri alınabilirdir. Arka plandaki yüksek kullanımlı süreçleri sonlandırmak için aşağıdaki seçeneği açın; önce çalışmanızı kaydedin",
     "cleaning": "Temizleniyor…",
     "cleanAction": "Şimdi temizle",

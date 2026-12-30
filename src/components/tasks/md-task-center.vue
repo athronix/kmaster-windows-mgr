@@ -10,6 +10,8 @@ import {
   waitForPrivilegedTask,
 } from '@/lib/services/privileged/privileged-task-service';
 import MdTooltip from '@/components/custom/md-tooltip.vue';
+import { LoggerService } from '@/lib/services/diagnostics/logger-service';
+import { LOG_DOMAINS, LOG_EVENTS } from '@/lib/models/diagnostics/telemetry';
 import type {
   PrivilegedTaskResult,
   PrivilegedTaskSnapshot,
@@ -38,6 +40,7 @@ function errorMessage(error: unknown, fallbackKey: string): string {
 }
 
 async function refresh(): Promise<void> {
+  if (loading.value) return;
   loading.value = true;
   try {
     const reply = await listPrivilegedTasks(0, 32);
@@ -45,7 +48,15 @@ async function refresh(): Promise<void> {
     tasks.value = reply.tasks;
     message.value = '';
   } catch (error) {
-    if (active) message.value = errorMessage(error, 'taskCenter.loadFailed');
+    if (!active) return;
+    // The privileged service is optional; an unavailable service simply has no
+    // service tasks to list. Show the normal empty state and keep refresh usable.
+    tasks.value = [];
+    message.value = '';
+    LoggerService.warn(LOG_DOMAINS.applicationShell, LOG_EVENTS.operationFailed, {
+      operation: 'privileged_task_list',
+      error,
+    });
   } finally {
     if (active) loading.value = false;
   }
@@ -177,7 +188,7 @@ function formatProgress(value: number | null): string {
     <div v-if="open" class="task-panel" role="region" :aria-label="t('taskCenter.title')">
       <div class="task-head">
         <strong>{{ t('taskCenter.title') }}</strong>
-        <button type="button" :disabled="loading" @click="refresh">{{ t('taskCenter.refresh') }}</button>
+        <button type="button" :aria-busy="loading" @click="refresh">{{ t('taskCenter.refresh') }}</button>
       </div>
       <p v-if="message" class="task-message" role="status">{{ message }}</p>
       <p v-else-if="!tasks.length" class="task-empty">{{ t('taskCenter.empty') }}</p>

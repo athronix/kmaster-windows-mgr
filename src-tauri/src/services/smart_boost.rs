@@ -25,6 +25,8 @@ use crate::resident::{memory_release, runtime::ResidentState};
 pub const SMART_BOOST_SCHEMA_VERSION: u32 = 1;
 const STARTUP_SCAN_BUSY_RETRIES: u32 = 60;
 const STARTUP_SCAN_RETRY_INTERVAL: Duration = Duration::from_millis(250);
+const CLEANUP_SCAN_BUSY_RETRIES: u32 = 80;
+const CLEANUP_SCAN_RETRY_INTERVAL: Duration = Duration::from_millis(150);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -513,6 +515,32 @@ fn run_deep_cleanup_task(app: &tauri::AppHandle) -> SmartBoostDeepCleanupResult 
     result
 }
 
+fn should_retry_cleanup_scan(error: &CoreError, attempts: u32) -> bool {
+    error.code() == CoreErrorCode::OperationBusy && attempts < CLEANUP_SCAN_BUSY_RETRIES
+}
+
+fn scan_cleanup_for_boost(
+    exclusions: &kmastermgr_core::ScanExclusionOptions,
+) -> CoreResult<kmastermgr_core::CleanupScanResult> {
+    let mut attempts = 0u32;
+    loop {
+        if cancel_requested() {
+            return Err(CoreError::operation_cancelled());
+        }
+        match CleanupScanService::scan_with_exclusions(
+            exclusions.clone(),
+            |_: kmastermgr_core::TraversalProgress| {},
+        ) {
+            Ok(scan) => return Ok(scan),
+            Err(error) if should_retry_cleanup_scan(&error, attempts) => {
+                attempts += 1;
+                std::thread::sleep(CLEANUP_SCAN_RETRY_INTERVAL);
+            }
+            Err(error) => return Err(error),
+        }
+    }
+}
+
 fn execute_deep_cleanup(app: &tauri::AppHandle) -> CoreResult<Option<DeepCleanupSuccess>> {
     if cancel_requested() {
         return Ok(None);
@@ -529,10 +557,7 @@ fn execute_deep_cleanup(app: &tauri::AppHandle) -> CoreResult<Option<DeepCleanup
         exclusions.paths.len(),
         exclusions.names.len()
     );
-    let scan = CleanupScanService::scan_with_exclusions(
-        exclusions.clone(),
-        |_: kmastermgr_core::TraversalProgress| {},
-    )?;
+    let scan = scan_cleanup_for_boost(&exclusions)?;
     record_cleanup_scan(&scan);
     if cancel_requested() {
         return Ok(None);
@@ -819,6 +844,19 @@ mod tests {
             item_ids: vec!["item".to_string()],
             duration_ms: 30,
         }
+    }
+
+    #[test]
+    fn deep_cleanup_scan_retries_only_busy_errors_until_the_retry_budget_is_spent() {
+        let busy = CoreError::operation_busy("cleanup scan is running");
+        let failed = CoreError::operation_failed("scan failed");
+        assert!(should_retry_cleanup_scan(&busy, 0));
+        assert!(should_retry_cleanup_scan(
+            &busy,
+            CLEANUP_SCAN_BUSY_RETRIES - 1
+        ));
+        assert!(!should_retry_cleanup_scan(&busy, CLEANUP_SCAN_BUSY_RETRIES));
+        assert!(!should_retry_cleanup_scan(&failed, 0));
     }
 
     #[test]

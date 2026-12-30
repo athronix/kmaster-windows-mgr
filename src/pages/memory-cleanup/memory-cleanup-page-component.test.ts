@@ -81,6 +81,25 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe('memory cleanup page schemes', () => {
+  it('does not render the removed non-interactive smart cleanup badge', async () => {
+    const wrapper = shallowMount(MemoryCleanupPage, {
+      global: {
+        plugins: [i18n],
+        stubs: {
+          MdPageShell: { template: '<div><slot name="tabs" /><slot /></div>' },
+          MdCleanupTabs: true,
+          MdTooltip: { template: '<div><slot /></div>' },
+          MdIcon: true,
+          MdSwitch,
+        },
+      },
+    });
+    await flushPromises();
+    expect(wrapper.find('.summary-badge').exists()).toBe(false);
+    expect(wrapper.text()).not.toContain('智能清理推荐');
+    wrapper.unmount();
+  });
+
   it('toggles process selection and switches to custom scheme when user edits selection', async () => {
     const wrapper = shallowMount(MemoryCleanupPage, {
       global: {

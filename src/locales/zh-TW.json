@@ -4843,7 +4843,6 @@
   },
   "memoryCleanup": {
     "usageTitle": "記憶體佔用 {percent}",
-    "smartBadge": "智慧清理推薦",
     "description": "智慧清理僅整理記憶體，安全可逆。開啟下方開關可同時結束背景高佔用程序，請先儲存檔案",
     "cleaning": "正在清理…",
     "cleanAction": "立即清理",

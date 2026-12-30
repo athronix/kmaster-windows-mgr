@@ -4843,7 +4843,6 @@
   },
   "memoryCleanup": {
     "usageTitle": "Uso de memória {percent}",
-    "smartBadge": "Limpeza inteligente recomendada",
     "description": "A limpeza inteligente libera apenas a memória e é segura e reversível. Ative a opção para encerrar processos de alto uso em segundo plano; salve seu trabalho antes",
     "cleaning": "Limpando…",
     "cleanAction": "Limpar agora",

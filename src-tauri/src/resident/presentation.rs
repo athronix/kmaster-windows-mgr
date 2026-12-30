@@ -55,18 +55,30 @@ impl Presentation {
                         {
                             panel_seeded = has_cpu;
                         }
-                        if app
+                        let main_visible = app
                             .get_webview_window(crate::MAIN_WINDOW_LABEL)
-                            .is_some_and(|window| window.is_visible().unwrap_or(false))
-                        {
-                            // The main window only consumes overview metrics. Avoid serializing
-                            // full process identities into a second WebView on every tick.
+                            .is_some_and(|window| window.is_visible().unwrap_or(false));
+                        let boost_ball_visible = app
+                            .get_webview_window(super::boost_ball::LABEL)
+                            .is_some_and(|window| window.is_visible().unwrap_or(false));
+                        if main_visible || boost_ball_visible {
+                            // Overview surfaces only consume summary metrics. Avoid serializing
+                            // full process identities into secondary WebViews on every tick.
                             let mut overview = reading.clone();
                             overview.resources.gpu_details = Default::default();
                             overview.resources.gpu_detail_history = Default::default();
                             overview.resources.cpu_processes = Default::default();
                             overview.resources.memory_processes = Default::default();
-                            let _ = app.emit_to(crate::MAIN_WINDOW_LABEL, READING_EVENT, &overview);
+                            if main_visible {
+                                let _ =
+                                    app.emit_to(crate::MAIN_WINDOW_LABEL, READING_EVENT, &overview);
+                            }
+                            if boost_ball_visible {
+                                // The floating ball renders the same summary metrics as the main
+                                // overview card; missing this event leaves it frozen on its mount snapshot.
+                                let _ =
+                                    app.emit_to(super::boost_ball::LABEL, READING_EVENT, &overview);
+                            }
                         }
                     },
                 );

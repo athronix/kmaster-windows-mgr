@@ -9,7 +9,7 @@ use serde::Serialize;
 
 use super::{
     StartupArtifact, StartupCatalog, StartupConfiguredState, StartupControlCapability,
-    StartupDiagnosticCode, StartupScope, StartupSourceKind, StartupTrustState,
+    StartupDiagnosticCode, StartupScope, StartupSourceKind, StartupTargetKind, StartupTrustState,
 };
 
 const PROTECTED_KEYWORDS: &[&str] = &[
@@ -197,24 +197,116 @@ pub fn is_leftover_startup_artifact(artifact: &StartupArtifact) -> bool {
     artifact.removable_orphan || is_manual_cleanup_startup_artifact(artifact)
 }
 
+fn is_informative_read_only_startup_artifact(artifact: &StartupArtifact) -> bool {
+    if artifact.source_kind == StartupSourceKind::Service
+        && matches!(
+            artifact.control_capability,
+            StartupControlCapability::ViewOnly | StartupControlCapability::SystemManaged
+        )
+    {
+        return true;
+    }
+    artifact.source_kind == StartupSourceKind::BackgroundTask
+        && artifact.target.kind == StartupTargetKind::Application
+        && !artifact
+            .diagnostics
+            .contains(&StartupDiagnosticCode::MissingTarget)
+        && matches!(
+            artifact.configured_state,
+            StartupConfiguredState::Enabled | StartupConfiguredState::Disabled
+        )
+}
+
+fn is_displayed_startup_artifact(artifact: &StartupArtifact) -> bool {
+    is_manageable_startup_artifact(artifact)
+        || artifact.removal_supported
+        || is_leftover_startup_artifact(artifact)
+        || is_informative_read_only_startup_artifact(artifact)
+}
+
+fn is_system_startup_group(
+    group: &super::StartupOwnerGroup,
+    artifacts: &[&StartupArtifact],
+) -> bool {
+    group.system_item
+        || (!artifacts.is_empty()
+            && artifacts.iter().all(|artifact| {
+                artifact.source_kind == StartupSourceKind::Service
+                    && artifact.control_capability == StartupControlCapability::SystemManaged
+            }))
+}
+
+/// Mirrors the default startup management page grouping: each visible owner
+/// group contributes one total entry, and enabled/disabled states use the
+/// group's manageable artifacts (falling back to displayed artifacts for
+/// read-only groups). This keeps the overview card consistent with the page.
 pub fn startup_card_stats(catalog: &StartupCatalog) -> StartupCardStats {
-    let leftover = catalog
+    let artifacts_by_id = catalog
         .artifacts
         .iter()
-        .filter(|artifact| is_leftover_startup_artifact(artifact))
-        .count() as u64;
-    let manageable = catalog.artifacts.iter().filter(|artifact| {
-        is_manageable_startup_artifact(artifact) && !is_leftover_startup_artifact(artifact)
-    });
-    let enabled = manageable
-        .clone()
-        .filter(|artifact| artifact.configured_state == StartupConfiguredState::Enabled)
-        .count() as u64;
-    let disabled = manageable
-        .filter(|artifact| artifact.configured_state == StartupConfiguredState::Disabled)
-        .count() as u64;
+        .map(|artifact| (artifact.item_id.as_str(), artifact))
+        .collect::<std::collections::HashMap<_, _>>();
+    let mut total = 0u64;
+    let mut enabled = 0u64;
+    let mut disabled = 0u64;
+    let mut leftover = 0u64;
+    for group in &catalog.groups {
+        let group_artifacts = group
+            .item_ids
+            .iter()
+            .filter_map(|item_id| artifacts_by_id.get(item_id.as_str()).copied())
+            .collect::<Vec<_>>();
+        if group_artifacts.is_empty() || is_system_startup_group(group, &group_artifacts) {
+            continue;
+        }
+        let displayed = group_artifacts
+            .iter()
+            .copied()
+            .filter(|artifact| is_displayed_startup_artifact(artifact))
+            .collect::<Vec<_>>();
+        if displayed.is_empty() {
+            continue;
+        }
+        total += 1;
+        let manageable = group_artifacts
+            .iter()
+            .copied()
+            .filter(|artifact| is_manageable_startup_artifact(artifact))
+            .collect::<Vec<_>>();
+        let state_artifacts = if manageable.is_empty() {
+            &displayed
+        } else {
+            &manageable
+        };
+        let known = state_artifacts
+            .iter()
+            .filter(|artifact| {
+                matches!(
+                    artifact.configured_state,
+                    StartupConfiguredState::Enabled | StartupConfiguredState::Disabled
+                )
+            })
+            .collect::<Vec<_>>();
+        if !known.is_empty() && known.len() == state_artifacts.len() {
+            let enabled_count = known
+                .iter()
+                .filter(|artifact| artifact.configured_state == StartupConfiguredState::Enabled)
+                .count();
+            if enabled_count == known.len() {
+                enabled += 1;
+            } else if enabled_count == 0 {
+                disabled += 1;
+            }
+        }
+        if group_artifacts
+            .iter()
+            .any(|artifact| is_leftover_startup_artifact(artifact))
+        {
+            leftover += 1;
+        }
+    }
     StartupCardStats {
-        total: enabled + disabled + leftover,
+        total,
         enabled,
         disabled,
         leftover,
@@ -444,13 +536,49 @@ mod tests {
                 protected_missing,
                 macos_stale,
             ],
-            Vec::new(),
+            vec![
+                group("enabled", false, &["enabled"]),
+                group("disabled", false, &["disabled"]),
+                group("orphan", false, &["orphan"]),
+                group("manual", false, &["manual"]),
+                group("protected-missing", false, &["protected-missing"]),
+                group("macos-stale", false, &["macos-stale"]),
+            ],
         ));
         assert_eq!(stats.total, 5);
-        assert_eq!(stats.enabled, 1);
+        // Leftover groups with a known enabled state are counted in both the
+        // enabled and leftover buckets, matching startupFilterCounts on the page.
+        assert_eq!(stats.enabled, 4);
         assert_eq!(stats.disabled, 1);
         assert_eq!(stats.leftover, 3);
         // Enabled user entries remain smart-recommendable even when counted as leftovers.
         assert_eq!(stats.recommended_disable_count, 3);
+    }
+
+    #[test]
+    fn card_stats_count_visible_owner_groups_like_the_startup_page() {
+        let mut first = artifact("first", StartupSourceKind::StartupFolder);
+        first.configured_state = StartupConfiguredState::Disabled;
+        let second = artifact("second", StartupSourceKind::StartupFolder);
+        let mut view_only = artifact("view-only-service", StartupSourceKind::Service);
+        view_only.control_capability = StartupControlCapability::ViewOnly;
+        view_only.configured_state = StartupConfiguredState::Enabled;
+        let mut protected = artifact("protected-service", StartupSourceKind::Service);
+        protected.control_capability = StartupControlCapability::SystemManaged;
+        protected.configured_state = StartupConfiguredState::Enabled;
+
+        let stats = startup_card_stats(&catalog(
+            vec![first, second, view_only, protected],
+            vec![
+                group("grouped", false, &["first", "second"]),
+                group("read-only", false, &["view-only-service"]),
+                group("system", false, &["protected-service"]),
+                group("protected-flag", true, &["view-only-service", "first"]),
+            ],
+        ));
+        assert_eq!(stats.total, 2);
+        assert_eq!(stats.enabled, 1);
+        assert_eq!(stats.disabled, 0);
+        assert_eq!(stats.leftover, 0);
     }
 }

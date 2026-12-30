@@ -4843,7 +4843,6 @@
   },
   "memoryCleanup": {
     "usageTitle": "内存占用 {percent}",
-    "smartBadge": "智能清理推荐",
     "description": "智能清理仅整理内存，安全可逆。开启下方开关可同时结束后台高占用进程，请先保存文件",
     "cleaning": "正在清理…",
     "cleanAction": "立即清理",

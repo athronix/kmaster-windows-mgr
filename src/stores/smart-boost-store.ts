@@ -59,6 +59,10 @@ export const useSmartBoostStore = defineStore('smart-boost', {
       if (this.status === 'running') return;
       const trayStore = useTrayPanelStore();
       const appStore = useAppStore();
+      // One-click boost is an independent action; clear any stale scan/cleanup
+      // error left from an earlier workflow so completion is not paired with an
+      // unrelated global error toast.
+      appStore.clearError();
       this.status = 'running';
       this.progress = 4;
       this.cancelRequested = false;
