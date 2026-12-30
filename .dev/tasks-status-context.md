@@ -1,7 +1,7 @@
 # Tasks Status Context
 
 - 最后更新：2026-12-30
-- 当前执行节点：T32（已完成）；CL-001 ~ CL-032 与 T18~T32 已完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像；首批 7 个 TAPD 缺陷已修复并标记已解决
+- 当前执行节点：T33（已完成）；CL-001 ~ CL-033 与 T18~T33 已完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像；首批 7 个 TAPD 缺陷已修复并标记已解决；TAPD 小时任务独立分支流程已启用
 
 ## 任务状态
 
@@ -40,7 +40,8 @@
 | T29 | t-029 | completed | CL-029 v1.1.0 发布前文档完善：重点补充自 v1.0.1 以来 CL-026/CL-027 变化（概览常驻服务 API、API Server 绑定 IP/端口热应用、访问地址/令牌展示与轮换）；更新 README/README.zh-CN、产品功能详细说明、使用手册、测试方案/测试点/测试用例/产品测试说明/测试报告；新增 TC-WEB-010~014；文档链接 99 个 0 缺失，门禁与 ledger validate 通过 |
 | T30 | t-030 | completed | CL-030 API 默认网卡与自定义/动态令牌：默认绑定第一块已连接物理以太网卡 IPv4（本机 172.16.100.2，无可用网卡回退 127.0.0.1）并在设置中心显示；默认自定义令牌（内置默认值、可替换/轮换）与动态令牌切换，两种模式令牌均展示复制；api-server.json schemaVersion 2 兼容 v1；前端 265 文件/2833 用例、宿主 395 passed/5 ignored（web_panel 7 passed）、fmt/clippy/build 等验证；已构建 ARM64 未签名测试包 `dist-installer/KmasterMgr-1.1.0-arm64-setup.exe`（18,851,377 字节，SHA-256 `8512FD39...F3289914`），未发布/未 push |
 | T31 | t-031 | completed | CL-031 v1.1.1 发布：版本号 1.1.1、ARM64 未签名安装包 `KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节 SHA-256 `D1F5502B...F071A55`；产品/技术/API/部署/使用/README/测试文档与 .dev 索引同步；GitHub Release v1.1.1 与 Gitee 公开镜像 sanway-tech/KmasterMgr Release v1.1.1 发布 |
-| T32 | t-032 | completed | CL-032 首批 TAPD 缺陷修复：2441/2439/2437/2436/2434/2433/2430 均判定为真 bug 并修复验证、更新 TAPD 已解决；新增 `docs/bugs/repairing-log.json` 与小时级扫描自动化；未重新打包/未 push |
+| T32 | t-032 | completed | CL-032 首批 TAPD 缺陷修复：2441/2439/2437/2436/2434/2433/2430 均判定为真 bug 并修复验证、更新 TAPD 已解决；新增 `docs/bugs/repairing-log.json` 与小时级扫描自动化；改动经 `fix/tapd-20261230-115750` 分支提交并合并到 main（`81e86656`）；未重新打包/未 push |
+| T33 | t-033 | completed | CL-033 TAPD 小时任务分支隔离流程：自动化 prompt 要求从 main 创建 `fix/tapd-*` 分支，全部修复验证后合并回 main，异常时保留分支汇报；更新 `docs/development-guide.md` 与 `.dev` 索引 |
 
 ## 检查点
 

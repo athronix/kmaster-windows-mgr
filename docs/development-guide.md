@@ -1,7 +1,7 @@
 # 开发指南
 
-- 版本：v1.0
-- 更新：2026-12-22
+- 版本：v1.1
+- 更新：2026-12-30
 - 适用：编码代理与新贡献者
 
 ## 1. 前置环境
@@ -72,3 +72,14 @@
 - 加速：`src-tauri/crates/kmastermgr-core/src/boost/`、`src-tauri/src/commands/boost.rs`、`src/components/boost/md-boost-strip.vue`
 - 安装器：`src-tauri/nsis/{installer.nsi,installer-hooks.nsh}`
 - 变更台账：`.dev/ledger/`、`.dev/changed-log.md`
+
+## 8. TAPD 每小时缺陷修复分支流程
+
+来源：INT-0066（2026-12-30）。每小时自动化缺陷修复任务按以下流程隔离工作区，避免不同小时任务互相影响：
+
+- 先读取 `docs/bugs/repairing-log.json` 并扫描 TAPD 缺陷列表；若本轮无新缺陷或未完成缺陷，不创建分支、不修改工作区，直接汇报“本次扫描无新缺陷”。
+- 存在待处理缺陷时，修改任何文件前确认当前分支为 `main`，且 `git status --porcelain` 除 `.dev/ledger/jobs/pending/` 自动作业文件外无未提交/未跟踪改动；`.dev/ledger/jobs/pending/` 不纳入提交。若 `main` 正在被修改或当前不在 `main`，停止并汇报，不 stash/reset/覆盖他人的改动。
+- 记录 `git rev-parse main` 后，从 `main` 创建并切换到本轮专用分支 `fix/tapd-<YYYYMMDD-HHmm>`；本轮代码、测试、文档、TAPD 状态更新与 `docs/bugs/repairing-log.json` 记录均在分支内完成，任务期间不修改 `main`。
+- 只有本轮全部缺陷均完成修复或按规则拒绝并有验证证据后，才在分支提交改动并合并回 `main`；仍有未修复/未验证缺陷时保留分支并汇报，不合并。
+- 合并前确认 `main` 未被他人修改：未前进时直接 `git merge --no-ff`；已前进且干净时先 rebase 到最新 `main` 并重跑受影响验证；有冲突或无法验证时停止合并、保留分支汇报，禁止强制覆盖。合并后删除已合并分支并确认 `main` 工作区干净。
+- 默认不 push、不打包安装包；只有用户明确要求才推送远端。
