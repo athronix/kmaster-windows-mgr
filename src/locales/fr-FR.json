@@ -2173,7 +2173,7 @@
     "nameExampleHint": "Par exemple, node_modules fait correspondre les dossiers portant ce nom dans tous les projets. Entrez un nom sans chemin ni caractères génériques",
     "nameLimitReached": "Vous pouvez ajouter jusqu'à {count} règles de nom",
     "skipped": "Ignoré",
-    "unsupportedCleaner": "Impossible d'appliquer en toute sécurité des exclusions de noms",
+    "unsupportedCleaner": "Cet élément de nettoyage ne prend pas en charge les exclusions de noms et a été ignoré",
     "cleanupNamesResultHint": "Les exclusions de noms sont actives. Les nettoyants non pris en charge et les restes d'applications ont été ignorés"
   },
   "largeFiles": {

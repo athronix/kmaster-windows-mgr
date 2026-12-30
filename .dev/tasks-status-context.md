@@ -1,7 +1,7 @@
 # Tasks Status Context
 
 - 最后更新：2026-12-30
-- 当前执行节点：T34（已完成）；CL-001 ~ CL-034 与 T18~T34 已完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像；CL-032 首批 7 个与 CL-034 第二批 4 个 TAPD 缺陷已修复并标记已解决；TAPD 小时任务独立分支流程已启用
+- 当前执行节点：T35（已完成）；CL-001 ~ CL-035 与 T18~T35 已完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像；CL-032/034/035 批次 TAPD 缺陷已处理（13 项已解决、1 项产品设计拒绝）；TAPD 小时任务独立分支流程已启用
 
 ## 任务状态
 
@@ -43,6 +43,7 @@
 | T32 | t-032 | completed | CL-032 首批 TAPD 缺陷修复：2441/2439/2437/2436/2434/2433/2430 均判定为真 bug 并修复验证、更新 TAPD 已解决；新增 `docs/bugs/repairing-log.json` 与小时级扫描自动化；改动经 `fix/tapd-20261230-115750` 分支提交并合并到 main（`81e86656`）；未重新打包/未 push |
 | T33 | t-033 | completed | CL-033 TAPD 小时任务分支隔离流程：自动化 prompt 要求从 main 创建 `fix/tapd-*` 分支，全部修复验证后合并回 main，异常时保留分支汇报；更新 `docs/development-guide.md` 与 `.dev` 索引 |
 | T34 | t-034 | completed | CL-034 TAPD 第二批缺陷修复：2447 取消卸载 toast 旧描述、2445 暗色按钮对比度、2444 反馈端点 404、2442 界面链接错误；定向 Vitest 4 文件/121 用例、vue-tsc/ESLint/Prettier/i18n/style 门禁、Rust feedback 12 passed；TAPD 已解决；未打包/未 push |
+| T35 | t-035 | completed | CL-035 TAPD 第三批缺陷处理：2453 更新 11 语言不可清理提示文案、2451 修复深度清理全选无法取消、2450 判定产品设计如此已拒绝（by_design）；定向 Vitest 2 文件/18 用例、vue-tsc/ESLint/Prettier/i18n/style 门禁通过；未打包/未 push |
 
 ## 检查点
 

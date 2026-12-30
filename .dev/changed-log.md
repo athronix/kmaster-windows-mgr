@@ -384,3 +384,13 @@
 - 修复：2447 取消卸载 toast 显式清空 description，避免 vue-sonner 同 id 合并保留旧卸载结果；2445 概览加速按钮使用固定 `--control-primary-foreground`，修复暖灰暗色主题深色文字；2444 反馈端点恢复为可用一线服务 `https://mangodisk.app/api/v1/feedbacks`；2442 修正官网无语言前缀链接、GitHub 仓库/Issues/许可证与 AI 配置指南地址。
 - 验证：前端定向 Vitest 4 文件 / 121 用例通过；`vue-tsc --build --force`、定向 ESLint、Prettier、`check:i18n`、`check:source-language`、`check:style-system` 通过；Rust `cargo fmt --all`、`cargo test -p kmastermgr --lib services::feedback::` 12 passed；实测官网/GitHub/指南链接 200、可用反馈端点返回业务级校验响应。
 - 限制：未构建安装包，未 push；真实桌面提交反馈与页面链接需包含修复的新构建复测。
+
+## CL-035 TAPD 第三批缺陷处理（3 项）
+
+- 日期：2026-12-30
+- 类型：fix / test / docs
+- 状态：已完成（2 项修复验证，1 项按产品设计拒绝；未重新打包）
+- 范围：TAPD 第 2453/2451/2450 号缺陷；均在 `fix/tapd-20261230-1616` 分支处理。
+- 修复：2453 更新 11 种语言 `storageScanExclusions.unsupportedCleaner`，明确提示“该清理项不支持名称排除，已跳过”；2451 深度清理分类全选状态只按可清理规则计算，避免不可选择条目导致 indeterminate 后无法取消全选。
+- 拒绝：2450 为产品设计如此（智能清理中“已选择 1 项”对应安全内存整理，无进程选择时仍允许执行内存整理，符合用户手册 4.1 与 CL-020/CL-021 设计），TAPD 已拒绝并设置 resolution=by_design。
+- 验证：前端定向 Vitest 2 文件 / 18 用例通过；`vue-tsc --build --force`、定向 ESLint、Prettier、`check:i18n`、`check:source-language`、`check:style-system` 通过；未修改 Rust，未重新打包、未 push。

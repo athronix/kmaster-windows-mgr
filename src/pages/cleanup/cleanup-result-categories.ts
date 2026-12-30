@@ -63,7 +63,8 @@ export function buildCleanupResultCategories(
       .sort((left, right) => right.bytes - left.bytes || left.name.localeCompare(right.name));
     if (!categoryRules.length) return [];
 
-    const selectionLevels = categoryRules.map(rule =>
+    const selectableRules = categoryRules.filter(rule => rule.selectable);
+    const selectionLevels = selectableRules.map(rule =>
       CleanupRuleSelectionUtils.ruleSelectionLevel(rule, selectedRuleIds, sourceSelections)
     );
     const selectedBytes = CleanupRuleSelectionUtils.selectedBytes(categoryRules, selectedRuleIds, sourceSelections);
@@ -74,11 +75,15 @@ export function buildCleanupResultCategories(
         rules: categoryRules,
         bytes: categoryRules.reduce((total, rule) => total + rule.bytes, 0),
         selectedBytes,
-        selection: selectionLevels.every(level => level === 'all')
-          ? 'all'
-          : selectionLevels.every(level => level === 'none')
+        // Visible skipped/blocked rules cannot be selected; including them in the
+        // aggregate would keep the header checkbox indeterminate after select-all,
+        // making a second click unable to clear the selection.
+        selection:
+          !selectionLevels.length || selectionLevels.every(level => level === 'none')
             ? 'none'
-            : 'partial',
+            : selectionLevels.every(level => level === 'all')
+              ? 'all'
+              : 'partial',
       },
     ];
   });

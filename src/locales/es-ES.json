@@ -2173,7 +2173,7 @@
     "nameExampleHint": "Por ejemplo, node_modules busca carpetas con ese nombre en todos los proyectos. Introduce un nombre sin ruta ni comodines",
     "nameLimitReached": "Puedes añadir hasta {count} reglas de nombres",
     "skipped": "Omitido",
-    "unsupportedCleaner": "No se pueden aplicar exclusiones de nombres de forma segura",
+    "unsupportedCleaner": "Este elemento de limpieza no admite exclusiones de nombres y se omitió",
     "cleanupNamesResultHint": "Las exclusiones de nombres están activas. Se omitieron los limpiadores no compatibles y los restos de aplicaciones"
   },
   "largeFiles": {

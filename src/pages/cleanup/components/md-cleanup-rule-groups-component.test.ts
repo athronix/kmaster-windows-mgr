@@ -5,6 +5,7 @@ import { expect, it, vi } from 'vitest';
 import { i18n } from '@/i18n';
 import type { PresentedScanRuleResult } from '@/lib/models/cleanup/cleanup';
 import { ByteSizeService } from '@/lib/services/settings/byte-size-service';
+import MdResultDetailHeader from '@/components/custom/md-result-detail-header.vue';
 import MdResultItemContent from '@/components/custom/md-result-item-content.vue';
 import MdResultCheckbox from '@/components/custom/md-result-checkbox.vue';
 import MdCleanupRuleGroups from './md-cleanup-rule-groups.vue';
@@ -211,6 +212,55 @@ it('keeps a single rule collapsed and allows selecting its close-required source
   source.vm.$emit('update:checked', true);
   expect(wrapper.emitted('toggleSource')).toEqual([[rule.ruleId, '/fixture/target']]);
   expect(wrapper.text()).not.toContain('cleanup.requiresClose');
+  wrapper.unmount();
+});
+
+it('treats selectable rules as fully selected when skipped rules remain unselected', async () => {
+  const selectable: PresentedScanRuleResult = {
+    ...rule,
+    ruleId: 'system.cache',
+    category: 'system',
+    group: 'system',
+    selectable: true,
+    status: 'found',
+    bytes: 100,
+    sources: [],
+    sourceCount: 0,
+  };
+  const skipped: PresentedScanRuleResult = {
+    ...rule,
+    ruleId: 'special.fixture',
+    category: 'system',
+    group: 'system',
+    selectable: false,
+    status: 'excluded',
+    bytes: 0,
+    sources: [],
+    sourceCount: 0,
+  };
+  const wrapper = mount(MdCleanupRuleGroups, {
+    props: {
+      busy: false,
+      leftovers: null,
+      rules: [selectable, skipped],
+      selectedLeftoverIds: [],
+      selectedRuleIds: ['system.cache'],
+      sourceSelections: [],
+      privilegedScanRuleId: null,
+    },
+    global: {
+      plugins: [createPinia(), i18n],
+      stubs: {
+        MdResultTable: { methods: { scrollTo() {} }, template: '<div><slot name="header" /><slot /></div>' },
+        MdAiAction: true,
+      },
+    },
+  });
+  await flushPromises();
+  const header = wrapper.findComponent(MdResultDetailHeader);
+  expect(header.props('selection')).toBe('all');
+  header.findComponent(MdResultCheckbox).vm.$emit('update:checked', false);
+  expect(wrapper.emitted('selectAll')).toEqual([[[selectable.ruleId], false]]);
   wrapper.unmount();
 });
 

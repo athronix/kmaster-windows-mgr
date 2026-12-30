@@ -2173,7 +2173,7 @@
     "nameExampleHint": "For example, node_modules matches folders with that name across projects. Enter a name without a path or wildcards",
     "nameLimitReached": "You can add up to {count} name rules",
     "skipped": "Skipped",
-    "unsupportedCleaner": "Cannot safely apply name exclusions",
+    "unsupportedCleaner": "This cleanup item does not support name exclusions and was skipped",
     "cleanupNamesResultHint": "Name exclusions are active. Unsupported cleaners and application leftovers were skipped"
   },
   "largeFiles": {

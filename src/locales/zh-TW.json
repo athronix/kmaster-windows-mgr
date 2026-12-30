@@ -2173,7 +2173,7 @@
     "nameExampleHint": "例如 node_modules 會比對各個專案中的同名資料夾，不含路徑或萬用字元",
     "nameLimitReached": "最多可新增 {count} 條名稱規則",
     "skipped": "已略過",
-    "unsupportedCleaner": "無法安全套用名稱排除",
+    "unsupportedCleaner": "此清理項目不支援名稱排除，已略過",
     "cleanupNamesResultHint": "已套用名稱排除，不支援的清理項目和應用程式殘留已略過"
   },
   "largeFiles": {

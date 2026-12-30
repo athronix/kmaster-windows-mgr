@@ -2173,7 +2173,7 @@
     "nameExampleHint": "Örneğin node_modules, farklı projelerdeki bu adlı klasörleri eşleştirir. Yol veya joker karakter içermeyen bir ad girin",
     "nameLimitReached": "En fazla {count} ad kuralı ekleyebilirsiniz",
     "skipped": "Atlandı",
-    "unsupportedCleaner": "Ad kuralları güvenli şekilde uygulanamıyor",
+    "unsupportedCleaner": "Bu temizleme öğesi ad dışlamalarını desteklemediği için atlandı",
     "cleanupNamesResultHint": "Ad kuralları etkin. Bu kuralları desteklemeyen temizleyiciler ve uygulama kalıntıları atlandı"
   },
   "largeFiles": {

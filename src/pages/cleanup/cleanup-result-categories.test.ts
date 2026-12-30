@@ -56,6 +56,15 @@ describe('buildCleanupResultCategories', () => {
     expect(categories[0]).toMatchObject({ bytes: 0, selectedBytes: 0, selection: 'none', rules: [skipped] });
   });
 
+  it('reports all selected when every selectable rule is selected despite skipped rules', () => {
+    const selected = rule('system.cache', 'system', 100);
+    const skipped = { ...rule('special.fixture', 'system', 0, false), status: 'excluded' as const };
+    const categories = buildCleanupResultCategories([selected, skipped], ['system.cache'], []);
+    expect(categories).toHaveLength(1);
+    expect(categories[0]).toMatchObject({ bytes: 100, selectedBytes: 100, selection: 'all' });
+    expect(categories[0]?.rules).toEqual([selected, skipped]);
+  });
+
   it('keeps the master list at category level and sorts rules by size', () => {
     const categories = buildCleanupResultCategories(
       [
