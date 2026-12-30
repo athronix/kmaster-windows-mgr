@@ -403,3 +403,12 @@
 - 构建：主分支合并 CL-034/CL-035 后执行 `pnpm build:frontend`（82 JS chunks / 11 locale chunks）；使用 ARM64 工具链、现成 release 特权 helper（PE ARM64）、占位 Explorer 签名命令与关闭 updater 签名产物的临时 override 执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`，release 编译约 14m51s 通过。
 - 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,771,583 字节，SHA-256 `BD2CABCF863BBD4440BE106B848F42DBE8CE6FB35C84EF0553E388D10389A571`，`NotSigned`；`KmasterMgr.exe` 46,449,152 字节（1.1.1，PE ARM64，SHA-256 `E94CD944D1640245CC63FBA300E0F95124102C80B055F4E0AD45C25063B4D484`）。原 v1.1.1 发布包保留不变。
 - 验证：NSIS 安装目录/升级场景测试 10 passed；CL-034/CL-035 定向测试与静态门禁通过；静默安装到临时目录在当前非管理员会话触发 UAC 未完成，未改动现有 `C:\Program Files\KmasterMgr` 安装；未 push、未发布 Release。
+
+## CL-037 TAPD 第四批缺陷处理（1 项）
+
+- 日期：2026-12-30
+- 类型：fix / test / docs
+- 状态：已完成（Core 定向测试与 clippy/fmt 通过；未重新打包）
+- 范围：TAPD 第 2454 号缺陷；在 `fix/tapd-20261230-1716` 分支处理。
+- 修复：macOS 通用二进制优化（应用优化）规则仅在 `target_os = "macos"` 条件编译下加入 `preview_all` 与 `preview_limited_all`；移除 Windows 上无调用方的 not-applicable 预览分支与未使用导入，避免名称排除模式下该规则转为 excluded 而在 Windows 深度清理界面显示“应用优化”分类。
+- 验证：`cargo test -p kmastermgr-core --lib cleanup::cleaners::tests` 5 passed / 2 ignored（含新增平台过滤回归测试）；`cargo fmt --all -- --check`、`cargo clippy -p kmastermgr-core --lib -- -D warnings` 通过；TAPD 已更新为已解决；未修改前端 locale，未重新打包、未 push。

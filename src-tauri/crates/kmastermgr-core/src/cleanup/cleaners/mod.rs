@@ -276,16 +276,19 @@ pub(super) fn preview_all(request: CleanerPreviewRequest<'_>) -> CleanerScanPrev
         "cleanup_cleaner_group_preview_finished group=rustToolchains elapsed_ms={}",
         rust_toolchains_started.elapsed().as_millis()
     );
-    let universal_binary_started = Instant::now();
-    results.push(macos_universal_binaries::preview(
-        inventory,
-        &is_cancelled,
-        report_path,
-    ));
-    log::debug!(
-        "cleanup_cleaner_group_preview_finished group=universalBinary elapsed_ms={}",
-        universal_binary_started.elapsed().as_millis()
-    );
+    #[cfg(target_os = "macos")]
+    {
+        let universal_binary_started = Instant::now();
+        results.push(macos_universal_binaries::preview(
+            inventory,
+            &is_cancelled,
+            report_path,
+        ));
+        log::debug!(
+            "cleanup_cleaner_group_preview_finished group=universalBinary elapsed_ms={}",
+            universal_binary_started.elapsed().as_millis()
+        );
+    }
     #[cfg(target_os = "macos")]
     {
         let user_cache_started = Instant::now();
@@ -384,6 +387,7 @@ pub(crate) fn preview_limited_all() -> Vec<ScanRuleResult> {
     results.extend(ai_model_storage::preview_limited_all());
     results.push(codex_archived_sessions::limited_rule());
     results.push(rust_toolchains::limited_rule());
+    #[cfg(target_os = "macos")]
     results.push(macos_universal_binaries::limited_rule(0));
     #[cfg(target_os = "macos")]
     {
@@ -884,6 +888,14 @@ mod tests {
         assert!(!contains("special.unknown"));
         assert!(!contains("docker builder prune --all"));
         assert_eq!(catalog_digest().len(), 64);
+    }
+
+    #[test]
+    fn limited_preview_includes_macos_only_cleaners_only_on_macos() {
+        let has_universal = super::preview_limited_all()
+            .iter()
+            .any(|rule| rule.rule_id == macos_universal_binaries::CLEANER_ID);
+        assert_eq!(has_universal, cfg!(target_os = "macos"));
     }
 
     #[test]
