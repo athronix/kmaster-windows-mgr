@@ -394,3 +394,12 @@
 - 修复：2453 更新 11 种语言 `storageScanExclusions.unsupportedCleaner`，明确提示“该清理项不支持名称排除，已跳过”；2451 深度清理分类全选状态只按可清理规则计算，避免不可选择条目导致 indeterminate 后无法取消全选。
 - 拒绝：2450 为产品设计如此（智能清理中“已选择 1 项”对应安全内存整理，无进程选择时仍允许执行内存整理，符合用户手册 4.1 与 CL-020/CL-021 设计），TAPD 已拒绝并设置 resolution=by_design。
 - 验证：前端定向 Vitest 2 文件 / 18 用例通过；`vue-tsc --build --force`、定向 ESLint、Prettier、`check:i18n`、`check:source-language`、`check:style-system` 通过；未修改 Rust，未重新打包、未 push。
+
+## CL-036 缺陷修复后 ARM64 测试包打包验证
+
+- 日期：2026-12-30
+- 类型：build / test / docs
+- 状态：构建验证通过（测试安装包已生成；静默安装冒烟受 UAC 限制未完成）
+- 构建：主分支合并 CL-034/CL-035 后执行 `pnpm build:frontend`（82 JS chunks / 11 locale chunks）；使用 ARM64 工具链、现成 release 特权 helper（PE ARM64）、占位 Explorer 签名命令与关闭 updater 签名产物的临时 override 执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`，release 编译约 14m51s 通过。
+- 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,771,583 字节，SHA-256 `BD2CABCF863BBD4440BE106B848F42DBE8CE6FB35C84EF0553E388D10389A571`，`NotSigned`；`KmasterMgr.exe` 46,449,152 字节（1.1.1，PE ARM64，SHA-256 `E94CD944D1640245CC63FBA300E0F95124102C80B055F4E0AD45C25063B4D484`）。原 v1.1.1 发布包保留不变。
+- 验证：NSIS 安装目录/升级场景测试 10 passed；CL-034/CL-035 定向测试与静态门禁通过；静默安装到临时目录在当前非管理员会话触发 UAC 未完成，未改动现有 `C:\Program Files\KmasterMgr` 安装；未 push、未发布 Release。

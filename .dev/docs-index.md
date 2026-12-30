@@ -80,6 +80,7 @@
 
 | 日期 | 文档 | 变更内容 | 作者 |
 |------|------|----------|------|
+| 2026-12-30 | `docs/test-report.md`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/project-dev-status.md`、`.dev/tasks-status-context.md` | CL-036 缺陷修复合并后 ARM64 测试包构建验证：生成 `KmasterMgr-1.1.1-arm64-test-setup.exe`，记录哈希/架构/NSIS 场景验证与 UAC 冒烟限制 | agent |
 | 2026-12-30 | `docs/bugs/repairing-log.json`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/project-dev-status.md`、`.dev/tasks-status-context.md` | CL-035 TAPD 第三批 3 个缺陷处理：2453 不可清理提示文案与 2451 全选取消修复验证并标记已解决；2450 按产品设计拒绝并设置 resolution=by_design | agent |
 | 2026-12-30 | `docs/bugs/repairing-log.json`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/project-dev-status.md`、`.dev/tasks-status-context.md` | CL-034 TAPD 第二批 4 个缺陷（2447/2445/2444/2442）判定、修复、定向验证与已解决状态记录 | agent |
 | 2026-12-30 | `docs/development-guide.md`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/project-dev-status.md`、`.dev/tasks-status-context.md` | CL-033 每小时 TAPD 缺陷任务分支隔离流程：从 main 建 `fix/tapd-*` 分支、全部修复验证后合并回 main，自动化 prompt 同步更新（INT-0066） | agent |

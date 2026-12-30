@@ -182,3 +182,12 @@
 - 验证：前端全量 `pnpm test` 265 文件 / 2833 用例通过；`pnpm build:frontend`（82 JS chunks / 11 locale chunks）与静态门禁、ESLint/Prettier 通过；Rust 宿主 lib 395 passed / 5 ignored、`web_panel::` 7 passed、fmt/clippy 通过；发布前版本号与锁文件一致。
 - 发布：GitHub `main` 与 tag/Release `v1.1.1`（资产 `KmasterMgr-1.1.1-arm64-setup.exe`）；Gitee 公开镜像 `gitee.com/sanway-tech/KmasterMgr`（sanway-tech 账号，main 快照 + tag/Release `v1.1.1`，仅源码/文档/release，排除 `.dev`/tests/内部过程文件）同步 latest；公开文档相对链接校验通过。
 - 限制：安装包/二进制未签名、未生成更新签名产物；x64 未构建；真实管理员安装/升级/卸载、服务注册与 WebView2 冒烟、桌面令牌切换/热切换实测仍待人工确认。
+
+## 14. CL-034/CL-035 缺陷修复验证与 ARM64 测试包（2026-12-30）
+
+- 缺陷修复验证：CL-034（2447/2445/2444/2442）前端定向 Vitest 4 文件 / 121 用例通过、Rust `services::feedback::` 12 passed；CL-035（2453/2451 修复，2450 按产品设计拒绝）前端定向 Vitest 2 文件 / 18 用例通过；`vue-tsc --build --force`、定向 ESLint、Prettier、`check:i18n`、`check:source-language`、`check:style-system` 通过；官网/GitHub/指南链接实测 HTTP 200，可用反馈端点返回业务级校验响应。
+- 合并：CL-034 经 `fix/tapd-20261230-1515` 提交 `a7abe881` 合并 `main` `f013d983`；CL-035 经 `fix/tapd-20261230-1616` 提交 `71024553` 合并 `main` `978f76c4`。
+- 测试包构建：`pnpm build:frontend` 通过（`vue-tsc` + Vite + `check-build-output`，82 JS chunks / 11 locale chunks）；使用 ARM64 MSVC/SDK/LLVM clang-cl/NSIS 3.13 环境、现成 release `KMasterPrivileged.exe`（PE ARM64）与占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND`，执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis --config <override>`（关闭 updater 签名产物、跳过重复测试 beforeBuildCommand）；release 编译耗时约 14m51s，NSIS 打包成功。
+- 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,771,583 字节，SHA-256 `BD2CABCF863BBD4440BE106B848F42DBE8CE6FB35C84EF0553E388D10389A571`，`NotSigned`；`target/aarch64-pc-windows-msvc/release/KmasterMgr.exe` 46,449,152 字节，版本 `1.1.1`，PE ARM64，SHA-256 `E94CD944D1640245CC63FBA300E0F95124102C80B055F4E0AD45C25063B4D484`。保留原 v1.1.1 发布安装包 `dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 不变。
+- 安装器脚本验证：`src-tauri/nsis/test-installer-hooks.ps1` 10 个安装目录/升级场景全部通过。
+- 限制：当前会话非管理员，静默安装到临时目录的冒烟触发 UAC 未完成，未改动现有 `C:\Program Files\KmasterMgr` 安装；未 push/未发布 Release；x64 未构建。

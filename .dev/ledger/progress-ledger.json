@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-30T14:43:09+08:00",
+  "updated_at": "2026-12-30T17:09:22+08:00",
   "meta": {
-    "next_progress_seq": 36,
-    "last_audit_job_id": "JOB-20261230-144043-0002-P",
-    "last_audit_input_id": "IN-20261230-144043-0002",
-    "last_audit_until": "2026-12-30T14:40:43+08:00",
+    "next_progress_seq": 38,
+    "last_audit_job_id": "JOB-20261230-162225-0003-P",
+    "last_audit_input_id": "IN-20261230-162225-0003",
+    "last_audit_until": "2026-12-30T16:22:25+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-30T14:40:43+08:00",
-        "last_audit_input_id": "IN-20261230-144043-0002",
-        "last_audit_job_id": "JOB-20261230-144043-0002-P",
+        "last_audit_until": "2026-12-30T16:22:25+08:00",
+        "last_audit_input_id": "IN-20261230-162225-0003",
+        "last_audit_job_id": "JOB-20261230-162225-0003-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -72,7 +72,8 @@
           "IN-20261228-170449-0003",
           "IN-20261228-175403-0004",
           "IN-20261230-115750-0001",
-          "IN-20261230-144043-0002"
+          "IN-20261230-144043-0002",
+          "IN-20261230-162225-0003"
         ]
       }
     }
@@ -1717,6 +1718,76 @@
       "created_at": "2026-12-30T14:50:00+08:00",
       "updated_at": "2026-12-30T14:50:00+08:00",
       "id": "PRG-0035"
+    },
+    {
+      "name": "CL-034 TAPD 第二批 4 个缺陷修复",
+      "timestamp": "2026-12-30T16:30:00+08:00",
+      "period": {
+        "from": "2026-12-30T14:40:43+08:00",
+        "to": "2026-12-30T16:22:25+08:00"
+      },
+      "description": "完成 TAPD 第二批 4 个缺陷修复验证并更新为已解决：2447 取消卸载 toast 清空旧描述；2445 概览加速按钮使用固定 control-primary-foreground；2444 反馈端点恢复为 https://mangodisk.app/api/v1/feedbacks；2442 修正官网/GitHub/Issues/LICENSE/AI 指南链接。前端定向 Vitest 4 文件/121 用例、vue-tsc/ESLint/Prettier/i18n/style 通过；Rust feedback 12 passed。改动经 fix/tapd-20261230-1515 提交 a7abe881 并合并 main f013d983。",
+      "status": "done",
+      "related_files": [
+        "src/pages/application-uninstall/application-uninstall-notification.ts",
+        "src/pages/application-uninstall/index.vue",
+        "src/pages/overview/index.vue",
+        "src-tauri/src/services/feedback.rs",
+        "src/lib/models/shell/application-shell.ts",
+        "src/lib/utils/shell/project-website.ts",
+        "src/components/custom/md-ai-settings-dialog.vue",
+        "docs/bugs/repairing-log.json"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0065"
+      ],
+      "synced_docs": [
+        "docs/bugs/repairing-log.json",
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/docs-index.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md"
+      ],
+      "source_job_id": "JOB-20261230-162225-0003-P",
+      "created_at": "2026-12-30T16:30:00+08:00",
+      "updated_at": "2026-12-30T16:30:00+08:00",
+      "id": "PRG-0036"
+    },
+    {
+      "name": "CL-035 TAPD 第三批缺陷处理（2 修复 1 拒绝）",
+      "timestamp": "2026-12-30T16:30:00+08:00",
+      "period": {
+        "from": "2026-12-30T14:40:43+08:00",
+        "to": "2026-12-30T16:22:25+08:00"
+      },
+      "description": "处理 TAPD 第三批 3 个缺陷：2453 更新 11 语言 storageScanExclusions.unsupportedCleaner 提示为清晰的“不支持名称排除，已跳过”；2451 修复深度清理分类全选状态被不可选择项拉成 indeterminate 导致无法取消全选；2450 判定为产品设计如此（智能清理无进程选择时仍允许安全内存整理），更新为已拒绝并设置 resolution=by_design。前端定向 Vitest 2 文件/18 用例、vue-tsc/ESLint/Prettier/i18n/style 通过；改动经 fix/tapd-20261230-1616 提交 71024553 并合并 main 978f76c4。",
+      "status": "done",
+      "related_files": [
+        "src/locales/zh-CN.json",
+        "src/locales/en-US.json",
+        "src/pages/cleanup/cleanup-result-categories.ts",
+        "src/pages/cleanup/cleanup-result-categories.test.ts",
+        "src/pages/cleanup/components/md-cleanup-rule-groups-component.test.ts",
+        "docs/bugs/repairing-log.json"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0065"
+      ],
+      "synced_docs": [
+        "docs/bugs/repairing-log.json",
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/docs-index.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md"
+      ],
+      "source_job_id": "JOB-20261230-162225-0003-P",
+      "created_at": "2026-12-30T16:30:00+08:00",
+      "updated_at": "2026-12-30T16:30:00+08:00",
+      "id": "PRG-0037"
     }
   ]
 }
