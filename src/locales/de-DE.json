@@ -4843,7 +4843,6 @@
   },
   "memoryCleanup": {
     "usageTitle": "Speicherauslastung {percent}",
-    "smartBadge": "Intelligente Reinigung empfohlen",
     "description": "Die intelligente Reinigung leert nur den Arbeitsspeicher und ist sicher. Aktivieren Sie die Option unten, um auch ausgewählte Hintergrundprozesse zu beenden. Speichern Sie zuerst",
     "cleaning": "Reinigung läuft…",
     "cleanAction": "Jetzt reinigen",

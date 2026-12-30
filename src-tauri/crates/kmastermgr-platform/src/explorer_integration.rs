@@ -168,18 +168,32 @@ fn set_enabled_locked(enabled: bool, title: &str, payload: Payload<'_>) -> io::R
         ));
     }
     let executable = std::env::current_exe()?;
-    let modern = windows_build()? >= 22000;
-    let directory = stage(&executable, &payload, modern)?;
+    let windows_build = windows_build()?;
+    let previous_mode = key.get_value::<u32, _>("Modern").ok();
+    let mut modern = modern_identity_preferred(windows_build, previous_mode);
+    let directory = stage(&executable, &payload, windows_build >= 22000)?;
     let dll = directory.join("KMasterExplorer.dll");
     let old_directory = key
         .get_value::<String, _>("Directory")
         .ok()
         .map(PathBuf::from);
-    if old_directory.as_deref() != Some(&directory) || !read_status()?.enabled {
+    if old_directory.as_deref() != Some(&directory)
+        || !read_status()?.enabled
+        || previous_mode.is_none()
+    {
         // Never claim enabled while a first registration or update is incomplete.
         key.set_value("Enabled", &0u32)?;
         if modern {
-            register_identity(&directory)?;
+            if let Err(error) = register_identity(&directory) {
+                // Unsigned/internal builds and locked-down Windows images cannot
+                // register the sparse package identity. Keep the feature usable
+                // through the classic HKCU verb instead of failing the toggle.
+                log::warn!(
+                    "explorer_integration_identity_fallback error={}",
+                    crate::diagnostics::text(&error)
+                );
+                modern = false;
+            }
         }
     }
     if modern {
@@ -190,6 +204,7 @@ fn set_enabled_locked(enabled: bool, title: &str, payload: Payload<'_>) -> io::R
         register_classic(&dll, title)?;
     }
     key.set_value("SchemaVersion", &1u32)?;
+    key.set_value("Modern", &u32::from(modern))?;
     key.set_value("Executable", &executable.as_os_str())?;
     key.set_value("MenuTitle", &title)?;
     key.set_value("Directory", &directory.as_os_str())?;
@@ -427,6 +442,10 @@ fn native(error: windows::core::Error) -> io::Error {
     io::Error::other(error)
 }
 
+fn modern_identity_preferred(windows_build: u32, previous_mode: Option<u32>) -> bool {
+    windows_build >= 22000 && previous_mode != Some(0)
+}
+
 fn windows_build() -> io::Result<u32> {
     RegKey::predef(winreg::enums::HKEY_LOCAL_MACHINE)
         .open_subkey_with_flags(
@@ -458,6 +477,14 @@ mod tests {
             matches!(premature, Err(std::sync::mpsc::RecvTimeoutError::Timeout)),
             "settings must not observe a registration's temporary disabled state"
         );
+    }
+
+    #[test]
+    fn classic_fallback_is_remembered_and_older_builds_stay_classic() {
+        assert!(modern_identity_preferred(22631, None));
+        assert!(modern_identity_preferred(22631, Some(1)));
+        assert!(!modern_identity_preferred(22631, Some(0)));
+        assert!(!modern_identity_preferred(19045, None));
     }
 
     #[test]

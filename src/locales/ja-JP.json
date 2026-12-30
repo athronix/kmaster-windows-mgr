@@ -4843,7 +4843,6 @@
   },
   "memoryCleanup": {
     "usageTitle": "メモリ使用率 {percent}",
-    "smartBadge": "スマート整理推奨",
     "description": "スマート整理はメモリのみを解放し、安全で元に戻せます。下の項目を有効にすると背景の高使用量プロセスも終了します。作業を保存してください",
     "cleaning": "整理中…",
     "cleanAction": "今すぐ整理",

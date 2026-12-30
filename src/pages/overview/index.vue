@@ -12,7 +12,7 @@ import { ICON_NAMES } from '@/lib/models/presentation/ui';
 import { PAGE_IDS, type PageId } from '@/lib/models/shell/application-shell';
 import type { VolumeInfo } from '@/lib/models/storage/volume';
 import { LOG_DOMAINS, LOG_EVENTS } from '@/lib/models/diagnostics/telemetry';
-import { STANDARD_CLEANUP_SCAN_SCOPE } from '@/lib/models/cleanup/cleanup';
+import { CLEANUP_OPERATION_IDS, STANDARD_CLEANUP_SCAN_SCOPE } from '@/lib/models/cleanup/cleanup';
 import { OverviewService } from '@/lib/services/system-resources/overview-service';
 import { LoggerService } from '@/lib/services/diagnostics/logger-service';
 import { FormatService } from '@/lib/services/presentation/format-service';
@@ -21,9 +21,10 @@ import { ByteSizeService } from '@/lib/services/settings/byte-size-service';
 import { cachedMetricValue } from '@/lib/utils/system-resources/metric-reading';
 import { cpuIdentityLabel } from '@/lib/utils/system-resources/cpu-identity-label';
 import { estimateMemoryReclaimableBytes } from '@/lib/utils/system-resources/memory-release-estimate';
+import { elapsedUptimeSeconds } from '@/lib/utils/system-resources/uptime';
 import { defaultSelectedRuleIds, recommendedBytes } from '@/lib/utils/cleanup/cleanup-rule-selection';
 import { recommendedStartupDisableItemIds } from '@/lib/utils/startup/startup-smart-recommendation';
-import { canManageStartupArtifact, isLeftoverStartupArtifact } from '@/pages/startup/startup-view';
+import { displayedStartupGroups, indexStartupArtifacts, startupFilterCounts } from '@/pages/startup/startup-view';
 import { useAppStore } from '@/stores/app-store';
 import { useCleanupStore } from '@/stores/cleanup-store';
 import { useSmartBoostStore } from '@/stores/smart-boost-store';
@@ -48,6 +49,9 @@ const trayStore = useTrayPanelStore();
 
 const cards = ref<OverviewCardsSnapshot | null>(null);
 const cardsLoading = ref(false);
+const uptimeBaseline = ref<{ seconds: number; capturedAtMs: number } | null>(null);
+const uptimeNowMs = ref(Date.now());
+let uptimeTimer: ReturnType<typeof setInterval> | undefined;
 let stopReading: (() => void) | null = null;
 let connecting = false;
 let disposed = false;
@@ -148,7 +152,11 @@ const deviceSystem = computed(() => {
   if (!info) return '—';
   return [info.operatingSystem, info.osVersion, info.architecture].filter(Boolean).join(' · ') || '—';
 });
-const deviceUptime = computed(() => formatUptime(cards.value?.deviceInfo.uptimeSeconds ?? null));
+const deviceUptime = computed(() => {
+  const baseline = uptimeBaseline.value;
+  if (!baseline) return formatUptime(null);
+  return formatUptime(elapsedUptimeSeconds(baseline.seconds, baseline.capturedAtMs, uptimeNowMs.value));
+});
 const deviceName = computed(() => cards.value?.deviceInfo.hostName?.trim() || '—');
 
 const deviceInfoText = computed(() =>
@@ -183,14 +191,13 @@ const startupStats = computed(() => {
     disabled = card.disabled;
     leftover = card.leftover;
   } else {
-    const artifacts = startupStore.catalog?.artifacts ?? [];
-    leftover = artifacts.filter(isLeftoverStartupArtifact).length;
-    const manageable = artifacts.filter(
-      artifact => canManageStartupArtifact(artifact) && !isLeftoverStartupArtifact(artifact)
-    );
-    enabled = manageable.filter(artifact => artifact.configuredState === 'enabled').length;
-    disabled = manageable.filter(artifact => artifact.configuredState === 'disabled').length;
-    total = enabled + disabled + leftover;
+    const catalog = startupStore.catalog;
+    const artifactsById = indexStartupArtifacts(catalog?.artifacts ?? []);
+    const counts = startupFilterCounts(displayedStartupGroups(catalog?.groups ?? [], artifactsById), artifactsById);
+    total = counts.all;
+    enabled = counts.enabled;
+    disabled = counts.disabled;
+    leftover = counts.leftover;
   }
   const share = (value: number) => (total > 0 ? `${(value / total) * 100}%` : '0%');
   return {
@@ -280,11 +287,32 @@ async function openSystemStatus() {
   }
 }
 
+function startUptimeTimer() {
+  if (uptimeTimer) return;
+  uptimeNowMs.value = Date.now();
+  uptimeTimer = setInterval(() => {
+    uptimeNowMs.value = Date.now();
+  }, 30_000);
+}
+
+function stopUptimeTimer() {
+  if (!uptimeTimer) return;
+  clearInterval(uptimeTimer);
+  uptimeTimer = undefined;
+}
+
+function applyCards(next: OverviewCardsSnapshot) {
+  cards.value = next;
+  const capturedAtMs = Date.now();
+  uptimeNowMs.value = capturedAtMs;
+  uptimeBaseline.value = { seconds: next.deviceInfo.uptimeSeconds, capturedAtMs };
+}
+
 async function loadCards() {
   if (cardsLoading.value) return;
   cardsLoading.value = true;
   try {
-    cards.value = await OverviewService.cards();
+    applyCards(await OverviewService.cards());
   } catch (error) {
     LoggerService.warn(LOG_DOMAINS.applicationShell, LOG_EVENTS.operationFailed, {
       operation: 'overview_get_cards',
@@ -345,6 +373,12 @@ function startDiscovery() {
 
 async function startBoost() {
   if (boostRunning.value) return;
+  if (cleanupStore.loading && cleanupStore.operation === CLEANUP_OPERATION_IDS.scanning) {
+    // Smart boost performs its own fresh cleanup scan; stop the background
+    // candidate scan so it cannot hold the cleanup operation lock or report a
+    // stale exclusion state while boost is running.
+    await cleanupStore.cancelScan();
+  }
   await smartBoostStore.run();
   if (smartBoostStore.status === 'completed' || smartBoostStore.status === 'cancelled') {
     if (!cleanupStore.loading) {
@@ -360,21 +394,27 @@ async function cancelBoost() {
 }
 
 onMounted(() => {
+  startUptimeTimer();
   void connectReading();
   void trayStore.load();
   startDiscovery();
 });
 
 onActivated(() => {
+  startUptimeTimer();
   void connectReading();
   void trayStore.load();
   startDiscovery();
 });
 
-onDeactivated(disconnectReading);
+onDeactivated(() => {
+  stopUptimeTimer();
+  disconnectReading();
+});
 
 onBeforeUnmount(() => {
   disposed = true;
+  stopUptimeTimer();
   disconnectReading();
 });
 </script>

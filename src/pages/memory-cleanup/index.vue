@@ -187,7 +187,6 @@ onBeforeUnmount(() => {
           <h2>{{ t('memoryCleanup.usageTitle', { percent: memoryPercent }) }}</h2>
           <p>{{ t('memoryCleanup.description') }}</p>
         </div>
-        <span class="summary-badge">{{ t('memoryCleanup.smartBadge') }}</span>
       </section>
 
       <div class="process-table">
@@ -305,19 +304,6 @@ onBeforeUnmount(() => {
   color: var(--muted-foreground);
   font-size: 13px;
   line-height: 22px;
-}
-
-.summary-badge {
-  flex: none;
-  margin-left: auto;
-  border-radius: 5px;
-  padding: 2px 13px;
-  background: color-mix(in srgb, var(--success) 16%, var(--card));
-  color: var(--success-foreground);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 20px;
-  white-space: nowrap;
 }
 
 .process-table {

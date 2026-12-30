@@ -4843,7 +4843,6 @@
   },
   "memoryCleanup": {
     "usageTitle": "Utilisation mémoire {percent}",
-    "smartBadge": "Nettoyage intelligent recommandé",
     "description": "Le nettoyage intelligent libère uniquement la mémoire, sans risque et réversible. Activez l’option pour fermer aussi les processus gourmands en arrière-plan ; enregistrez d’abord",
     "cleaning": "Nettoyage…",
     "cleanAction": "Nettoyer maintenant",

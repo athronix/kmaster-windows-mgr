@@ -6,9 +6,10 @@ import { OverviewService } from '@/lib/services/system-resources/overview-servic
 
 import { useSmartBoostStore } from './smart-boost-store';
 
-const { trayLoad, refreshSystemDisk } = vi.hoisted(() => ({
+const { trayLoad, refreshSystemDisk, clearError } = vi.hoisted(() => ({
   trayLoad: vi.fn(async () => undefined),
   refreshSystemDisk: vi.fn(async () => true),
+  clearError: vi.fn(),
 }));
 vi.mock('@/lib/services/system-resources/overview-service', () => ({
   OverviewService: {
@@ -24,7 +25,7 @@ vi.mock('./tray-panel-store', () => ({
   useTrayPanelStore: () => ({ load: trayLoad }),
 }));
 vi.mock('./app-store', () => ({
-  useAppStore: () => ({ refreshSystemDisk }),
+  useAppStore: () => ({ refreshSystemDisk, clearError }),
 }));
 
 function snapshot(overrides: Partial<OverviewSmartBoostSnapshot> = {}): OverviewSmartBoostSnapshot {
@@ -106,6 +107,7 @@ describe('smart boost store resident API workflow', () => {
     });
     expect(trayLoad).toHaveBeenCalledOnce();
     expect(refreshSystemDisk).toHaveBeenCalledOnce();
+    expect(clearError).toHaveBeenCalledOnce();
   });
 
   it('polls status for progress and cancels through the resident API', async () => {
