@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261230-144043-0002-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-30T14:40:43+08:00",
+  "input_id": "IN-20261230-144043-0002",
+  "input_ts": "2026-12-30T14:40:43+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-30T14:43:09+08:00",
+  "summary": "记录小时 TAPD 缺陷任务使用独立分支并合并回 main 的规范，已更新自动化 prompt 与开发指南"
+}

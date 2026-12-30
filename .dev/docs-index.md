@@ -16,7 +16,7 @@
 | `docs/product-features.md` | 产品功能详细说明（全部功能、行为与使用流程） | v1.0.1 | 当前 |
 | `docs/architecture.md` | 技术架构文档 | v1.0 | 当前 |
 | `docs/technical-implementation.md` | 技术实现文档 | v1.0 | 当前 |
-| `docs/development-guide.md` | 开发指南 | v1.0 | 当前 |
+| `docs/development-guide.md` | 开发指南 | v1.1 | 当前 |
 | `docs/test-plan.md` | 测试方案 | v1.0.1 | 当前 |
 | `docs/test-points.md` | 产品测试点（全量测试点、优先级、验证方式与用例映射） | v1.0.1 | 当前 |
 | `docs/test-cases.md` | 测试用例 | v1.0.1 | 当前 |
@@ -80,6 +80,7 @@
 
 | 日期 | 文档 | 变更内容 | 作者 |
 |------|------|----------|------|
+| 2026-12-30 | `docs/development-guide.md`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/project-dev-status.md`、`.dev/tasks-status-context.md` | CL-033 每小时 TAPD 缺陷任务分支隔离流程：从 main 建 `fix/tapd-*` 分支、全部修复验证后合并回 main，自动化 prompt 同步更新（INT-0066） | agent |
 | 2026-12-30 | `docs/bugs/repairing-log.json`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/project-dev-status.md`、`.dev/tasks-status-context.md` | CL-032 TAPD 首批 7 个缺陷（2441/2439/2437/2436/2434/2433/2430）判定、修复、定向验证与已解决状态记录；新增缺陷修复日志 | agent |
 | 2026-12-28 | `README.md`、`README.zh-CN.md`、`README.*.md`、`docs/README.md`、`docs/product-requirements.md`、`docs/product-design.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/technical-implementation.md`、`docs/deployment-operations.md`、`docs/test-plan.md`、`docs/product-testing.md`、`docs/test-report.md` | CL-031 v1.1.1 发布：版本升起 1.1.1、CL-030 功能随包发布、安装包大小/SHA-256 与 GitHub/Gitee Release/公开镜像同步记录 | agent |
 | 2026-12-28 | `README.md`、`README.zh-CN.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/product-requirements.md`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/technical-implementation.md`、`docs/deployment-operations.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md`、`docs/test-report.md` | CL-030：API Server 默认绑定本机第一块以太网卡 IPv4（无可用网卡回退 127.0.0.1）并在设置中心默认配置显示；默认自定义令牌（内置默认值、可替换/轮换）与动态令牌切换，两种模式当前令牌均展示复制；`api-server.json` schemaVersion 2 兼容 v1；新增 TP-SVC-019~020、TC-WEB-015~018 | agent |

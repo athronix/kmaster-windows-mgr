@@ -365,3 +365,12 @@
 - 修复：2441 一键加速清理并发冲突与残留错误 toast（取消后台扫描/清理全局错误/深度清理 OperationBusy 重试）；2439 移除内存清理摘要非交互“智能清理推荐”徽标及 11 语言文案；2437 Windows 11 稀疏包身份注册失败时记录日志并回退经典右键菜单注册与持久化模式；2436 任务中心特权服务不可用时空态降级且刷新按钮保持可用；2434 Core 启动项概览统计与启动项页 owner 分组口径一致；2433 resident presentation 向可见 boost-ball 窗口推送 overview 读数；2430 概览设备运行时间以基线 + 本地 30 秒计时器实时刷新。
 - 验证：前端定向 Vitest 7 文件 / 66 用例通过，`pnpm check:i18n`、`check:source-language`、Prettier、定向 ESLint、`vue-tsc --build --force` 通过；Rust `cargo fmt --all`、`kmastermgr-core --lib startup::recommendation` 7 passed、`kmastermgr --lib smart_boost::` 5 passed、`kmastermgr-platform --lib explorer_integration` 4 passed（既有 `component_file_uri_preserves_spaces_unicode_and_hash` 在本机失败，与本次改动无关）。
 - 限制：未构建安装包，未 push；真实桌面右键菜单/任务中心/悬浮球/一键加速端到端需用户使用新构建复测。
+
+## CL-033 TAPD 每小时任务分支隔离流程
+
+- 日期：2026-12-30
+- 类型：chore / docs
+- 状态：已完成
+- 变更：更新每小时 TAPD 缺陷扫描自动化 prompt：先扫描缺陷，无新缺陷不改工作区；有待处理缺陷时确认 `main` 干净且无他人改动，从 `main` 创建 `fix/tapd-<YYYYMMDD-HHmm>` 专用分支，全部缺陷修复/拒绝并验证通过后提交分支并合并回 `main`，合并前处理 `main` 前进/rebase/冲突保护；默认不 push、不打包。同步更新 `docs/development-guide.md`（第 8 节，INT-0066）与 `.dev` 索引/状态记录。
+- 分支与提交：首批 7 个缺陷改动已通过 `fix/tapd-20261230-115750` 分支提交 `368553ad` 并合并到 `main`（`81e86656`）；本轮流程更新在 `chore/tapd-branch-workflow` 分支提交后合并回 `main`。
+- 验证：自动化配置更新成功（`aut_2c52806f9001ZFqKaRiuRnYaQt`，active）；`docs/development-guide.md` 与 `.dev` 文档校验；未修改应用源码/测试，未打包、未 push。

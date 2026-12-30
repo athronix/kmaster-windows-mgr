@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-30T13:44:46+08:00",
+  "updated_at": "2026-12-30T14:43:09+08:00",
   "meta": {
-    "next_progress_seq": 34,
-    "last_audit_job_id": "JOB-20261230-115750-0001-P",
-    "last_audit_input_id": "IN-20261230-115750-0001",
-    "last_audit_until": "2026-12-30T11:57:50+08:00",
+    "next_progress_seq": 36,
+    "last_audit_job_id": "JOB-20261230-144043-0002-P",
+    "last_audit_input_id": "IN-20261230-144043-0002",
+    "last_audit_until": "2026-12-30T14:40:43+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-30T11:57:50+08:00",
-        "last_audit_input_id": "IN-20261230-115750-0001",
-        "last_audit_job_id": "JOB-20261230-115750-0001-P",
+        "last_audit_until": "2026-12-30T14:40:43+08:00",
+        "last_audit_input_id": "IN-20261230-144043-0002",
+        "last_audit_job_id": "JOB-20261230-144043-0002-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -71,7 +71,8 @@
           "IN-20261228-155559-0002",
           "IN-20261228-170449-0003",
           "IN-20261228-175403-0004",
-          "IN-20261230-115750-0001"
+          "IN-20261230-115750-0001",
+          "IN-20261230-144043-0002"
         ]
       }
     }
@@ -1654,6 +1655,68 @@
       "source_job_id": "JOB-20261230-115750-0001-P",
       "created_at": "2026-12-30T13:45:00+08:00",
       "updated_at": "2026-12-30T13:45:00+08:00"
+    },
+    {
+      "name": "CL-032 首批 7 个 TAPD 缺陷修复",
+      "timestamp": "2026-12-30T14:50:00+08:00",
+      "period": {
+        "from": "2026-12-30T11:57:50+08:00",
+        "to": "2026-12-30T14:40:43+08:00"
+      },
+      "description": "完成首批 7 个 TAPD 缺陷（2441/2439/2437/2436/2434/2433/2430）的判定、修复与定向验证：2441 清理并发/错误提示，2439 移除无用徽标与 11 语言文案，2437 右键菜单身份注册失败回退经典，2436 任务中心空态与刷新可用，2434 启动项统计口径统一，2433 悬浮球读数推送，2430 运行时间本地刷新；全部更新 TAPD 已解决并写入 docs/bugs/repairing-log.json；前端定向 7 文件/66 用例、i18n/源码语言/Prettier/定向 ESLint/vue-tsc、Core 7/宿主 5/平台 4 测试通过；改动经 fix/tapd-20261230-115750 提交 368553ad 并合并 main 81e86656。",
+      "status": "done",
+      "related_files": [
+        "docs/bugs/repairing-log.json",
+        "src/pages/overview/index.vue",
+        "src/pages/memory-cleanup/index.vue",
+        "src/components/tasks/md-task-center.vue",
+        "src/stores/smart-boost-store.ts",
+        "src-tauri/src/services/smart_boost.rs",
+        "src-tauri/src/resident/presentation.rs",
+        "src-tauri/crates/kmastermgr-core/src/startup/recommendation.rs",
+        "src-tauri/crates/kmastermgr-platform/src/explorer_integration.rs"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0065"
+      ],
+      "synced_docs": [
+        "docs/bugs/repairing-log.json",
+        ".dev/changed-log.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md"
+      ],
+      "source_job_id": "JOB-20261230-144043-0002-P",
+      "created_at": "2026-12-30T14:50:00+08:00",
+      "updated_at": "2026-12-30T14:50:00+08:00",
+      "id": "PRG-0034"
+    },
+    {
+      "name": "建立小时 TAPD 扫描自动化并启用分支隔离",
+      "timestamp": "2026-12-30T14:50:00+08:00",
+      "period": {
+        "from": "2026-12-30T11:57:50+08:00",
+        "to": "2026-12-30T14:40:43+08:00"
+      },
+      "description": "创建每小时 TAPD 缺陷扫描自动化 aut_2c52806f9001ZFqKaRiuRnYaQt（every 1 hour Asia/Shanghai，active），13:14/14:14 两次扫描均无新缺陷；按用户要求更新 prompt 为分支隔离流程（先确认 main 干净，再从 main 创建 fix/tapd-<时间戳> 分支，全部缺陷修复验证后提交并合并回 main，冲突/未完成保留分支汇报，默认不 push/不打包），同步 docs/development-guide.md 第 8 节与 .dev 索引。",
+      "status": "done",
+      "related_files": [
+        "docs/development-guide.md"
+      ],
+      "task_node_code": "STD.2",
+      "intent_ids": [
+        "INT-0065",
+        "INT-0066"
+      ],
+      "synced_docs": [
+        "docs/development-guide.md",
+        ".dev/docs-index.md",
+        ".dev/changing-log.md"
+      ],
+      "source_job_id": "JOB-20261230-144043-0002-P",
+      "created_at": "2026-12-30T14:50:00+08:00",
+      "updated_at": "2026-12-30T14:50:00+08:00",
+      "id": "PRG-0035"
     }
   ]
 }

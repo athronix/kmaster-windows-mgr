@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-30T13:44:45+08:00",
+  "updated_at": "2026-12-30T14:43:09+08:00",
   "meta": {
-    "next_intent_seq": 66,
+    "next_intent_seq": 67,
     "processed_input_ids": [
       "IN-20261221-095118-0001",
       "IN-20261221-102332-0002",
@@ -71,9 +71,10 @@
       "IN-20261228-155559-0002",
       "IN-20261228-170449-0003",
       "IN-20261228-175403-0004",
-      "IN-20261230-115750-0001"
+      "IN-20261230-115750-0001",
+      "IN-20261230-144043-0002"
     ],
-    "last_processed_at": "2026-12-30T13:44:45+08:00"
+    "last_processed_at": "2026-12-30T14:43:09+08:00"
   },
   "intents": [
     {
@@ -2929,7 +2930,12 @@
       "source_quotes": [
         "从现在起，我们开修复bug：1. 定时（1个小时一次）扫描 tapd上本项目的缺陷list，https://www.tapd.cn/tapd_fe/30234906/bug/list?confId=1130234906001005386 对新缺陷进行逐一处理；真bug更新状态：接受/处理并说明判定依据，假bug更新状态：已拒绝并说明判定依据；真bug逐一修复并验证后更新状态：已解决并说明修复方案；能不用打包验证就不打包；记录修复缺陷的所有动日志到 docs/bugs/repairing-log.json（一个缺陷一条数据）"
       ],
-      "related_intents": [],
+      "related_intents": [
+        {
+          "id": "INT-0066",
+          "relation": "refined_by"
+        }
+      ],
       "status": "enable",
       "superseded_by": [],
       "supersedes": [],
@@ -2947,6 +2953,47 @@
       "source_job_id": "JOB-20261230-115750-0001-I",
       "created_at": "2026-12-30T13:45:00+08:00",
       "updated_at": "2026-12-30T13:45:00+08:00"
+    },
+    {
+      "id": "INT-0066",
+      "timestamp": "2026-12-30T14:40:43+08:00",
+      "name": "小时 TAPD 任务使用独立分支并合并回 main",
+      "content": "为避免不同小时任务互相影响，每小时 TAPD 缺陷修复任务先确认 main 无未提交改动，再从 main 创建自己的 fix/tapd-<时间戳> 分支；所有缺陷修复与验证在分支内完成，整个任务全部修复并验证通过后再提交并将分支合并回 main；main 正在被修改时停止，不覆盖他人改动，默认不 push、不打包。",
+      "category": "规范/开发规范",
+      "source": "user",
+      "source_input_ids": [
+        "IN-20261230-144043-0002"
+      ],
+      "source_quotes": [
+        "为了避免不同的小时任务同时运行相互影响，每个小时任务建议都从 main 分支创建自己的分支（创建时确保main分支没有正在被修改），修复缺陷在自己的分支中进行，整个任务的缺陷都修复完成并验证后再将分支合并到main 分支"
+      ],
+      "related_intents": [
+        {
+          "id": "INT-0065",
+          "relation": "refines"
+        }
+      ],
+      "status": "enable",
+      "superseded_by": [],
+      "supersedes": [],
+      "incorporation_docs": [
+        "docs/development-guide.md",
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/docs-index.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md"
+      ],
+      "implementation": {
+        "status": "done",
+        "note": "已更新每小时 TAPD 缺陷扫描自动化 prompt（aut_2c52806f9001ZFqKaRiuRnYaQt）启用分支隔离流程，并在本次收尾将首批缺陷分支与流程更新分支合并回 main。",
+        "docs": [
+          "docs/development-guide.md"
+        ]
+      },
+      "source_job_id": "JOB-20261230-144043-0002-I",
+      "created_at": "2026-12-30T14:50:00+08:00",
+      "updated_at": "2026-12-30T14:50:00+08:00"
     }
   ]
 }
