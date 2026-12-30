@@ -2,13 +2,15 @@
 use std::time::Instant;
 
 #[cfg(target_os = "macos")]
+use crate::cleanup::{CleanupGroup, RiskLevel, ScanItemStatus, ScanRuleResult};
+#[cfg(target_os = "macos")]
 use crate::cleanup::{CleanupSourceBlockReason, CleanupSourceDetail};
 #[cfg(target_os = "macos")]
 use crate::filesystem::metadata::diagnostic_path;
 use crate::{
     cleanup::{
         source_selection::SourceScope, CleanupActionKind, CleanupActionReason, CleanupActionResult,
-        CleanupActionStatus, CleanupGroup, RiskLevel, ScanItemStatus, ScanRuleResult,
+        CleanupActionStatus,
     },
     shared::operation::OperationGuard,
     system_inventory::SystemInventorySnapshot,
@@ -1409,15 +1411,6 @@ mod platform {
 pub(crate) use platform::{execute, preview};
 
 #[cfg(not(target_os = "macos"))]
-pub(crate) fn preview(
-    _inventory: &SystemInventorySnapshot,
-    _is_cancelled: &(dyn Fn() -> bool + Sync),
-    _report_path: &(dyn Fn(&std::path::Path) + Sync),
-) -> ScanRuleResult {
-    not_applicable_rule(0)
-}
-
-#[cfg(not(target_os = "macos"))]
 pub(crate) fn execute(
     _inventory: &SystemInventorySnapshot,
     _source_scope: Option<&SourceScope>,
@@ -1437,6 +1430,7 @@ pub(crate) fn execute(
     }
 }
 
+#[cfg(target_os = "macos")]
 pub(crate) fn limited_rule(elapsed_ms: u64) -> ScanRuleResult {
     ScanRuleResult {
         rule_id: CLEANER_ID.to_string(),
@@ -1450,29 +1444,6 @@ pub(crate) fn limited_rule(elapsed_ms: u64) -> ScanRuleResult {
         available: true,
         selectable: false,
         status: ScanItemStatus::Limited,
-        running_processes: Vec::new(),
-        requires_app_close: false,
-        sources: Vec::new(),
-        source_count: 0,
-        sources_truncated: false,
-        scan_elapsed_ms: elapsed_ms,
-    }
-}
-
-#[cfg(not(target_os = "macos"))]
-fn not_applicable_rule(elapsed_ms: u64) -> ScanRuleResult {
-    ScanRuleResult {
-        rule_id: CLEANER_ID.to_string(),
-        category: crate::cleanup::CleanupCategory::ApplicationOptimization,
-        group: CleanupGroup::ApplicationOptimization,
-        risk: RiskLevel::Recoverable,
-        default_selected: false,
-        recommended_selected: false,
-        bytes: 0,
-        file_count: 0,
-        available: false,
-        selectable: false,
-        status: ScanItemStatus::NotApplicable,
         running_processes: Vec::new(),
         requires_app_close: false,
         sources: Vec::new(),

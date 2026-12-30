@@ -1,7 +1,7 @@
 # Tasks Status Context
 
 - 最后更新：2026-12-30
-- 当前执行节点：T36（已完成）；CL-001 ~ CL-036 与 T18~T36 已完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像；CL-032/034/035 批次 TAPD 缺陷已处理（13 项已解决、1 项产品设计拒绝）；CL-036 已生成 ARM64 测试安装包；TAPD 小时任务独立分支流程已启用
+- 当前执行节点：T37（已完成）；CL-001 ~ CL-037 与 T18~T37 已完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像；TAPD 累计 14 项已解决、1 项产品设计拒绝；CL-036 已生成 ARM64 测试安装包；CL-037 已修复 Windows 展示 Mac 应用优化分类；TAPD 小时任务独立分支流程已启用
 
 ## 任务状态
 
@@ -45,6 +45,7 @@
 | T34 | t-034 | completed | CL-034 TAPD 第二批缺陷修复：2447 取消卸载 toast 旧描述、2445 暗色按钮对比度、2444 反馈端点 404、2442 界面链接错误；定向 Vitest 4 文件/121 用例、vue-tsc/ESLint/Prettier/i18n/style 门禁、Rust feedback 12 passed；TAPD 已解决；未打包/未 push |
 | T35 | t-035 | completed | CL-035 TAPD 第三批缺陷处理：2453 更新 11 语言不可清理提示文案、2451 修复深度清理全选无法取消、2450 判定产品设计如此已拒绝（by_design）；定向 Vitest 2 文件/18 用例、vue-tsc/ESLint/Prettier/i18n/style 门禁通过；未打包/未 push |
 | T36 | t-036 | completed | CL-036 缺陷修复后打包验证：`pnpm build:frontend` 与 ARM64 release/NSIS 构建通过，生成 `dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe`（18,771,583 字节，SHA-256 `BD2CABCF...89A571`，NotSigned）；NSIS hooks 10 passed；静默安装冒烟触发 UAC 未完成；未 push/未发布 Release |
+| T37 | t-037 | completed | CL-037 TAPD 2454 修复：macOS 通用二进制优化规则仅在 macOS 加入 Core 扫描/limited 回退，Windows 不再显示“应用优化”；Core cleaners 定向 5 passed/2 ignored、fmt/clippy 通过；TAPD 已解决；未打包/未 push |
 
 ## 检查点
 
