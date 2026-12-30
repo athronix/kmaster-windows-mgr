@@ -846,7 +846,7 @@ onBeforeUnmount(() => {
   place-items: center;
   border-radius: 50%;
   background: var(--success);
-  color: var(--primary-foreground);
+  color: var(--control-primary-foreground);
 }
 
 .hero-summary {
@@ -934,11 +934,12 @@ onBeforeUnmount(() => {
   padding: 0 20px;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--control-primary) 82%, var(--primary-foreground)) 0%,
+    color-mix(in srgb, var(--control-primary) 82%, var(--control-primary-foreground)) 0%,
     var(--control-primary) 100%
   );
   box-shadow: 0 5px 14px color-mix(in srgb, var(--control-primary) 22%, transparent);
-  color: var(--primary-foreground);
+  /* Control primary is fixed brand blue in every theme; pair it with its fixed foreground. */
+  color: var(--control-primary-foreground);
   font: inherit;
   font-size: 17px;
   font-weight: 600;

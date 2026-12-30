@@ -21,7 +21,9 @@ const MAX_ATTACHMENT_BYTES: usize = 10 * 1024 * 1024;
 const MAX_LOG_FILE_COUNT: usize = 3;
 const FEEDBACK_CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 const FEEDBACK_REQUEST_TIMEOUT: Duration = Duration::from_secs(60);
-const PRODUCTION_FEEDBACK_URL: &str = "https://sanway.tech/api/v1/feedbacks";
+// Keep feedback on the live first-party service endpoint; the brand site does
+// not host this API, so pointing here would fail every submission with 404.
+const PRODUCTION_FEEDBACK_URL: &str = "https://mangodisk.app/api/v1/feedbacks";
 
 #[derive(Debug)]
 pub enum FeedbackError {
@@ -640,6 +642,14 @@ mod tests {
             assert!(requests[0].contains("multipart/form-data; boundary="));
             assert!(requests[0].contains("fixture"));
         }
+    }
+
+    #[test]
+    fn production_feedback_endpoint_targets_the_live_service() {
+        assert_eq!(
+            PRODUCTION_FEEDBACK_URL,
+            "https://mangodisk.app/api/v1/feedbacks"
+        );
     }
 
     #[test]

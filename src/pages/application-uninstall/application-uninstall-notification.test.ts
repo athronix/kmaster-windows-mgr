@@ -179,16 +179,14 @@ describe.each(Object.keys(messages) as (keyof typeof messages)[])('uninstall res
   it('uses a single clear message for confirmed cancellation and preparation cancellation', async () => {
     const wrapper = render(locale);
     await wrapper.setProps({ lastResult: result(['cancelled']) });
-    expect(toast.info).toHaveBeenLastCalledWith(
-      messages[locale].applicationUninstall.cancelledTitle,
-      expect.not.objectContaining({ description: expect.anything() })
-    );
+    const resultCall = vi.mocked(toast.info).mock.lastCall!;
+    expect(resultCall[0]).toBe(messages[locale].applicationUninstall.cancelledTitle);
+    expect(resultCall[1]).toHaveProperty('description', undefined);
     expect(toast.warning).not.toHaveBeenCalled();
     await wrapper.setProps({ cancellationRevision: 1 });
-    expect(toast.info).toHaveBeenLastCalledWith(
-      messages[locale].applicationUninstall.cancelledTitle,
-      expect.not.objectContaining({ description: expect.anything() })
-    );
+    const cancelCall = vi.mocked(toast.info).mock.lastCall!;
+    expect(cancelCall[0]).toBe(messages[locale].applicationUninstall.cancelledTitle);
+    expect(cancelCall[1]).toHaveProperty('description', undefined);
     wrapper.unmount();
   });
 

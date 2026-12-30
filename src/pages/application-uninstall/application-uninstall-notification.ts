@@ -69,6 +69,8 @@ export function applicationUninstallNotification(
       : cancelledApplications || continuingApplications
         ? ('info' as const)
         : ('success' as const),
-    options: { ...(details.length ? { description: details.join(' · ') } : {}), id: UNINSTALL_RESULT_TOAST_ID },
+    // Always carry the description key: vue-sonner merges updates by id, so
+    // omitting it would retain a stale description from an earlier result toast.
+    options: { description: details.length ? details.join(' · ') : undefined, id: UNINSTALL_RESULT_TOAST_ID },
   };
 }
