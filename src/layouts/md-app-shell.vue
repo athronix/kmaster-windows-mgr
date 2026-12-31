@@ -20,6 +20,7 @@ import {
   isPageAvailableOnPlatform,
   isSystemToolsPage,
   PAGE_IDS,
+  residentDestinationPage,
   resizeSidebarLayout,
   toggleSidebarLayout,
 } from '@/lib/models/shell/application-shell';
@@ -429,13 +430,8 @@ async function handleResidentDestination(destination: ResidentDestination) {
     if (await navigate(PAGE_IDS.settings)) displaySettingsRevision.value += 1;
     return;
   }
-  await navigate(
-    destination === 'applications'
-      ? PAGE_IDS.applicationUninstall
-      : destination === 'settings'
-        ? PAGE_IDS.settings
-        : PAGE_IDS.memoryCleanup
-  );
+  const page = residentDestinationPage(destination);
+  if (page) await navigate(page);
 }
 
 async function connectWindowNavigation() {

@@ -4255,6 +4255,7 @@
     "forceQuitCompleted": "应用已结束",
     "forceQuitStillRunning": "仍有进程在运行",
     "forceQuitBlocked": "无法强制结束此应用",
+    "forceQuitUnavailable": "无法结束此应用",
     "forceQuitFailed": "结束应用失败",
     "quitOptions": "退出选项",
     "forceQuitTitle": "强制结束 {name}？",

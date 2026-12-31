@@ -198,3 +198,8 @@
 - 构建：`pnpm build:frontend` 通过（82 JS chunks / 11 locale chunks）；使用 ARM64 工具链、现成 PE ARM64 release 特权 helper、占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND` 与关闭 updater 签名产物的临时 override 执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`，release 编译约 12m49s 通过。
 - 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,766,388 字节，SHA-256 `D4C08DC669ACA510AD9B4EBDD75990EDCC54C9BA81EB5DD80CFD67FEE5286E7C`，`NotSigned`；`KmasterMgr.exe` 46,448,640 字节，版本 `1.1.1`，PE ARM64，SHA-256 `D750294BEE71C7BE912E57943B169F19EB2C647AD71A8855CAD57167A55519C7`；原 v1.1.1 发布包 `dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 保留未覆盖。
 - 验证：NSIS 安装目录/升级场景测试 10 passed；产物与 `KmasterMgr.exe` 均确认 ARM64，签名状态 `NotSigned`；未执行管理员安装/UAC 冒烟，未 push/未发布 Release。
+
+## 16. CL-039 TAPD 2459/2458 缺陷修复（2026-12-31）
+
+- 修复：2458 托盘监控窗两处“深度清理”按钮目的地 `cleanup` 通过 `residentDestinationPage` 映射到 `PAGE_IDS.cleanup`，主窗口正确打开清理加速“深度清理”tab；2459 强制结束结果在应用列表层持久展示（成功 `status`、失败 `alert`），即使刷新样本移除/重建行仍可看到结果，并新增 11 种语言 `monitoring.forceQuitUnavailable` 文案明确提示无法结束受保护/跨用户会话进程。
+- 验证：前端定向 Vitest 2 文件 / 140 用例通过（新增目的地映射与强制结束失败反馈回归测试）；全量 `vitest run --coverage` 268 文件 / 2845 用例通过（Statements 87.64%、Branches 85.78%、Functions 92.25%、Lines 89.79%）；`vue-tsc --build --force`、ESLint `--max-warnings 0`、Prettier、`check:i18n`、`check:source-language`、`check:style-system`、`check:source-architecture`、`pnpm build:frontend`（82 JS chunks / 11 locale chunks）与 `check-build-output` 通过；`cargo fmt --all -- --check` 与 `cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core`（lib 1051 passed / 132 ignored，集成测试 7 passed）通过；未修改 Rust，未重新打包、未 push。

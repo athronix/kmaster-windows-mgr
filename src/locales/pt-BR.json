@@ -4255,6 +4255,7 @@
     "forceQuitCompleted": "Aplicativo encerrado",
     "forceQuitStillRunning": "Alguns processos ainda estão em execução",
     "forceQuitBlocked": "Não é possível forçar o encerramento deste aplicativo",
+    "forceQuitUnavailable": "Não é possível encerrar este aplicativo",
     "forceQuitFailed": "Não foi possível encerrar o aplicativo",
     "quitOptions": "Opções de encerramento",
     "forceQuitTitle": "Forçar o encerramento de {name}?",

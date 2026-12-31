@@ -4255,6 +4255,7 @@
     "forceQuitCompleted": "Application arrêtée",
     "forceQuitStillRunning": "Certains processus sont encore actifs",
     "forceQuitBlocked": "Cette application ne peut pas être arrêtée de force",
+    "forceQuitUnavailable": "Impossible de fermer cette application",
     "forceQuitFailed": "Impossible d’arrêter l’application",
     "quitOptions": "Options de fermeture",
     "forceQuitTitle": "Forcer {name} à quitter ?",

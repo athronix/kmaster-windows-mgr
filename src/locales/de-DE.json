@@ -4255,6 +4255,7 @@
     "forceQuitCompleted": "Anwendung beendet",
     "forceQuitStillRunning": "Einige Prozesse laufen noch",
     "forceQuitBlocked": "Diese Anwendung kann nicht sofort beendet werden",
+    "forceQuitUnavailable": "Diese Anwendung kann nicht beendet werden",
     "forceQuitFailed": "Anwendung konnte nicht beendet werden",
     "quitOptions": "Optionen zum Beenden",
     "forceQuitTitle": "{name} sofort beenden?",

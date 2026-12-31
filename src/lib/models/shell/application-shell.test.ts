@@ -9,6 +9,7 @@ import {
   NAV_ITEMS,
   navItemsForPlatform,
   PAGE_IDS,
+  residentDestinationPage,
   resizeSidebarLayout,
   SYSTEM_TOOL_TABS,
   toggleSidebarLayout,
@@ -118,5 +119,14 @@ describe('application shell layout', () => {
     for (const platform of ['macos', 'windows']) {
       expect(navItemsForPlatform(platform)).toEqual(NAV_ITEMS);
     }
+  });
+
+  it('maps resident tray shortcuts to the matching main-window page', () => {
+    expect(residentDestinationPage('cleanup')).toBe(PAGE_IDS.cleanup);
+    expect(residentDestinationPage('applications')).toBe(PAGE_IDS.applicationUninstall);
+    expect(residentDestinationPage('settings')).toBe(PAGE_IDS.settings);
+    expect(residentDestinationPage('displaySettings')).toBe(PAGE_IDS.settings);
+    expect(residentDestinationPage('main')).toBeNull();
+    expect(residentDestinationPage('about')).toBeNull();
   });
 });

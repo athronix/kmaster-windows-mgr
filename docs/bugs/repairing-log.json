@@ -1,5 +1,148 @@
 [
   {
+    "bug_id": "1130234906001002459",
+    "title": "[V1.1.0][ARM] 托盘监控窗内,强制结束爱奇艺进程无成功或失败提示,且进程未被结束",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002459",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-31T10:11:54+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。截图日志显示对 QiyiService.exe 执行强制结束时 windows_application_close_finished 的 observed_process_count/attempted_process_count/requested_process_count 均为 0，Core 返回 status=Unavailable 且进程仍在运行；同时前端强制结束结果仅保存在展开行的 forceStatus 中，刷新样本导致行移除/重建后结果丢失，且 unavailable 复用了含义模糊的“不可用”文案，用户看不到明确成功/失败提示。该进程不在当前用户会话可终止范围内（Windows 安全边界会排除其他用户/会话进程），无法在非提权路径安全结束，但必须明确提示失败。",
+    "status_history": [
+      {
+        "time": "2026-12-31T10:11:54+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-31T10:19:00+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，评论说明强制结束匹配 0 进程且结果反馈缺失/不明确"
+      },
+      {
+        "time": "2026-12-31T10:48:00+08:00",
+        "status": "已解决",
+        "note": "新增列表级持久结果提示与 11 语言“无法结束此应用”文案并完成验证"
+      }
+    ],
+    "fix": {
+      "root_cause": "QiyiService.exe 不在当前用户会话可终止范围内，Windows 进程控制按既有安全边界排除其他用户/会话进程，导致强制结束匹配 0 个进程并返回 Unavailable；前端仅将 forceStatus 显示在展开行内，强制结束后的进程刷新可能移除/重建行导致状态丢失，且 unavailable 文案“不可用”未明确表达无法结束。",
+      "solution": "在应用列表层保存并持久展示最近一次强制结束结果（completed 使用 role=status，其余状态使用 role=alert），即使刷新后行被移除/重建也能看到结果；新增 11 种语言 monitoring.forceQuitUnavailable 文案“无法结束此应用”，行内与列表提示统一使用；保留 Windows 跨用户/会话进程安全边界，不越权结束系统或其他用户进程。",
+      "changed_files": [
+        "src/pages/tray-panel/components/md-application-resource-row.vue",
+        "src/pages/tray-panel/components/md-application-resource-list.vue",
+        "src/pages/tray-panel/tray-panel-component.test.ts",
+        "src/locales/de-DE.json",
+        "src/locales/en-US.json",
+        "src/locales/es-ES.json",
+        "src/locales/fr-FR.json",
+        "src/locales/ja-JP.json",
+        "src/locales/ko-KR.json",
+        "src/locales/pt-BR.json",
+        "src/locales/ru-RU.json",
+        "src/locales/tr-TR.json",
+        "src/locales/zh-CN.json",
+        "src/locales/zh-TW.json",
+        "scripts/check-build-output.mjs"
+      ],
+      "verification": [
+        "pnpm exec vitest run src/lib/models/shell/application-shell.test.ts src/pages/tray-panel/tray-panel-component.test.ts → 2 文件 / 140 用例通过（含新增“刷新后移除行仍保留强制结束失败提示”回归测试）",
+        "全量 vitest run --coverage → 268 文件 / 2845 用例通过（Statements 87.64%、Branches 85.78%、Functions 92.25%、Lines 89.79%）",
+        "pnpm type-check、ESLint --max-warnings 0、Prettier --check、pnpm check:i18n、check:source-language、check:style-system、check:source-architecture 通过",
+        "pnpm build:frontend 通过（82 JS chunks / 11 locale chunks，check-build-output 通过，按实测更新受影响 locale 预算）",
+        "cargo fmt --all -- --check 通过；未修改 Rust；未重新打包安装包",
+        "cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core → lib 1051 passed / 132 ignored，集成测试 7 passed，其余 ignored"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-31T10:15:00+08:00",
+        "action": "查看缺陷描述与截图日志，确认 QiyiService.exe 强制结束 status=Unavailable 且匹配进程数 0，定位 Windows 跨用户/会话安全边界与前端行内反馈丢失路径"
+      },
+      {
+        "time": "2026-12-31T10:19:00+08:00",
+        "action": "判定为真 bug，在 TAPD 评论判定依据并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-31T10:21:00+08:00",
+        "action": "实现列表级强制结束结果提示、行级结果事件与 11 语言 forceQuitUnavailable 文案，新增回归测试"
+      },
+      {
+        "time": "2026-12-31T10:48:00+08:00",
+        "action": "定向/全量测试、类型/静态门禁与前端构建通过后添加修复方案评论并更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-31T10:48:00+08:00",
+    "updated_at": "2026-12-31T10:48:00+08:00"
+  },
+  {
+    "bug_id": "1130234906001002458",
+    "title": "[V1.1.0][ARM] 托盘监控菜单 两处\"深度清理\"按钮点击后跳转\"清理加速\"模块没有打开\"深度清理\"tab",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002458",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-31T10:08:21+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。托盘监控窗概览卡片与磁盘详情的两处“深度清理”按钮均调用 navigate('cleanup') 并发送 cleanup 目的地，但主窗口 handleResidentDestination 将所有非 applications/settings/displaySettings 的目的地都映射到 PAGE_IDS.memoryCleanup（清理加速默认内存清理页），未映射到 PAGE_IDS.cleanup（深度清理 tab）。",
+    "status_history": [
+      {
+        "time": "2026-12-31T10:08:21+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-31T10:19:00+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，评论说明 cleanup 目的地被错误映射为 memoryCleanup"
+      },
+      {
+        "time": "2026-12-31T10:48:00+08:00",
+        "status": "已解决",
+        "note": "抽取 residentDestinationPage 映射并新增单测，完成验证"
+      }
+    ],
+    "fix": {
+      "root_cause": "md-app-shell.vue 的 handleResidentDestination 使用嵌套三元表达式，cleanup 目的地落入最后的默认分支 PAGE_IDS.memoryCleanup，导致托盘两处深度清理入口打开清理加速默认 tab 而非深度清理 tab。",
+      "solution": "在 application-shell 模型新增纯函数 residentDestinationPage，显式映射 cleanup→PAGE_IDS.cleanup、applications→PAGE_IDS.applicationUninstall、settings/displaySettings→PAGE_IDS.settings、main/about→null；主窗口 handleResidentDestination 复用该映射，并新增目的地映射单元测试。",
+      "changed_files": [
+        "src/lib/models/shell/application-shell.ts",
+        "src/lib/models/shell/application-shell.test.ts",
+        "src/layouts/md-app-shell.vue"
+      ],
+      "verification": [
+        "pnpm exec vitest run src/lib/models/shell/application-shell.test.ts src/pages/tray-panel/tray-panel-component.test.ts → 2 文件 / 140 用例通过（含新增托盘目的地映射测试）",
+        "全量 vitest run --coverage → 268 文件 / 2845 用例通过",
+        "pnpm type-check、ESLint --max-warnings 0、Prettier --check、pnpm check:i18n、check:source-language、check:style-system、check:source-architecture 通过",
+        "pnpm build:frontend 通过（82 JS chunks / 11 locale chunks）；未修改 Rust；未重新打包安装包",
+        "cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core → lib 1051 passed / 132 ignored，集成测试 7 passed，其余 ignored"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-31T10:15:00+08:00",
+        "action": "查看缺陷描述与截图，追踪托盘两处 cleanup 按钮、ResidentDestination 类型与主窗口 handleResidentDestination 映射"
+      },
+      {
+        "time": "2026-12-31T10:19:00+08:00",
+        "action": "判定为真 bug，在 TAPD 评论判定依据并更新状态为接受/处理"
+      },
+      {
+        "time": "2026-12-31T10:20:00+08:00",
+        "action": "新增 residentDestinationPage 映射并接入主窗口，补充目的地映射单测"
+      },
+      {
+        "time": "2026-12-31T10:48:00+08:00",
+        "action": "测试、静态门禁与前端构建通过后添加修复方案评论并更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-31T10:48:00+08:00",
+    "updated_at": "2026-12-31T10:48:00+08:00"
+  },
+  {
     "bug_id": "1130234906001002454",
     "title": "[V1.1.0][ARM] 深度清理- 应用优化 功能模块为Mac系统设计,在铠大师win虚拟机不适用,建议去除该功能列表展示",
     "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002454",

@@ -1,8 +1,8 @@
 {
-  "active_turn": true,
-  "last_event": "UserPromptSubmit",
-  "last_event_at": "2026-12-30T19:15:38+08:00",
-  "last_input_id": "IN-20261230-191538-0004",
+  "active_turn": false,
+  "last_event": "session.execution.succeeded",
+  "last_event_at": "2026-12-31T10:55:51+08:00",
+  "last_input_id": null,
   "seq_date": "20261230",
   "seq_today": 4,
   "sessions": {
@@ -19,15 +19,81 @@
       "last_input_id": null
     },
     "ses_d6377461dffddEeqdvyEV1lEKK": {
-      "active_turn": true,
-      "last_event": "UserPromptSubmit",
-      "last_event_at": "2026-12-30T19:15:38+08:00",
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-31T09:14:41+08:00",
       "last_input_id": "IN-20261230-191538-0004"
     },
     "ses_d5f70bb89ffdxtT3VS6mwhdIYj": {
       "active_turn": false,
       "last_event": "session.execution.succeeded",
       "last_event_at": "2026-12-28T15:15:28+08:00",
+      "last_input_id": null
+    },
+    "ses_d36253a80ffe3vvAfbsslDL1sp": {
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-31T10:55:51+08:00",
+      "last_input_id": null
+    },
+    "ses_d360c8e6dffdq0GKa3QPMwquVt": {
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-31T10:45:42+08:00",
+      "last_input_id": null
+    },
+    "ses_d360c8e16ffebt4rT5hxtFVzrR": {
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-31T10:45:56+08:00",
+      "last_input_id": null
+    },
+    "ses_d360c8e53ffe8nmiOVQdiRnt1s": {
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-31T10:46:21+08:00",
+      "last_input_id": null
+    },
+    "ses_d360c8e55ffes1Dh0vx9Q7ufGv": {
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-31T10:46:51+08:00",
+      "last_input_id": null
+    },
+    "ses_d360c8e18ffeHMPmuzpj7gwGv8": {
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-31T10:47:14+08:00",
+      "last_input_id": null
+    },
+    "ses_d360c8e98ffeVPnCqJ6pl0Xkqh": {
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-31T10:48:18+08:00",
+      "last_input_id": null
+    },
+    "ses_d360c8e68ffec5Vf3FKJQNKTV5": {
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-31T10:48:34+08:00",
+      "last_input_id": null
+    },
+    "ses_d360c8e6cffemFKIFTiBQgiFaT": {
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-31T10:49:50+08:00",
+      "last_input_id": null
+    },
+    "ses_d360c8e6bffewYQTIjMOK483wc": {
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-31T10:53:11+08:00",
+      "last_input_id": null
+    },
+    "ses_d360c8e93ffeogobg16n8Oh4Sd": {
+      "active_turn": false,
+      "last_event": "session.execution.succeeded",
+      "last_event_at": "2026-12-31T10:54:12+08:00",
       "last_input_id": null
     }
   }

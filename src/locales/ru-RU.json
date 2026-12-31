@@ -4255,6 +4255,7 @@
     "forceQuitCompleted": "Приложение завершено",
     "forceQuitStillRunning": "Некоторые процессы ещё работают",
     "forceQuitBlocked": "Это приложение нельзя завершить принудительно",
+    "forceQuitUnavailable": "Не удалось завершить это приложение",
     "forceQuitFailed": "Не удалось завершить приложение",
     "quitOptions": "Варианты завершения",
     "forceQuitTitle": "Принудительно завершить {name}?",

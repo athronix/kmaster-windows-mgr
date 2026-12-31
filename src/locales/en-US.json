@@ -4255,6 +4255,7 @@
     "forceQuitCompleted": "Application ended",
     "forceQuitStillRunning": "Some processes are still running",
     "forceQuitBlocked": "This application cannot be force quit",
+    "forceQuitUnavailable": "This application cannot be ended",
     "forceQuitFailed": "Could not end the application",
     "quitOptions": "Quit options",
     "forceQuitTitle": "Force quit {name}?",
