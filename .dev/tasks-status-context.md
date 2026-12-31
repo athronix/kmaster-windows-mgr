@@ -1,7 +1,7 @@
 # Tasks Status Context
 
-- 最后更新：2026-12-30
-- 当前执行节点：T38（已完成）；CL-001 ~ CL-038 与 T18~T38 已完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像；TAPD 累计 14 项已解决、1 项产品设计拒绝；CL-038 最新测试安装包已包含 CL-037 修复；TAPD 小时任务独立分支与无缺陷按需打包流程已启用
+- 最后更新：2026-12-31
+- 当前执行节点：T44（已完成）；CL-001 ~ CL-044 与 T18~T44 已完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像；TAPD 累计 19 项已解决、1 项产品设计拒绝（共 20 条记录）；最新测试包为 CL-044 构建的 `dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe`（18,779,347 字节，SHA-256 `F8EE32A5252BE413469CAFEDF7CF872F4C9646B1451F44B3D3B0C9F5F50051DC`）；小时任务自动台账元数据白名单已包含 `inbox.jsonl` 与 `transcripts/`
 
 ## 任务状态
 
@@ -47,6 +47,12 @@
 | T36 | t-036 | completed | CL-036 缺陷修复后打包验证：`pnpm build:frontend` 与 ARM64 release/NSIS 构建通过，生成 `dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe`（18,771,583 字节，SHA-256 `BD2CABCF...89A571`，NotSigned）；NSIS hooks 10 passed；静默安装冒烟触发 UAC 未完成；未 push/未发布 Release |
 | T37 | t-037 | completed | CL-037 TAPD 2454 修复：macOS 通用二进制优化规则仅在 macOS 加入 Core 扫描/limited 回退，Windows 不再显示“应用优化”；Core cleaners 定向 5 passed/2 ignored、fmt/clippy 通过；TAPD 已解决；未打包/未 push |
 | T38 | t-038 | completed | CL-038 无新缺陷打包检查规则落地：更新自动化 prompt 与开发指南；在 main 重建包含 CL-037 的 ARM64 测试包 `KmasterMgr-1.1.1-arm64-test-setup.exe`（18,766,388 字节，SHA-256 `D4C08DC6...286E7C`，NotSigned）；NSIS hooks 10 passed；未 push/未发布 Release |
+| T39 | t-039 | completed | CL-039 TAPD 第五批缺陷修复：2459 强制结束提示持久化+11 语言无法结束提示，2458 托盘深度清理跳转 cleanup tab；定向测试与前端门禁通过，TAPD 已解决；提交 cb38098d 合并 b54282ba；未 push |
+| T40 | t-040 | completed | CL-040 TAPD 2460 修复：清理扫描/执行对声明式文件系统规则应用完整路径排除，前端统一校验传递，11 语言提示更新；前端与 Core（1053 passed/132 ignored，集成 7 passed）验证通过，TAPD 已解决；提交 596603b4 合并 fc97c9ed |
+| T41 | t-041 | completed | CL-041 无新缺陷小时任务打包检查：main 重建包含 CL-039/CL-040 的 ARM64 测试包 18,777,203 字节 SHA-256 `B1175F78...7C4A6A`，NotSigned，NSIS hooks 10 passed；文档提交 b72fe9d9 |
+| T42 | t-042 | completed | CL-042 TAPD 第七批缺陷修复：2465 卸载未知大小显示未知/Unknown，2464 隐私历史带单位显示与专属详情标签，11 语言与 locale 预算更新；前端 270 文件/2851 用例通过，TAPD 已解决；提交 46b551f6 合并 c4686d16 |
+| T43 | t-043 | completed | CL-043 无新缺陷小时任务打包检查：main 重建包含 CL-042 的 ARM64 测试包 18,774,265 字节 SHA-256 `CD78015E...816CE8`，NotSigned，NSIS hooks 10 passed；文档提交 349e79f6 |
+| T44 | t-044 | completed | CL-044 用户确认台账白名单更新（INT-0069，提交 7cf05334）后要求重新打包：main 重建 ARM64 测试包 18,779,347 字节 SHA-256 `F8EE32A5...50051DC`，KmasterMgr.exe PE ARM64，NotSigned，NSIS hooks 10 passed；文档提交 a5e63114 |
 
 ## 检查点
 

@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261231-182520-0005-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-31T18:25:20+08:00",
+  "input_id": "IN-20261231-182520-0005",
+  "input_ts": "2026-12-31T18:25:20+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-31T19:05:42+08:00",
+  "summary": "用户批准重新打包，已记录 INT-0070 并完成 ARM64 测试包重建、校验与文档提交"
+}

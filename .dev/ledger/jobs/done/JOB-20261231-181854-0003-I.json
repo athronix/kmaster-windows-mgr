@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261231-181854-0003-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-31T18:18:54+08:00",
+  "input_id": "IN-20261231-181854-0003",
+  "input_ts": "2026-12-31T18:18:54+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-31T19:05:41+08:00",
+  "summary": "用户要求详细解释工作区校验失败原因，属求证问句，无新意图"
+}

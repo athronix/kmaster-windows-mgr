@@ -1,0 +1,21 @@
+{
+  "job_id": "JOB-20261231-175014-0001-P",
+  "task": "progress",
+  "status": "done",
+  "created_at": "2026-12-31T17:50:14+08:00",
+  "updated_at": "2026-12-31T18:25:20+08:00",
+  "input_id": "IN-20261231-182520-0005",
+  "input_ts": "2026-12-31T18:25:20+08:00",
+  "kind_hint": "normal",
+  "since": "2026-12-30T19:15:38+08:00",
+  "until": "2026-12-31T18:25:20+08:00",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "transcript_paths": [
+    "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl"
+  ],
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-31T19:06:38+08:00",
+  "summary": "审计 2026-12-30T19:15~2026-12-31T18:25 进展：记录 CL-039~CL-044 缺陷修复、白名单规则更新与三次 ARM64 测试包重建（PRG-0040~0046），同步 .dev 文档"
+}

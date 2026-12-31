@@ -1,0 +1,15 @@
+{
+  "job_id": "JOB-20261231-182333-0004-I",
+  "task": "intent",
+  "status": "done",
+  "created_at": "2026-12-31T18:23:33+08:00",
+  "input_id": "IN-20261231-182333-0004",
+  "input_ts": "2026-12-31T18:23:33+08:00",
+  "kind_hint": "normal",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-31T19:05:42+08:00",
+  "summary": "用户选择方案 1，将 inbox/transcripts 纳入自动台账元数据白名单，已记录 INT-0069 并更新自动化规则与开发指南"
+}

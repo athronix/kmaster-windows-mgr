@@ -1,9 +1,9 @@
 # 项目开发状态
 
 - 当前版本：1.1.1
-- 最后更新：2026-12-30
+- 最后更新：2026-12-31
 - 当前场景：B 项目升级 / D 功能新增 / 移交
-- 当前阶段：CL-001 ~ CL-038 与 T18~T38 完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像（含 CL-030 默认第一以太网卡 IP、设置中心默认显示、自定义/动态令牌与 schemaVersion 2 兼容 v1）；ARM64 未签名发布包 `KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节 SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`；CL-032/034/035/037 合计 14 个 TAPD 缺陷已修复并记录于 `docs/bugs/repairing-log.json`（另 1 项按产品设计拒绝）；CL-038 最新测试包 `dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,766,388 字节 SHA-256 `D4C08DC669ACA510AD9B4EBDD75990EDCC54C9BA81EB5DD80CFD67FEE5286E7C`（含 CL-037 修复，未签名）；CL-033 每小时 TAPD 任务分支隔离流程与无缺陷按需打包规则已启用；发布阶段 Authenticode 签名、更新签名产物、管理员安装冒烟、x64 原生构建与真实任务栏/WebView2 冒烟及桌面 UI 人工确认未完成
+- 当前阶段：CL-001 ~ CL-044 与 T18~T44 完成；v1.1.1 已发布 GitHub/Gitee 并同步公开镜像；ARM64 未签名发布包 `KmasterMgr-1.1.1-arm64-setup.exe` 18,854,016 字节 SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`；TAPD 累计 19 项已解决、1 项按产品设计拒绝（共 20 条记录）；CL-044 最新测试包 `dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,779,347 字节 SHA-256 `F8EE32A5252BE413469CAFEDF7CF872F4C9646B1451F44B3D3B0C9F5F50051DC`（未签名）；每小时 TAPD 任务自动台账元数据白名单已补充 `inbox.jsonl` 与 `transcripts/`；发布阶段 Authenticode 签名、更新签名产物、管理员安装冒烟、x64 原生构建与真实任务栏/WebView2 冒烟及桌面 UI 人工确认未完成
 
 - 启动死锁修复（2026-12-24）：CL-019 部署后启动死锁（`boost_ball_set_visible` UI 线程创建 WebView）已改为异步工作线程并推送 `2083d307`；ARM64 未签名安装包已重建（17,311,228 字节，SHA-256 `BB6B0952E2C92D07EB7672D25DB6348572FB30C8386AC0DC4166778F2275DBDE`），本地运行验证主窗口渲染、托盘弹窗数据、悬浮球窗口创建与退出正常。
 
@@ -89,3 +89,11 @@
 - CL-025 已创建公开仓库 <https://gitee.com/sanway-tech/KmasterMgr> 并推送 v1.0.1 公开快照（源码、文档、release；排除 `.dev`/test 等研发过程文件），创建 tag 与 Release 并上传 ARM64 安装包附件；GitHub main 已同步至 `4a4e6035`。
 
 - CL-028 已推送 v1.1.0 到 GitHub（`eeb195a8`，tag/Release `v1.1.0`）并按公开镜像规范同步 Gitee `sanway-tech/KmasterMgr`（sanway-tech 账号，main `07db9f2`，tag/Release `v1.1.0`，仅源码/文档/release，含 ARM64 安装包 18,822,550 字节 SHA-256 `E0565D62...3DC1B76`）。
+
+
+- CL-039 第五批 TAPD 缺陷修复（2026-12-31）：2459 强制结束提示持久化并新增 11 语言“无法结束此应用”提示，2458 修复托盘“深度清理”跳转到清理加速深度清理 tab；定向测试与前端门禁通过，TAPD 已解决；提交 cb38098d 并合并 b54282ba；未 push。
+- CL-040 第六批 TAPD 缺陷修复（2026-12-31）：2460 让标准/含标准规则的自定义清理扫描与执行应用 cleanup 路径排除，前端统一校验并传递，11 语言提示更新；前端与 Core（lib 1053 passed/132 ignored，集成 7 passed）验证通过，TAPD 已解决；提交 596603b4 并合并 fc97c9ed。
+- CL-041 无新缺陷小时任务打包检查（2026-12-31）：在 main 重建包含 CL-039/CL-040 的 ARM64 测试包 18,777,203 字节 SHA-256 `B1175F78EE91630F549B0C5690093F9516AB1DC1DCD1E87A309FC6C6697C4A6A`（NotSigned），NSIS hooks 10 passed；文档提交 b72fe9d9。
+- CL-042 第七批 TAPD 缺陷修复（2026-12-31）：2465 卸载确认弹窗与底部已选大小识别未知大小显示“未知/Unknown”，2464 隐私历史列表带单位显示并改用隐私清理专属统计标签；11 语言、locale 预算与前端全量测试（270 文件/2851 用例）通过，TAPD 已解决；提交 46b551f6 并合并 c4686d16。
+- CL-043 无新缺陷小时任务打包检查（2026-12-31）：在 main 重建包含 CL-042 的 ARM64 测试包 18,774,265 字节 SHA-256 `CD78015E6BED93B428396736F7B8C6F6E88531C6EBFC41A731E18629BD816CE8`（NotSigned），NSIS hooks 10 passed；文档提交 349e79f6。
+- CL-044 用户要求重新打包（2026-12-31）：自动台账元数据工作区白名单更新（INT-0069，提交 7cf05334）后，用户批准在 main 重建 ARM64 测试包 18,779,347 字节 SHA-256 `F8EE32A5252BE413469CAFEDF7CF872F4C9646B1451F44B3D3B0C9F5F50051DC`（NotSigned），KmasterMgr.exe PE ARM64，NSIS hooks 10 passed；文档提交 a5e63114。

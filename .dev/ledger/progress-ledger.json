@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-30T19:33:10+08:00",
+  "updated_at": "2026-12-31T19:06:38+08:00",
   "meta": {
-    "next_progress_seq": 40,
-    "last_audit_job_id": "JOB-20261230-191538-0004-P",
-    "last_audit_input_id": "IN-20261230-191538-0004",
-    "last_audit_until": "2026-12-30T19:15:38+08:00",
+    "next_progress_seq": 47,
+    "last_audit_job_id": "JOB-20261231-175014-0001-P",
+    "last_audit_input_id": "IN-20261231-182520-0005",
+    "last_audit_until": "2026-12-31T18:25:20+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-30T19:15:38+08:00",
-        "last_audit_input_id": "IN-20261230-191538-0004",
-        "last_audit_job_id": "JOB-20261230-191538-0004-P",
+        "last_audit_until": "2026-12-31T18:25:20+08:00",
+        "last_audit_input_id": "IN-20261231-182520-0005",
+        "last_audit_job_id": "JOB-20261231-175014-0001-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -74,7 +74,12 @@
           "IN-20261230-115750-0001",
           "IN-20261230-144043-0002",
           "IN-20261230-162225-0003",
-          "IN-20261230-191538-0004"
+          "IN-20261230-191538-0004",
+          "IN-20261231-175014-0001",
+          "IN-20261231-181523-0002",
+          "IN-20261231-181854-0003",
+          "IN-20261231-182333-0004",
+          "IN-20261231-182520-0005"
         ]
       }
     }
@@ -1850,6 +1855,222 @@
       "created_at": "2026-12-30T19:40:00+08:00",
       "updated_at": "2026-12-30T19:40:00+08:00",
       "id": "PRG-0039"
+    },
+    {
+      "id": "PRG-0040",
+      "name": "CL-039 TAPD 2459/2458 修复",
+      "timestamp": "2026-12-31T19:25:00+08:00",
+      "period": {
+        "from": "2026-12-30T19:15:38+08:00",
+        "to": "2026-12-31T18:25:20+08:00"
+      },
+      "description": "处理 TAPD 第 2459/2458 号缺陷：托盘列表级持久显示强制结束成功/失败提示并新增 11 语言 monitoring.forceQuitUnavailable（保留 Windows 跨用户/会话进程保护边界）；新增 residentDestinationPage 映射使托盘两处“深度清理”跳转到清理加速深度清理 tab；新增/更新 Vitest 与 11 语言 locale 预算，前端全量 268 文件/2844 用例及 ESLint/Prettier/vue-tsc/i18n/style/build 门禁通过，TAPD 已解决；经 fix/tapd-20261231-1019 提交 cb38098d 并合并 b54282ba。",
+      "status": "done",
+      "related_files": [
+        "src/locales/zh-CN.json",
+        "src/pages/tray-panel/tray-panel-component.test.ts",
+        "src/lib/models/shell/application-shell.ts",
+        "docs/bugs/repairing-log.json"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0065"
+      ],
+      "synced_docs": [
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md",
+        ".dev/docs-index.md"
+      ],
+      "source_job_id": "JOB-20261231-175014-0001-P",
+      "created_at": "2026-12-31T19:25:00+08:00",
+      "updated_at": "2026-12-31T19:25:00+08:00"
+    },
+    {
+      "id": "PRG-0041",
+      "name": "CL-040 TAPD 2460 路径排除修复",
+      "timestamp": "2026-12-31T19:25:00+08:00",
+      "period": {
+        "from": "2026-12-30T19:15:38+08:00",
+        "to": "2026-12-31T18:25:20+08:00"
+      },
+      "description": "处理 TAPD 第 2460 号缺陷：Core 清理扫描/执行对声明式文件系统规则构造非空路径排除，使标准清理与含标准规则的自定义清理跳过匹配根及子目录；前端 cleanup-store 对标准与含标准规则的自定义范围统一读取校验并传递 cleanup 路径排除；11 语言更新 cleanupScopeHint/cleanupResultHint；前端全量 268 文件/2846 用例、定向 Vitest 49 用例、Core lib 1053 passed/132 ignored 与集成 7 passed、fmt/clippy/静态门禁通过，TAPD 已解决；经 fix/tapd-20261231-1117 提交 596603b4 并合并 fc97c9ed。",
+      "status": "done",
+      "related_files": [
+        "src-tauri/crates/kmastermgr-core/src/cleanup/scan.rs",
+        "src-tauri/crates/kmastermgr-core/src/cleanup/service.rs",
+        "src/stores/cleanup-store.ts",
+        "src/locales/zh-CN.json",
+        "docs/bugs/repairing-log.json"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0065"
+      ],
+      "synced_docs": [
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md",
+        ".dev/docs-index.md"
+      ],
+      "source_job_id": "JOB-20261231-175014-0001-P",
+      "created_at": "2026-12-31T19:25:00+08:00",
+      "updated_at": "2026-12-31T19:25:00+08:00"
+    },
+    {
+      "id": "PRG-0042",
+      "name": "CL-042 TAPD 2465/2464 修复",
+      "timestamp": "2026-12-31T19:25:00+08:00",
+      "period": {
+        "from": "2026-12-30T19:15:38+08:00",
+        "to": "2026-12-31T18:25:20+08:00"
+      },
+      "description": "处理 TAPD 第 2465/2464 号缺陷：2465 卸载确认弹窗和底部已选大小区域对 totalBytes===0 未知哨兵或包含未知大小选中项显示“未知/Unknown”而非“0 B”；2464 隐私清理历史列表数值列带单位（如“7 项”“1,263 条痕迹”），详情统计卡片使用隐私清理专属标签；11 语言文案与 check-build-output locale 预算同步；前端全量 270 文件/2851 用例、定向 Vitest 5 文件/33 用例、vue-tsc/ESLint/Prettier/i18n/style/build 门禁通过，TAPD 已解决；经 fix/tapd-20261231-1416 提交 46b551f6 并合并 c4686d16。",
+      "status": "done",
+      "related_files": [
+        "src/pages/application-uninstall/components/md-application-uninstall-plan-dialog.vue",
+        "src/pages/application-uninstall/index.vue",
+        "src/pages/history/index.vue",
+        "src/pages/history/components/md-history-detail-dialog.vue",
+        "scripts/check-build-output.mjs",
+        "docs/bugs/repairing-log.json"
+      ],
+      "task_node_code": "IMP.5",
+      "intent_ids": [
+        "INT-0065"
+      ],
+      "synced_docs": [
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md",
+        ".dev/docs-index.md"
+      ],
+      "source_job_id": "JOB-20261231-175014-0001-P",
+      "created_at": "2026-12-31T19:25:00+08:00",
+      "updated_at": "2026-12-31T19:25:00+08:00"
+    },
+    {
+      "id": "PRG-0043",
+      "name": "CL-041 CL-039/040 测试包重建",
+      "timestamp": "2026-12-31T19:25:00+08:00",
+      "period": {
+        "from": "2026-12-30T19:15:38+08:00",
+        "to": "2026-12-31T18:25:20+08:00"
+      },
+      "description": "无新缺陷小时任务检查发现 main（fc97c9ed）已合并 CL-039/CL-040 而上一测试包源码为 a148db2c；执行 pnpm build:frontend 与 ARM64 release/NSIS 打包（release 约 13m23s），产物 dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe 18,777,203 字节 SHA-256 B1175F78EE91630F549B0C5690093F9516AB1DC1DCD1E87A309FC6C6697C4A6A（NotSigned），KmasterMgr.exe PE ARM64；NSIS hooks 10 passed，保留原正式包；更新 docs/test-report.md 与 .dev/changed-log.md 并提交 b72fe9d9。",
+      "status": "done",
+      "related_files": [
+        "docs/test-report.md",
+        ".dev/changed-log.md"
+      ],
+      "task_node_code": "OPS.6",
+      "intent_ids": [
+        "INT-0067",
+        "INT-0068"
+      ],
+      "synced_docs": [
+        "docs/test-report.md",
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md",
+        ".dev/docs-index.md"
+      ],
+      "source_job_id": "JOB-20261231-175014-0001-P",
+      "created_at": "2026-12-31T19:25:00+08:00",
+      "updated_at": "2026-12-31T19:25:00+08:00"
+    },
+    {
+      "id": "PRG-0044",
+      "name": "CL-043 CL-042 测试包重建",
+      "timestamp": "2026-12-31T19:25:00+08:00",
+      "period": {
+        "from": "2026-12-30T19:15:38+08:00",
+        "to": "2026-12-31T18:25:20+08:00"
+      },
+      "description": "无新缺陷小时任务检查发现 main（c4686d16）已合并 CL-042 而上一测试包源码为 fc97c9ed；执行 pnpm build:frontend 与 ARM64 release/NSIS 打包（release 约 7m54s），产物 dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe 18,774,265 字节 SHA-256 CD78015E6BED93B428396736F7B8C6F6E88531C6EBFC41A731E18629BD816CE8（NotSigned），KmasterMgr.exe PE ARM64；NSIS hooks 10 passed，保留原正式包；更新 docs/test-report.md 与 .dev/changed-log.md 并提交 349e79f6。",
+      "status": "done",
+      "related_files": [
+        "docs/test-report.md",
+        ".dev/changed-log.md"
+      ],
+      "task_node_code": "OPS.6",
+      "intent_ids": [
+        "INT-0067",
+        "INT-0068"
+      ],
+      "synced_docs": [
+        "docs/test-report.md",
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md",
+        ".dev/docs-index.md"
+      ],
+      "source_job_id": "JOB-20261231-175014-0001-P",
+      "created_at": "2026-12-31T19:25:00+08:00",
+      "updated_at": "2026-12-31T19:25:00+08:00"
+    },
+    {
+      "id": "PRG-0045",
+      "name": "小时任务台账自动元数据白名单更新",
+      "timestamp": "2026-12-31T19:25:00+08:00",
+      "period": {
+        "from": "2026-12-30T19:15:38+08:00",
+        "to": "2026-12-31T18:25:20+08:00"
+      },
+      "description": "用户选择方案 1 放宽每小时 TAPD 缺陷任务工作区校验：将 .dev/ledger/inbox.jsonl 与 .dev/ledger/transcripts/ 连同 jobs/pending/、state.json 列为允许的自动台账元数据；更新自动化 prompt aut_2c52806f9001ZFqKaRiuRnYaQt 的 A1/B/无缺陷打包检查规则与 docs/development-guide.md 第 8 节；记录意图 INT-0069；提交 7cf05334。",
+      "status": "done",
+      "related_files": [
+        "docs/development-guide.md"
+      ],
+      "task_node_code": "STD.2",
+      "intent_ids": [
+        "INT-0069"
+      ],
+      "synced_docs": [
+        "docs/development-guide.md",
+        ".dev/changing-log.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md",
+        ".dev/docs-index.md"
+      ],
+      "source_job_id": "JOB-20261231-175014-0001-P",
+      "created_at": "2026-12-31T19:25:00+08:00",
+      "updated_at": "2026-12-31T19:25:00+08:00"
+    },
+    {
+      "id": "PRG-0046",
+      "name": "CL-044 用户批准重新打包 ARM64",
+      "timestamp": "2026-12-31T19:25:00+08:00",
+      "period": {
+        "from": "2026-12-30T19:15:38+08:00",
+        "to": "2026-12-31T18:25:20+08:00"
+      },
+      "description": "用户确认自动台账元数据白名单更新后批准立即重新打包；在 main（7cf05334）执行 pnpm build:frontend 与 ARM64 release/NSIS 打包（release 约 33m24s），生成 dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe 18,779,347 字节 SHA-256 F8EE32A5252BE413469CAFEDF7CF872F4C9646B1451F44B3D3B0C9F5F50051DC（NotSigned）；KmasterMgr.exe 46,318,592 字节 PE ARM64 SHA-256 44D05EB2761CD45B4378340D81C87F1A5D2AE30C7DFCC1050963C1294FAD3ECF、版本 1.1.1；原 v1.1.1 正式包保留；NSIS hooks 10 passed；记录意图 INT-0070，更新 docs/test-report.md 与 .dev/changed-log.md 并提交 a5e63114。",
+      "status": "done",
+      "related_files": [
+        "docs/test-report.md",
+        ".dev/changed-log.md"
+      ],
+      "task_node_code": "OPS.6",
+      "intent_ids": [
+        "INT-0070"
+      ],
+      "synced_docs": [
+        "docs/test-report.md",
+        ".dev/changed-log.md",
+        ".dev/changing-log.md",
+        ".dev/project-dev-status.md",
+        ".dev/tasks-status-context.md",
+        ".dev/docs-index.md"
+      ],
+      "source_job_id": "JOB-20261231-175014-0001-P",
+      "created_at": "2026-12-31T19:25:00+08:00",
+      "updated_at": "2026-12-31T19:25:00+08:00"
     }
   ]
 }

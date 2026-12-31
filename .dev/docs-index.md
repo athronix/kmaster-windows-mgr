@@ -1,7 +1,7 @@
 # 文档索引
 
 - 版本：v1.1.1
-- 最后更新：2026-12-30
+- 最后更新：2026-12-31
 
 ## 项目文档
 
@@ -113,3 +113,7 @@
 | 2026-12-25 | `docs/changes/CL-027-api-server-bind-config/`、`docs/api/API_DOC.md`、`docs/web-api.md`、`docs/interfaces.md`、`docs/architecture.md`、`docs/user-guide.md`、`docs/deployment-operations.md`、`docs/test-report.md`、`README.md`、`README.zh-CN.md` | CL-027 API Server 绑定 IP/端口配置中心化（默认 127.0.0.1:8765，保存后立即热应用/失败回滚）、访问地址/令牌展示与轮换；版本升级 1.1.0 并构建 ARM64 未签名包 | agent |
 | 2026-12-25 | GitHub Release `v1.1.0`、Gitee `sanway-tech/KmasterMgr`（main `b76ca0a`、tag/Release `v1.1.0`）、`docs/deployment-operations.md` | 推送 v1.1.0 到 GitHub 与 Gitee 公开镜像（仅源码/文档/release，sanway-tech 账号），上传 ARM64 安装包 | agent |
 | 2026-12-25 | `README.md`、`README.zh-CN.md`、`docs/README.md`、`docs/product-features.md`、`docs/user-guide.md`、`docs/test-plan.md`、`docs/test-points.md`、`docs/test-cases.md`、`docs/product-testing.md`、`docs/test-report.md` | CL-029 发布前文档完善：重点补充自 v1.0.1 以来 CL-026/CL-027 变化（概览常驻服务 API、API Server 绑定配置/热应用、访问地址/令牌展示与轮换），补充使用步骤、API/Token 操作与测试点/用例（TC-WEB-007~014） | agent |
+
+| 2026-12-31 | `docs/bugs/repairing-log.json`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/project-dev-status.md`、`.dev/tasks-status-context.md` | CL-039/CL-040/CL-042 TAPD 第五至七批缺陷修复（2458/2459/2460/2464/2465）判定、实现、验证与已解决记录；合并提交 b54282ba、fc97c9ed、c4686d16 | agent |
+| 2026-12-31 | `docs/test-report.md`、`.dev/changed-log.md`、`.dev/changing-log.md`、`.dev/project-dev-status.md`、`.dev/tasks-status-context.md` | CL-041/CL-043/CL-044 ARM64 测试包重建记录与产物校验（18,777,203 / 18,774,265 / 18,779,347 字节，NotSigned，NSIS hooks 10 passed）；提交 b72fe9d9、349e79f6、a5e63114 | agent |
+| 2026-12-31 | `docs/development-guide.md` | 小时 TAPD 任务工作区校验自动台账元数据白名单补充 `.dev/ledger/inbox.jsonl` 与 `.dev/ledger/transcripts/`（INT-0069）；提交 7cf05334 | agent |
