@@ -469,3 +469,13 @@
 - 构建：`pnpm build:frontend` 通过（82 JS chunks / 11 locale chunks）；使用 ARM64 工具链、现成 PE ARM64 release 特权 helper、占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND` 与临时 override 执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`，release 编译约 7m54s 通过。
 - 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,774,265 字节，SHA-256 `CD78015E6BED93B428396736F7B8C6F6E88531C6EBFC41A731E18629BD816CE8`，`NotSigned`；`target/aarch64-pc-windows-msvc/release/KmasterMgr.exe` 46,318,592 字节，版本 `1.1.1`，PE ARM64，SHA-256 `68D67905717B96BF7C2A15C0381987A2756C44805C5441B8CE35A44078F4F4E7`，`NotSigned`；原 v1.1.1 正式包保留未覆盖。
 - 验证：NSIS hooks 安装目录/升级场景测试 10 passed；`NotSigned`、PE ARM64 与版本校验通过；未执行管理员安装/UAC 冒烟，未 push、未发布 Release。
+
+## CL-044 用户要求重新打包 ARM64 测试包
+
+- 日期：2026-12-31
+- 类型：build / test / docs
+- 状态：已完成（测试包已更新；未签名）
+- 触发：用户确认自动台账元数据工作区校验规则更新后明确要求重新打包；`main` 当前 `7cf05334`（相对上一测试包源码 `c4686d16` 仅新增规则文档提交）。
+- 构建：`pnpm build:frontend` 通过（82 JS chunks / 11 locale chunks）；使用 ARM64 工具链、现成 PE ARM64 release 特权 helper、占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND` 与临时 override 执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`，release 编译约 33m24s 通过。
+- 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,779,347 字节，SHA-256 `F8EE32A5252BE413469CAFEDF7CF872F4C9646B1451F44B3D3B0C9F5F50051DC`，`NotSigned`；`target/aarch64-pc-windows-msvc/release/KmasterMgr.exe` 46,318,592 字节，版本 `1.1.1`，PE ARM64，SHA-256 `44D05EB2761CD45B4378340D81C87F1A5D2AE30C7DFCC1050963C1294FAD3ECF`，`NotSigned`；原 v1.1.1 正式包保留未覆盖。
+- 验证：NSIS hooks 安装目录/升级场景测试 10 passed；`NotSigned`、PE ARM64 与版本校验通过；未执行管理员安装/UAC 冒烟，未 push、未发布 Release。

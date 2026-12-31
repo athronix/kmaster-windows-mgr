@@ -227,3 +227,10 @@
 - 构建：`pnpm build:frontend` 通过（82 JS chunks / 11 locale chunks）；使用 ARM64 MSVC/SDK/LLVM clang-cl/NSIS 环境、现成 PE ARM64 release 特权 helper、占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND` 与关闭 updater 签名产物/跳过重复测试的临时 override 执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`，release 编译约 7m54s 通过。
 - 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,774,265 字节，SHA-256 `CD78015E6BED93B428396736F7B8C6F6E88531C6EBFC41A731E18629BD816CE8`，`NotSigned`；`target/aarch64-pc-windows-msvc/release/KmasterMgr.exe` 46,318,592 字节，版本 `1.1.1`，PE ARM64（machine 0xaa64），SHA-256 `68D67905717B96BF7C2A15C0381987A2756C44805C5441B8CE35A44078F4F4E7`，`NotSigned`；原 v1.1.1 正式包 `dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 保留未覆盖（18,854,016 字节，SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`）。
 - 验证：NSIS 安装目录/升级场景测试 10 passed；产物与 `KmasterMgr.exe` 确认 `NotSigned`，`KmasterMgr.exe` 为 PE ARM64；未执行管理员安装/UAC 冒烟，未 push/未发布 Release，x64 未构建。
+
+## 21. 用户要求重新打包 ARM64 测试包（2026-12-31）
+
+- 触发：用户确认放宽自动台账元数据的工作区校验后要求重新打包；当前 `main` 为 `7cf05334`（相对上一测试包源码 `c4686d16` 仅新增规则文档提交），仍按用户明确要求重建 ARM64 测试包。
+- 构建：`pnpm build:frontend` 通过（82 JS chunks / 11 locale chunks）；使用 ARM64 MSVC/SDK/LLVM clang-cl/NSIS 环境、现成 PE ARM64 release 特权 helper、占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND` 与关闭 updater 签名产物/跳过重复测试的临时 override 执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`，release 编译约 33m24s 通过。
+- 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,779,347 字节，SHA-256 `F8EE32A5252BE413469CAFEDF7CF872F4C9646B1451F44B3D3B0C9F5F50051DC`，`NotSigned`；`target/aarch64-pc-windows-msvc/release/KmasterMgr.exe` 46,318,592 字节，版本 `1.1.1`，PE ARM64（machine 0xaa64），SHA-256 `44D05EB2761CD45B4378340D81C87F1A5D2AE30C7DFCC1050963C1294FAD3ECF`，`NotSigned`；原 v1.1.1 正式包 `dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 保留未覆盖（18,854,016 字节，SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`）。
+- 验证：NSIS 安装目录/升级场景测试 10 passed；产物与 `KmasterMgr.exe` 确认 `NotSigned`，`KmasterMgr.exe` 为 PE ARM64；未执行管理员安装/UAC 冒烟，未 push/未发布 Release，x64 未构建。
