@@ -457,10 +457,7 @@ impl CleanupService {
             &custom_rules,
             include_standard_rules,
             &exclusion_options,
-            request
-                .rule_ids
-                .iter()
-                .any(|id| cleaners::contains_project_artifact(id)),
+            include_standard_rules,
         )?;
         Self::execute_deep_cleanup_step_with_scope(
             request,
@@ -489,12 +486,8 @@ impl CleanupService {
         F: FnMut(CleanupExecutionProgress),
     {
         let operation = OperationGuard::start(CoordinatedOperationKind::Cleanup)?;
-        let project_artifacts_selected = request
-            .rule_ids
-            .iter()
-            .any(|id| cleaners::contains_project_artifact(id));
         let exclusions = CleanupExclusions::resolve_options(&ScanExclusionOptions {
-            paths: if project_artifacts_selected {
+            paths: if include_standard_rules {
                 safety.exclusion_options.paths.clone()
             } else {
                 Vec::new()
@@ -503,17 +496,12 @@ impl CleanupService {
         })?;
         if !safety.exclusion_options.is_empty() {
             log::info!(
-                "cleanup_execution_exclusion_policy operation_id={} path_scope=projectArtifactsOnly name_scope=allCleanup excluded_path_count={} excluded_name_count={}",
+                "cleanup_execution_exclusion_policy operation_id={} path_scope=cleanupRules name_scope=allCleanup excluded_path_count={} excluded_name_count={}",
                 operation.id(),
-                if project_artifacts_selected { safety.exclusion_options.paths.len() } else { 0 },
+                if include_standard_rules { safety.exclusion_options.paths.len() } else { 0 },
                 safety.exclusion_options.names.len()
             );
         }
-        // Legacy paths protect project artifacts; name rules also protect declarative/custom files.
-        let filesystem_exclusions = CleanupExclusions::resolve_options(&ScanExclusionOptions {
-            paths: Vec::new(),
-            names: safety.exclusion_options.names.clone(),
-        })?;
         if request.rule_ids.is_empty() {
             return Err(CoreError::invalid_input(
                 "at least one cleanup rule must be selected",
@@ -639,7 +627,7 @@ impl CleanupService {
                 &ownership_plan,
                 *rule_index,
                 source_selection_policy.scope(&rule.id),
-                &filesystem_exclusions,
+                &exclusions,
             )?;
             progress.record_validation(measured.file_count, measured.bytes);
             progress.emit(CleanupExecutionStage::Validating, Some(&rule.id));
@@ -658,7 +646,8 @@ impl CleanupService {
             include_standard_rules,
             selected_rule_indices.len(),
             cleaner_rule_ids.len(),
-            safety.exclusion_options.names.len() + if project_artifacts_selected { safety.exclusion_options.paths.len() } else { 0 },
+            safety.exclusion_options.names.len()
+                + if include_standard_rules { safety.exclusion_options.paths.len() } else { 0 },
             measured_rule_count,
             validation_elapsed_ms,
             request.rule_ids,
@@ -716,7 +705,7 @@ impl CleanupService {
                                 operation: &operation,
                                 dry_run: request.dry_run,
                             },
-                            &filesystem_exclusions,
+                            &exclusions,
                             &mut report_item,
                         )
                     }

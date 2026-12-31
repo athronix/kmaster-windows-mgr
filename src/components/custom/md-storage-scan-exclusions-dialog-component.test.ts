@@ -162,7 +162,7 @@ describe('storage-scan exclusions dialog', () => {
     expect(footer.get('.exclusion-footer-actions').findAll('button')).toHaveLength(2);
   });
 
-  it('uses the navigation label and explains the narrower cleanup scope without toggling it', async () => {
+  it('uses the navigation label and explains the cleanup scan scope without toggling it', async () => {
     const wrapper = mountDialog();
     const firstScope = wrapper.get('.exclusion-scope-item');
     const checkbox = firstScope.get('[role="checkbox"]');
@@ -173,7 +173,7 @@ describe('storage-scan exclusions dialog', () => {
     await help.trigger('click');
     await vi.waitFor(() =>
       expect(document.querySelector('[role="tooltip"]')?.textContent).toContain(
-        'Other Deep Cleanup items may still clean its contents'
+        'Deep Cleanup scans skip this folder and its contents'
       )
     );
     expect(checkbox.attributes('aria-checked')).toBe('true');

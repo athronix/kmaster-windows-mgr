@@ -430,10 +430,6 @@ pub(crate) fn contains(id: &str) -> bool {
         || project_artifacts::contains(id)
 }
 
-pub(crate) fn contains_project_artifact(id: &str) -> bool {
-    project_artifacts::contains(id)
-}
-
 /// Returns the queue used by specialized cleaners without changing execution
 /// behavior. Project rules remain last because they share one discovery plan;
 /// interleaving them would repeat traversal work for every project ecosystem.

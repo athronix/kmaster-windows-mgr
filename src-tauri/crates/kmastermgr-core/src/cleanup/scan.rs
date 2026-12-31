@@ -325,7 +325,7 @@ impl CleanupScanService {
     ) -> CoreResult<CleanupScanResult> {
         let exclusion_options = exclusion_options.into();
         let operation = OperationGuard::start(CoordinatedOperationKind::CleanupScan)?;
-        // Preserve legacy path scope; name rules apply to custom-only scans as well.
+        // Custom-only scans do not apply cleanup path exclusions; name rules apply to every scope.
         let mut exclusion_options = exclusion_options;
         if !include_standard_rules {
             exclusion_options.paths.clear();
@@ -333,16 +333,12 @@ impl CleanupScanService {
         let exclusions = CleanupExclusions::resolve_options(&exclusion_options)?;
         if !exclusion_options.is_empty() {
             log::info!(
-                "cleanup_scan_exclusion_policy operation_id={} path_scope=projectArtifactsOnly name_scope=allCleanup excluded_path_count={} excluded_name_count={}",
+                "cleanup_scan_exclusion_policy operation_id={} path_scope=cleanupRules name_scope=allCleanup excluded_path_count={} excluded_name_count={}",
                 operation.id(),
                 exclusion_options.paths.len(),
                 exclusion_options.names.len()
             );
         }
-        let filesystem_exclusions = CleanupExclusions::resolve_options(&ScanExclusionOptions {
-            paths: Vec::new(),
-            names: exclusion_options.names.clone(),
-        })?;
         let started = Instant::now();
         // Windows process enumeration can take hundreds of milliseconds. It is
         // independent from inventory capture and traversal, so start it early.
@@ -442,7 +438,7 @@ impl CleanupScanService {
             &progress,
             operation.cancelled(),
             worker_count,
-            &filesystem_exclusions,
+            &exclusions,
         )?;
         let filesystem_scan_elapsed_ms = filesystem_scan_started.elapsed().as_millis() as u64;
         for rule_index in &plan.completed_without_io {
@@ -2006,6 +2002,43 @@ mod tests {
         assert_eq!(details.len(), MAX_CLEANUP_SOURCE_DETAILS);
         assert_eq!(source_count, MAX_CLEANUP_SOURCE_DETAILS as u64);
         assert!(!truncated);
+    }
+
+    #[test]
+    fn path_exclusions_prune_filesystem_rule_roots_and_descendants() {
+        let fixture = tempfile::tempdir().expect("create path exclusion fixture");
+        let root = fixture.path().canonicalize().expect("canonicalize root");
+        let excluded = root.join("excluded");
+        let included = root.join("included");
+        fs::create_dir_all(&excluded).expect("create excluded directory");
+        fs::create_dir_all(&included).expect("create included directory");
+        fs::write(excluded.join("cache.tmp"), [1_u8; 11]).expect("write excluded fixture");
+        fs::write(included.join("cache.tmp"), [2_u8; 7]).expect("write included fixture");
+        let plan = compile_scan_plan(
+            vec![crate::cleanup::rules::CompiledRule::fixture(
+                "app.fixture",
+                root,
+                crate::cleanup::CleanupCategory::Application,
+                crate::cleanup::rules::MatcherSpec::All,
+            )],
+            &[true],
+            &[std::env::temp_dir()],
+        )
+        .expect("path exclusion fixture should compile");
+        let exclusions = CleanupExclusions::resolve(&[excluded.to_string_lossy().into_owned()])
+            .expect("resolve path exclusion");
+        let cancelled = AtomicBool::new(false);
+        let progress = Arc::new(ProgressTracker::new(0, |_| {}, 1));
+
+        let measurements = measure_scan_plan(&plan, &progress, &cancelled, 1, &exclusions)
+            .expect("path exclusion scan should complete");
+
+        assert_eq!(measurements.rules[0].bytes, 7);
+        assert_eq!(measurements.rules[0].file_count, 1);
+        assert_eq!(measurements.sources_by_rule[0].len(), 1);
+        assert!(measurements.sources_by_rule[0]
+            .keys()
+            .all(|path| !path.starts_with(&excluded)));
     }
 
     #[test]

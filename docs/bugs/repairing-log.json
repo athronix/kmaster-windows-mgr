@@ -1,5 +1,87 @@
 [
   {
+    "bug_id": "1130234906001002460",
+    "title": "[V1.1.0][ARM] \"清理加速\"-\"深度清理\"配置爱奇艺路径为排除路径,扫描后\"应用缓存\"列表依然展示该目录扫描结果",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002460",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-31T10:26:10+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。截图中“深度清理”作用域已勾选路径排除 C:\\Users\\Administrator\\AppData\\Roaming\\IQIYI Video，但扫描结果仍展示该目录下 app.iqiyi-rendering-cache 应用缓存并可选择清理。根因是 Core 在清理扫描/执行时为声明式文件系统规则单独构造了清空 paths 的 exclusions（日志 path_scope=projectArtifactsOnly，路径排除仅用于项目构建产物），且前端 cleanup-store 仅在选中 project 分类规则时转发/校验排除路径；UI 提示也仍描述“路径排除仅作用于项目构建产物”。",
+    "status_history": [
+      {
+        "time": "2026-12-31T10:26:10+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-31T11:17:00+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，评论说明清理路径排除被限制于项目构建产物且前端仅对 project 分类转发"
+      },
+      {
+        "time": "2026-12-31T11:41:00+08:00",
+        "status": "已解决",
+        "note": "Core 扫描/执行与前端 store 应用路径排除、更新 11 语言提示并完成验证"
+      }
+    ],
+    "fix": {
+      "root_cause": "CleanupScanService 与 CleanupService 为声明式文件系统规则使用清空 paths 的 filesystem_exclusions，仅将路径排除传给项目构建产物清理器；cleanup-store 执行时也只对 project 分类或未找到规则转发排除路径，且排除路径变化不会阻止非 project 清理。因此配置在“深度清理”作用域的路径排除无法过滤 app.iqiyi-rendering-cache 等应用缓存规则。",
+      "solution": "Core 清理扫描直接使用完整 CleanupExclusions 进行文件系统规则测量（标准范围与包含标准规则的自定义范围），执行测量与删除复用同一排除集合，纯自定义扫描继续清空路径排除；包含标准规则的自定义清理会话校验路径排除变化。前端 cleanup-store 对标准及含标准规则的自定义范围统一读取、校验并向执行命令传递 cleanup 路径排除，排除规则在扫描后变化时阻止旧结果清理；11 种语言更新 cleanupScopeHint/cleanupResultHint，说明深度清理会跳过排除文件夹并应用路径排除。",
+      "changed_files": [
+        "src-tauri/crates/kmastermgr-core/src/cleanup/scan.rs",
+        "src-tauri/crates/kmastermgr-core/src/cleanup/service.rs",
+        "src-tauri/crates/kmastermgr-core/src/cleanup/cleaners/mod.rs",
+        "src-tauri/crates/kmastermgr-core/src/cleanup/service_tests/common.rs",
+        "src/stores/cleanup-store.ts",
+        "src/stores/cleanup-store.test.ts",
+        "src/components/custom/md-storage-scan-exclusions-dialog-component.test.ts",
+        "src/locales/de-DE.json",
+        "src/locales/en-US.json",
+        "src/locales/es-ES.json",
+        "src/locales/fr-FR.json",
+        "src/locales/ja-JP.json",
+        "src/locales/ko-KR.json",
+        "src/locales/pt-BR.json",
+        "src/locales/ru-RU.json",
+        "src/locales/tr-TR.json",
+        "src/locales/zh-CN.json",
+        "src/locales/zh-TW.json"
+      ],
+      "verification": [
+        "前端全量 pnpm test → 268 文件 / 2846 用例通过",
+        "定向 Vitest 2 文件 / 49 用例通过（cleanup-store 30 + 排除对话框 19，含新增非 project 规则路径排除转发/变更阻止回归测试）",
+        "ESLint --max-warnings 0、Prettier --check、pnpm check:i18n、check:source-language、check:style-system、check:source-architecture 通过",
+        "pnpm build:frontend 通过（82 JS chunks / 11 locale chunks，check-build-output 通过）",
+        "cargo fmt --all -- --check、cargo clippy -p kmastermgr-core --lib --tests -- -D warnings 通过",
+        "cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core 通过（lib 1053 passed / 132 ignored，集成测试 7 passed，含新增路径排除扫描与执行回归测试）",
+        "未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-31T11:15:00+08:00",
+        "action": "查看缺陷描述与截图，定位 Core filesystem_exclusions/projectArtifactsOnly 限制与 frontend cleanup-store 仅 project 转发的路径"
+      },
+      {
+        "time": "2026-12-31T11:17:00+08:00",
+        "action": "判定为真 bug，在 TAPD 评论判定依据并更新状态为接受/处理，创建 fix/tapd-20261231-1117 分支"
+      },
+      {
+        "time": "2026-12-31T11:19:00+08:00",
+        "action": "修改 Core 清理扫描/执行应用完整路径排除、前端 store 对全分类校验转发，并更新 11 语言提示与新增回归测试"
+      },
+      {
+        "time": "2026-12-31T11:41:00+08:00",
+        "action": "前端/核心全量测试、静态门禁、构建与 clippy 通过后添加修复方案评论并更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-31T11:41:00+08:00",
+    "updated_at": "2026-12-31T11:41:00+08:00"
+  },
+  {
     "bug_id": "1130234906001002459",
     "title": "[V1.1.0][ARM] 托盘监控窗内,强制结束爱奇艺进程无成功或失败提示,且进程未被结束",
     "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002459",
