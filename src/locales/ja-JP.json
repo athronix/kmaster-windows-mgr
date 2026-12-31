@@ -4255,6 +4255,7 @@
     "forceQuitCompleted": "アプリを終了しました",
     "forceQuitStillRunning": "一部のプロセスが実行中です",
     "forceQuitBlocked": "このアプリは強制終了できません",
+    "forceQuitUnavailable": "このアプリを終了できません",
     "forceQuitFailed": "アプリを終了できませんでした",
     "quitOptions": "終了オプション",
     "forceQuitTitle": "{name} を強制終了しますか？",

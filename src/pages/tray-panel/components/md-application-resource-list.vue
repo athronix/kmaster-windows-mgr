@@ -18,6 +18,7 @@ import type {
   ProcessCpuSummary,
   MetricStatus,
 } from '@/lib/models/system-resources/system-resources';
+import type { ApplicationForceQuitResult } from '@/lib/models/resident/resident';
 
 const props = withDefaults(
   defineProps<{
@@ -35,6 +36,22 @@ const sort = computed(() => store.sortPreferences[props.metric]);
 const expandedId = ref<string | null>(null);
 const focusedId = ref<string | null>(null);
 const pendingApplications = new Set<string>();
+type ForceQuitResultStatus = ApplicationForceQuitResult['status'] | 'failed';
+const lastForceResult = ref<{ applicationName: string; status: ForceQuitResultStatus } | null>(null);
+const forceResultLabels: Record<ForceQuitResultStatus, string> = {
+  completed: 'monitoring.forceQuitCompleted',
+  stillRunning: 'monitoring.forceQuitStillRunning',
+  unavailable: 'monitoring.forceQuitUnavailable',
+  blocked: 'monitoring.forceQuitBlocked',
+  failed: 'monitoring.forceQuitFailed',
+};
+const forceResultMessage = computed(() =>
+  lastForceResult.value ? t(forceResultLabels[lastForceResult.value.status]) : ''
+);
+function reportForceResult(result: { applicationId: string; applicationName: string; status: ForceQuitResultStatus }) {
+  // Keep the outcome at list level so a refreshed sample or remounted row cannot hide it.
+  lastForceResult.value = { applicationName: result.applicationName, status: result.status };
+}
 const viewport = ref<HTMLElement | null>(null);
 const rows = shallowRef<ResourceListRow[]>([]);
 const hasHistory = computed(() => props.summary !== null);
@@ -189,6 +206,13 @@ function measure(element: Element | ComponentPublicInstance | null) {
         </MdTooltip>
       </div>
     </div>
+    <p
+      v-if="lastForceResult"
+      class="force-result-notice"
+      :role="lastForceResult.status === 'completed' ? 'status' : 'alert'"
+    >
+      {{ lastForceResult.applicationName }} · {{ forceResultMessage }}
+    </p>
     <p v-if="status !== 'ready' && !hasHistory" class="list-empty" role="status">
       {{ t(status === 'loading' ? 'monitoring.loadingApplications' : `systemStatus.${status}`) }}
     </p>
@@ -220,6 +244,7 @@ function measure(element: Element | ComponentPublicInstance | null) {
           @focusout="focusedId = null"
           @toggle="toggle(row.application.id)"
           @operation-pending="pending => operationPending(row.application.id, pending)"
+          @force-result="reportForceResult"
         />
       </ol>
     </div>
@@ -283,6 +308,18 @@ button:focus-visible,
 .list-viewport:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -2px;
+}
+.force-result-notice {
+  @apply border border-border bg-muted/50 text-muted-foreground;
+  margin: 0 12px 6px 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.force-result-notice[role='alert'] {
+  @apply text-destructive-text;
 }
 .list-empty {
   @apply text-muted-foreground;

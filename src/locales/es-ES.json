@@ -4255,6 +4255,7 @@
     "forceQuitCompleted": "Aplicación cerrada",
     "forceQuitStillRunning": "Algunos procesos siguen en ejecución",
     "forceQuitBlocked": "No se puede forzar el cierre de esta aplicación",
+    "forceQuitUnavailable": "No se puede cerrar esta aplicación",
     "forceQuitFailed": "No se pudo cerrar la aplicación",
     "quitOptions": "Opciones de cierre",
     "forceQuitTitle": "¿Forzar el cierre de {name}?",

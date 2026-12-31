@@ -1251,6 +1251,31 @@ describe('memory presentation', () => {
     }
   );
 
+  it('keeps force quit failure visible after the refreshed list drops the row', async () => {
+    vi.mocked(ResidentService.forceQuitApplication).mockResolvedValueOnce({
+      schemaVersion: 1,
+      operationId: 'operation',
+      status: 'unavailable',
+      matchedProcessCount: 0,
+      requestedProcessCount: 0,
+      remainingProcesses: [],
+    });
+    const summary = snapshot.memory.value!.processes!;
+    const { wrapper } = render(ApplicationList, { summary }, false, enUS);
+    await wrapper.get('.application-row').trigger('click');
+    await wrapper.get('.quit-options-button').trigger('keydown', { key: 'ArrowDown' });
+    await flushPromises();
+    wrapper.getComponent(DropdownMenuItem).vm.$emit('select', new Event('select'));
+    await flushPromises();
+    wrapper.getComponent(MdConfirmDialog).vm.$emit('confirm');
+    await flushPromises();
+    expect(wrapper.get('.force-result-notice').attributes('role')).toBe('alert');
+    expect(wrapper.get('.force-result-notice').text()).toContain(enUS.monitoring.forceQuitUnavailable);
+    await wrapper.setProps({ summary: { applications: [], readableProcessCount: 0, omittedProcessCount: 0 } });
+    expect(wrapper.find('.application-row').exists()).toBe(false);
+    expect(wrapper.get('.force-result-notice').text()).toContain(enUS.monitoring.forceQuitUnavailable);
+  });
+
   it('distinguishes loading from an empty readable process list', async () => {
     const { wrapper } = render(ApplicationList, { summary: null });
     expect(wrapper.text()).toContain('monitoring.loadingApplications');

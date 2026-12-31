@@ -1,4 +1,5 @@
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
+import type { ResidentDestination } from '@/lib/models/resident/resident';
 
 export const APP_NAME_KEY = 'common.appName' as const;
 export const APP_ICON_PATH = '/kmaster.png' as const;
@@ -190,6 +191,21 @@ export function isSystemToolsPage(page: PageId): boolean {
  */
 export function isPageAvailableOnPlatform(page: PageId, platform: string): boolean {
   return platform !== 'linux' || !LINUX_UNAVAILABLE_PAGES.has(page);
+}
+
+export function residentDestinationPage(destination: ResidentDestination): PageId | null {
+  switch (destination) {
+    case 'cleanup':
+      return PAGE_IDS.cleanup;
+    case 'applications':
+      return PAGE_IDS.applicationUninstall;
+    case 'settings':
+    case 'displaySettings':
+      return PAGE_IDS.settings;
+    case 'main':
+    case 'about':
+      return null;
+  }
 }
 
 export interface NavigationItem {

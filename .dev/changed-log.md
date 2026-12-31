@@ -422,3 +422,12 @@
 - 构建：`pnpm build:frontend` 通过；主分支合并 CL-037 后执行 ARM64 release/NSIS 打包（release 编译约 12m49s）。
 - 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,766,388 字节，SHA-256 `D4C08DC669ACA510AD9B4EBDD75990EDCC54C9BA81EB5DD80CFD67FEE5286E7C`，`NotSigned`；`KmasterMgr.exe` 46,448,640 字节 PE ARM64，SHA-256 `D750294BEE71C7BE912E57943B169F19EB2C647AD71A8855CAD57167A55519C7`；原发布包保留未覆盖。
 - 验证：NSIS hooks 10 passed；产物 ARM64/NotSigned 校验通过；未 push、未发布 Release。
+
+## CL-039 TAPD 第五批缺陷处理（2 项）
+
+- 日期：2026-12-31
+- 类型：fix / test / docs
+- 状态：已完成（前端定向测试与静态门禁通过；未重新打包）
+- 范围：TAPD 第 2459/2458 号缺陷；均在 `fix/tapd-20261231-1019` 分支处理。
+- 修复：2458 新增 `residentDestinationPage` 托盘目的地映射，`cleanup` 跳转到 `PAGE_IDS.cleanup`（清理加速“深度清理”tab），不再错误落到内存清理默认页；2459 列表级保留最近一次强制结束结果（`role=alert/status`），刷新样本或行重建后仍显示成功/失败提示，并新增 11 种语言 `monitoring.forceQuitUnavailable` 明确提示“无法结束此应用”，不降低 Windows 跨用户/会话进程终止安全边界；按实测更新 `scripts/check-build-output.mjs` 中受影响 locale chunk 预算（仅本地 32 raw / 16 gzip 字节增量）。
+- 验证：前端定向 Vitest 2 文件 / 140 用例通过（含新增目的地映射与强制结束失败反馈回归测试）；全量 `vitest run --coverage` 268 文件 / 2845 用例通过（Statements 87.64%、Branches 85.78%、Functions 92.25%、Lines 89.79%）；`vue-tsc --build --force`、ESLint `--max-warnings 0`、Prettier、`check:i18n`、`check:source-language`、`check:style-system`、`check:source-architecture`、`pnpm build:frontend`（82 JS chunks / 11 locale chunks）与 `check-build-output` 通过；`cargo fmt --all -- --check` 与 `cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core`（lib 1051 passed / 132 ignored，集成测试 7 passed）通过；未修改 Rust，未重新打包、未 push。

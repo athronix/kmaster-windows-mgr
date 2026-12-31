@@ -4255,6 +4255,7 @@
     "forceQuitCompleted": "Uygulama kapatıldı",
     "forceQuitStillRunning": "Bazı işlemler hâlâ çalışıyor",
     "forceQuitBlocked": "Bu uygulama zorla kapatılamaz",
+    "forceQuitUnavailable": "Bu uygulama sonlandırılamıyor",
     "forceQuitFailed": "Uygulama kapatılamadı",
     "quitOptions": "Kapatma seçenekleri",
     "forceQuitTitle": "{name} zorla kapatılsın mı?",

@@ -4255,6 +4255,7 @@
     "forceQuitCompleted": "앱이 종료되었습니다",
     "forceQuitStillRunning": "일부 프로세스가 실행 중입니다",
     "forceQuitBlocked": "이 앱은 강제 종료할 수 없습니다",
+    "forceQuitUnavailable": "이 앱을 종료할 수 없습니다",
     "forceQuitFailed": "앱을 종료하지 못했습니다",
     "quitOptions": "종료 옵션",
     "forceQuitTitle": "{name} 앱을 강제 종료할까요?",

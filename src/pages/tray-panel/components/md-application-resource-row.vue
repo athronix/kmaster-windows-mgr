@@ -66,7 +66,13 @@ const locationMessage = computed(() => {
       : 'monitoring.locationUnavailable';
 });
 const memoryActions = computed(() => props.metric === 'memory' && windows);
-const emit = defineEmits<{ toggle: []; 'operation-pending': [pending: boolean] }>();
+const emit = defineEmits<{
+  toggle: [];
+  'operation-pending': [pending: boolean];
+  'force-result': [
+    result: { applicationId: string; applicationName: string; status: ApplicationForceQuitResult['status'] | 'failed' },
+  ];
+}>();
 const { t } = useI18n({ useScope: 'global' });
 const memorySettings = useMemoryReleaseStore();
 const windows = OperatingSystemService.isWindows();
@@ -82,7 +88,7 @@ const forceStatus = ref<ApplicationForceQuitResult['status'] | 'failed' | null>(
 const forceLabels = {
   completed: 'monitoring.forceQuitCompleted',
   stillRunning: 'monitoring.forceQuitStillRunning',
-  unavailable: 'monitoring.quitButtonUnavailable',
+  unavailable: 'monitoring.forceQuitUnavailable',
   blocked: 'monitoring.forceQuitBlocked',
   failed: 'monitoring.forceQuitFailed',
 } as const;
@@ -111,8 +117,10 @@ async function forceQuit() {
   try {
     const result = await ResidentService.forceQuitApplication(target.id);
     forceStatus.value = result.status;
+    emit('force-result', { applicationId: target.id, applicationName: target.name, status: result.status });
   } catch (error) {
     forceStatus.value = 'failed';
+    emit('force-result', { applicationId: target.id, applicationName: target.name, status: 'failed' });
     LoggerService.warn('monitoring', 'application_force_quit_failed', {
       applicationId: target.id,
       applicationName: target.name,

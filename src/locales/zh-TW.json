@@ -4255,6 +4255,7 @@
     "forceQuitCompleted": "應用程式已結束",
     "forceQuitStillRunning": "仍有程序正在執行",
     "forceQuitBlocked": "無法強制結束此應用程式",
+    "forceQuitUnavailable": "無法結束此應用程式",
     "forceQuitFailed": "結束應用程式失敗",
     "quitOptions": "結束選項",
     "forceQuitTitle": "強制結束 {name}？",
