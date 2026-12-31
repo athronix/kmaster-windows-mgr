@@ -2489,6 +2489,10 @@
     "clearConfirmNote": "只清空历史记录，不会删除任何文件",
     "clearConfirmAction": "清空历史",
     "privacyRecordSummary": "选择 {selected} 个隐私项目，已清理 {changed} 条痕迹",
+    "privacyCategoryCount": "{count} 项",
+    "privacySelectedItems": "隐私类别",
+    "privacyClearedRecords": "已清理隐私记录",
+    "privacyIncompleteItems": "未完成隐私类别",
     "privacyItems": "隐私清理项目",
     "privacyStatuses": {
       "cleared": "已清理并验证",

@@ -276,6 +276,34 @@ describe('history detail dialog', () => {
     wrapper.unmount();
   });
 
+  it('labels privacy cleanup history counts as categories and cleared records', () => {
+    const wrapper = render({
+      ...base,
+      category: 'privacyCleanup',
+      selectedItemCount: 7,
+      affectedItemCount: 1263,
+      details: {
+        type: 'privacyCleanup',
+        payload: {
+          planId: 'plan',
+          timeRange: 'allTime',
+          items: [
+            { sourceId: 'browser', kind: 'cookies', affectedItemCount: 1263, status: 'cleared', failureReason: null },
+          ],
+        },
+      },
+    });
+    try {
+      const summary = wrapper.get('.detail-summary').text();
+      expect(summary).toContain(i18n.global.t('history.privacySelectedItems'));
+      expect(summary).toContain(i18n.global.t('history.privacyClearedRecords'));
+      expect(summary).toContain(i18n.global.t('history.privacyIncompleteItems'));
+      expect(summary).not.toContain(i18n.global.t('history.changedItems'));
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
   it('keeps cancelled privacy items visibly incomplete', () => {
     const wrapper = render({
       ...base,

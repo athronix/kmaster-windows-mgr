@@ -215,3 +215,8 @@
 - 构建：`pnpm build:frontend` 通过（82 JS chunks / 11 locale chunks）；使用 ARM64 MSVC/SDK/LLVM clang-cl/NSIS 环境、现成 PE ARM64 release 特权 helper、占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND` 与关闭 updater 签名产物/跳过重复测试的临时 override 执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`，release 编译约 13m23s 通过。
 - 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,777,203 字节，SHA-256 `B1175F78EE91630F549B0C5690093F9516AB1DC1DCD1E87A309FC6C6697C4A6A`，`NotSigned`；`target/aarch64-pc-windows-msvc/release/KmasterMgr.exe` 46,318,592 字节，版本 `1.1.1`，PE ARM64（machine 0xaa64），SHA-256 `118B0BD79C384869EB8EB5F525A808553671899D5534D5736972E6C91A8D8423`，`NotSigned`；原 v1.1.1 正式包 `dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 保留未覆盖（18,854,016 字节，SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`）。
 - 验证：NSIS 安装目录/升级场景测试 10 passed；产物与 `KmasterMgr.exe` 确认 `NotSigned`，`KmasterMgr.exe` 为 PE ARM64；未执行管理员安装/UAC 冒烟，未 push/未发布 Release，x64 未构建。
+
+## 19. CL-042 TAPD 2465/2464 缺陷修复（2026-12-31）
+
+- 修复：2465 应用卸载确认弹窗及底部已选大小区域在选中应用包含未知大小（`totalBytes === 0`）时显示“未知/Unknown”，不再将协议未知哨兵显示为“0 B”；2464 隐私清理历史列表数值列增加单位（“7 项”“1,263 条痕迹”），详情统计卡片改用隐私类别/已清理隐私记录/未完成隐私类别专属标签，11 种语言同步并更新 locale 预算。
+- 验证：前端全量 `pnpm test` 270 文件 / 2851 用例通过；定向 Vitest 5 文件 / 33 用例通过；`vue-tsc --build --force`、ESLint `--max-warnings 0`、Prettier、`check:i18n`、`check:source-language`、`check:style-system`、`check:source-architecture`、`pnpm build:frontend`（82 JS chunks / 11 locale chunks）与 `check-build-output` 通过；未修改 Rust，未重新打包、未 push。

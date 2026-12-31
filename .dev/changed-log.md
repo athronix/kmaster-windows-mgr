@@ -450,3 +450,12 @@
 - 构建：`pnpm build:frontend` 通过（82 JS chunks / 11 locale chunks）；使用 ARM64 工具链、现成 PE ARM64 release 特权 helper、占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND` 与临时 override 执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`，release 编译约 13m23s 通过。
 - 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,777,203 字节，SHA-256 `B1175F78EE91630F549B0C5690093F9516AB1DC1DCD1E87A309FC6C6697C4A6A`，`NotSigned`；`target/aarch64-pc-windows-msvc/release/KmasterMgr.exe` 46,318,592 字节，版本 `1.1.1`，PE ARM64，SHA-256 `118B0BD79C384869EB8EB5F525A808553671899D5534D5736972E6C91A8D8423`，`NotSigned`；原 v1.1.1 正式包保留未覆盖。
 - 验证：NSIS hooks 安装目录/升级场景测试 10 passed；`NotSigned`、PE ARM64 与版本校验通过；未执行管理员安装/UAC 冒烟，未 push、未发布 Release。
+
+## CL-042 TAPD 第七批缺陷处理（2 项）
+
+- 日期：2026-12-31
+- 类型：fix / test / docs
+- 状态：已完成（前端测试与静态门禁/构建通过；未重新打包）
+- 范围：TAPD 第 2465/2464 号缺陷；在 `fix/tapd-20261231-1416` 分支处理。
+- 修复：2465 卸载确认弹窗与底部已选大小区域识别应用未知大小哨兵（`totalBytes === 0`，或选中项包含未知大小时）显示“未知/Unknown”，不再显示“0 B”；2464 隐私清理历史列表数值列增加单位（如“7 项”“1,263 条痕迹”），详情统计卡片改用“隐私类别/已清理隐私记录/未完成隐私类别”专属标签，并同步 11 种语言文案与按实测更新 locale chunk 预算。
+- 验证：前端全量 `pnpm test` 270 文件 / 2851 用例通过；定向 Vitest 5 文件 / 33 用例通过（含新增确认弹窗未知大小、隐私历史列表及详情标签回归测试）；`vue-tsc --build --force`、ESLint `--max-warnings 0`、Prettier、`pnpm check:i18n`、`check:source-language`、`check:style-system`、`check:source-architecture`、`pnpm build:frontend`（82 JS chunks / 11 locale chunks，`check-build-output` 通过）通过；未修改 Rust，未重新打包、未 push。

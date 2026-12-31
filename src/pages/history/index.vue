@@ -138,16 +138,28 @@ function recordSummary(record: PresentedOperationRecord): string {
             </span>
             <strong class="record-byte">
               {{
-                usesItemCounts(record)
-                  ? FormatService.integer(record.selectedItemCount)
-                  : ByteSizeService.bytes(record.expectedBytes)
+                record.category === 'privacyCleanup'
+                  ? t(
+                      'history.privacyCategoryCount',
+                      { count: FormatService.integer(record.selectedItemCount) },
+                      record.selectedItemCount
+                    )
+                  : usesItemCounts(record)
+                    ? FormatService.integer(record.selectedItemCount)
+                    : ByteSizeService.bytes(record.expectedBytes)
               }}
             </strong>
             <strong class="record-byte">
               {{
-                usesItemCounts(record)
-                  ? FormatService.integer(record.affectedItemCount)
-                  : ByteSizeService.bytes(displayedReleasedBytes(record))
+                record.category === 'privacyCleanup'
+                  ? t(
+                      'privacy.traceCount',
+                      { count: FormatService.integer(record.affectedItemCount) },
+                      record.affectedItemCount
+                    )
+                  : usesItemCounts(record)
+                    ? FormatService.integer(record.affectedItemCount)
+                    : ByteSizeService.bytes(displayedReleasedBytes(record))
               }}
             </strong>
             <MdIcon class="record-chevron" :name="ICON_NAMES.chevronRight" :size="17" />

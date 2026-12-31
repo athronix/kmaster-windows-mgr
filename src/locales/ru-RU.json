@@ -2489,6 +2489,10 @@
     "clearConfirmNote": "Будет очищена только история. Ваши файлы сохранятся",
     "clearConfirmAction": "Очистить историю",
     "privacyRecordSummary": "Выбрано элементов: {selected} · очищено следов: {changed}",
+    "privacyCategoryCount": "{count} элемент | {count} элемента | {count} элементов",
+    "privacySelectedItems": "Категории конфиденциальности",
+    "privacyClearedRecords": "Очищенные записи конфиденциальности",
+    "privacyIncompleteItems": "Незавершённые категории конфиденциальности",
     "privacyItems": "Элементы очистки конфиденциальных данных",
     "privacyStatuses": {
       "cleared": "Очищено и проверено",

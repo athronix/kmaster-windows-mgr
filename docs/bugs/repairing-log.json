@@ -1,5 +1,148 @@
 [
   {
+    "bug_id": "1130234906001002465",
+    "title": "[V1.1.0][ARM] 选择卸载应用时,若应用大小为\"未知\",在卸载确认弹窗显示应用大小为\"0B\"",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002465",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-31T14:09:20+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。应用卸载列表以 totalBytes === 0 作为未知大小哨兵并显示“未知”，但卸载确认弹窗将 previewedBytes/plan.expectedBytes/selectedBytes 直接交给 ByteSizeService.bytes，未知大小被格式化为“0 B”，与列表不一致；底部已选大小同样存在该问题。",
+    "status_history": [
+      {
+        "time": "2026-12-31T14:09:20+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-31T14:16:00+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，评论说明列表未知哨兵在确认弹窗被格式化为 0 B"
+      },
+      {
+        "time": "2026-12-31T14:30:00+08:00",
+        "status": "已解决",
+        "note": "确认弹窗与底部已选大小显示未知并完成验证"
+      }
+    ],
+    "fix": {
+      "root_cause": "确认弹窗 summary-value 直接调用 ByteSizeService.bytes(previewedBytes ?? expectedBytes ?? selectedBytes)，未识别 candidate.totalBytes === 0 的未知大小哨兵；0 字节应用被显示为“0 B”。",
+      "solution": "在卸载确认弹窗计算 selectedCandidates 是否包含 totalBytes === 0，并当存在未知大小或有效字节数为 0 时显示 applicationSizeUnavailable（“未知/Unknown”）而非字节格式；底部已选大小区域采用相同规则。新增确认弹窗组件测试覆盖准备阶段、预览 0 字节与混合选择场景。",
+      "changed_files": [
+        "src/pages/application-uninstall/components/md-application-uninstall-plan-dialog.vue",
+        "src/pages/application-uninstall/index.vue",
+        "src/pages/application-uninstall/application-uninstall-plan-dialog-component.test.ts"
+      ],
+      "verification": [
+        "定向 Vitest 5 文件 / 33 用例通过（含新增确认弹窗未知大小 3 用例）",
+        "前端全量 pnpm test → 270 文件 / 2851 用例通过",
+        "pnpm type-check、ESLint --max-warnings 0、Prettier --check、check:i18n、check:source-language、check:style-system、check:source-architecture 通过",
+        "pnpm build:frontend 通过（82 JS chunks / 11 locale chunks，check-build-output 通过）",
+        "未修改 Rust，未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-31T14:15:00+08:00",
+        "action": "查看截图并追踪应用卸载列表 totalBytes 未知哨兵与确认弹窗 summary-value 计算"
+      },
+      {
+        "time": "2026-12-31T14:16:00+08:00",
+        "action": "判定为真 bug，在 TAPD 评论判定依据并更新状态为接受/处理，创建 fix/tapd-20261231-1416 分支"
+      },
+      {
+        "time": "2026-12-31T14:18:00+08:00",
+        "action": "修复确认弹窗及底部已选大小未知显示，新增组件回归测试并完成类型/静态检查"
+      },
+      {
+        "time": "2026-12-31T14:30:00+08:00",
+        "action": "定向/全量测试与前端构建通过后添加修复方案评论并更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-31T14:30:00+08:00",
+    "updated_at": "2026-12-31T14:30:00+08:00"
+  },
+  {
+    "bug_id": "1130234906001002464",
+    "title": "[V1.1.0][ARM] 隐私清理记录显示 \"计划清理XX项 实际清理XX项\"数据表述不合理",
+    "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002464",
+    "priority": "medium",
+    "severity": "normal",
+    "reporter": "骆鹏_2026120809532983",
+    "created_at": "2026-12-31T14:02:39+08:00",
+    "classification": "true_bug",
+    "decision_basis": "真 bug。隐私清理历史中 selectedItemCount 是选择的隐私项目/类别数（如 7），affectedItemCount 是实际清理的隐私记录/痕迹数（如 1263）；历史列表数值列无单位且详情统计卡片使用通用“已选择项目/已变更项目”标签，导致“已选择 7、已清理 1263”被当作同类项目理解，表述混乱。",
+    "status_history": [
+      {
+        "time": "2026-12-31T14:02:39+08:00",
+        "status": "新",
+        "note": "TAPD 创建缺陷"
+      },
+      {
+        "time": "2026-12-31T14:16:00+08:00",
+        "status": "接受/处理",
+        "note": "判定为真 bug，评论说明 privacyCleanup 历史计数缺少类别/记录单位与专属标签"
+      },
+      {
+        "time": "2026-12-31T14:30:00+08:00",
+        "status": "已解决",
+        "note": "历史列表与详情使用带单位/隐私专属标签并完成验证"
+      }
+    ],
+    "fix": {
+      "root_cause": "隐私清理历史复用通用历史统计 UI：列表右侧数值列直接显示 selectedItemCount/affectedItemCount，未区分隐私类别与清理记录；详情统计卡片在 privacyCleanup 分类仍使用 history.selectedItems/changedItems/failedItems 通用标签。",
+      "solution": "历史列表 privacyCleanup 行的计划列显示带单位隐私类别数（如“7 项”）、结果列显示隐私痕迹数（“1,263 条痕迹”）；详情统计卡片在 privacyCleanup 分类改用新增的 privacySelectedItems/privacyClearedRecords/privacyIncompleteItems 专属标签；同步新增 11 种语言文案并按实测更新 scripts/check-build-output.mjs 的 locale chunk 预算，新增列表与详情组件回归测试。",
+      "changed_files": [
+        "src/pages/history/index.vue",
+        "src/pages/history/components/md-history-detail-dialog.vue",
+        "src/pages/history/components/md-history-detail-dialog-component.test.ts",
+        "src/pages/history/history-page-component.test.ts",
+        "scripts/check-build-output.mjs",
+        "src/locales/de-DE.json",
+        "src/locales/en-US.json",
+        "src/locales/es-ES.json",
+        "src/locales/fr-FR.json",
+        "src/locales/ja-JP.json",
+        "src/locales/ko-KR.json",
+        "src/locales/pt-BR.json",
+        "src/locales/ru-RU.json",
+        "src/locales/tr-TR.json",
+        "src/locales/zh-CN.json",
+        "src/locales/zh-TW.json"
+      ],
+      "verification": [
+        "定向 Vitest 5 文件 / 33 用例通过（含新增隐私历史列表单位与详情标签用例）",
+        "前端全量 pnpm test → 270 文件 / 2851 用例通过",
+        "pnpm type-check、ESLint --max-warnings 0、Prettier --check、check:i18n、check:source-language、check:style-system、check:source-architecture 通过",
+        "pnpm build:frontend 通过（82 JS chunks / 11 locale chunks，按实测更新 locale 预算后 check-build-output 通过）",
+        "未修改 Rust，未重新打包安装包"
+      ]
+    },
+    "activity_log": [
+      {
+        "time": "2026-12-31T14:15:00+08:00",
+        "action": "查看截图与历史列表/详情代码，确认隐私清理 selectedItemCount 与 affectedItemCount 单位不同且复用了通用标签"
+      },
+      {
+        "time": "2026-12-31T14:16:00+08:00",
+        "action": "判定为真 bug，在 TAPD 评论判定依据并更新状态为接受/处理，创建 fix/tapd-20261231-1416 分支"
+      },
+      {
+        "time": "2026-12-31T14:19:00+08:00",
+        "action": "为历史列表添加类别/痕迹单位显示、详情添加隐私专属统计标签，补充 11 语言文案与回归测试"
+      },
+      {
+        "time": "2026-12-31T14:30:00+08:00",
+        "action": "定向/全量测试与前端构建通过后添加修复方案评论并更新 TAPD 状态为已解决"
+      }
+    ],
+    "final_status": "已解决",
+    "resolved_at": "2026-12-31T14:30:00+08:00",
+    "updated_at": "2026-12-31T14:30:00+08:00"
+  },
+  {
     "bug_id": "1130234906001002460",
     "title": "[V1.1.0][ARM] \"清理加速\"-\"深度清理\"配置爱奇艺路径为排除路径,扫描后\"应用缓存\"列表依然展示该目录扫描结果",
     "url": "https://www.tapd.cn/30234906/bugtrace/bugs/view/1130234906001002460",

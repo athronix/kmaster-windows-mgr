@@ -2489,6 +2489,10 @@
     "clearConfirmNote": "Yalnızca geçmiş temizlenir. Dosyalarınız korunur",
     "clearConfirmAction": "Geçmişi Temizle",
     "privacyRecordSummary": "{selected} gizlilik öğesi seçildi, {changed} iz temizlendi",
+    "privacyCategoryCount": "{count} öğe",
+    "privacySelectedItems": "Gizlilik kategorileri",
+    "privacyClearedRecords": "Temizlenen gizlilik kayıtları",
+    "privacyIncompleteItems": "Tamamlanmayan gizlilik kategorileri",
     "privacyItems": "Gizlilik temizliği öğeleri",
     "privacyStatuses": {
       "cleared": "Temizlendi ve doğrulandı",
