@@ -431,3 +431,12 @@
 - 范围：TAPD 第 2459/2458 号缺陷；均在 `fix/tapd-20261231-1019` 分支处理。
 - 修复：2458 新增 `residentDestinationPage` 托盘目的地映射，`cleanup` 跳转到 `PAGE_IDS.cleanup`（清理加速“深度清理”tab），不再错误落到内存清理默认页；2459 列表级保留最近一次强制结束结果（`role=alert/status`），刷新样本或行重建后仍显示成功/失败提示，并新增 11 种语言 `monitoring.forceQuitUnavailable` 明确提示“无法结束此应用”，不降低 Windows 跨用户/会话进程终止安全边界；按实测更新 `scripts/check-build-output.mjs` 中受影响 locale chunk 预算（仅本地 32 raw / 16 gzip 字节增量）。
 - 验证：前端定向 Vitest 2 文件 / 140 用例通过（含新增目的地映射与强制结束失败反馈回归测试）；全量 `vitest run --coverage` 268 文件 / 2845 用例通过（Statements 87.64%、Branches 85.78%、Functions 92.25%、Lines 89.79%）；`vue-tsc --build --force`、ESLint `--max-warnings 0`、Prettier、`check:i18n`、`check:source-language`、`check:style-system`、`check:source-architecture`、`pnpm build:frontend`（82 JS chunks / 11 locale chunks）与 `check-build-output` 通过；`cargo fmt --all -- --check` 与 `cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core`（lib 1051 passed / 132 ignored，集成测试 7 passed）通过；未修改 Rust，未重新打包、未 push。
+
+## CL-040 TAPD 第六批缺陷处理（1 项）
+
+- 日期：2026-12-31
+- 类型：fix / test / docs
+- 状态：已完成（前端/核心测试与静态门禁通过；未重新打包）
+- 范围：TAPD 第 2460 号缺陷；在 `fix/tapd-20261231-1117` 分支处理。
+- 修复：Core 清理扫描与执行不再为声明式文件系统规则构造清空 `paths` 的 exclusions，标准清理及包含标准规则的自定义清理会按路径排除跳过匹配根及子目录内容（测量、预览、删除一致）；纯自定义扫描继续忽略路径排除；包含标准规则的自定义清理会话校验路径排除变化。前端 `cleanup-store` 对标准及包含标准规则的自定义范围统一读取、校验并向执行命令传递 cleanup 路径排除（不再仅限 project 分类）；11 种语言更新 `storageScanExclusions.cleanupScopeHint` / `cleanupResultHint`，移除“路径排除仅作用于项目构建产物”的旧说明。
+- 验证：前端全量 `pnpm test` 268 文件 / 2846 用例通过；定向 Vitest 2 文件 / 49 用例通过（cleanup-store 30 + 排除对话框 19）；ESLint `--max-warnings 0`、Prettier、`pnpm check:i18n`、`check:source-language`、`check:style-system`、`check:source-architecture`、`pnpm build:frontend`（82 JS chunks / 11 locale chunks，`check-build-output` 通过）通过；Rust `cargo fmt --all -- --check`、`cargo clippy -p kmastermgr-core --lib --tests -- -D warnings`、`cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core`（lib 1053 passed / 132 ignored，集成测试 7 passed，含新增路径排除扫描/执行回归测试）通过；未重新打包、未 push。

@@ -248,34 +248,36 @@ describe('cleanup workflow completion', () => {
 
   it('does not execute an old cleanup selection after its exclusions change', async () => {
     const store = useCleanupStore();
-    const scan = cleanupScan({ rules: [{ ruleId: 'project.rust-build-artifacts', category: 'project' }] });
+    const scan = cleanupScan({ rules: [{ ruleId: 'app.iqiyi-rendering-cache', category: 'application' }] });
     store.scan = scan;
-    store.selectedRuleIds = ['project.rust-build-artifacts'];
+    store.selectedRuleIds = ['app.iqiyi-rendering-cache'];
     useStorageScanPreferencesStore().folders = [{ path: '/fixture/excluded', scopes: ['cleanup'] }];
     const execute = vi.spyOn(CleanupService, 'executeWithProgress');
 
     expect(await store.execute(false)).toBe(false);
     expect(execute).not.toHaveBeenCalled();
+    expect(useAppStore().errorReason).toBe('scanExclusionsChanged');
     expect(store.scan).toEqual(scan);
-    expect(store.selectedRuleIds).toEqual(['project.rust-build-artifacts']);
+    expect(store.selectedRuleIds).toEqual(['app.iqiyi-rendering-cache']);
   });
 
-  it('still executes unrelated cleanup categories from the retained scan', async () => {
+  it('forwards retained path exclusions when executing non-project cleanup rules', async () => {
     const store = useCleanupStore();
-    store.scan = cleanupScan({ rules: [{ ruleId: 'special.docker-build-cache', category: 'container' }] });
-    store.selectedRuleIds = ['special.docker-build-cache'];
+    store.scan = cleanupScan({ rules: [{ ruleId: 'app.iqiyi-rendering-cache', category: 'application' }] });
+    store.scanExcludedFolders = ['/fixture/excluded'];
+    store.selectedRuleIds = ['app.iqiyi-rendering-cache'];
     useStorageScanPreferencesStore().folders = [{ path: '/fixture/excluded', scopes: ['cleanup'] }];
     const execute = vi.spyOn(CleanupService, 'executeWithProgress').mockResolvedValue(previewResult);
 
     expect(await store.execute(true)).toBe(true);
     expect(execute).toHaveBeenCalledWith(
-      ['special.docker-build-cache'],
+      ['app.iqiyi-rendering-cache'],
       [],
       true,
       STANDARD_CLEANUP_SCAN_SCOPE,
       expect.any(String),
       expect.any(Function),
-      [],
+      ['/fixture/excluded'],
       []
     );
   });
@@ -302,10 +304,24 @@ describe('cleanup workflow completion', () => {
     expect(store.scan?.rules[0]?.ruleId).toBe('custom.fixture');
   });
 
-  it('does not forward changed exclusions when only custom rules are selected alongside standard rules', async () => {
+  it('blocks changed path exclusions for custom rules when standard rules are included', async () => {
     const store = useCleanupStore();
     store.scan = cleanupScan({ rules: [{ ruleId: 'custom.fixture', category: 'custom' }] });
     store.scanScope = { mode: CLEANUP_SCAN_SCOPE_MODES.custom, includeStandardRules: true, rules: [] };
+    store.selectedRuleIds = ['custom.fixture'];
+    useStorageScanPreferencesStore().folders = [{ path: '/fixture/excluded', scopes: ['cleanup'] }];
+    const execute = vi.spyOn(CleanupService, 'executeWithProgress');
+
+    expect(await store.execute(true)).toBe(false);
+    expect(execute).not.toHaveBeenCalled();
+    expect(useAppStore().errorReason).toBe('scanExclusionsChanged');
+  });
+
+  it('forwards retained path exclusions for custom rules when standard rules are included', async () => {
+    const store = useCleanupStore();
+    store.scan = cleanupScan({ rules: [{ ruleId: 'custom.fixture', category: 'custom' }] });
+    store.scanScope = { mode: CLEANUP_SCAN_SCOPE_MODES.custom, includeStandardRules: true, rules: [] };
+    store.scanExcludedFolders = ['/fixture/excluded'];
     store.selectedRuleIds = ['custom.fixture'];
     useStorageScanPreferencesStore().folders = [{ path: '/fixture/excluded', scopes: ['cleanup'] }];
     const execute = vi.spyOn(CleanupService, 'executeWithProgress').mockResolvedValue(previewResult);
@@ -318,7 +334,7 @@ describe('cleanup workflow completion', () => {
       store.scanScope,
       expect.any(String),
       expect.any(Function),
-      [],
+      ['/fixture/excluded'],
       []
     );
   });

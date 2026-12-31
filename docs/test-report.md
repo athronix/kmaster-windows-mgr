@@ -203,3 +203,8 @@
 
 - 修复：2458 托盘监控窗两处“深度清理”按钮目的地 `cleanup` 通过 `residentDestinationPage` 映射到 `PAGE_IDS.cleanup`，主窗口正确打开清理加速“深度清理”tab；2459 强制结束结果在应用列表层持久展示（成功 `status`、失败 `alert`），即使刷新样本移除/重建行仍可看到结果，并新增 11 种语言 `monitoring.forceQuitUnavailable` 文案明确提示无法结束受保护/跨用户会话进程。
 - 验证：前端定向 Vitest 2 文件 / 140 用例通过（新增目的地映射与强制结束失败反馈回归测试）；全量 `vitest run --coverage` 268 文件 / 2845 用例通过（Statements 87.64%、Branches 85.78%、Functions 92.25%、Lines 89.79%）；`vue-tsc --build --force`、ESLint `--max-warnings 0`、Prettier、`check:i18n`、`check:source-language`、`check:style-system`、`check:source-architecture`、`pnpm build:frontend`（82 JS chunks / 11 locale chunks）与 `check-build-output` 通过；`cargo fmt --all -- --check` 与 `cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core`（lib 1051 passed / 132 ignored，集成测试 7 passed）通过；未修改 Rust，未重新打包、未 push。
+
+## 17. CL-040 TAPD 2460 缺陷修复（2026-12-31）
+
+- 修复：Core 清理扫描/执行不再为声明式文件系统规则清空路径排除；标准清理与含标准规则的自定义清理在测量、预览、删除中按路径排除跳过匹配根及子目录内容（纯自定义扫描保持忽略路径排除）；包含标准规则的自定义清理会话校验路径排除变更；前端 cleanup-store 统一校验并传递 cleanup 路径排除，不再仅限 project 分类；11 种语言更新排除提示文案。
+- 验证：前端全量 `pnpm test` 268 文件 / 2846 用例通过；定向 Vitest 2 文件 / 49 用例通过；ESLint、Prettier、`check:i18n`、`check:source-language`、`check:style-system`、`check:source-architecture`、`pnpm build:frontend`（82 JS chunks / 11 locale chunks）与 `check-build-output` 通过；Rust `cargo fmt --all -- --check`、`cargo clippy -p kmastermgr-core --lib --tests -- -D warnings`、`cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core`（lib 1053 passed / 132 ignored，集成测试 7 passed）通过；未重新打包、未 push。

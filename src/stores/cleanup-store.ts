@@ -4,7 +4,6 @@ import { defineStore } from 'pinia';
 import type { ApplicationCloseBatchResult, ApplicationCloseMode } from '@/lib/models/applications/application-close';
 import {
   CLEANUP_OPERATION_IDS,
-  CLEANUP_RULE_CATEGORY_IDS,
   CLEANUP_RULE_IDS,
   CLEANUP_SCAN_SCOPE_MODES,
   STANDARD_CLEANUP_SCAN_SCOPE,
@@ -51,6 +50,10 @@ interface CleanupState {
 
 function isCleanupCancellation(operation: CleanupOperationId): boolean {
   return operation === CLEANUP_OPERATION_IDS.cancelling;
+}
+
+function cleanupPathExclusionsApply(scanScope: CleanupScanScope): boolean {
+  return scanScope.mode !== CLEANUP_SCAN_SCOPE_MODES.custom || scanScope.includeStandardRules;
 }
 
 export const useCleanupStore = defineStore('cleanup', {
@@ -130,10 +133,7 @@ export const useCleanupStore = defineStore('cleanup', {
       try {
         const preferences = useStorageScanPreferencesStore();
         await preferences.initialize();
-        const excludedFolders =
-          scanScope.mode === CLEANUP_SCAN_SCOPE_MODES.custom && !scanScope.includeStandardRules
-            ? []
-            : preferences.pathsForScope('cleanup');
+        const excludedFolders = cleanupPathExclusionsApply(scanScope) ? preferences.pathsForScope('cleanup') : [];
         const excludedNames = preferences.namesForScope('cleanup');
         const snapshot = await CleanupService.scanWithProgress(
           scanScope,
@@ -143,10 +143,7 @@ export const useCleanupStore = defineStore('cleanup', {
           excludedFolders,
           excludedNames
         );
-        const currentExclusions =
-          scanScope.mode === CLEANUP_SCAN_SCOPE_MODES.custom && !scanScope.includeStandardRules
-            ? []
-            : preferences.pathsForScope('cleanup');
+        const currentExclusions = cleanupPathExclusionsApply(scanScope) ? preferences.pathsForScope('cleanup') : [];
         if (
           !StorageScanPreferenceUtils.sameExcludedFolders(excludedFolders, currentExclusions) ||
           !StorageScanPreferenceUtils.sameExcludedNames(excludedNames, preferences.namesForScope('cleanup'))
@@ -372,19 +369,14 @@ export const useCleanupStore = defineStore('cleanup', {
       try {
         const preferences = useStorageScanPreferencesStore();
         await preferences.initialize();
-        const excludedFolders = preferences.pathsForScope('cleanup');
+        const excludedFolders = cleanupPathExclusionsApply(this.scanScope) ? preferences.pathsForScope('cleanup') : [];
         const excludedNames = preferences.namesForScope('cleanup');
         if (!(await this.validateNameExclusionsForExecution())) return false;
         const exclusionsChanged = !StorageScanPreferenceUtils.sameExcludedFolders(
           this.scanExcludedFolders,
           excludedFolders
         );
-        // Legacy path exclusions apply only to project-artifact rules; names apply to every rule.
-        const selectionDependsOnExclusions = this.selectedRuleIds.some(ruleId => {
-          const rule = this.scan?.rules.find(candidate => candidate.ruleId === ruleId);
-          return !rule || rule.category === CLEANUP_RULE_CATEGORY_IDS.project;
-        });
-        if (exclusionsChanged && selectionDependsOnExclusions) {
+        if (exclusionsChanged) {
           LoggerService.info(LOG_DOMAINS.cleanup, LOG_EVENTS.operationDeferred, {
             operation: 'execute_cleanup',
             reason: 'exclusionsChangedSinceScan',
@@ -400,7 +392,6 @@ export const useCleanupStore = defineStore('cleanup', {
           });
           return false;
         }
-        const exclusionsForExecution = selectionDependsOnExclusions ? excludedFolders : [];
         const executedSourceSelections = this.sourceSelections;
         const result = await CleanupService.executeWithProgress(
           this.selectedRuleIds,
@@ -417,7 +408,7 @@ export const useCleanupStore = defineStore('cleanup', {
             }
             this.executionProgress = progress;
           },
-          exclusionsForExecution,
+          excludedFolders,
           excludedNames
         );
         this.result = result;

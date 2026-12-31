@@ -186,6 +186,48 @@ mod cleanup_matcher_tests {
     }
 
     #[test]
+    fn standard_scope_path_exclusions_protect_filesystem_rule_files() {
+        let _operation_lock = crate::shared::operation::test_operation_lock();
+        let fixture = tempfile::tempdir().expect("create path exclusion fixture");
+        let root = fixture.path().canonicalize().expect("canonicalize root");
+        let excluded = root.join("excluded");
+        let included = root.join("included");
+        fs::create_dir_all(&excluded).expect("create excluded fixture directory");
+        fs::create_dir_all(&included).expect("create included fixture directory");
+        fs::write(excluded.join("keep.tmp"), [1_u8; 11]).expect("write excluded fixture");
+        fs::write(included.join("remove.tmp"), [2_u8; 7]).expect("write included fixture");
+        let rule = service_custom_rule(&root);
+        let options = crate::ScanExclusionOptions {
+            paths: vec![excluded.to_string_lossy().into_owned()],
+            names: Vec::new(),
+        };
+        let scan_id = crate::cleanup::custom_session::publish(
+            vec![rule.clone()],
+            vec![rule.clone()],
+            true,
+            options.clone(),
+            std::collections::HashMap::new(),
+        )
+        .expect("publish custom cleanup session");
+
+        let result = CleanupService::execute_deep_cleanup_step_with_custom_rules_and_exclusions_and_progress(
+            custom_cleanup_request(false),
+            "path-exclusion-execute".into(),
+            scan_id,
+            vec![rule],
+            true,
+            options,
+            |_| {},
+        )
+        .expect("execute with path exclusions");
+
+        assert_eq!(result.released_bytes, 7);
+        assert_eq!(result.failed_item_count, 0);
+        assert!(excluded.join("keep.tmp").exists());
+        assert!(!included.join("remove.tmp").exists());
+    }
+
+    #[test]
     fn custom_scan_all_missing_roots_returns_empty_and_restored_roots_scan_again() {
         let _operation_lock = crate::shared::operation::test_operation_lock();
         let sandbox = std::env::temp_dir().join(format!(
