@@ -1,0 +1,21 @@
+{
+  "job_id": "JOB-20261231-193248-0006-P",
+  "task": "progress",
+  "status": "done",
+  "created_at": "2026-12-31T19:32:48+08:00",
+  "updated_at": "2026-12-31T19:32:48+08:00",
+  "input_id": "IN-20261231-193248-0006",
+  "input_ts": "2026-12-31T19:32:48+08:00",
+  "kind_hint": "normal",
+  "since": "2026-12-31T18:25:20+08:00",
+  "until": "2026-12-31T19:32:48+08:00",
+  "session_id": "ses_d6377461dffddEeqdvyEV1lEKK",
+  "transcript_path": "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl",
+  "transcript_paths": [
+    "C:\\Users\\User\\Projects\\kmaster-windows-mgr\\.dev\\ledger\\transcripts\\opencode-ses_d6377461dffddEeqdvyEV1lEKK.jsonl"
+  ],
+  "project_dir": "C:\\Users\\User\\Projects\\kmaster-windows-mgr",
+  "attempts": 0,
+  "finished_at": "2026-12-31T19:33:20+08:00",
+  "summary": "审计窗口内完成无新缺陷扫描与测试包状态复核，记录 PRG-0047"
+}

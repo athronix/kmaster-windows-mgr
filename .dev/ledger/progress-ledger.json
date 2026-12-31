@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "project": "kmaster-windows-mgr",
   "created_at": "2026-12-21T09:51:18+08:00",
-  "updated_at": "2026-12-31T19:06:38+08:00",
+  "updated_at": "2026-12-31T19:33:20+08:00",
   "meta": {
-    "next_progress_seq": 47,
-    "last_audit_job_id": "JOB-20261231-175014-0001-P",
-    "last_audit_input_id": "IN-20261231-182520-0005",
-    "last_audit_until": "2026-12-31T18:25:20+08:00",
+    "next_progress_seq": 48,
+    "last_audit_job_id": "JOB-20261231-193248-0006-P",
+    "last_audit_input_id": "IN-20261231-193248-0006",
+    "last_audit_until": "2026-12-31T19:32:48+08:00",
     "session_audits": {
       "ses_d82494b6bffeilUcWSIMKxwWWE": {
         "last_audit_until": "2026-12-22T14:18:07+08:00",
@@ -34,9 +34,9 @@
         ]
       },
       "ses_d6377461dffddEeqdvyEV1lEKK": {
-        "last_audit_until": "2026-12-31T18:25:20+08:00",
-        "last_audit_input_id": "IN-20261231-182520-0005",
-        "last_audit_job_id": "JOB-20261231-175014-0001-P",
+        "last_audit_until": "2026-12-31T19:32:48+08:00",
+        "last_audit_input_id": "IN-20261231-193248-0006",
+        "last_audit_job_id": "JOB-20261231-193248-0006-P",
         "processed_input_ids": [
           "IN-20261222-155830-0007",
           "IN-20261222-160957-0008",
@@ -79,7 +79,8 @@
           "IN-20261231-181523-0002",
           "IN-20261231-181854-0003",
           "IN-20261231-182333-0004",
-          "IN-20261231-182520-0005"
+          "IN-20261231-182520-0005",
+          "IN-20261231-193248-0006"
         ]
       }
     }
@@ -2071,6 +2072,31 @@
       "source_job_id": "JOB-20261231-175014-0001-P",
       "created_at": "2026-12-31T19:25:00+08:00",
       "updated_at": "2026-12-31T19:25:00+08:00"
+    },
+    {
+      "id": "PRG-0047",
+      "name": "无新缺陷扫描与测试包状态复核",
+      "timestamp": "2026-12-31T19:35:00+08:00",
+      "period": {
+        "from": "2026-12-31T18:25:20+08:00",
+        "to": "2026-12-31T19:32:48+08:00"
+      },
+      "description": "完成每小时 TAPD 扫描：new/reopened/in_progress 均为 0，docs/bugs/repairing-log.json 保持 20 条（19 已解决/1 已拒绝）；核对 main HEAD 531a7c80 相对测试包构建源码 7cf05334 仅新增文档与台账记录，dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe 18,779,347 字节 SHA-256 F8EE32A5252BE413469CAFEDF7CF872F4C9646B1451F44B3D3B0C9F5F50051DC / NotSigned 与 CL-044 记录一致，确认测试包已覆盖最新源码，未重复打包；相关台账审计已提交 531a7c80。",
+      "status": "done",
+      "related_files": [
+        "docs/bugs/repairing-log.json",
+        "docs/test-report.md",
+        ".dev/changed-log.md"
+      ],
+      "task_node_code": "OPS.6",
+      "intent_ids": [
+        "INT-0067",
+        "INT-0068"
+      ],
+      "synced_docs": [],
+      "source_job_id": "JOB-20261231-193248-0006-P",
+      "created_at": "2026-12-31T19:35:00+08:00",
+      "updated_at": "2026-12-31T19:35:00+08:00"
     }
   ]
 }
