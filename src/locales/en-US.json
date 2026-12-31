@@ -2489,6 +2489,10 @@
     "clearConfirmNote": "Only history will be cleared. Your files will be kept",
     "clearConfirmAction": "Clear History",
     "privacyRecordSummary": "Selected {selected} privacy items and cleared {changed} traces",
+    "privacyCategoryCount": "{count} item | {count} items",
+    "privacySelectedItems": "Privacy categories",
+    "privacyClearedRecords": "Privacy records cleared",
+    "privacyIncompleteItems": "Incomplete privacy categories",
     "privacyItems": "Privacy cleanup items",
     "privacyStatuses": {
       "cleared": "Cleared and verified",

@@ -166,18 +166,22 @@ const localeChunkLimitOverrides = new Map([
   // CL-039 force-quit feedback adds one localized label per locale. Measured
   // raw/gzip bytes: de 342640/71796, es 344345/69475, fr 353588/71309, ja 366987/70818,
   // ko 336693/67985, pt 337378/68396, ru 443584/79692, tr 331170/67162,
-  // zh-cn 290490/65479, zh-tw 295579/66126. Round only exceeded locale limits to
+  // zh-cn 290490/65479, zh-tw 295579/66126.
+  // CL-042 privacy history labels and units add localized strings. Measured
+  // raw/gzip bytes: de 342869/71816, es 344576/69475, fr 353825/71323, ja 367123/70820,
+  // ko 336858/68003, pt 337613/68415, ru 443939/79724, tr 331319/67176,
+  // zh-cn 290665/65479, zh-tw 295751/66131. Round only exceeded locale limits to
   // the next 32 raw / 16 gzip bytes; application and unaffected budgets stay fixed.
-  ['fr-fr', { bytes: 353600, gzipBytes: 71312 }],
-  ['de-de', { bytes: 342656, gzipBytes: 71808 }],
-  ['es-es', { bytes: 344352, gzipBytes: 69488 }],
-  ['pt-br', { bytes: 337408, gzipBytes: 68400 }],
-  ['ko-kr', { bytes: 336704, gzipBytes: 68000 }],
-  ['ja-jp', { bytes: 367008, gzipBytes: 70832 }],
-  ['ru-ru', { bytes: 443584, gzipBytes: 79696 }],
-  ['zh-cn', { bytes: 290496, gzipBytes: 65488 }],
-  ['zh-tw', { bytes: 295584, gzipBytes: 66128 }],
-  ['tr-tr', { bytes: 331200, gzipBytes: 67168 }],
+  ['fr-fr', { bytes: 353856, gzipBytes: 71328 }],
+  ['de-de', { bytes: 342880, gzipBytes: 71824 }],
+  ['es-es', { bytes: 344576, gzipBytes: 69488 }],
+  ['pt-br', { bytes: 337632, gzipBytes: 68416 }],
+  ['ko-kr', { bytes: 336864, gzipBytes: 68016 }],
+  ['ja-jp', { bytes: 367136, gzipBytes: 70832 }],
+  ['ru-ru', { bytes: 443968, gzipBytes: 79728 }],
+  ['zh-cn', { bytes: 290688, gzipBytes: 65488 }],
+  ['zh-tw', { bytes: 295776, gzipBytes: 66144 }],
+  ['tr-tr', { bytes: 331328, gzipBytes: 67184 }],
 ]);
 
 function fail(message) {

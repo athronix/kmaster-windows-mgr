@@ -2489,6 +2489,10 @@
     "clearConfirmNote": "Nur der Verlauf wird gelöscht. Ihre Dateien bleiben erhalten",
     "clearConfirmAction": "Verlauf löschen",
     "privacyRecordSummary": "{selected} Datenschutzelemente ausgewählt und {changed} Spuren gelöscht",
+    "privacyCategoryCount": "{count} Element | {count} Elemente",
+    "privacySelectedItems": "Datenschutzkategorien",
+    "privacyClearedRecords": "Gelöschte Datenschutzspuren",
+    "privacyIncompleteItems": "Unvollständige Datenschutzkategorien",
     "privacyItems": "Datenschutzbereinigungselemente",
     "privacyStatuses": {
       "cleared": "Gelöscht und verifiziert",

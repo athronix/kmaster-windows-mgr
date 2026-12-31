@@ -42,6 +42,19 @@ const selectedUninstallApplications = computed(() => {
   const record = props.selectedRecord;
   return record?.details.type === 'applicationUninstall' ? record.details.payload.applications : [];
 });
+const summaryLabels = computed(() =>
+  props.selectedRecord?.category === 'privacyCleanup'
+    ? {
+        selected: 'history.privacySelectedItems',
+        changed: 'history.privacyClearedRecords',
+        failed: 'history.privacyIncompleteItems',
+      }
+    : {
+        selected: 'history.selectedItems',
+        changed: 'history.changedItems',
+        failed: 'history.failedItems',
+      }
+);
 function releasedBytesLabel(record: PresentedOperationRecord): string {
   return t(record.releasedBytesIsEstimate ? 'history.estimated' : 'history.actual');
 }
@@ -134,15 +147,15 @@ function displayedUninstallApplicationBytes(application: ApplicationUninstallApp
       <div v-if="selectedRecord && selectedDetails" class="detail-overview">
         <div v-if="usesItemCounts(selectedRecord)" class="detail-summary">
           <span
-            ><small>{{ t('history.selectedItems') }}</small
+            ><small>{{ t(summaryLabels.selected) }}</small
             ><strong>{{ FormatService.integer(selectedRecord.selectedItemCount) }}</strong></span
           >
           <span
-            ><small>{{ t('history.changedItems') }}</small
+            ><small>{{ t(summaryLabels.changed) }}</small
             ><strong>{{ FormatService.integer(selectedRecord.affectedItemCount) }}</strong></span
           >
           <span
-            ><small>{{ t('history.failedItems') }}</small
+            ><small>{{ t(summaryLabels.failed) }}</small
             ><strong :class="{ warning: selectedRecord.failedItemCount }">{{
               FormatService.integer(selectedRecord.failedItemCount)
             }}</strong></span

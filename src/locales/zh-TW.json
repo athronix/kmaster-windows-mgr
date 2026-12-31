@@ -2489,6 +2489,10 @@
     "clearConfirmNote": "僅清除歷史紀錄，不會刪除任何檔案",
     "clearConfirmAction": "清除紀錄",
     "privacyRecordSummary": "選擇 {selected} 個隱私項目，已清理 {changed} 條痕跡",
+    "privacyCategoryCount": "{count} 項",
+    "privacySelectedItems": "隱私類別",
+    "privacyClearedRecords": "已清理隱私記錄",
+    "privacyIncompleteItems": "未完成隱私類別",
     "privacyItems": "隱私清理項目",
     "privacyStatuses": {
       "cleared": "已清理並驗證",

@@ -2489,6 +2489,10 @@
     "clearConfirmNote": "Seul l'historique sera effacé. Vos fichiers seront conservés",
     "clearConfirmAction": "Effacer l'historique",
     "privacyRecordSummary": "Sélection de {selected} éléments de confidentialité et effacement de {changed} traces",
+    "privacyCategoryCount": "{count} élément | {count} éléments",
+    "privacySelectedItems": "Catégories de confidentialité",
+    "privacyClearedRecords": "Enregistrements de confidentialité effacés",
+    "privacyIncompleteItems": "Catégories de confidentialité incomplètes",
     "privacyItems": "Éléments de nettoyage de la confidentialité",
     "privacyStatuses": {
       "cleared": "Effacé et vérifié",

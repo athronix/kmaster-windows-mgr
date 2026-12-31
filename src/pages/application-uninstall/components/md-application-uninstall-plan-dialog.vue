@@ -65,6 +65,14 @@ const executionItems = computed(() =>
     statusLabel: t(item.statusLabelKey),
   }))
 );
+const selectedHasUnknownSize = computed(() => props.selectedCandidates.some(candidate => candidate.totalBytes === 0));
+const summaryValue = computed(() => {
+  if (props.executing) return '';
+  const bytes = props.preview?.previewedBytes ?? props.plan?.expectedBytes ?? props.selectedBytes;
+  return selectedHasUnknownSize.value || bytes === 0
+    ? t('applicationUninstall.applicationSizeUnavailable')
+    : ByteSizeService.bytes(bytes);
+});
 const activeExecutionItem = computed(() => executionItems.value.find(item => item.state === 'active') ?? null);
 const executionTitle = computed(() => {
   if (props.cancellingExecution) return t('applicationUninstall.cancellingBatch');
@@ -141,9 +149,7 @@ watch(
               preview?.previewedApplicationCount ?? 0
             )
     "
-    :summary-value="
-      executing ? '' : ByteSizeService.bytes(preview?.previewedBytes ?? plan?.expectedBytes ?? selectedBytes)
-    "
+    :summary-value="summaryValue"
     :cancel-label="t('common.cancel')"
     :confirm-label="t('applicationUninstall.confirmBatchAction')"
     :busy="executing"

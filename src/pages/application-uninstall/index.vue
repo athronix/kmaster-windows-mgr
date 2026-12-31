@@ -309,6 +309,12 @@ const selection = computed(() => ({
   componentIds: selectedComponentIds.value,
 }));
 const selectedBytes = computed(() => selectedApplicationBytes(actionableCandidates.value, selection.value));
+const selectedSizeValue = computed(() => {
+  const unknown = selectedCandidates.value.some(candidate => candidate.totalBytes === 0);
+  return selectedCandidates.value.length && (unknown || selectedBytes.value === 0)
+    ? t('applicationUninstall.applicationSizeUnavailable')
+    : ByteSizeService.bytes(selectedBytes.value);
+});
 const includesUserData = computed(() => selectionIncludesUserData(actionableCandidates.value, selection.value));
 const runningSelectedCandidates = computed(() =>
   selectedCandidates.value.filter(candidate => candidate.capability === 'applicationRunning')
@@ -852,7 +858,7 @@ function confirmCancelExecution() {
         :selected-label="t('applicationUninstall.selectedApplicationsLabel')"
         :selected-value="FormatService.integer(selectedCandidates.length)"
         :space-label="t('applicationUninstall.selectedSizeLabel')"
-        :space-value="ByteSizeService.bytes(selectedBytes)"
+        :space-value="selectedSizeValue"
         :clear-label="selectedCandidates.length ? t('applicationUninstall.clearSelection') : undefined"
         :action-label="t('applicationUninstall.uninstallSelected')"
         :disabled="!selectedCandidates.length"

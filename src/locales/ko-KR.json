@@ -2489,6 +2489,10 @@
     "clearConfirmNote": "기록만 지워집니다. 파일은 그대로 유지됩니다",
     "clearConfirmAction": "기록 지우기",
     "privacyRecordSummary": "개인정보 항목 {selected}개를 선택해 흔적 {changed}개를 지웠습니다",
+    "privacyCategoryCount": "항목 {count}개",
+    "privacySelectedItems": "개인정보 항목",
+    "privacyClearedRecords": "정리한 개인정보 기록",
+    "privacyIncompleteItems": "미완료 개인정보 항목",
     "privacyItems": "개인정보 정리 항목",
     "privacyStatuses": {
       "cleared": "지우고 확인함",

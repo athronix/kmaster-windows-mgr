@@ -2489,6 +2489,10 @@
     "clearConfirmNote": "Apenas o histórico será apagado. Seus arquivos serão mantidos",
     "clearConfirmAction": "Limpar histórico",
     "privacyRecordSummary": "{selected} itens de privacidade selecionados e {changed} rastros removidos",
+    "privacyCategoryCount": "{count} item | {count} itens",
+    "privacySelectedItems": "Categorias de privacidade",
+    "privacyClearedRecords": "Registros de privacidade removidos",
+    "privacyIncompleteItems": "Categorias de privacidade incompletas",
     "privacyItems": "Itens da limpeza de privacidade",
     "privacyStatuses": {
       "cleared": "Removido e verificado",
