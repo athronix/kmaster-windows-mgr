@@ -440,3 +440,13 @@
 - 范围：TAPD 第 2460 号缺陷；在 `fix/tapd-20261231-1117` 分支处理。
 - 修复：Core 清理扫描与执行不再为声明式文件系统规则构造清空 `paths` 的 exclusions，标准清理及包含标准规则的自定义清理会按路径排除跳过匹配根及子目录内容（测量、预览、删除一致）；纯自定义扫描继续忽略路径排除；包含标准规则的自定义清理会话校验路径排除变化。前端 `cleanup-store` 对标准及包含标准规则的自定义范围统一读取、校验并向执行命令传递 cleanup 路径排除（不再仅限 project 分类）；11 种语言更新 `storageScanExclusions.cleanupScopeHint` / `cleanupResultHint`，移除“路径排除仅作用于项目构建产物”的旧说明。
 - 验证：前端全量 `pnpm test` 268 文件 / 2846 用例通过；定向 Vitest 2 文件 / 49 用例通过（cleanup-store 30 + 排除对话框 19）；ESLint `--max-warnings 0`、Prettier、`pnpm check:i18n`、`check:source-language`、`check:style-system`、`check:source-architecture`、`pnpm build:frontend`（82 JS chunks / 11 locale chunks，`check-build-output` 通过）通过；Rust `cargo fmt --all -- --check`、`cargo clippy -p kmastermgr-core --lib --tests -- -D warnings`、`cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core`（lib 1053 passed / 132 ignored，集成测试 7 passed，含新增路径排除扫描/执行回归测试）通过；未重新打包、未 push。
+
+## CL-041 无新缺陷小时任务打包检查与 CL-039/CL-040 测试包重建
+
+- 日期：2026-12-31
+- 类型：build / test / docs
+- 状态：已完成（测试包已更新；未签名）
+- 触发：无新缺陷小时任务检查发现 `main`（`fc97c9ed`）已合并 CL-039（2459/2458）与 CL-040（2460）源码修复，而上一测试包构建源码为 `a148db2c`，按无缺陷打包规则在 `main` 重建测试包。
+- 构建：`pnpm build:frontend` 通过（82 JS chunks / 11 locale chunks）；使用 ARM64 工具链、现成 PE ARM64 release 特权 helper、占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND` 与临时 override 执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`，release 编译约 13m23s 通过。
+- 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,777,203 字节，SHA-256 `B1175F78EE91630F549B0C5690093F9516AB1DC1DCD1E87A309FC6C6697C4A6A`，`NotSigned`；`target/aarch64-pc-windows-msvc/release/KmasterMgr.exe` 46,318,592 字节，版本 `1.1.1`，PE ARM64，SHA-256 `118B0BD79C384869EB8EB5F525A808553671899D5534D5736972E6C91A8D8423`，`NotSigned`；原 v1.1.1 正式包保留未覆盖。
+- 验证：NSIS hooks 安装目录/升级场景测试 10 passed；`NotSigned`、PE ARM64 与版本校验通过；未执行管理员安装/UAC 冒烟，未 push、未发布 Release。

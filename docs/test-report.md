@@ -208,3 +208,10 @@
 
 - 修复：Core 清理扫描/执行不再为声明式文件系统规则清空路径排除；标准清理与含标准规则的自定义清理在测量、预览、删除中按路径排除跳过匹配根及子目录内容（纯自定义扫描保持忽略路径排除）；包含标准规则的自定义清理会话校验路径排除变更；前端 cleanup-store 统一校验并传递 cleanup 路径排除，不再仅限 project 分类；11 种语言更新排除提示文案。
 - 验证：前端全量 `pnpm test` 268 文件 / 2846 用例通过；定向 Vitest 2 文件 / 49 用例通过；ESLint、Prettier、`check:i18n`、`check:source-language`、`check:style-system`、`check:source-architecture`、`pnpm build:frontend`（82 JS chunks / 11 locale chunks）与 `check-build-output` 通过；Rust `cargo fmt --all -- --check`、`cargo clippy -p kmastermgr-core --lib --tests -- -D warnings`、`cargo test --manifest-path src-tauri/Cargo.toml -p kmastermgr-core`（lib 1053 passed / 132 ignored，集成测试 7 passed）通过；未重新打包、未 push。
+
+## 18. CL-039/CL-040 合并后 ARM64 测试包重建（2026-12-31）
+
+- 触发：无新缺陷小时任务检查发现 `main`（`fc97c9ed`）已包含 CL-039/CL-040 源码修复，但上一测试包构建源码为 `a148db2c`，按无缺陷打包流程在 `main` 上重建测试包。
+- 构建：`pnpm build:frontend` 通过（82 JS chunks / 11 locale chunks）；使用 ARM64 MSVC/SDK/LLVM clang-cl/NSIS 环境、现成 PE ARM64 release 特权 helper、占位 `KMASTERMGR_EXPLORER_SIGN_COMMAND` 与关闭 updater 签名产物/跳过重复测试的临时 override 执行 `pnpm tauri build --target aarch64-pc-windows-msvc --bundles nsis`，release 编译约 13m23s 通过。
+- 产物：`dist-installer/KmasterMgr-1.1.1-arm64-test-setup.exe` 18,777,203 字节，SHA-256 `B1175F78EE91630F549B0C5690093F9516AB1DC1DCD1E87A309FC6C6697C4A6A`，`NotSigned`；`target/aarch64-pc-windows-msvc/release/KmasterMgr.exe` 46,318,592 字节，版本 `1.1.1`，PE ARM64（machine 0xaa64），SHA-256 `118B0BD79C384869EB8EB5F525A808553671899D5534D5736972E6C91A8D8423`，`NotSigned`；原 v1.1.1 正式包 `dist-installer/KmasterMgr-1.1.1-arm64-setup.exe` 保留未覆盖（18,854,016 字节，SHA-256 `D1F5502B9078C6A9C00B22D67D929E8C0C3E9A3498ED2FD2C2A54F99DF071A55`）。
+- 验证：NSIS 安装目录/升级场景测试 10 passed；产物与 `KmasterMgr.exe` 确认 `NotSigned`，`KmasterMgr.exe` 为 PE ARM64；未执行管理员安装/UAC 冒烟，未 push/未发布 Release，x64 未构建。
